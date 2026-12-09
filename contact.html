@@ -106,14 +106,23 @@
   padding: 40px 24px;
   border-bottom: 1px solid rgba(90,99,75,.08);
   color:#fff;
+  position: relative;
+  overflow: hidden;
 }
-.page-hero .eyebrow{
-  font-size:16px;
-  letter-spacing:4px;
-  text-transform:uppercase;
-  margin-bottom:18px;
-  opacity:0.9;
-  color:#fff;
+
+.page-hero::before{
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(30, 45, 60, 0.45);
+  z-index: 0;
+}
+
+.page-hero .eyebrow,
+.page-hero h1,
+.page-hero p{
+  position: relative;
+  z-index: 1;
 }
 .page-hero h1{
   font-size:46px;
