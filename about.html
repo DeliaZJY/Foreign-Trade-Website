@@ -3,203 +3,525 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="About BIG LAZY - a wholesale supplier of daily groceries, kitchenware, festival gifts and toys and so on. Flexible MOQ, OEM/ODM customization, worldwide shipping.">
     <title>About Us - BIG LAZY | Wholesale Groceries &amp; Kitchenware Supplier</title>
-    <meta name="description" content="BIG LAZY is a wholesale supplier of daily groceries, kitchenware, festive gifts and toys. Flexible MOQ, OEM/ODM customization, one-stop consolidation and worldwide shipping.">
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="About BIG LAZY - Your Wholesale Partner for Home &amp; Lifestyle Goods">
-    <meta property="og:description" content="Four product categories, one supplier, one shipment. Flexible MOQ, OEM/ODM and full export documentation for importers, distributors and online sellers.">
-    <meta name="theme-color" content="#f7f3eb">
 
-    <link rel="stylesheet" href="https://fastly.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
-    <link rel="stylesheet" href="https://fastly.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.min.css">
     <style>
+
         :root {
             --cream: #f7f3eb;
             --yellow: #fada54;
-            --gold-ink: #7a5c00;      /* 黄底/浅底上的深色文字，保证对比度 */
             --softblue: #81cac3;
-            --blue-ink: #1f6b64;
             --darktext: #3a3833;
-            --midtext: #5f5a51;
             --lightgray: #e9e5dd;
             --whatsapp: #25D366;
         }
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
         body {
             background-color: var(--cream);
             color: var(--darktext);
-            font-family: 'Times New Roman', 'Noto Serif', Georgia, serif;
-            font-size: 16px;
-            line-height: 1.75;
-            -webkit-font-smoothing: antialiased;
+            font-family: 'Times New Roman', Georgia, serif;
+            font-size: 15px;
+            line-height: 1.7;
         }
-        a { text-decoration: none; color: inherit; }
-        img { max-width: 100%; display: block; }
-
-        :focus-visible {
-            outline: 2px solid var(--blue-ink);
-            outline-offset: 3px;
+        a {
+            text-decoration: none;
+            color: inherit;
         }
 
-        /* ---------- 头部导航 ---------- */
+        /* 顶部通知栏 */
+        .top-notice {
+            background-color: var(--yellow);
+            color: #fff;
+            text-align: center;
+            padding: 6px 0;
+            font-size: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        /* 头部导航 */
         .header-nav {
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            background-color: var(--cream);
-            padding: 14px 0;
-            border-bottom: 1px solid rgba(90, 99, 75, 0.12);
+            padding: 16px 0;
+            border-bottom: 1px solid rgba(90, 99, 75, 0.1);
         }
         .logo-text {
-            font-size: 19px;
-            font-weight: 700;
-            letter-spacing: 2px;
-            color: var(--darktext);
+            font-weight: 600;
+            letter-spacing: 1px;
+            color: var(--yellow);
+            font-size: 20px;
         }
-        .logo-text::after {
-            content: "";
-            display: block;
-            width: 26px;
-            height: 3px;
-            margin-top: 4px;
-            background-color: var(--yellow);
-        }
-        .nav-menu {
-            display: flex;
-            align-items: center;
-            gap: 1.6rem;
+        .nav-menu a {
+            margin: 0 12px;
             font-size: 13px;
-            letter-spacing: 0.6px;
             text-transform: uppercase;
+            letter-spacing: 0.4px;
+            transition: 0.2s;
         }
-        .nav-menu > a,
-        .nav-menu .dropdown > a {
-            transition: color 0.2s;
+        .nav-menu a:hover {
+            color: var(--yellow);
         }
-        .nav-menu > a:hover,
-        .nav-menu .dropdown > a:hover {
-            color: var(--gold-ink);
-        }
-        .nav-menu a[aria-current="page"] {
-            color: var(--gold-ink);
-            border-bottom: 1px solid var(--yellow);
-            padding-bottom: 2px;
-        }
-        .dropdown:hover .dropdown-menu { display: block; margin-top: 0; }
-        .dropdown-menu {
-            background-color: #ffc0cb;
-            border: 1px solid #ffb6c1;
-            border-radius: 8px;
-            overflow: hidden;
-            font-size: 13px;
-        }
-        .dropdown-menu .dropdown-item { color: #4a1a22; }
-        .dropdown-menu .dropdown-item:hover,
-        .dropdown-menu .dropdown-item:focus {
-            background-color: #ff9fb0;
-            color: #3a0f16;
-        }
-        .header-icons {
-            display: flex;
-            align-items: center;
-            gap: 14px;
+        .header-icons span {
+            margin-left: 16px;
             font-size: 16px;
-        }
-        .header-icons button {
-            background: none;
-            border: none;
-            padding: 4px;
-            color: inherit;
             cursor: pointer;
             transition: color 0.2s;
         }
-        .header-icons button:hover { color: var(--gold-ink); }
-        .header-icons small { font-size: 11px; }
+        .header-icons span:hover {
+            color: var(--yellow);
+        }
 
-        /* ---------- 移动端菜单 ---------- */
+        /* ========== 移动端汉堡菜单 ========== */
         .hamburger {
             display: none;
-            background: none;
-            border: none;
-            padding: 4px;
             font-size: 24px;
-            color: inherit;
             cursor: pointer;
         }
         .mobile-nav {
             display: none;
-            padding: 16px;
-            border-top: 1px solid rgba(90, 99, 75, 0.12);
-            flex-direction: column;
-            gap: 14px;
-            font-size: 14px;
+            width: 100%;
+            padding:16px;
+            border-top:1px solid rgba(90, 99, 75, 0.1);
+            flex-direction:column;
+            gap:14px;
+        }
+        .mobile-nav a {
             text-transform: uppercase;
+            font-size:14px;
+        }
+        .mobile-nav.show {
+            display:flex;
+        }
+
+        /* 横幅轮播整体高度 */
+        .hero-carousel {
+            height: 72vh;
+        }
+        .hero-carousel .carousel-item {
+            height: 72vh;
+        }
+        .hero-carousel img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        /* 轮播遮罩层 */
+        .carousel-overlay {
+            position: absolute;
+            inset: 0;
+            background-color: rgba(0,0,0,0.25);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            text-align: center;
+            z-index: 2;
+        }
+        .carousel-content h2 {
+            font-size: 28px;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+        }
+        .carousel-content p {
+            font-size: 13px;
+            margin-bottom: 24px;
             letter-spacing: 0.6px;
         }
-        .mobile-nav.show { display: flex; }
+        .shopnow-btn {
+            border: 1px solid #fff;
+            background: transparent;
+            color: #fff;
+            padding: 8px 26px;
+            font-size: 13px;
+            letter-spacing: 0.5px;
+            transition: 0.3s;
+        }
+        .shopnow-btn:hover {
+            background-color: #fff;
+            color: var(--darktext);
+        }
+        /* 轮播箭头美化 */
+        .carousel-control-prev,
+        .carousel-control-next {
+            width: 6%;
+        }
+        .carousel-indicators [data-bs-target] {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
 
-        /* ---------- 标题区：背景图 + 文字悬浮 ---------- */
-        .about-hero {
-            position: relative;
+        /* 物流横幅 */
+        .shipping-banner {
+            background-color: var(--softblue);
+            color: #fff;
+            text-align: center;
+            padding: 32px 0;
+            font-size: 13px;
+            letter-spacing: 0.5px;
+        }
+
+        /* 分类标签 */
+        .collection-tabs {
+            text-align: center;
+            padding: 50px 0 30px;
+        }
+        .collection-tabs small {
+            display: block;
+            font-size: 11px;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+            color: #777;
+        }
+        .collection-tabs a {
+            margin: 0 14px;
+            font-size: 16px;
+            padding-bottom: 4px;
+        }
+        .collection-tabs a.active {
+            border-bottom: 1px solid var(--darktext);
+        }
+
+        /* 产品卡片 */
+        .product-row {
+            padding: 0 20px;
+        }
+        .product-card {
+            text-align: center;
+            margin-bottom: 36px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .product-card:hover {
+            transform: translateY(-6px);
+        }
+        .product-img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            margin-bottom: 16px;
+            border-radius: 2px;
+        }
+        .product-name {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            margin-bottom: 6px;
+        }
+        .moq-tag {
+            font-size: 12px;
+            color: #c0392b;
+            font-weight: 500;
+        }
+        .price-block {
+            margin-top: 5px;
+            font-size: 13px;
+        }
+        .base-price {
+            color: #666;
+        }
+        .bulk-price {
+            color: var(--yellow);
+            font-weight: 600;
+        }
+        .viewall-btn {
+            display: block;
+            width: fit-content;
+            margin: 10px auto 50px;
+            background-color: var(--yellow);
+            color: #fff;
+            border: none;
+            padding: 9px 32px;
+            font-size: 13px;
+            letter-spacing: 0.4px;
+            transition: all 0.2s ease;
+        }
+        .viewall-btn:hover {
+            color: #8B5A2B;
+            font-weight: bold;
+        }
+
+        .bestsell-title {
+            text-align: center;
+            font-size: 20px;
+            letter-spacing: 1px;
+            padding: 20px 0 35px;
+        }
+
+        /* WhatsApp悬浮按钮 */
+        .whatsapp-float {
+            position: fixed;
+            right: 25px;
+            bottom: 25px;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background-color: var(--whatsapp);
+            color: #fff;
             display: flex;
             align-items: center;
-            min-height: 68vh;
-            padding: 90px 0 84px;
-            text-align: center;
-            color: #fff;
-            background-color: #2b2823;
-            /* 换图只改下面这一行的 url()，路径相对本文件 */
-            background-image:
-                linear-gradient(180deg, rgba(26, 24, 21, 0.52) 0%, rgba(26, 24, 21, 0.58) 50%, rgba(26, 24, 21, 0.74) 100%),
-                url("images/Total products.jpg");
-            background-size: cover, cover;
-            background-position: center, center;
-            background-repeat: no-repeat, no-repeat;
+            justify-content: center;
+            font-size: 28px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            z-index: 999;
+            transition: 0.2s;
         }
-        .about-hero .container { position: relative; z-index: 2; }
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
 
-        .about-eyebrow {
-            display: inline-block;
-            font-size: 11px;
-            letter-spacing: 4px;
+        /* 询价弹窗 */
+        .modal-content {
+            background-color: var(--cream);
+            border: none;
+            border-radius: 6px;
+        }
+        .modal-header {
+            border-bottom: 1px solid rgba(90, 99, 75, 0.15);
+        }
+        .form-control, .form-select {
+            background: #fff;
+            border: 1px solid #ddd;
+        }
+        .submit-inquire {
+            background: var(--yellow);
+            color: #fff;
+            border: none;
+            padding: 10px;
+        }
+
+        /* ====================== 【绿色三栏页脚CSS】 ====================== */
+        .site-footer {
+            background-color: #4A5938;
+            color: #ffffff;
+            font-family: 'Times New Roman', Georgia, serif;
+            font-size: 13px;
+            line-height: 1.6;
+            padding: 48px 24px 24px;
+            margin-top: 60px;
+        }
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+        .footer-heading {
+            font-size: 12px;
+            letter-spacing: 0.5px;
+            margin: 0 0 12px;
+            opacity: 0.9;
             text-transform: uppercase;
-            color: #f3eee2;
-            margin-bottom: 16px;
-            padding-bottom: 8px;
-            border-bottom: 1px solid rgba(250, 218, 84, 0.85);
+        }
+        .footer-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .footer-links li {
+            margin: 6px 0;
+        }
+        .footer-links a {
+            color: #fff;
+            text-decoration: none;
+            opacity: 0.85;
+        }
+        .footer-links a:hover {
+            opacity: 1;
+            text-decoration: underline;
+        }
+        .social-icons {
+            display:flex;
+            gap:12px;
+            opacity:0.8;
+        }
+        .social-icons i{
+            font-size:16px;
+        }
+        .newsletter-form {
+            display:flex;
+            flex-direction: column;
+            gap:8px;
+            margin-top:8px;
+        }
+        .newsletter-form input {
+            padding:6px;
+            border:none;
+        }
+        .newsletter-form button {
+            width: fit-content;
+            padding:5px 14px;
+            border:0;
+            background:#fff;
+            color:#222;
+        }
+        .footer-copyright {
+            max-width:1200px;
+            margin:32px auto 0;
+            padding-top:16px;
+            border-top:1px solid rgba(255,255,255,0.15);
+            font-size:11px;
+            opacity:0.7;
+        }
+
+        /* ====== 分类板块样式 ====== */
+        .collection-tabs {
+          padding: 40px 4%;
+          background-color: #f8f5ed;
+        }
+        .collection-tabs small {
+          display: block;
+          text-align: center;
+          font-size: 14px;
+          letter-spacing: 2px;
+          color: #666;
+          margin-bottom: 32px;
+        }
+        .collection-tabs > div {
+          display: flex;
+          justify-content: space-evenly;
+        }
+        .collection-tabs a {
+          font-size: 24px;
+          font-weight: 600;
+          color: #000;
+          text-decoration: none;
+          transition: 0.25s ease;
+        }
+        .collection-tabs a:hover {
+          color: #ffcc00;
+        }
+
+        /* ====== 页脚CATALOG按钮（修复溢出） ====== */
+        .follow-btn {
+          background: #f390a3;
+          color: #ffffff;
+          border: none;
+          border-radius: 24px;
+          padding: 12px 30px;
+          font-size:16px;
+          font-weight:500;
+          cursor:pointer;
+          white-space:nowrap;
+        }
+        .follow-btn:hover {
+          opacity:0.9;
+        }
+
+        /* ====================== 【移动端统一适配】 ====================== */
+        @media (max-width:768px){
+            /* 导航：隐藏桌面菜单，显示汉堡 */
+            .nav-menu {
+                display: none !important;
+            }
+            .hamburger {
+                display: block;
+            }
+
+            /* 轮播高度 */
+            .hero-carousel,
+            .hero-carousel .carousel-item {
+                height: 60vh;
+            }
+            .carousel-content h2 {
+                font-size: 22px;
+            }
+            .whatsapp-float {
+                width: 48px;
+                height: 48px;
+                font-size: 24px;
+                right:16px;
+                bottom:16px;
+            }
+
+            /* 页脚改成单列 */
+            .footer-container{
+                grid-template-columns: 1fr;
+            }
+
+            /* 分类标签：缩小字体、换行 */
+            .collection-tabs > div {
+                flex-wrap: wrap;
+                gap:16px;
+            }
+            .collection-tabs a {
+                font-size:18px;
+                margin:0 8px;
+            }
+
+            /* 产品图片高度自适应，防止过高 */
+            .product-img {
+                height:220px;
+            }
+
+            /* 询价弹窗左右留边 */
+            .modal-dialog {
+                margin: 16px;
+            }
+        }
+
+        @media (max-width:480px){
+            /* 超小手机进一步压缩 */
+            .carousel-content h2 {
+                font-size:18px;
+            }
+            .shopnow-btn {
+                padding:7px 20px;
+                font-size:12px;
+            }
+            .product-img {
+                height:200px;
+            }
+            .collection-tabs a {
+                font-size:16px;
+            }
+        }
+
+        /* ====================== 【关于我们页面专用样式】 ====================== */
+        .about-hero {
+            background: linear-gradient(180deg, rgba(250,218,84,0.20) 0%, rgba(247,243,235,1) 100%);
+            padding: 70px 0 50px;
+            text-align: center;
+        }
+        .about-eyebrow {
+            font-size: 12px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #8a8378;
+            margin-bottom: 14px;
         }
         .about-hero h1 {
-            font-size: clamp(26px, 3.4vw, 44px);
-            line-height: 1.32;
-            max-width: 860px;
-            margin: 0 auto 20px;
-            letter-spacing: 0.4px;
-            color: #fff;
-            text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55);
+            font-size: 34px;
+            line-height: 1.35;
+            max-width: 780px;
+            margin: 0 auto 16px;
+            letter-spacing: 0.5px;
         }
         .about-hero p.about-sub {
-            max-width: 660px;
+            max-width: 640px;
             margin: 0 auto;
-            font-size: 15px;
-            line-height: 1.8;
-            color: rgba(255, 255, 255, 0.93);
-            text-shadow: 0 1px 12px rgba(0, 0, 0, 0.5);
+            font-size: 14px;
+            color: #6b665c;
         }
-        /* 图片加载失败时，底色依然是深色，文字仍可读 */
-
-        /* ---------- 通用板块 ---------- */
-        .about-section { padding: 56px 0; }
+        .about-section { padding: 55px 0; }
         .about-section h2 {
-            font-size: 25px;
-            letter-spacing: 0.8px;
-            margin-bottom: 16px;
+            font-size: 24px;
+            letter-spacing: 1px;
+            margin-bottom: 18px;
         }
-        .about-section p { font-size: 15px; color: var(--midtext); }
+        .about-section p { font-size: 14px; color: #55514a; }
         .about-section .lead-line {
-            font-size: 16px;
+            font-size: 15px;
             color: var(--darktext);
-            margin-bottom: 14px;
+            margin-bottom: 16px;
         }
         .about-img {
             width: 100%;
@@ -217,232 +539,130 @@
             object-position: center;
             border-radius: 10px;
         }
-        .img-caption {
-            font-size: 12px;
-            color: var(--midtext);
-            margin-top: 8px;
-            letter-spacing: 0.3px;
+        /* 数据条 */
+        .stat-strip {
+            background-color: var(--yellow);
+            padding: 34px 0;
         }
-
-        /* ---------- 数据条 ---------- */
-        .stat-strip { background-color: var(--yellow); padding: 32px 0; }
         .stat-item { text-align: center; }
         .stat-item .num {
             font-size: 30px;
-            font-weight: 700;
+            font-weight: 600;
             line-height: 1.2;
-            color: var(--darktext);
         }
         .stat-item .label {
-            font-size: 11px;
-            letter-spacing: 1.4px;
+            font-size: 12px;
+            letter-spacing: 1.5px;
             text-transform: uppercase;
-            color: #4d4326;
+            opacity: 0.75;
         }
-
-        /* ---------- 业务卡片 ---------- */
+        /* 业务板块卡片 */
         .about-card {
             background: #fff;
             border: 1px solid var(--lightgray);
             border-radius: 10px;
             padding: 26px 22px;
             height: 100%;
-            transition: transform 0.25s, box-shadow 0.25s;
+            transition: 0.25s;
         }
         .about-card:hover {
             transform: translateY(-4px);
-            box-shadow: 0 8px 20px rgba(58, 56, 51, 0.08);
+            box-shadow: 0 8px 20px rgba(58,56,51,0.08);
         }
         .about-card i {
             font-size: 24px;
-            color: var(--blue-ink);
+            color: var(--softblue);
             margin-bottom: 12px;
             display: block;
         }
         .about-card h3 {
             font-size: 16px;
-            letter-spacing: 0.4px;
+            letter-spacing: 0.5px;
             margin-bottom: 8px;
         }
-        .about-card p { font-size: 14px; margin: 0; color: var(--midtext); }
-
-        /* ---------- 流程 ---------- */
+        .about-card p { font-size: 13px; margin: 0; color: #6b665c; }
+        /* 流程步骤 */
+        .step-item { padding: 0 10px; }
         .step-item .idx {
             display: inline-flex;
-            width: 36px; height: 36px;
+            width: 34px; height: 34px;
             align-items: center; justify-content: center;
             border-radius: 50%;
             background: var(--cream);
             border: 1px solid var(--yellow);
             font-size: 14px;
-            font-weight: 700;
             margin-bottom: 12px;
         }
         .step-item h3 { font-size: 15px; margin-bottom: 6px; }
-        .step-item p { font-size: 14px; color: var(--midtext); margin: 0; }
-
-        /* ---------- 承诺列表 ---------- */
+        .step-item p { font-size: 13px; color: #6b665c; }
+        /* 承诺列表 */
         .promise-list { list-style: none; padding: 0; }
         .promise-list li {
             position: relative;
             padding-left: 26px;
             margin-bottom: 12px;
-            font-size: 15px;
-            color: var(--midtext);
+            font-size: 14px;
+            color: #55514a;
         }
         .promise-list li::before {
             content: "\F26E";
             font-family: "bootstrap-icons";
             position: absolute;
             left: 0;
-            color: var(--blue-ink);
+            color: var(--softblue);
         }
-        .promise-list strong { color: var(--darktext); }
-
-        /* ---------- 联系信息 ---------- */
-        .contact-line {
-            display: flex;
-            align-items: baseline;
-            gap: 10px;
-            font-size: 15px;
-            color: var(--midtext);
-            margin-bottom: 10px;
-        }
-        .contact-line i { color: var(--blue-ink); }
-        .contact-line a { border-bottom: 1px solid var(--yellow); }
-
-        /* ---------- 结尾行动区 ---------- */
+        /* 结尾行动区 */
         .about-cta {
             background-color: #f0ece2;
-            padding: 56px 0;
+            padding: 55px 0;
             text-align: center;
         }
-        .about-cta h2 { font-size: 23px; margin-bottom: 12px; }
-        .about-cta p { font-size: 15px; color: var(--midtext); margin-bottom: 24px; max-width: 620px; margin-left: auto; margin-right: auto; }
+        .about-cta h2 { font-size: 22px; margin-bottom: 14px; }
+        .about-cta p { font-size: 14px; color: #6b665c; margin-bottom: 24px; }
         .about-cta .btn-main {
             display: inline-block;
             background-color: var(--yellow);
-            color: var(--darktext);
-            padding: 13px 36px;
+            color: #fff;
+            padding: 12px 34px;
             border-radius: 30px;
             font-size: 13px;
-            font-weight: 700;
             letter-spacing: 1px;
             text-transform: uppercase;
-            transition: background-color 0.25s;
+            transition: 0.25s;
         }
-        .about-cta .btn-main:hover { background-color: #e8c53f; }
+        .about-cta .btn-main:hover { background-color: #e8c53f; color: #fff; }
 
-        /* ---------- WhatsApp 悬浮按钮 ---------- */
-        .whatsapp-float {
-            position: fixed;
-            right: 24px;
-            bottom: 24px;
-            width: 54px;
-            height: 54px;
-            border-radius: 50%;
-            background-color: var(--whatsapp);
-            color: #fff;
+        @media (max-width: 767px) {
+            .about-hero { padding: 45px 0 30px; }
+            .about-hero h1 { font-size: 24px; }
+            .about-section { padding: 38px 0; }
+            .about-section h2 { font-size: 20px; }
+            .stat-item { margin-bottom: 22px; }
+            .stat-item .num { font-size: 24px; }
+        }
+
+        /* 导航下拉面板（粉色）与间距 */
+        .nav-menu {
             display: flex;
             align-items: center;
-            justify-content: center;
-            font-size: 27px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
-            z-index: 999;
-            transition: transform 0.2s;
+            gap: 2rem;
         }
-        .whatsapp-float:hover { transform: scale(1.08); }
-
-        /* ---------- 页脚 ---------- */
-        .site-footer {
-            background-color: #4A5938;
-            color: #ffffff;
-            font-family: 'Times New Roman', 'Noto Serif', Georgia, serif;
-            font-size: 14px;
-            line-height: 1.7;
-            padding: 48px 24px 24px;
+        .dropdown:hover .dropdown-menu {
+            display: block;
+            margin-top: 0;
         }
-        .footer-container {
-            max-width: 1140px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 32px;
+        .dropdown-menu {
+            background-color: #ffc0cb;
+            border: 1px solid #ffb6c1;
+            border-radius: 8px;
+            overflow: hidden;
         }
-        .footer-heading {
-            font-size: 12px;
-            letter-spacing: 0.6px;
-            margin: 0 0 12px;
-            text-transform: uppercase;
+        .dropdown-menu .dropdown-item {
+            color: #4a1a22;
         }
-        .footer-col p { margin-bottom: 10px; }
-        .footer-links { list-style: none; padding: 0; margin: 0; }
-        .footer-links li { margin: 7px 0; }
-        .footer-links a { color: #fff; }
-        .footer-links a:hover { text-decoration: underline; }
-        .follow-btn {
-            background: #f390a3;
-            color: #3a0f16;
-            border: none;
-            border-radius: 24px;
-            padding: 11px 28px;
-            font-size: 15px;
-            font-weight: 700;
-            cursor: pointer;
-            white-space: nowrap;
-            margin: 6px 0 14px;
-        }
-        .follow-btn:hover { opacity: 0.9; }
-        .social-icons { display: flex; gap: 14px; font-size: 17px; }
-        .social-icons a { color: #fff; opacity: 0.9; }
-        .social-icons a:hover { opacity: 1; }
-        .newsletter-form { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
-        .newsletter-form label {
-            font-size: 12px;
-            letter-spacing: 0.4px;
-        }
-        .newsletter-form input {
-            padding: 8px;
-            border: none;
-            font-size: 14px;
-        }
-        .newsletter-form button {
-            width: fit-content;
-            padding: 7px 16px;
-            border: 0;
-            background: #fff;
-            color: #222;
-            font-size: 12px;
-            font-weight: 700;
-            letter-spacing: 0.6px;
-            cursor: pointer;
-        }
-        .footer-copyright {
-            max-width: 1140px;
-            margin: 32px auto 0;
-            padding-top: 16px;
-            border-top: 1px solid rgba(255, 255, 255, 0.18);
-            font-size: 12px;
-            opacity: 0.8;
-        }
-
-        /* ---------- 响应式 ---------- */
-        @media (max-width: 991px) {
-            .nav-menu { gap: 1.1rem; font-size: 12px; }
-        }
-        @media (max-width: 768px) {
-            .nav-menu { display: none !important; }
-            .hamburger { display: block; }
-            .about-hero { min-height: 56vh; padding: 56px 0 52px; }
-            .about-hero h1 { font-size: 24px; }
-            .about-eyebrow { letter-spacing: 3px; margin-bottom: 12px; }
-            .about-sub { padding: 0 4px; }
-            .about-section { padding: 38px 0; }
-            .about-section h2 { font-size: 21px; }
-            .stat-item { margin-bottom: 22px; }
-            .stat-item .num { font-size: 25px; }
-            .footer-container { grid-template-columns: 1fr; }
-            .whatsapp-float { width: 48px; height: 48px; font-size: 24px; right: 16px; bottom: 16px; }
+        .dropdown-menu .dropdown-item:hover {
+            background-color: #ff9fb0;
+            color: #fff;
         }
     </style>
 </head>
@@ -453,98 +673,98 @@
             <a href="/" class="logo-text">BIG LAZY</a>
 
             <!-- 桌面导航 -->
-            <nav class="nav-menu d-none d-md-flex" aria-label="Main navigation">
+            <div class="nav-menu d-none d-md-block">
                 <a href="#">NEW</a>
-                <div class="dropdown">
+                <div class="dropdown d-inline-block">
                     <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">DAILY GROCERIES</a>
-                    <ul class="dropdown-menu">
+                    <ul class="dropdown-menu dropdown-menu-start">
                         <li><a class="dropdown-item" href="#">Home Storage</a></li>
                         <li><a class="dropdown-item" href="#">Home Cleaning</a></li>
                         <li><a class="dropdown-item" href="#">Bathroom Supplies</a></li>
                     </ul>
                 </div>
-                <div class="dropdown">
+                <div class="dropdown d-inline-block">
                     <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">KITCHENWARE</a>
-                    <ul class="dropdown-menu">
+                    <ul class="dropdown-menu dropdown-menu-start">
                         <li><a class="dropdown-item" href="#">Baking Tools</a></li>
                         <li><a class="dropdown-item" href="#">Kitchen Gadgets</a></li>
                         <li><a class="dropdown-item" href="#">Tableware</a></li>
                     </ul>
                 </div>
-                <div class="dropdown">
+                <div class="dropdown d-inline-block">
                     <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">GIFTS</a>
-                    <ul class="dropdown-menu">
+                    <ul class="dropdown-menu dropdown-menu-start">
                         <li><a class="dropdown-item" href="#">Christmas</a></li>
                         <li><a class="dropdown-item" href="#">Halloween</a></li>
                         <li><a class="dropdown-item" href="#">Birthday</a></li>
                     </ul>
                 </div>
-                <div class="dropdown">
+                <div class="dropdown d-inline-block">
                     <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">TOYS</a>
-                    <ul class="dropdown-menu">
+                    <ul class="dropdown-menu dropdown-menu-start">
                         <li><a class="dropdown-item" href="#">Education Toys</a></li>
                         <li><a class="dropdown-item" href="#">Plush Toys</a></li>
                         <li><a class="dropdown-item" href="#">Others</a></li>
                     </ul>
                 </div>
                 <a href="#">ALL PRODUCTS</a>
-                <a href="/about.html" aria-current="page">ABOUT US</a>
+                <a href="/about.html" style="color: var(--yellow);">ABOUT US</a>
                 <a href="#">CONTACT US</a>
-            </nav>
+            </div>
 
-            <button class="hamburger d-md-none" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
+            <!-- 汉堡图标 -->
+            <div class="hamburger d-md-none">
                 <i class="bi bi-list"></i>
-            </button>
-
+            </div>
             <div class="header-icons">
-                <button aria-label="Account"><i class="bi bi-person"></i></button>
-                <button aria-label="Search"><i class="bi bi-search"></i></button>
-                <button aria-label="Shopping bag, 0 items"><i class="bi bi-bag"></i> <small>0</small></button>
+                <span><i class="bi bi-person"></i></span>
+                <span><i class="bi bi-search"></i></span>
+                <span><i class="bi bi-bag"></i> <small>0</small></span>
             </div>
         </div>
 
-        <!-- 移动端菜单 -->
-        <nav class="container mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+        <!-- 移动端下拉菜单 -->
+        <div class="container mobile-nav">
             <a href="#">NEW</a>
             <a href="#">DAILY GROCERIES</a>
             <a href="#">KITCHENWARE</a>
             <a href="#">GIFTS</a>
             <a href="#">TOYS</a>
             <a href="#">ALL PRODUCTS</a>
-            <a href="/about.html" aria-current="page">ABOUT US</a>
+            <a href="/about.html">ABOUT US</a>
             <a href="#">CONTACT US</a>
-        </nav>
+        </div>
     </header>
 
-    <!-- ====================== 1. 页面标题区 ====================== -->
+    <!-- ====================== 【1. 页面标题区】 ====================== -->
     <section class="about-hero">
         <div class="container">
             <p class="about-eyebrow">About Us</p>
             <h1>Your Reliable Wholesale Partner for Everyday Home &amp; Lifestyle Goods</h1>
-            <p class="about-sub">BIG LAZY supplies daily groceries, kitchenware, festive gifts and toys to wholesalers, importers and distributors around the world &mdash; with flexible MOQ, OEM/ODM customization and professional shipping service.</p>
+            <p class="about-sub">BIG LAZY supplies daily groceries, kitchenware, festive gifts and toys to wholesalers, importers and distributors around the world — with flexible MOQ, OEM/ODM customization and professional shipping service.</p>
         </div>
     </section>
 
-    <!-- ====================== 2. 公司介绍 ====================== -->
+    <!-- ====================== 【2. 公司介绍 + 图片】 ====================== -->
     <section class="about-section">
         <div class="container">
             <div class="row align-items-center g-5">
                 <div class="col-md-6">
                     <h2>Who We Are</h2>
-                    <p class="lead-line">BIG LAZY is a wholesale trading company focused on household and kitchenware goods.</p>
-                    <p>We build orders around one idea: good products should be affordable and simple to source. Instead of buying from a different supplier for every line, you work with one team that covers four categories &mdash; daily groceries, kitchenware, gifts and toys &mdash; and combines them into a single shipment.</p>
-                    <p>Our goods come from production lines we deal with directly, and we ship to importers, distributors, chain stores and online sellers in more than 30 countries.</p>
-                    <p>Our logistics partner brings 10 years of consolidation, inspection and export documentation experience, so cost and lead time stay predictable from quotation to delivery.</p>
+                    <p class="lead-line">BIG LAZY is a wholesale trading company specializing in household and kitchenware goods.</p>
+                    <p>Founded on the idea that good products should be affordable and easy to source, we work directly with production lines in China and ship to importers, distributors, chain stores and online sellers in more than 30 countries.</p>
+                    <p>Our range covers four main categories — daily groceries, kitchenware, gifts, and toys — so a single order can be built from thousands of SKUs instead of several suppliers.</p>
+                    <p>The logistics partner we cooperate with has 10 years of experience. We handle consolidation, inspection, documentation and shipping in one place, which keeps your cost and lead time predictable from quotation to delivery.</p>
                 </div>
                 <div class="col-md-6">
-                    <!-- 【可修改】换成你自己的团队 / 仓库照片，放到 images/ 后改这里 -->
-                    <img src="images/Total products.jpg" alt="BIG LAZY product range and warehouse" class="about-img" width="800" height="640" loading="lazy" decoding="async">
+                    <!-- 【可修改】换成你自己的工厂 / 团队 / 仓库照片，放到 images/ 文件夹后改下面这行 -->
+                    <img src="images/Total products.jpg" alt="BIG LAZY wholesale warehouse and team" class="about-img">
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- ====================== 3. 数据条 ====================== -->
+    <!-- ====================== 【3. 数据条：按实际情况改数字】 ====================== -->
     <section class="stat-strip">
         <div class="container">
             <div class="row">
@@ -568,7 +788,7 @@
         </div>
     </section>
 
-    <!-- ====================== 4. 我们做什么 ====================== -->
+    <!-- ====================== 【4. 我们做什么】 ====================== -->
     <section class="about-section">
         <div class="container">
             <div class="text-center mb-4">
@@ -578,83 +798,75 @@
             <div class="row g-4">
                 <div class="col-md-6 col-lg-3">
                     <div class="about-card">
-                        <i class="bi bi-basket" aria-hidden="true"></i>
+                        <i class="bi bi-basket"></i>
                         <h3>Daily Groceries</h3>
                         <p>Storage, cleaning and bathroom essentials for supermarkets, discount stores and online sellers.</p>
                     </div>
                 </div>
                 <div class="col-md-6 col-lg-3">
                     <div class="about-card">
-                        <i class="bi bi-cup-hot" aria-hidden="true"></i>
+                        <i class="bi bi-cup-hot"></i>
                         <h3>Kitchenware</h3>
-                        <p>Baking tools, kitchen gadgets and tableware &mdash; our strongest line for bakery and home-goods buyers.</p>
+                        <p>Baking tools, kitchen gadgets and tableware — the strongest category for our bakery and home-goods buyers.</p>
                     </div>
                 </div>
                 <div class="col-md-6 col-lg-3">
                     <div class="about-card">
-                        <i class="bi bi-gift" aria-hidden="true"></i>
+                        <i class="bi bi-gift"></i>
                         <h3>Festivals &amp; Gifts</h3>
-                        <p>Seasonal ranges for Christmas, Halloween and birthdays, planned around your selling calendar.</p>
+                        <p>Seasonal ranges for Christmas, Halloween and birthdays, developed around your selling calendar.</p>
                     </div>
                 </div>
                 <div class="col-md-6 col-lg-3">
                     <div class="about-card">
-                        <i class="bi bi-puzzle" aria-hidden="true"></i>
+                        <i class="bi bi-puzzle"></i>
                         <h3>Toys</h3>
-                        <p>Educational, plush and novelty toys, supplied with the safety documentation your market asks for.</p>
+                        <p>Educational, plush and novelty toys with export-standard safety documentation.</p>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- ====================== 5. 四个分类图 ====================== -->
+    <!-- ====================== 【5. 四个分类图（都是站内已有图片）】 ====================== -->
     <section class="about-section" style="padding-top: 0;">
         <div class="container">
             <div class="row g-3">
-                <div class="col-6 col-md-3">
-                    <img src="images/Daily Groceries-a.jpg" alt="Daily groceries range" class="about-img-sm" width="600" height="600" loading="lazy" decoding="async">
-                </div>
-                <div class="col-6 col-md-3">
-                    <img src="images/Kitchenware-a.jpg" alt="Kitchenware range" class="about-img-sm" width="600" height="600" loading="lazy" decoding="async">
-                </div>
-                <div class="col-6 col-md-3">
-                    <img src="images/Festivals&Gifts-a.jpg" alt="Festive gifts range" class="about-img-sm" width="600" height="600" loading="lazy" decoding="async">
-                </div>
-                <div class="col-6 col-md-3">
-                    <img src="images/Toys-a.jpg" alt="Toys range" class="about-img-sm" width="600" height="600" loading="lazy" decoding="async">
-                </div>
+                <div class="col-6 col-md-3"><img src="images/Daily Groceries-a.jpg" alt="Daily groceries" class="about-img-sm"></div>
+                <div class="col-6 col-md-3"><img src="images/Kitchenware-a.jpg" alt="Kitchenware" class="about-img-sm"></div>
+                <div class="col-6 col-md-3"><img src="images/Festivals&Gifts-a.jpg" alt="Festivals and gifts" class="about-img-sm"></div>
+                <div class="col-6 col-md-3"><img src="images/Toys-a.jpg" alt="Toys" class="about-img-sm"></div>
             </div>
         </div>
     </section>
 
-    <!-- ====================== 6. 合作流程 ====================== -->
+    <!-- ====================== 【6. 合作流程】 ====================== -->
     <section class="about-section" style="background-color: #fff;">
         <div class="container">
             <div class="text-center mb-4">
                 <h2>How We Work With You</h2>
-                <p>From first inquiry to a delivered container.</p>
+                <p>From first inquiry to delivered container.</p>
             </div>
             <div class="row g-4 text-center">
                 <div class="col-6 col-md-3">
                     <div class="step-item">
                         <div class="idx">01</div>
                         <h3>Inquiry</h3>
-                        <p>Send your item list or reference photos, plus your target price and quantity.</p>
+                        <p>Send your item list or reference photos, and tell us your target price and quantity.</p>
                     </div>
                 </div>
                 <div class="col-6 col-md-3">
                     <div class="step-item">
                         <div class="idx">02</div>
                         <h3>Quote &amp; Sample</h3>
-                        <p>You get a quotation with MOQ, lead time and shipping options within 24 hours, and samples if you need them.</p>
+                        <p>You receive a quotation with MOQ, lead time and shipping option within 24 hours, plus samples if needed.</p>
                     </div>
                 </div>
                 <div class="col-6 col-md-3">
                     <div class="step-item">
                         <div class="idx">03</div>
                         <h3>Production &amp; QC</h3>
-                        <p>Production is scheduled, inspected before packing, and reported back with photos.</p>
+                        <p>Production is scheduled, then inspected before packing, with photos and reports sent to you.</p>
                     </div>
                 </div>
                 <div class="col-6 col-md-3">
@@ -668,159 +880,98 @@
         </div>
     </section>
 
-    <!-- ====================== 7. 承诺 + 认证 ====================== -->
+    <!-- ====================== 【7. 我们的承诺】 ====================== -->
     <section class="about-section">
         <div class="container">
             <div class="row g-5">
                 <div class="col-md-7">
                     <h2>Why Buyers Stay With Us</h2>
-                    <p class="lead-line">We keep the parts that usually go wrong under our own control.</p>
+                    <p class="lead-line">We keep the parts that usually go wrong under our control.</p>
                     <ul class="promise-list">
-                        <li><strong>Flexible MOQ</strong> &mdash; start with a mixed trial order, then scale once the item sells.</li>
-                        <li><strong>OEM / ODM</strong> &mdash; your logo, packaging, colour and artwork, from one carton to a full container programme.</li>
-                        <li><strong>One-stop consolidation</strong> &mdash; several categories packed into one shipment to cut freight cost.</li>
-                        <li><strong>Complete documentation</strong> &mdash; certificates, packing lists and export papers ready before the goods leave.</li>
-                        <li><strong>One contact, no chasing</strong> &mdash; a single person answers on WhatsApp and reports progress with photos.</li>
+                        <li><strong>Flexible MOQ</strong> — mixed items and small trial orders are accepted before you scale up.</li>
+                        <li><strong>OEM / ODM</strong> — your logo, packaging, color and artwork, from a single carton to a full container program.</li>
+                        <li><strong>One-stop consolidation</strong> — different categories packed into one shipment to cut freight cost.</li>
+                        <li><strong>Full documentation</strong> — certifications, packing lists and export papers prepared before shipping.</li>
+                        <li><strong>Transparent follow-up</strong> — a single contact who answers on WhatsApp and reports progress by photo.</li>
                     </ul>
                 </div>
                 <div class="col-md-5">
                     <h2>Certifications</h2>
-                    <p>Products can be supplied with the certificates your market requires. Ask us for the latest documents for your category before ordering.</p>
-                    <!-- 【可修改】有证书就把图片放到 images/ 并替换 src；没有就删掉这段 -->
-                    <img src="images/Certification 1.jpg" alt="Product certification document" class="about-img-sm" width="600" height="600" loading="lazy" decoding="async" style="margin-top:8px;">
-                    <p class="img-caption">Example certification &mdash; final documents depend on the item and destination market.</p>
+                    <!-- 【可修改】有证书就把图片放到 images/ 并替换 src，没有就删掉这一段 -->
+                    <p>Our products can be supplied with the certificates your market requires — please ask for the latest documents for your category before ordering.</p>
+                    <div class="row g-3">
+                        <div class="col-6"><img src="images/Certification 1.jpg" alt="Certificate" class="about-img-sm"></div>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- ====================== 8. 联系方式 ====================== -->
-    <section class="about-section" style="padding-top: 0;">
-        <div class="container">
-            <div class="row g-4">
-                <div class="col-md-5">
-                    <h2>Talk to Us</h2>
-                    <p class="lead-line">One team, four categories, one reply within 24 hours.</p>
-                </div>
-                <div class="col-md-7">
-                    <div class="contact-line">
-                        <i class="bi bi-whatsapp" aria-hidden="true"></i>
-                        <span>WhatsApp: <a href="https://wa.me/8615267217280" target="_blank" rel="noopener">+86 152 6721 7280</a></span>
-                    </div>
-                    <div class="contact-line">
-                        <i class="bi bi-clock" aria-hidden="true"></i>
-                        <span>Reply time: within 24 hours, Monday to Saturday</span>
-                    </div>
-                    <div class="contact-line">
-                        <i class="bi bi-globe2" aria-hidden="true"></i>
-                        <span>Ships to 30+ countries by sea, air and express</span>
-                    </div>
-                    <!-- 【可修改】补上你的邮箱与公司地址，取消注释 -->
-                    <!--
-                    <div class="contact-line">
-                        <i class="bi bi-envelope" aria-hidden="true"></i>
-                        <span>Email: <a href="mailto:sales@yourdomain.com">sales@yourdomain.com</a></span>
-                    </div>
-                    <div class="contact-line">
-                        <i class="bi bi-geo-alt" aria-hidden="true"></i>
-                        <span>Address: your company address, Ningbo, Zhejiang, China</span>
-                    </div>
-                    -->
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ====================== 9. 结尾行动区 ====================== -->
+    <!-- ====================== 【8. 结尾行动区】 ====================== -->
     <section class="about-cta">
         <div class="container">
-            <h2>Let&rsquo;s Build Your Next Order Together</h2>
-            <p>Send us your product list and target market. We will come back with wholesale prices, MOQ and shipping cost within 24 hours.</p>
-            <a class="btn-main" href="https://wa.me/8615267217280?text=Hello%2C%20I%20would%20like%20to%20inquire%20about%20wholesale%20prices%20and%20MOQ." target="_blank" rel="noopener">Chat on WhatsApp</a>
+            <h2>Let's Build Your Next Order Together</h2>
+            <p>Send us your product list and target market — we will reply with wholesale prices, MOQ and shipping cost within 24 hours.</p>
+            <a class="btn-main" href="https://wa.me/8615267217280?text=Hello,I%20want%20to%20inquire%20bakeware%20wholesale%20price%20and%20MOQ" target="_blank" rel="noopener">Chat on WhatsApp</a>
         </div>
     </section>
 
-    <a class="whatsapp-float" href="https://wa.me/8615267217280" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">
-        <i class="bi bi-whatsapp" aria-hidden="true"></i>
-    </a>
-
-    <!-- ====================== 页脚 ====================== -->
+    <!-- ====================== 【绿色三栏页脚HTML】 ====================== -->
     <footer class="site-footer">
         <div class="footer-container">
             <div class="footer-col">
                 <p class="footer-heading">WARMLY WELCOME</p>
-                <p>BIG LAZY is a specialist wholesale supplier of household and kitchenware goods. Flexible MOQ, OEM/ODM customization and worldwide shipping.</p>
-                <p>Free samples &amp; full certifications available.</p>
+                <p>BIG LAZY is a specialist wholesale manufacturer.
+Flexible-MOQ OEM/ODM customization and worldwide shipping available.</p>
+                <p>Free Samples &amp; Full Certifications!</p>
                 <a href="https://drive.google.com/file/d/1kyzizv8nHVFPMDYs_b8sMywC-iTVvl-8/view" target="_blank" rel="noopener noreferrer">
-                    <button class="follow-btn" type="button">OUR CATALOG</button>
+                    <button class="follow-btn">OUR CATALOG</button>
                 </a>
                 <div class="social-icons">
-                    <a href="https://www.linkedin.com/in/delia-zhang-790a32342/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a>
-                    <a href="https://www.facebook.com/people/Delia-Zhang/61571027962734/" target="_blank" rel="noopener" aria-label="Facebook"><i class="bi bi-facebook" aria-hidden="true"></i></a>
-                    <a href="https://www.tiktok.com/@delia.jy" target="_blank" rel="noopener" aria-label="TikTok"><i class="bi bi-tiktok" aria-hidden="true"></i></a>
+                    <a href="https://www.linkedin.com/in/delia-zhang-790a32342/"><i class="bi bi-linkedin"></i></a>
+                    <a href="https://www.facebook.com/people/Delia-Zhang/61571027962734/"><i class="bi bi-facebook"></i></a>
+                    <a href="https://www.tiktok.com/@delia.jy?_r=1&_t=ZT-98w7L3wmyuD"><i class="bi bi-tiktok"></i></a>
                 </div>
             </div>
             <div class="footer-col">
                 <ul class="footer-links">
                     <li><a href="#">Delivery</a></li>
-                    <li><a href="#">Return / Refund</a></li>
+                    <li><a href="#">Return/Refund</a></li>
                     <li><a href="/about.html">About us</a></li>
                     <li><a href="#">Contact us</a></li>
-                    <li><a href="#">FAQs</a></li>
+                    <li><a href="#">FAQS</a></li>
                     <li><a href="#">OEM Custom</a></li>
                 </ul>
             </div>
             <div class="footer-col">
                 <p class="footer-heading">NEWSLETTER</p>
-                <p>Subscribe for wholesale deals and new product releases.</p>
-                <form class="newsletter-form" action="#" method="post">
-                    <label for="newsletterEmail">E-mail</label>
-                    <input id="newsletterEmail" type="email" name="email" placeholder="you@company.com" autocomplete="email" required>
+                <p>Subscribe to receive updates, access to exclusive wholesale deals, and new product releases.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="E-mail">
                     <button type="submit">SUBSCRIBE</button>
                 </form>
             </div>
         </div>
         <div class="footer-copyright">
-            <p>&copy; 2026 BIG LAZY &mdash; Daily Groceries &amp; Kitchenware Wholesale Supplier</p>
+            <p>© 2026 - BIG LAZY | Daily Groceries &amp; Kitchenware Wholesale Factory Supplier</p>
         </div>
     </footer>
 
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Organization",
-      "name": "BIG LAZY",
-      "description": "Wholesale supplier of daily groceries, kitchenware, festive gifts and toys with flexible MOQ, OEM/ODM customization and worldwide shipping.",
-      "telephone": "+8615267217280",
-      "contactPoint": {
-        "@type": "ContactPoint",
-        "contactType": "sales",
-        "telephone": "+8615267217280",
-        "availableLanguage": ["en", "zh"]
-      }
-    }
-    </script>
-
-    <script src="https://fastly.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script>
+        // 汉堡菜单切换
         const hamburger = document.querySelector('.hamburger');
         const mobileNav = document.querySelector('.mobile-nav');
         if (hamburger && mobileNav) {
             hamburger.addEventListener('click', () => {
-                const open = mobileNav.classList.toggle('show');
-                hamburger.setAttribute('aria-expanded', open ? 'true' : 'false');
+                mobileNav.classList.toggle('show');
             });
             mobileNav.querySelectorAll('a').forEach(link => {
                 link.addEventListener('click', () => {
                     mobileNav.classList.remove('show');
-                    hamburger.setAttribute('aria-expanded', 'false');
                 });
             });
         }
-        // 订阅表单暂无后端，先阻止页面跳转
-        document.querySelectorAll('.newsletter-form').forEach(form => {
-            form.addEventListener('submit', e => e.preventDefault());
-        });
     </script>
 </body>
 </html>
