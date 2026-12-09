@@ -76,19 +76,27 @@
             color: var(--yellow);
         }
 
-  /* ===== 移动端菜单 ===== */
-  .hamburger{display:none;font-size:24px;cursor:pointer;}
-  .mobile-nav{
-    display:none;
-    width:100%;
-    padding:16px 24px;
-    border-top:1px solid rgba(90,99,75,.1);
-    flex-direction:column;
-    gap:14px;
-  }
-  .mobile-nav a{text-transform:uppercase;font-size:14px;}
-  .mobile-nav a.is-active{color:var(--yellow);}
-  .mobile-nav.show{display:flex;}
+ /* ========== 移动端汉堡菜单 ========== */
+        .hamburger {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        .mobile-nav {
+            display: none;
+            width: 100%;
+            padding:16px;
+            border-top:1px solid rgba(90, 99, 75, 0.1);
+            flex-direction:column;
+            gap:14px;
+        }
+        .mobile-nav a {
+            text-transform: uppercase;
+            font-size:14px;
+        }
+        .mobile-nav.show {
+            display:flex;
+        }
 
   /* ===== 页面标题横幅 ===== */
   .page-hero{
