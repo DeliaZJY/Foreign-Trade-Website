@@ -433,68 +433,66 @@
     <a href="/index.html" class="logo-text">BIG LAZY</a>
 
     <!-- 桌面导航 -->
-            <div class="nav-menu d-none d-md-block">
-                <a href="#">NEW</a>
-                <div class="dropdown d-inline-block">
-                    <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">DAILY GROCERIES</a>
-                    <ul class="dropdown-menu dropdown-menu-start">
-                        <li><a class="dropdown-item" href="#">Home Storage</a></li>
-                        <li><a class="dropdown-item" href="#">Home Cleaning</a></li>
-                        <li><a class="dropdown-item" href="#">Bathroom Supplies</a></li>
-                    </ul>
-                </div>
-                <div class="dropdown d-inline-block">
-                    <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">KITCHENWARE</a>
-                    <ul class="dropdown-menu dropdown-menu-start">
-                        <li><a class="dropdown-item" href="#">Baking Tools</a></li>
-                        <li><a class="dropdown-item" href="#">Kitchen Gadgets</a></li>
-                        <li><a class="dropdown-item" href="#">Tableware</a></li>
-                    </ul>
-                </div>
-                <div class="dropdown d-inline-block">
-                    <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">GIFTS</a>
-                    <ul class="dropdown-menu dropdown-menu-start">
-                        <li><a class="dropdown-item" href="#">Christmas</a></li>
-                        <li><a class="dropdown-item" href="#">Halloween</a></li>
-                        <li><a class="dropdown-item" href="#">Birthday</a></li>
-                    </ul>
-                </div>
-                <div class="dropdown d-inline-block">
-                    <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">TOYS</a>
-                    <ul class="dropdown-menu dropdown-menu-start">
-                        <li><a class="dropdown-item" href="#">Education Toys</a></li>
-                        <li><a class="dropdown-item" href="#">Plush Toys</a></li>
-                        <li><a class="dropdown-item" href="#">Others</a></li>
-                    </ul>
-                </div>
-                <a href="/all products.html">ALL PRODUCTS</a>
-                <a href="/about.html" style="color: var(--yellow);">ABOUT US</a>
-                <a href="/contact.html">CONTACT US</a>
-            </div>
+    <nav class="nav-menu d-none d-md-flex">
+      <a href="#">NEW</a>
+      <div class="dropdown">
+        <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">DAILY GROCERIES</a>
+        <ul class="dropdown-menu">
+          <li><a class="dropdown-item" href="#">Home Storage</a></li>
+          <li><a class="dropdown-item" href="#">Home Cleaning</a></li>
+          <li><a class="dropdown-item" href="#">Bathroom Supplies</a></li>
+        </ul>
+      </div>
+      <div class="dropdown">
+        <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">KITCHENWARE</a>
+        <ul class="dropdown-menu">
+          <li><a class="dropdown-item" href="#">Baking Tools</a></li>
+          <li><a class="dropdown-item" href="#">Kitchen Gadgets</a></li>
+          <li><a class="dropdown-item" href="#">Tableware</a></li>
+        </ul>
+      </div>
+      <div class="dropdown">
+        <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">GIFTS</a>
+        <ul class="dropdown-menu">
+          <li><a class="dropdown-item" href="#">Christmas</a></li>
+          <li><a class="dropdown-item" href="#">Halloween</a></li>
+          <li><a class="dropdown-item" href="#">Birthday</a></li>
+        </ul>
+      </div>
+      <div class="dropdown">
+        <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">TOYS</a>
+        <ul class="dropdown-menu">
+          <li><a class="dropdown-item" href="#">Education Toys</a></li>
+          <li><a class="dropdown-item" href="#">Plush Toys</a></li>
+          <li><a class="dropdown-item" href="#">Others</a></li>
+        </ul>
+      </div>
+      <a href="#">ALL PRODUCTS</a>
+      <a href="/about.html">ABOUT US</a>
+      <a href="/contact.html" class="is-active">CONTACT US</a>
+    </nav>
 
-            <!-- 汉堡图标 -->
-            <div class="hamburger d-md-none">
-                <i class="bi bi-list"></i>
-            </div>
-            <div class="header-icons">
-                <span><i class="bi bi-person"></i></span>
-                <span><i class="bi bi-search"></i></span>
-                <span><i class="bi bi-bag"></i> <small>0</small></span>
-            </div>
-        </div>
+    <div class="hamburger d-md-none" id="hamburger"><i class="bi bi-list"></i></div>
 
-        <!-- 移动端下拉菜单 -->
-        <div class="container mobile-nav">
-            <a href="/new.html">NEW</a>
-            <a href="/daily groceries.html">DAILY GROCERIES</a>
-            <a href="/kitchenware.html">KITCHENWARE</a>
-            <a href="/gifts.html">GIFTS</a>
-            <a href="/toys.html">TOYS</a>
-            <a href="/all products.html">ALL PRODUCTS</a>
-            <a href="/about.html">ABOUT US</a>
-            <a href="/contact.html">CONTACT US</a>
-        </div>
-    </header>
+    <div class="header-icons">
+      <span><i class="bi bi-person"></i></span>
+      <span><i class="bi bi-search"></i></span>
+      <span><i class="bi bi-bag"></i> <small>0</small></span>
+    </div>
+  </div>
+
+  <!-- 移动端菜单 -->
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#">NEW</a>
+    <a href="#">DAILY GROCERIES</a>
+    <a href="#">KITCHENWARE</a>
+    <a href="#">GIFTS</a>
+    <a href="#">TOYS</a>
+    <a href="#">ALL PRODUCTS</a>
+    <a href="/about.html">ABOUT US</a>
+    <a href="/contact.html" class="is-active">CONTACT US</a>
+  </div>
+</header>
 
 <!-- ===== 页面标题 ===== -->
 <section class="page-hero">
