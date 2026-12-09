@@ -94,18 +94,21 @@
 
   /* ===== 页面标题横幅 ===== */
 .page-hero{
-  background: url("images/contact us主图.jpg") center/cover no-repeat;
+ background: url("images/contact us主图.jpg") center/cover no-repeat;
+  background-color:#c9c3b8; /* 图片加载失败兜底底色 */
+  aspect-ratio: 1911 / 622;
+  min-height: 400px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 24px;
+  border-bottom: 1px solid rgba(90,99,75,.08);
+  color:#fff;
   position: relative;
-            background-color: #3a3833;
-            background-image: var(--hero-bg);
-            background-size: cover;
-            background-position: center center;
-            background-repeat: no-repeat;
-            padding: 120px 0 110px;
-            text-align: center;
-            overflow: hidden;
-        }
-
+  overflow: hidden;
+}
 .page-hero::before{
  content: "";
             position: absolute;
