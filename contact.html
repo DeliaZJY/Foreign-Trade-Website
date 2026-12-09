@@ -30,67 +30,68 @@
   }
   a{text-decoration:none;color:inherit;}
 
-  /* ===== 顶部通知栏 ===== */
-  .top-notice{
-    background-color:var(--yellow);
-    color:#fff;
-    text-align:center;
-    padding:6px 0;
-    font-size:12px;
-    letter-spacing:.5px;
-  }
+    /* 顶部通知栏 */
+        .top-notice {
+            background-color: var(--yellow);
+            color: #fff;
+            text-align: center;
+            padding: 6px 0;
+            font-size: 12px;
+            letter-spacing: 0.5px;
+        }
 
-  /* ===== 头部导航（吸顶，不用 fixed） ===== */
-  .header-nav{
-    position:sticky;
-    top:0;
-    z-index:900;
-    background-color:#fbf8f2;
-    padding:16px 0;
-    border-bottom:1px solid rgba(90,99,75,.1);
-  }
-  .logo-text{
-    font-weight:600;
-    letter-spacing:1px;
-    color:var(--yellow);
-    font-size:20px;
-  }
-  .nav-menu{display:flex;align-items:center;gap:28px;}
-  .nav-menu a{
-    font-size:13px;
-    text-transform:uppercase;
-    letter-spacing:.4px;
-    transition:.2s;
-  }
-  .nav-menu a:hover{color:var(--yellow);}
-  .nav-menu .is-active{color:var(--yellow);}
+        /* 头部导航 */
+        .header-nav {
+            padding: 16px 0;
+            border-bottom: 1px solid rgba(90, 99, 75, 0.1);
+        }
+        .logo-text {
+            font-weight: 600;
+            letter-spacing: 1px;
+            color: var(--yellow);
+            font-size: 20px;
+        }
+        .nav-menu a {
+            margin: 0 12px;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            transition: 0.2s;
+        }
+        .nav-menu a:hover {
+            color: var(--yellow);
+        }
+        .header-icons span {
+            margin-left: 16px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        .header-icons span:hover {
+            color: var(--yellow);
+        }
 
-  .dropdown:hover .dropdown-menu{display:block;margin-top:0;gap:28px;}
-  .dropdown-menu{
-    background-color:#ffc0cb;
-    border:1px solid #ffb6c1;
-    border-radius:8px;
-    overflow:hidden;
-  }
-  .dropdown-menu .dropdown-item{color:#4a1a22;}
-  .dropdown-menu .dropdown-item:hover{background-color:#ff9fb0;color:#fff;}
-
-  .header-icons span{margin-left:16px;font-size:16px;cursor:pointer;transition:color .2s;}
-  .header-icons span:hover{color:var(--yellow);}
-
-  /* ===== 移动端菜单 ===== */
-  .hamburger{display:none;font-size:24px;cursor:pointer;}
-  .mobile-nav{
-    display:none;
-    width:100%;
-    padding:16px 24px;
-    border-top:1px solid rgba(90,99,75,.1);
-    flex-direction:column;
-    gap:14px;
-  }
-  .mobile-nav a{text-transform:uppercase;font-size:14px;}
-  .mobile-nav a.is-active{color:var(--yellow);}
-  .mobile-nav.show{display:flex;}
+        /* ========== 移动端汉堡菜单 ========== */
+        .hamburger {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        .mobile-nav {
+            display: none;
+            width: 100%;
+            padding:16px;
+            border-top:1px solid rgba(90, 99, 75, 0.1);
+            flex-direction:column;
+            gap:14px;
+        }
+        .mobile-nav a {
+            text-transform: uppercase;
+            font-size:14px;
+        }
+        .mobile-nav.show {
+            display:flex;
+        }
 
   /* ===== 页面标题横幅 ===== */
   .page-hero{
