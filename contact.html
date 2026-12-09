@@ -96,17 +96,25 @@
 .page-hero{
   background:
    url("images/contact us主图.jpg") center/cover no-repeat;
-  text-align:center;
-  padding:88px 24px 76px;
-  border-bottom:1px solid rgba(90,99,75,.08);
-}
+   position: relative;
+            background-color: #3a3833;
+            background-image: var(--hero-bg);
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+            padding: 120px 0 110px;
+            text-align: center;
+            overflow: hidden;
+        }
   .page-hero .eyebrow{
     font-size:12px;
     letter-spacing:3px;
     text-transform:uppercase;
-    color:#8b8375;
+    color:rgba(255,255,255,0.82);
     margin-bottom:14px;
   }
+  text-shadow: 0 1px 6px rgba(0,0,0,0.45);
+        }
   .page-hero h1{
     font-size:40px;
     letter-spacing:6px;
@@ -114,20 +122,18 @@
     margin:0 0 16px;
     font-weight:400;
   }
+  color: #ffffff;
+            text-shadow: 0 2px 14px rgba(0,0,0,0.45);
+        }
   .page-hero p{
     max-width:620px;
     margin:0 auto;
     font-size:14px;
-    color:#6b6559;
+    color:rgba(255,255,255,0.92);
     letter-spacing:.4px;
   }
-/* 悬浮效果 */
-.contact-eyebrow:hover,
-.contact-hero h1:hover,
-.contact-hero p.contact-sub:hover {
-    color: #fada54;
-    transform: translateY(-3px);
-}
+  text-shadow: 0 1px 8px rgba(0,0,0,0.45);
+        }
   /* ===== 主体两栏 ===== */
   .contact-wrap{padding:72px 0 40px;}
   .section-label{
