@@ -486,17 +486,40 @@
         }
 
         /* ====================== 【关于我们页面专用样式】 ====================== */
+        /* ===== 顶部横幅：背景图 + 悬浮文字 ===== */
         .about-hero {
-            background: linear-gradient(180deg, rgba(250,218,84,0.20) 0%, rgba(247,243,235,1) 100%);
-            padding: 70px 0 50px;
+            /* ↓↓↓ 换背景图只改这一行：把图片放进 images/ 文件夹，改 url("...") 里的文件名即可 ↓↓↓ */
+            --hero-bg: url("images/about-hero-bg.jpg");
+
+            position: relative;
+            background-color: #3a3833;
+            background-image: var(--hero-bg);
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+            padding: 120px 0 110px;
             text-align: center;
+            overflow: hidden;
+        }
+        /* 压暗遮罩：觉得图片太暗就把 0.42 调小，觉得文字看不清就调大 */
+        .about-hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(26, 24, 19, 0.42);
+            z-index: 1;
+        }
+        .about-hero .container {
+            position: relative;
+            z-index: 2;
         }
         .about-eyebrow {
             font-size: 12px;
             letter-spacing: 3px;
             text-transform: uppercase;
-            color: #8a8378;
+            color: rgba(255,255,255,0.82);
             margin-bottom: 14px;
+            text-shadow: 0 1px 6px rgba(0,0,0,0.45);
         }
         .about-hero h1 {
             font-size: 34px;
@@ -504,12 +527,15 @@
             max-width: 780px;
             margin: 0 auto 16px;
             letter-spacing: 0.5px;
+            color: #ffffff;
+            text-shadow: 0 2px 14px rgba(0,0,0,0.45);
         }
         .about-hero p.about-sub {
             max-width: 640px;
             margin: 0 auto;
             font-size: 14px;
-            color: #6b665c;
+            color: rgba(255,255,255,0.92);
+            text-shadow: 0 1px 8px rgba(0,0,0,0.45);
         }
         .about-section { padding: 55px 0; }
         .about-section h2 {
@@ -633,7 +659,7 @@
         .about-cta .btn-main:hover { background-color: #e8c53f; color: #fff; }
 
         @media (max-width: 767px) {
-            .about-hero { padding: 45px 0 30px; }
+            .about-hero { padding: 80px 0 70px; }
             .about-hero h1 { font-size: 24px; }
             .about-section { padding: 38px 0; }
             .about-section h2 { font-size: 20px; }
@@ -736,7 +762,7 @@
         </div>
     </header>
 
-    <!-- ====================== 【1. 页面标题区】 ====================== -->
+    <!-- ====================== 【1. 页面标题区：背景图 + 悬浮文字】 ====================== -->
     <section class="about-hero">
         <div class="container">
             <p class="about-eyebrow">About Us</p>
