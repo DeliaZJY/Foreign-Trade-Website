@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="BIG LAZY Delivery & Shipping Policy — Sea Freight, Air Freight & Express Courier for wholesale orders, flexible MOQ, worldwide shipping.">
+    <title>Delivery & Shipping | BIG LAZY Wholesale Supplier</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.min.css">
+    <style>
+        :root {
+            --cream: #f7f3eb;
+            --yellow: #fada54;
+            --softblue: #81cac3;
+            --darktext: #3a3833;
+            --lightgray: #e9e5dd;
+            --footer-green: #4A5938;
+            --pink: #f390a3;
+            --whatsapp: #25D366;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background-color: var(--cream);
+            color: var(--darktext);
+            font-family: 'Times New Roman', Georgia, serif;
+            font-size: 15px;
+            line-height: 1.7;
+        }
+        a { text-decoration: none; color: inherit; }
+
+        /* 顶部通知栏 */
+        .top-notice {
+            background-color: var(--yellow);
+            color: #fff;
+            text-align: center;
+            padding: 6px 0;
+            font-size: 12px;
+            letter-spacing: 0.5px;
+        }
+        /* 头部导航 */
+        .header-nav {
+            padding: 16px 0;
+            border-bottom: 1px solid rgba(90, 99, 75, 0.1);
+        }
+        .logo-text {
+            font-weight: 600;
+            letter-spacing: 1px;
+            color: var(--yellow);
+            font-size: 20px;
+        }
+        .nav-menu a {
+            margin: 0 12px;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            transition: 0.2s;
+        }
+        .nav-menu a:hover { color: var(--yellow); }
+        .header-icons span {
+            margin-left: 16px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        .header-icons span:hover { color: var(--yellow); }
+        .hamburger { display: none; font-size: 24px; cursor: pointer; }
+        .mobile-nav {
+            display: none;
+            width: 100%;
+            padding: 16px;
+            border-top: 1px solid rgba(90, 99, 75, 0.1);
+            flex-direction: column;
+            gap: 14px;
+        }
+        .mobile-nav a { text-transform: uppercase; font-size: 14px; }
+        .mobile-nav.show { display: flex; }
+
+        /* 页面头图 */
+        .page-hero {
+            background-color: var(--footer-green);
+            color: #fff;
+            text-align: center;
+            padding: 56px 24px;
+        }
+        .page-hero h1 {
+            font-size: 30px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+        .page-hero p {
+            font-size: 14px;
+            opacity: 0.9;
+            max-width: 640px;
+            margin: 0 auto;
+        }
+
+        /* 正文排版 */
+        .policy-wrap {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 48px 24px 60px;
+        }
+        .policy-block { margin-bottom: 40px; }
+        .policy-block h2 {
+            font-size: 20px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--darktext);
+            margin-bottom: 14px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--lightgray);
+        }
+        .policy-block h2 i { color: var(--softblue); margin-right: 8px; }
+        .policy-block p, .policy-block li { font-size: 15px; }
+        .policy-block ul { padding-left: 20px; }
+        .policy-block li { margin: 6px 0; }
+
+        /* 运输方式卡片 */
+        .method-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        .method-card {
+            background: #fff;
+            border: 1px solid var(--lightgray);
+            border-radius: 6px;
+            padding: 26px 22px;
+            text-align: center;
+            transition: 0.25s ease;
+        }
+        .method-card:hover { transform: translateY(-5px); box-shadow: 0 10px 22px rgba(0,0,0,0.10); }
+        .method-card .method-icon {
+            width: 56px;
+            height: 56px;
+            margin: 0 auto 16px;
+            border-radius: 50%;
+            background-color: var(--cream);
+            color: var(--softblue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+        }
+        .method-card h3 {
+            font-size: 16px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+        .method-card .eta {
+            display: inline-block;
+            background: var(--cream);
+            color: var(--darktext);
+            font-size: 12px;
+            padding: 3px 12px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+        }
+        .method-card p { font-size: 13.5px; color: #555; }
+
+        /* 条款表格 */
+        .term-table { width: 100%; border-collapse: collapse; background: #fff; }
+        .term-table th, .term-table td {
+            border: 1px solid var(--lightgray);
+            padding: 12px 16px;
+            font-size: 14px;
+            text-align: left;
+        }
+        .term-table th { background: var(--cream); text-transform: uppercase; letter-spacing: 0.5px; }
+
+        /* FAQ */
+        .faq-item { margin-bottom: 16px; }
+        .faq-item summary {
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 15px;
+            padding: 14px 16px;
+            background: #fff;
+            border: 1px solid var(--lightgray);
+            border-radius: 6px;
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .faq-item summary::after { content: "+"; font-size: 18px; color: var(--softblue); }
+        .faq-item[open] summary::after { content: "–"; }
+        .faq-item .faq-body { padding: 14px 16px; font-size: 14px; color: #555; }
+
+        /* CTA */
+        .cta-box {
+            background: var(--footer-green);
+            color: #fff;
+            border-radius: 8px;
+            padding: 36px 28px;
+            text-align: center;
+        }
+        .cta-box h2 { color: #fff; border: none; }
+        .cta-box p { opacity: 0.9; max-width: 560px; margin: 0 auto 22px; }
+        .cta-btn {
+            display: inline-block;
+            background: var(--pink);
+            color: #fff;
+            border: none;
+            border-radius: 24px;
+            padding: 12px 32px;
+            font-size: 15px;
+            letter-spacing: 0.5px;
+            transition: 0.2s;
+        }
+        .cta-btn:hover { opacity: 0.9; color: #fff; }
+
+        /* WhatsApp 悬浮 */
+        .whatsapp-float {
+            position: fixed;
+            right: 25px;
+            bottom: 25px;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background-color: var(--whatsapp);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            z-index: 999;
+            transition: 0.2s;
+        }
+        .whatsapp-float:hover { transform: scale(1.1); }
+
+        /* 页脚 */
+        .site-footer {
+            background-color: var(--footer-green);
+            color: #ffffff;
+            font-family: 'Times New Roman', Georgia, serif;
+            font-size: 13px;
+            line-height: 1.6;
+            padding: 48px 24px 24px;
+            margin-top: 60px;
+        }
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+        .footer-heading {
+            font-size: 12px;
+            letter-spacing: 0.5px;
+            margin: 0 0 12px;
+            opacity: 0.9;
+            text-transform: uppercase;
+        }
+        .footer-links { list-style: none; padding: 0; margin: 0; }
+        .footer-links li { margin: 6px 0; }
+        .footer-links a { color: #fff; text-decoration: none; opacity: 0.85; }
+        .footer-links a:hover { opacity: 1; text-decoration: underline; }
+        .follow-btn {
+            background: var(--pink);
+            color: #ffffff;
+            border: none;
+            border-radius: 24px;
+            padding: 12px 30px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .follow-btn:hover { opacity: 0.9; }
+        .social-icons { display: flex; gap: 12px; opacity: 0.8; margin-top: 12px; }
+        .social-icons i { font-size: 16px; }
+        .newsletter-form { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+        .newsletter-form input { padding: 6px; border: none; }
+        .newsletter-form button { width: fit-content; padding: 5px 14px; border: 0; background: #fff; color: #222; }
+        .footer-copyright {
+            max-width: 1200px;
+            margin: 32px auto 0;
+            padding-top: 16px;
+            border-top: 1px solid rgba(255,255,255,0.15);
+            font-size: 11px;
+            opacity: 0.7;
+        }
+
+        /* 移动端 */
+        @media (max-width: 768px) {
+            .nav-menu { display: none !important; }
+            .hamburger { display: block; }
+            .method-grid { grid-template-columns: 1fr; }
+            .footer-container { grid-template-columns: 1fr; }
+            .whatsapp-float { width: 48px; height: 48px; font-size: 24px; right: 16px; bottom: 16px; }
+            .page-hero h1 { font-size: 24px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-notice">
+        The best way to predict the future is to invent it
+    </div>
+
+    <header class="header-nav">
+        <div class="container d-flex justify-content-between align-items-center">
+            <div class="logo-text">BIG LAZY</div>
+            <div class="nav-menu d-none d-md-block">
+                <a href="/new.html">NEW</a>
+                <a href="/daily groceries.html">DAILY GROCERIES</a>
+                <a href="/kitchenware.html">KITCHENWARE</a>
+                <a href="/gifts.html">GIFTS</a>
+                <a href="/toys.html">TOYS</a>
+                <a href="/all products.html">ALL PRODUCTS</a>
+                <a href="/about.html">ABOUT US</a>
+                <a href="/contact.html">CONTACT US</a>
+            </div>
+            <div class="hamburger d-md-none">
+                <i class="bi bi-list"></i>
+            </div>
+            <div class="header-icons">
+                <span><i class="bi bi-person"></i></span>
+                <span><i class="bi bi-search"></i></span>
+                <span><i class="bi bi-bag"></i> <small>0</small></span>
+            </div>
+        </div>
+        <div class="container mobile-nav">
+            <a href="/new.html">NEW</a>
+            <a href="/daily groceries.html">DAILY GROCERIES</a>
+            <a href="/kitchenware.html">KITCHENWARE</a>
+            <a href="/gifts.html">GIFTS</a>
+            <a href="/toys.html">TOYS</a>
+            <a href="/all products.html">ALL PRODUCTS</a>
+            <a href="/about.html">ABOUT US</a>
+            <a href="/contact.html">CONTACT US</a>
+        </div>
+    </header>
+
+    <!-- 页面头图 -->
+    <section class="page-hero">
+        <h1>Delivery & Shipping</h1>
+        <p>Reliable wholesale logistics to over 100 countries — sea freight, air freight and express courier, matched to your order size and deadline.</p>
+    </section>
+
+    <main class="policy-wrap">
+
+        <!-- 运输方式 -->
+        <section class="policy-block">
+            <h2><i class="bi bi-truck"></i>Shipping Methods</h2>
+            <p>We arrange delivery according to your order quantity, destination and required lead time. Below are the three standard options for wholesale buyers. Please confirm the best method with our sales team before placing a bulk order.</p>
+            <div class="method-grid mt-4">
+                <div class="method-card">
+                    <div class="method-icon"><i class="bi bi-water"></i></div>
+                    <h3>Sea Freight</h3>
+                    <span class="eta">25 – 45 days</span>
+                    <p>Best for bulk and full-container orders. Available as LCL (less than container load) or FCL (full container load). The most economical choice for large quantities with a flexible schedule.</p>
+                </div>
+                <div class="method-card">
+                    <div class="method-icon"><i class="bi bi-airplane"></i></div>
+                    <h3>Air Freight</h3>
+                    <span class="eta">7 – 12 days</span>
+                    <p>A balanced option for medium-sized or time-sensitive shipments. Faster than sea freight and more cost-effective than express for heavier wholesale cargo.</p>
+                </div>
+                <div class="method-card">
+                    <div class="method-icon"><i class="bi bi-box-seam"></i></div>
+                    <h3>Express Courier</h3>
+                    <span class="eta">3 – 7 days</span>
+                    <p>Door-to-door delivery via DHL, FedEx, UPS or TNT. Ideal for samples, small trial orders and urgent replacements. Tracking number provided once shipped.</p>
+                </div>
+            </div>
+            <p class="mt-3" style="font-size:13px;color:#777;">* Transit times are reference estimates only. Actual delivery depends on the destination, customs clearance, carrier schedule and season (e.g. peak holiday periods).</p>
+        </section>
+
+        <!-- 贸易条款 -->
+        <section class="policy-block">
+            <h2><i class="bi bi-file-earmark-text"></i>Trade Terms</h2>
+            <p>We support common international trade terms. The agreed terms are stated clearly on your proforma invoice, so both sides know who covers freight, insurance and customs duties.</p>
+            <table class="term-table mt-3">
+                <thead>
+                    <tr>
+                        <th>Term</th>
+                        <th>What it covers</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>EXW (Ex Works)</td>
+                        <td>Goods are available at our factory. The buyer arranges and pays for collection, onward transport and all export/import formalities.</td>
+                    </tr>
+                    <tr>
+                        <td>FOB (Free On Board)</td>
+                        <td>We cover delivery to the port of departure and export clearance. The buyer pays ocean freight, insurance and import duties from the loading port.</td>
+                    </tr>
+                    <tr>
+                        <td>CFR / CIF</td>
+                        <td>We arrange and pay for freight (and insurance under CIF) to the destination port. Import duties and on-carriage are handled by the buyer.</td>
+                    </tr>
+                    <tr>
+                        <td>DDP (Delivered Duty Paid)</td>
+                        <td>Door-to-door service: we handle freight, export clearance, import duties and taxes. Suitable for buyers who prefer a single landed cost.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- 样品运输 -->
+        <section class="policy-block">
+            <h2><i class="bi bi-send"></i>Sample Orders</h2>
+            <ul>
+                <li>Samples are usually sent by express courier (DHL / FedEx / UPS / TNT) and arrive within 3–7 working days.</li>
+                <li>Sample charges and courier freight are collected in advance; the sample fee can be refunded or deducted from your later bulk order.</li>
+                <li>Stocked samples are dispatched within 1–3 working days. Customized samples depend on the design and material.</li>
+            </ul>
+        </section>
+
+        <!-- 包装与唛头 -->
+        <section class="policy-block">
+            <h2><i class="bi bi-box2"></i>Packaging & Marking</h2>
+            <ul>
+                <li>Standard export packing: inner box / polybag, outer carton, with foam or paper filling to protect goods in transit.</li>
+                <li>Buyer-branded packaging, color boxes, labels and shipping marks are available under OEM / ODM customization.</li>
+                <li>Carton dimensions, gross weight and packing list are provided before shipment for your booking and customs reference.</li>
+            </ul>
+        </section>
+
+        <!-- 订单处理时效 -->
+        <section class="policy-block">
+            <h2><i class="bi bi-clock-history"></i>Order Processing Time</h2>
+            <ul>
+                <li>Stocked items: ready to ship within 3–7 working days after payment confirmation.</li>
+                <li>Customized / OEM orders: lead time depends on quantity and customization, typically 15–35 working days.</li>
+                <li>Production progress is updated to you at key stages; the shipping schedule is confirmed before the order is finalized.</li>
+            </ul>
+        </section>
+
+        <!-- 运费与费用 -->
+        <section class="policy-block">
+            <h2><i class="bi bi-cash-coin"></i>Shipping Cost</h2>
+            <p>Freight cost varies with destination, cargo volume, weight, shipping method and fuel surcharges. We quote the shipping charge together with the unit price in your proforma invoice, based on the final order details. No hidden fees are added after the order is confirmed.</p>
+        </section>
+
+        <!-- 清关与关税 -->
+        <section class="policy-block">
+            <h2><i class="bi bi-passport"></i>Customs & Duties</h2>
+            <ul>
+                <li>Import duties, taxes and customs clearance charges in the destination country are borne by the buyer, unless a DDP term is agreed.</li>
+                <li>We provide commercial invoice, packing list, and any supporting documents required for customs declaration.</li>
+                <li>Buyers are responsible for checking the import regulations and restricted items in their local market.</li>
+            </ul>
+        </section>
+
+        <!-- 物流跟踪 -->
+        <section class="policy-block">
+            <h2><i class="bi bi-clipboard-check"></i>Order Tracking</h2>
+            <p>Once the shipment leaves our side, we share the tracking number or booking reference. Express and air freight can be tracked online; for sea freight, we update you on vessel / container status until arrival. Contact our sales team anytime for the latest location of your order.</p>
+        </section>
+
+        <!-- FAQ -->
+        <section class="policy-block">
+            <h2><i class="bi bi-question-circle"></i>Frequently Asked Questions</h2>
+
+            <details class="faq-item">
+                <summary>Can I choose my own freight forwarder?</summary>
+                <div class="faq-body">Yes. Under EXW or FOB terms, you may use your nominated forwarder to collect goods from our factory or from the departure port. We will cooperate with your forwarder on documents and loading arrangements.</div>
+            </details>
+
+            <details class="faq-item">
+                <summary>Do you ship to my country?</summary>
+                <div class="faq-body">We ship worldwide to buyers in North America, Europe, Southeast Asia, the Middle East, Australia and other regions. Send us your destination and order quantity, and we will confirm the available routes and freight cost.</div>
+            </details>
+
+            <details class="faq-item">
+                <summary>How is the freight cost calculated?</summary>
+                <div class="faq-body">It is based on the cargo's actual weight and volume, the destination, and the chosen shipping method. For sea freight, LCL is charged by volume/weight and FCL by container type; express and air freight are quoted per chargeable weight.</div>
+            </details>
+
+            <details class="faq-item">
+                <summary>What if my shipment is delayed?</summary>
+                <div class="faq-body">Delays may be caused by customs inspection, carrier schedules or weather. We monitor the shipment and keep you informed at each stage. If an issue arises, our sales team will work with you on the best resolution.</div>
+            </details>
+        </section>
+
+        <!-- CTA -->
+        <section class="cta-box">
+            <h2>Need a Shipping Quote?</h2>
+            <p>Tell us your products, order quantity and destination country. Our team will send you the wholesale price, available shipping methods and estimated lead time within 24 hours.</p>
+            <a href="/contact.html" class="cta-btn">REQUEST A QUOTE</a>
+        </section>
+
+    </main>
+
+    <a href="https://wa.me/8615267217280?text=Hello,I want to inquire shipping cost and lead time" target="_blank" class="whatsapp-float">
+        <i class="bi bi-whatsapp"></i>
+    </a>
+
+    <!-- 页脚 -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-col">
+                <p class="footer-heading">WARMLY WELCOME</p>
+                <p>BIG LAZY is a specialist wholesale manufacturer. Flexible-MOQ OEM/ODM customization and worldwide shipping available.</p>
+                <p>Free Samples & Full Certifications!</p>
+                <a href="https://drive.google.com/file/d/1kyzizv8nHVFPMDYs_b8sMywC-iTVvl-8/view" target="_blank" rel="noopener noreferrer">
+                    <button class="follow-btn">OUR CATALOG</button>
+                </a>
+                <div class="social-icons">
+                    <a href="https://www.linkedin.com/in/delia-zhang-790a32342/"><i class="bi bi-linkedin"></i></a>
+                    <a href="https://www.facebook.com/people/Delia-Zhang/61571027962734/"><i class="bi bi-facebook"></i></a>
+                    <a href="https://www.tiktok.com/@delia.jy?_r=1&_t=ZT-98w7L3wmyuD"><i class="bi bi-tiktok"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <ul class="footer-links">
+                    <li><a href="/delivery.html">Delivery</a></li>
+                    <li><a href="/return/refund.html">Return/Refund</a></li>
+                    <li><a href="/about.html">About us</a></li>
+                    <li><a href="/contact.html">Contact us</a></li>
+                    <li><a href="/FAQ.html">FAQS</a></li>
+                    <li><a href="/OEM custom.html">OEM Custom</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <p class="footer-heading">NEWSLETTER</p>
+                <p>Subscribe to receive updates, access to exclusive wholesale deals, and new product releases.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="E-mail">
+                    <button type="submit">SUBSCRIBE</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-copyright">
+            <p>© 2026 - BIG LAZY | Daily Groceries & Kitchenware Wholesale Factory Supplier</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const hamburger = document.querySelector('.hamburger');
+        const mobileNav = document.querySelector('.mobile-nav');
+        hamburger.addEventListener('click', () => {
+            mobileNav.classList.toggle('show');
+        });
+        mobileNav.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => { mobileNav.classList.remove('show'); });
+        });
+    </script>
+</body>
+</html>
