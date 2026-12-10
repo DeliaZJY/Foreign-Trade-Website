@@ -565,45 +565,49 @@
             object-position: center;
             border-radius: 10px;
         }
-        /* 数据条（通栏 4 列：细线图标 + 粗体数字 + 大写宽字距标签） */
-        .stat-strip {
-            background-color: var(--yellow);
-            padding: 66px 0 55px;
-        }
-        .stat-inner {
-            display: flex;
-            width: 100%;
-            padding: 0 4.5%;
-        }
-        .stat-item {
-            flex: 1 1 0;
-            text-align: center;
-        }
-        .stat-icon {
-            width: 36px;
-            height: 36px;
-            display: block;
-            margin: 0 auto 32px;
-            color: #6f6656;
-            stroke-width: 1.1;
-        }
-        .stat-item .num {
-            font-family: Arial, Helvetica, sans-serif;
-            font-size: 44px;
-            font-weight: 700;
-            line-height: 1.05;
-            letter-spacing: 0.5px;
-            color: #2f2b26;
-        }
-        .stat-item .label {
-            font-family: Arial, Helvetica, sans-serif;
-            margin-top: 20px;
-            font-size: 16px;
-            font-weight: 400;
-            letter-spacing: 4px;
-            text-transform: uppercase;
-            color: #6f6656;
-        }
+        /* 数据条（通栏 4 列：细线图标 + 数字 + 字距标签） */
+.stat-strip {
+    background-color: var(--yellow);
+    padding: 34px 0;
+}
+.stat-inner {
+    display: flex;
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 0 5%;
+}
+.stat-item {
+    flex: 1 1 0;
+    text-align: center;
+}
+.stat-icon {
+    width: 26px;
+    height: 26px;
+    display: block;
+    margin: 0 auto 22px;
+    color: var(--darktext);
+    opacity: 0.75;
+    stroke-width: 1.1;
+}
+.stat-item .num {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.5px;
+    color: #33312c;
+}
+.stat-item .label {
+    font-family: Arial, Helvetica, sans-serif;
+    margin-top: 20px;
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 3.2px;
+    text-transform: uppercase;
+    color: #3a3833;
+    opacity: 0.75;
+}
         /* 业务板块卡片 */
         .about-card {
             background: #fff;
@@ -685,14 +689,12 @@
             .about-hero h1 { font-size: 24px; }
             .about-section { padding: 38px 0; }
             .about-section h2 { font-size: 20px; }
-            /* 数据条：2×2 排列，字号缩小 */
-            .stat-strip { padding: 40px 0 30px; }
-            .stat-inner { flex-wrap: wrap; padding: 0 4%; }
-            .stat-item { flex: 0 0 50%; margin-bottom: 34px; }
-            .stat-icon { width: 26px; height: 26px; margin-bottom: 20px; }
-            .stat-item .num { font-size: 30px; }
-            .stat-item .label { font-size: 12px; letter-spacing: 2.4px; margin-top: 14px; }
-        }
+            .stat-strip { padding: 34px 0 6px; }
+.stat-inner { flex-wrap: wrap; padding: 0 4%; }
+.stat-item { flex: 0 0 50%; margin-bottom: 30px; }
+.stat-icon { width: 22px; height: 22px; margin-bottom: 16px; }
+.stat-item .num { font-size: 28px; }
+.stat-item .label { font-size: 11px; letter-spacing: 2px; margin-top: 14px; }
 
         /* 导航下拉面板（粉色）与间距 */
         .nav-menu {
@@ -700,18 +702,11 @@
             align-items: center;
             gap: 2rem;
         }
-        .dropdown { position: relative; }
         .dropdown:hover .dropdown-menu {
             display: block;
             margin-top: 0;
         }
         .dropdown-menu {
-            position: absolute;
-            left: 0;
-            top: 100%;
-            width: max-content;
-            min-width: 240px;
-            z-index: 1000;
             background-color: #ffc0cb;
             border: 1px solid #ffb6c1;
             border-radius: 8px;
@@ -719,21 +714,10 @@
         }
         .dropdown-menu .dropdown-item {
             color: #4a1a22;
-            white-space: nowrap;
-            text-transform: uppercase;
-            letter-spacing: 0.4px;
-            padding: 12px 20px;
         }
         .dropdown-menu .dropdown-item:hover {
             background-color: #ff9fb0;
             color: #fff;
-        }
-        .dropdown-menu .dropdown-item:first-child {
-            background-color: #ff9fb0;
-            color: #fff;
-        }
-        .dropdown-menu .dropdown-item:first-child:hover {
-            background-color: #ff8fa3;
         }
     </style>
 </head>
@@ -753,33 +737,33 @@
                 <div class="dropdown d-inline-block">
                     <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">DAILY GROCERIES</a>
                     <ul class="dropdown-menu dropdown-menu-start">
-                        <li><a class="dropdown-item" href="#">HOME STORAGE</a></li>
-                        <li><a class="dropdown-item" href="#">HOME CLEANING</a></li>
-                        <li><a class="dropdown-item" href="#">BATHROOM SUPPLIES</a></li>
+                        <li><a class="dropdown-item" href="#">Home Storage</a></li>
+                        <li><a class="dropdown-item" href="#">Home Cleaning</a></li>
+                        <li><a class="dropdown-item" href="#">Bathroom Supplies</a></li>
                     </ul>
                 </div>
                 <div class="dropdown d-inline-block">
                     <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">KITCHENWARE</a>
                     <ul class="dropdown-menu dropdown-menu-start">
-                        <li><a class="dropdown-item" href="#">BAKING TOOLS</a></li>
-                        <li><a class="dropdown-item" href="#">KITCHEN GADGETS</a></li>
-                        <li><a class="dropdown-item" href="#">TABLEWARE</a></li>
+                        <li><a class="dropdown-item" href="#">Baking Tools</a></li>
+                        <li><a class="dropdown-item" href="#">Kitchen Gadgets</a></li>
+                        <li><a class="dropdown-item" href="#">Tableware</a></li>
                     </ul>
                 </div>
                 <div class="dropdown d-inline-block">
                     <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">GIFTS</a>
                     <ul class="dropdown-menu dropdown-menu-start">
-                        <li><a class="dropdown-item" href="#">CHRISTMAS</a></li>
-                        <li><a class="dropdown-item" href="#">HALLOWEEN</a></li>
-                        <li><a class="dropdown-item" href="#">BIRTHDAY</a></li>
+                        <li><a class="dropdown-item" href="#">Christmas</a></li>
+                        <li><a class="dropdown-item" href="#">Halloween</a></li>
+                        <li><a class="dropdown-item" href="#">Birthday</a></li>
                     </ul>
                 </div>
                 <div class="dropdown d-inline-block">
                     <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">TOYS</a>
                     <ul class="dropdown-menu dropdown-menu-start">
-                        <li><a class="dropdown-item" href="#">EDUCATION TOYS</a></li>
-                        <li><a class="dropdown-item" href="#">PLUSH TOYS</a></li>
-                        <li><a class="dropdown-item" href="#">OTHERS</a></li>
+                        <li><a class="dropdown-item" href="#">Education Toys</a></li>
+                        <li><a class="dropdown-item" href="#">Plush Toys</a></li>
+                        <li><a class="dropdown-item" href="#">Others</a></li>
                     </ul>
                 </div>
                 <a href="/all products.html">ALL PRODUCTS</a>
@@ -843,30 +827,37 @@
     <section class="stat-strip">
         <div class="stat-inner">
             <div class="stat-item">
-                <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M1.6 7.6h11v8.6H1.6z"/><path d="M12.6 10.6h4l3.2 3.2v2.4h-7.2"/>
-                    <circle cx="5.2" cy="18" r="1.6"/><circle cx="16.6" cy="18" r="1.6"/>
+                <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M2 7.5h10.5v8.5H2z"/>
+                    <path d="M12.5 10.5h4.2l3.3 3.3v2.2h-7.5"/>
+                    <circle cx="5.6" cy="17.6" r="1.6"/>
+                    <circle cx="16.4" cy="17.6" r="1.6"/>
                 </svg>
                 <div class="num">10+</div>
                 <div class="label">Years in Logistics</div>
             </div>
             <div class="stat-item">
-                <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M12 2.8 20.2 7.4v9.2L12 21.2 3.8 16.6V7.4z"/><path d="M3.8 7.4 12 12l8.2-4.6"/><path d="M12 12v9.2"/>
+                <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 3.2 19.4 7.4v9.2L12 20.8 4.6 16.6V7.4z"/>
+                    <path d="M4.6 7.4 12 11.7l7.4-4.3"/>
+                    <path d="M12 11.7v9.1"/>
                 </svg>
                 <div class="num">4</div>
                 <div class="label">Product Categories</div>
             </div>
             <div class="stat-item">
-                <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4.4" ry="9"/><path d="M3.3 8.8h17.4M3.3 15.2h17.4"/>
+                <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="8"/>
+                    <ellipse cx="12" cy="12" rx="4.1" ry="8"/>
+                    <path d="M4.2 9.2h15.6M4.2 14.8h15.6"/>
                 </svg>
                 <div class="num">30+</div>
                 <div class="label">Export Countries</div>
             </div>
             <div class="stat-item">
-                <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M12 3.4a8.6 8.6 0 1 0 0 17.2" stroke-dasharray="2.8 2.6"/><path d="M12 3.4a8.6 8.6 0 0 1 0 17.2"/><path d="M12 7.6V12l3.2 2"/>
+                <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="8" stroke-dasharray="2.6 2.4"/>
+                    <path d="M12 7.6V12l3.2 2"/>
                 </svg>
                 <div class="num">24H</div>
                 <div class="label">Quotation Reply</div>
@@ -1022,11 +1013,11 @@ Flexible-MOQ OEM/ODM customization and worldwide shipping available.</p>
             <div class="footer-col">
                 <ul class="footer-links">
                     <li><a href="/delivery.html">Delivery</a></li>
-                    <li><a href="/return/refund.html">Return/Refund</a></li>
+                    <li><a href="/refund.html">Return/Refund</a></li>
                     <li><a href="/about.html">About us</a></li>
                     <li><a href="/contact.html">Contact us</a></li>
                     <li><a href="/FAQS.html">FAQS</a></li>
-                    <li><a href="/OEM custom.html">OEM Custom</a></li>
+                    <li><a href="/OEM custom.html">OEM/ODM Custom</a></li>
                 </ul>
             </div>
             <div class="footer-col">
