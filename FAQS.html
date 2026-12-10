@@ -44,23 +44,42 @@
         .mobile-nav a { text-transform: uppercase; font-size: 14px; }
         .mobile-nav.show { display: flex; }
 
-        /* 页面头图 —— 与 Delivery / OEM / Refund 页同一规格（1872:683） */
+        /* ===== 页面头图：背景图 + 文字悬浮（换图只改 --hero-bg 这一行） ===== */
         .page-hero {
-            background: url("images/FAQS主图.jpg") center/cover no-repeat;
-            background-color: var(--footer-green);
-            color: #fff;
-            aspect-ratio: 1872 / 683;
+            /* ↓↓↓ 把图片放进 images/ 文件夹，改这里 url("...") 的文件名即可 ↓↓↓ */
+            --hero-bg: url("images/FAQS.jpg");
+
+            position: relative;
+            background-color: var(--footer-green);       /* 图片没加载出来时的底色，兜底用 */
+            background-image: var(--hero-bg);
+            background-size: cover;                      /* 铺满、不拉伸变形 */
+            background-position: center center;          /* 取景中心，可改 top / bottom */
+            background-repeat: no-repeat;
+
+            aspect-ratio: 1872 / 683;                    /* 与 Delivery / OEM / Refund 页同一规格 */
             min-height: 400px;
+
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             text-align: center;
             padding: 40px 24px;
+            overflow: hidden;
             border-bottom: 1px solid rgba(90, 99, 75, 0.08);
         }
-        .page-hero h1 { font-size: 34px; letter-spacing: 1px; line-height: 1.35; margin: 0 0 24px; font-weight: 400; text-transform: uppercase; color: #fff; }
-        .page-hero p { max-width: 640px; margin: 0 auto; font-size: 16px; line-height: 1.7; opacity: 0.92; color: #fff; }
+        /* 压暗遮罩：图片太暗就把 0.42 调小，文字看不清就调大（0 为取消遮罩） */
+        .page-hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(32, 34, 26, 0.38) 0%, rgba(32, 34, 26, 0.52) 100%);
+            z-index: 1;
+        }
+        /* 文字压到遮罩上方 */
+        .page-hero h1, .page-hero p { position: relative; z-index: 2; }
+        .page-hero h1 { font-size: 34px; letter-spacing: 1px; line-height: 1.35; margin: 0 0 24px; font-weight: 400; text-transform: uppercase; color: #fff; text-shadow: 0 2px 14px rgba(0,0,0,0.45); }
+        .page-hero p { max-width: 640px; margin: 0 auto; font-size: 16px; line-height: 1.7; opacity: 0.95; color: #fff; text-shadow: 0 1px 8px rgba(0,0,0,0.45); }
 
         .faq-wrap { max-width: 960px; margin: 0 auto; padding: 48px 24px 60px; }
         .faq-group { margin-bottom: 38px; }
@@ -108,10 +127,12 @@
             .hamburger { display: block; }
             .footer-container { grid-template-columns: 1fr; }
             .whatsapp-float { width: 48px; height: 48px; font-size: 24px; right: 16px; bottom: 16px; }
-            .page-hero { padding: 64px 20px 56px; }
+            /* 手机上不再按 1872:683 压扁，改成固定高度，背景图依旧 cover 铺满 */
+            .page-hero { aspect-ratio: auto; min-height: 0; height: 340px; padding: 64px 20px 56px; }
             .page-hero h1 { font-size: 24px; letter-spacing: 4px; }
         }
         @media (max-width: 480px) {
+            .page-hero { height: 300px; }
             .page-hero h1 { font-size: 20px; letter-spacing: 3px; }
         }
     </style>
