@@ -696,32 +696,18 @@
 .stat-item .num { font-size: 28px; }
 .stat-item .label { font-size: 11px; letter-spacing: 2px; margin-top: 14px; }
 
-        /* 导航下拉面板（粉色）与间距 */
-        .nav-menu {
-            display: flex;
-            align-items: center;
-            gap: 2rem;
-        }
-        .dropdown:hover .dropdown-menu {
-            display: block;
-            margin-top: 0;
-        }
-        .dropdown-menu {
-            background-color: #ffc0cb;
-            border: 1px solid #ffb6c1;
-            border-radius: 8px;
-            overflow: hidden;
-        }
-        .dropdown-menu .dropdown-item {
-            color: #4a1a22;
-        }
-        .dropdown-menu .dropdown-item:hover {
-            background-color: #ff9fb0;
-            color: #fff;
-        }
-    </style>
-</head>
-<body>
+          /* 下拉面板：粉色，与首页一致 */
+        .dropdown { position: relative; }
+        .dropdown:hover .dropdown-menu { display: block; margin-top: 0; }
+        .dropdown-menu { position: absolute; left: 0; top: 100%; width: max-content; min-width: 240px; z-index: 1000; background-color: #ffc0cb; border: 1px solid #ffb6c1; border-radius: 8px; overflow: hidden; }
+        .dropdown-menu .dropdown-item { color: #4a1a22; white-space: nowrap; }
+        .dropdown-menu .dropdown-item:hover { background-color: #ff9fb0; color: #ffffff; }
+        .header-icons span { margin-left: 16px; font-size: 16px; cursor: pointer; transition: color 0.2s; }
+        .header-icons span:hover { color: var(--yellow); }
+        .hamburger { display: none; font-size: 24px; cursor: pointer; }
+        .mobile-nav { display: none; width: 100%; padding: 16px; border-top: 1px solid rgba(90, 99, 75, 0.1); flex-direction: column; gap: 14px; }
+        .mobile-nav a { text-transform: uppercase; font-size: 14px; }
+        .mobile-nav.show { display: flex; }
     <!-- 黄色通知条 -->
     <div class="top-notice">
         The best way to predict the future is to invent it
