@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Baking tools wholesale - cake pans, silicone mats, measuring cups, piping tips and rolling pins. Flexible MOQ, OEM/ODM custom, worldwide shipping.">
+    <meta name="keywords" content="baking tools wholesale, cake pan supplier, silicone baking mat bulk, piping tips wholesale, rolling pin OEM">
+    <title>Baking Tools - BIG LAZY Wholesale Supplier</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.min.css">
+    <style>
+        :root {
+            --cream: #f7f3eb;
+            --yellow: #fada54;
+            --softblue: #81cac3;
+            --darktext: #3a3833;
+            --lightgray: #e9e5dd;
+            --whatsapp: #25D366;
+            --footer-green: #4A5938;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background-color: var(--cream);
+            color: var(--darktext);
+            font-family: 'Times New Roman', Georgia, serif;
+            font-size: 15px;
+            line-height: 1.7;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        /* 顶部通知栏 */
+        .top-notice {
+            background-color: var(--yellow);
+            color: #fff;
+            text-align: center;
+            padding: 6px 0;
+            font-size: 12px;
+            letter-spacing: 0.5px;
+        }
+        /* 头部导航 */
+        .header-nav {
+            padding: 16px 0;
+            border-bottom: 1px solid rgba(90, 99, 75, 0.1);
+            background-color: var(--cream);
+        }
+        .logo-text {
+            font-weight: 600;
+            letter-spacing: 1px;
+            color: var(--yellow);
+            font-size: 20px;
+        }
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+        /* 与首页导航一致：靠左右外边距拉开间距（首页就是这么写的） */
+        .nav-menu > a,
+        .nav-menu .dropdown-toggle {
+            margin: 0 12px;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            transition: 0.2s;
+            text-decoration: none;
+            color: var(--darktext);
+            white-space: nowrap;
+        }
+        .nav-menu > a:hover,
+        .nav-menu .dropdown-toggle:hover {
+            color: var(--yellow);
+        }
+        /* 笔记本宽度下略微收紧，避免导航挤到图标 */
+        @media (min-width: 992px) and (max-width: 1199px) {
+            .nav-menu > a,
+            .nav-menu .dropdown-toggle {
+                margin: 0 6px;
+                font-size: 12px;
+            }
+        }
+        /* 当前所在分类高亮 */
+        .nav-menu .dropdown-toggle.active,
+        .nav-menu a.active {
+            color: var(--yellow);
+        }
+        .dropdown:hover .dropdown-menu {
+            display: block;
+            margin-top: 0;
+        }
+        .dropdown-menu {
+            background-color: #ffc0cb;
+            border: 1px solid #ffb6c1;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .dropdown-menu .dropdown-item {
+            color: #4a1a22;
+            font-size: 13px;
+        }
+        .dropdown-menu .dropdown-item:hover {
+            background-color: #ff9fb0;
+            color: #fff;
+        }
+        .header-icons span {
+            margin-left: 16px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        .header-icons span:hover {
+            color: var(--yellow);
+        }
+        /* ========== 移动端汉堡菜单 ========== */
+        .hamburger {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        .mobile-nav {
+            display: none;
+            width: 100%;
+            padding: 16px;
+            border-top: 1px solid rgba(90, 99, 75, 0.1);
+            flex-direction: column;
+            gap: 14px;
+        }
+        .mobile-nav a {
+            text-transform: uppercase;
+            font-size: 14px;
+        }
+        .mobile-nav.show {
+            display: flex;
+        }
+        /* ========== 分类页顶部横幅 ========== */
+        .page-hero {
+            position: relative;
+            padding: 64px 20px 56px;
+            text-align: center;
+            background-color: #f8f3e9;
+            border-bottom: 1px solid rgba(90, 99, 75, 0.08);
+        }
+        .breadcrumb-line {
+            font-size: 11px;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            color: #8a8579;
+            margin-bottom: 16px;
+        }
+        .breadcrumb-line a:hover {
+            color: var(--yellow);
+        }
+        .page-hero h1 {
+            font-size: 40px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+            color: var(--darktext);
+        }
+        .page-hero p {
+            font-size: 13px;
+            letter-spacing: 0.5px;
+            color: #6f6a60;
+            max-width: 620px;
+            margin: 0 auto;
+        }
+        /* ========== 信任条 ========== */
+        .trust-strip {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 48px;
+            padding: 18px 20px;
+            background-color: var(--softblue);
+            color: #fff;
+            font-size: 12px;
+            letter-spacing: 0.6px;
+            text-align: center;
+        }
+        .trust-strip i {
+            font-size: 15px;
+            margin-right: 6px;
+            vertical-align: -1px;
+        }
+        /* ========== 筛选标签 ========== */
+        .filter-bar {
+            text-align: center;
+            padding: 46px 16px 34px;
+        }
+        .filter-bar small {
+            display: block;
+            font-size: 11px;
+            letter-spacing: 1.6px;
+            color: #8a8579;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+        }
+        .filter-btn {
+            background: transparent;
+            border: none;
+            color: #4f4a42;
+            margin: 0 12px 10px;
+            font-size: 14px;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            padding-bottom: 5px;
+            border-bottom: 1px solid transparent;
+            transition: 0.25s;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .filter-btn:hover {
+            color: var(--yellow);
+        }
+        .filter-btn.active {
+            color: var(--darktext);
+            border-bottom-color: var(--darktext);
+        }
+        /* ========== 产品卡片：图片 + 品名 + 价格（图片上无任何文字） ========== */
+        .product-card {
+            text-align: center;
+            margin-bottom: 44px;
+            cursor: pointer;
+        }
+        .product-thumb {
+            background-color: #ffffff;
+            border-radius: 10px;
+            overflow: hidden;
+            padding: 14px;
+            transition: box-shadow 0.3s ease;
+        }
+        .product-card:hover .product-thumb {
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        }
+        .product-thumb img {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: contain;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+        .product-card:hover .product-thumb img {
+            transform: scale(1.03);
+        }
+        .product-name {
+            font-size: 15px;
+            letter-spacing: 0.2px;
+            color: var(--darktext);
+            margin: 14px 0 4px;
+            line-height: 1.5;
+        }
+        .price-block {
+            font-size: 14px;
+            letter-spacing: 0.3px;
+            color: #6f6a60;
+        }
+        /* ========== 产品网格容器整体收窄，图片小一点 ========== */
+        .products-section {
+            max-width: 980px;
+        }
+        /* ========== 分页数字 ========== */
+        .pager {
+            max-width: 980px;
+            margin: -8px auto 46px;
+            text-align: center;
+        }
+        .pager-btn {
+            width: 34px;
+            height: 34px;
+            margin: 0 4px;
+            border: 1px solid transparent;
+            border-radius: 50%;
+            background: transparent;
+            color: #6f6a60;
+            font-family: inherit;
+            font-size: 14px;
+            line-height: 1;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+        .pager-btn:hover {
+            color: var(--darktext);
+            border-color: #d8d2c6;
+        }
+        .pager-btn.active {
+            background-color: var(--yellow);
+            border-color: var(--yellow);
+            color: #ffffff;
+        }
+        .pager-arrow {
+            width: 34px;
+            height: 34px;
+            margin: 0 2px;
+            border: none;
+            border-radius: 50%;
+            background: transparent;
+            color: #6f6a60;
+            font-size: 13px;
+            line-height: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+        .pager-arrow:hover {
+            color: var(--darktext);
+            background-color: #efe9dd;
+        }
+        /* ========== 6 张圆形小图 ========== */
+        .thumb-strip {
+            padding: 4px 0 10px;
+        }
+        /* 小图上方的标题 */
+        .thumb-title {
+            text-align: center;
+            font-size: 15px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--darktext);
+            margin: 0 0 26px;
+        }
+        /* 与上方产品区同宽，左右留白对齐 */
+        .thumb-strip .container {
+            max-width: 980px;
+        }
+        /* 六等分，间距由 gutter 统一控制，图与图之间的左右距离一致 */
+        .thumb-strip .row {
+            --bs-gutter-x: 1.25rem;
+            --bs-gutter-y: 1.25rem;
+            justify-content: center;
+        }
+        .thumb-item {
+            aspect-ratio: 1 / 1;
+            border-radius: 50%;
+            overflow: hidden;
+            background-color: #ffffff;
+            padding: 8%;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+            transition: box-shadow 0.3s ease;
+        }
+        .thumb-item:hover {
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+        .thumb-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+        .thumb-item:hover img {
+            transform: scale(1.06);
+        }
+        /* WhatsApp悬浮按钮 */
+        .whatsapp-float {
+            position: fixed;
+            right: 25px;
+            bottom: 25px;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background-color: var(--whatsapp);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            z-index: 999;
+            transition: 0.2s;
+        }
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+        /* 询价弹窗 */
+        .modal-content {
+            background-color: var(--cream);
+            border: none;
+            border-radius: 6px;
+        }
+        .modal-header {
+            border-bottom: 1px solid rgba(90, 99, 75, 0.15);
+        }
+        .form-control, .form-select {
+            background: #fff;
+            border: 1px solid #ddd;
+        }
+        .submit-inquire {
+            background: var(--yellow);
+            color: #fff;
+            border: none;
+            padding: 10px;
+        }
+        /* ========== 绿色三栏页脚 ========== */
+        .site-footer {
+            background-color: var(--footer-green);
+            color: #ffffff;
+            font-family: 'Times New Roman', Georgia, serif;
+            font-size: 13px;
+            line-height: 1.6;
+            padding: 48px 24px 24px;
+            margin-top: 60px;
+        }
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+        .footer-heading {
+            font-size: 12px;
+            letter-spacing: 0.5px;
+            margin: 0 0 12px;
+            opacity: 0.9;
+            text-transform: uppercase;
+        }
+        .footer-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .footer-links li {
+            margin: 6px 0;
+        }
+        .footer-links a {
+            color: #fff;
+            text-decoration: none;
+            opacity: 0.85;
+        }
+        .footer-links a:hover {
+            opacity: 1;
+            text-decoration: underline;
+        }
+        .follow-btn {
+            background: #f390a3;
+            color: #ffffff;
+            border: none;
+            border-radius: 24px;
+            padding: 12px 30px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .follow-btn:hover {
+            opacity: 0.9;
+        }
+        .social-icons {
+            display: flex;
+            gap: 12px;
+            opacity: 0.8;
+        }
+        .social-icons i {
+            font-size: 16px;
+        }
+        .newsletter-form {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 8px;
+        }
+        .newsletter-form input {
+            padding: 6px;
+            border: none;
+        }
+        .newsletter-form button {
+            width: fit-content;
+            padding: 5px 14px;
+            border: 0;
+            background: #fff;
+            color: #222;
+        }
+        .footer-copyright {
+            max-width: 1200px;
+            margin: 32px auto 0;
+            padding-top: 16px;
+            border-top: 1px solid rgba(255,255,255,0.15);
+            font-size: 11px;
+            opacity: 0.7;
+        }
+        /* ====================== 移动端适配 ====================== */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none !important;
+            }
+            .hamburger {
+                display: block;
+            }
+            .page-hero {
+                padding: 44px 16px 38px;
+            }
+            .page-hero h1 {
+                font-size: 26px;
+                letter-spacing: 2px;
+            }
+            .trust-strip {
+                gap: 18px;
+                font-size: 11px;
+                flex-direction: column;
+                padding: 16px;
+            }
+            .filter-bar {
+                padding: 34px 12px 24px;
+            }
+            .filter-btn {
+                margin: 0 8px 10px;
+                font-size: 13px;
+            }
+            .footer-container {
+                grid-template-columns: 1fr;
+            }
+            .whatsapp-float {
+                width: 48px;
+                height: 48px;
+                font-size: 24px;
+                right: 16px;
+                bottom: 16px;
+            }
+            .modal-dialog {
+                margin: 16px;
+            }
+            .product-card {
+                margin-bottom: 30px;
+            }
+            .product-thumb {
+                padding: 8px;
+            }
+            .product-name {
+                font-size: 13px;
+                margin: 10px 0 3px;
+            }
+            .price-block {
+                font-size: 13px;
+            }
+        }
+        @media (max-width: 480px) {
+            .page-hero h1 {
+                font-size: 22px;
+            }
+            .product-name {
+                font-size: 12.5px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="top-notice">
+        The best way to predict the future is to invent it
+    </div>
+    <header class="header-nav">
+        <div class="container d-flex justify-content-between align-items-center">
+            <a href="/index.html" class="logo-text">BIG LAZY</a>
+            <!-- 桌面导航（与首页保持一致） -->
+            <div class="nav-menu d-none d-md-block">
+                <a href="/new.html">NEW</a>
+                <div class="dropdown d-inline-block">
+                    <a href="/daily groceries.html" class="dropdown-toggle">DAILY GROCERIES</a>
+                    <ul class="dropdown-menu dropdown-menu-start">
+                        <li><a class="dropdown-item" href="homestorage.html">HOME STORAGE</a></li>
+                        <li><a class="dropdown-item" href="homecleaning.html">HOME CLEANING</a></li>
+                        <li><a class="dropdown-item" href="bathroomsupplies.html">BATHROOM SUPPLIES</a></li>
+                    </ul>
+                </div>
+                <div class="dropdown d-inline-block">
+                    <a href="/kitchenware.html" class="dropdown-toggle active">KITCHENWARE</a>
+                    <ul class="dropdown-menu dropdown-menu-start">
+                        <li><a class="dropdown-item" href="bakingtools.html">BAKING TOOLS</a></li>
+                        <li><a class="dropdown-item" href="kitchengadgets.html">KITCHEN GADGETS</a></li>
+                        <li><a class="dropdown-item" href="tableware.html">TABLEWARE</a></li>
+                    </ul>
+                </div>
+                <div class="dropdown d-inline-block">
+                    <a href="/gifts.html" class="dropdown-toggle">Gifts</a>
+                    <ul class="dropdown-menu dropdown-menu-start">
+                        <li><a class="dropdown-item" href="christmas.html">CHRISTMAS</a></li>
+                        <li><a class="dropdown-item" href="halloween.html">HALLOWEEN</a></li>
+                        <li><a class="dropdown-item" href="birthday.html">BIRTHDAY</a></li>
+                    </ul>
+                </div>
+                <div class="dropdown d-inline-block">
+                    <a href="/toys.html" class="dropdown-toggle">TOYS</a>
+                    <ul class="dropdown-menu dropdown-menu-start">
+                        <li><a class="dropdown-item" href="educationtoys.html">EDUCATION TOYS</a></li>
+                        <li><a class="dropdown-item" href="plushtoys.html">PLUSH TOYS</a></li>
+                        <li><a class="dropdown-item" href="others.html">OTHERS</a></li>
+                    </ul>
+                </div>
+                <a href="/all products.html">ALL PRODUCTS</a>
+                <a href="/about.html">ABOUT US</a>
+                <a href="/contact.html">CONTACT US</a>
+            </div>
+            <!-- 汉堡图标 -->
+            <div class="hamburger d-md-none">
+                <i class="bi bi-list"></i>
+            </div>
+            <div class="header-icons">
+                <span><i class="bi bi-person"></i></span>
+                <span><i class="bi bi-search"></i></span>
+                <span><i class="bi bi-bag"></i> <small>0</small></span>
+            </div>
+        </div>
+        <!-- 移动端下拉菜单 -->
+        <div class="container mobile-nav">
+            <a href="/new.html">NEW</a>
+            <a href="/daily groceries.html">DAILY GROCERIES</a>
+            <a href="homestorage.html">HOME STORAGE</a>
+            <a href="/kitchenware.html">KITCHENWARE</a>
+            <a href="/gifts.html">GIFTS</a>
+            <a href="/toys.html">TOYS</a>
+            <a href="/all products.html">ALL PRODUCTS</a>
+            <a href="/about.html">ABOUT US</a>
+            <a href="/contact.html">CONTACT US</a>
+        </div>
+    </header>
+    <!-- ================= 分类页顶部横幅 ================= -->
+    <section class="page-hero">
+        <div class="breadcrumb-line"><a href="/index.html">Home</a> &nbsp;/&nbsp; <a href="kitchenware.html">Kitchenware</a> &nbsp;/&nbsp; <span>BAKING TOOLS</span></div>
+        <h1>BAKING TOOLS</h1>
+        <p>Bake like a pro, at wholesale prices</p>
+    </section>
+    <section class="trust-strip">
+        <div><i class="bi bi-box-seam"></i>FLEXIBLE MOQ FROM 500 PCS</div>
+        <div><i class="bi bi-award"></i>FREE SAMPLE &amp; FULL CERTIFICATIONS</div>
+        <div><i class="bi bi-globe2"></i>WORLDWIDE SHIPPING</div>
+    </section>
+    <!-- ================= 筛选标签 ================= -->
+    <div class="filter-bar">
+        <small>Filter by style</small>
+        <button class="filter-btn active" data-filter="all">ALL</button>
+        <button class="filter-btn" data-filter="pans">BAKING PANS</button>
+        <button class="filter-btn" data-filter="mats">BAKING MATS</button>
+        <button class="filter-btn" data-filter="measuring">MEASURING</button>
+        <button class="filter-btn" data-filter="decorating">DECORATING</button>
+    </div>
+    <!-- ================= 产品列表：图片 + 品名 + 价格 ================= -->
+    <section class="container products-section pb-2">
+        <div class="row g-4">
+            <!-- 产品1 -->
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="pans">
+                <div class="product-card" data-name="Non-Stick Springform Cake Pan 8 inch">
+                    <div class="product-thumb">
+                        <img src="images/Baking-Tools-1.jpg" alt="Non-Stick Springform Cake Pan 8 inch" loading="lazy">
+                    </div>
+                    <div class="product-name">Non-Stick Springform Cake Pan 8 inch</div>
+                    <div class="price-block">$2.90/pc</div>
+                </div>
+            </div>
+            <!-- 产品2 -->
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="mats">
+                <div class="product-card" data-name="Silicone Baking Mat Set of 2">
+                    <div class="product-thumb">
+                        <img src="images/Baking-Tools-2.jpg" alt="Silicone Baking Mat Set of 2" loading="lazy">
+                    </div>
+                    <div class="product-name">Silicone Baking Mat Set of 2</div>
+                    <div class="price-block">$1.75/set</div>
+                </div>
+            </div>
+            <!-- 产品3 -->
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="measuring">
+                <div class="product-card" data-name="Stainless Measuring Cup Set">
+                    <div class="product-thumb">
+                        <img src="images/Baking-Tools-3.jpg" alt="Stainless Measuring Cup Set" loading="lazy">
+                    </div>
+                    <div class="product-name">Stainless Measuring Cup Set</div>
+                    <div class="price-block">$3.20/set</div>
+                </div>
+            </div>
+            <!-- 产品4 -->
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="decorating">
+                <div class="product-card" data-name="Piping Tips Set 24 pcs">
+                    <div class="product-thumb">
+                        <img src="images/Baking-Tools-4.jpg" alt="Piping Tips Set 24 pcs" loading="lazy">
+                    </div>
+                    <div class="product-name">Piping Tips Set 24 pcs</div>
+                    <div class="price-block">$2.45/set</div>
+                </div>
+            </div>
+            <!-- 产品5 -->
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="decorating">
+                <div class="product-card" data-name="Wooden Rolling Pin 40 cm">
+                    <div class="product-thumb">
+                        <img src="images/Baking-Tools-5.jpg" alt="Wooden Rolling Pin 40 cm" loading="lazy">
+                    </div>
+                    <div class="product-name">Wooden Rolling Pin 40 cm</div>
+                    <div class="price-block">$1.30/pc</div>
+                </div>
+            </div>
+            <!-- 产品6 -->
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="decorating">
+                <div class="product-card" data-name="Silicone Spatula 3-Piece Set">
+                    <div class="product-thumb">
+                        <img src="images/Baking-Tools-6.jpg" alt="Silicone Spatula 3-Piece Set" loading="lazy">
+                    </div>
+                    <div class="product-name">Silicone Spatula 3-Piece Set</div>
+                    <div class="price-block">$1.10/set</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ================= 分页 ================= -->
+    <nav class="pager" aria-label="Pagination">
+        <button class="pager-arrow" type="button" id="pagerPrev" aria-label="Previous page"><i class="bi bi-chevron-left"></i></button>
+        <button class="pager-btn active" type="button">1</button>
+        <button class="pager-btn" type="button">2</button>
+        <button class="pager-btn" type="button">3</button>
+        <button class="pager-btn" type="button">4</button>
+        <button class="pager-arrow" type="button" id="pagerNext" aria-label="Next page"><i class="bi bi-chevron-right"></i></button>
+    </nav>
+    <!-- ================= 6 张圆形小图 ================= -->
+    <section class="thumb-strip">
+        <div class="container">
+            <p class="thumb-title">YOU MAY LIKE</p>
+            <div class="row">
+                <div class="col-4 col-md-2">
+                    <div class="thumb-item">
+                        <img src="images/Baking-Tools-1.jpg" alt="Non-Stick Springform Cake Pan 8 inch" loading="lazy">
+                    </div>
+                </div>
+                <div class="col-4 col-md-2">
+                    <div class="thumb-item">
+                        <img src="images/Baking-Tools-2.jpg" alt="Silicone Baking Mat Set of 2" loading="lazy">
+                    </div>
+                </div>
+                <div class="col-4 col-md-2">
+                    <div class="thumb-item">
+                        <img src="images/Baking-Tools-3.jpg" alt="Stainless Measuring Cup Set" loading="lazy">
+                    </div>
+                </div>
+                <div class="col-4 col-md-2">
+                    <div class="thumb-item">
+                        <img src="images/Baking-Tools-4.jpg" alt="Piping Tips Set 24 pcs" loading="lazy">
+                    </div>
+                </div>
+                <div class="col-4 col-md-2">
+                    <div class="thumb-item">
+                        <img src="images/Baking-Tools-5.jpg" alt="Wooden Rolling Pin 40 cm" loading="lazy">
+                    </div>
+                </div>
+                <div class="col-4 col-md-2">
+                    <div class="thumb-item">
+                        <img src="images/Baking-Tools-6.jpg" alt="Silicone Spatula 3-Piece Set" loading="lazy">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <a href="https://wa.me/8615267217280?text=Hello,I%20want%20to%20inquire%20wholesale%20price%20and%20MOQ" target="_blank" class="whatsapp-float">
+        <i class="bi bi-whatsapp"></i>
+    </a>
+    <!-- ================= 询价弹窗 ================= -->
+    <div class="modal fade" id="inquireModal" tabindex="-1" aria-labelledby="modalTitle" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content p-4">
+                <div class="modal-header border-0 pb-2">
+                    <h5 class="modal-title fw-bold" id="modalTitle">Wholesale Price Inquiry</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="inquireForm">
+                        <input type="hidden" id="prodName">
+                        <p class="mb-3" style="font-size:13px;color:#8a8579;">
+                            Item: <span id="prodNameText" class="fw-bold" style="color:#3a3833;"></span>
+                        </p>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Company / Buyer Name *</label>
+                                <input type="text" class="form-control" required placeholder="Your business name">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Business Email *</label>
+                                <input type="email" class="form-control" required placeholder="official email">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Shipping Country *</label>
+                                <select class="form-select" required>
+                                    <option value="">Select Country</option>
+                                    <option>United States</option>
+                                    <option>United Kingdom</option>
+                                    <option>Canada</option>
+                                    <option>Australia</option>
+                                    <option>Germany</option>
+                                    <option>France</option>
+                                    <option>Other Countries</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Order Quantity (pcs/sets) *</label>
+                                <input type="number" class="form-control" required min="1">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Requirements (OEM Logo / Custom Package / Special Size)</label>
+                                <textarea class="form-control" rows="3" placeholder="Write your custom demand here"></textarea>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Shipping Method</label>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="ship" id="sea" checked>
+                                    <label class="form-check-label" for="sea">Sea Freight</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="ship" id="air">
+                                    <label class="form-check-label" for="air">Air Freight</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="ship" id="express">
+                                    <label class="form-check-label" for="express">Express</label>
+                                </div>
+                            </div>
+                            <div class="col-12 mt-2">
+                                <button type="submit" class="submit-inquire w-100">Submit Inquiry</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+<footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-col">
+                <p class="footer-heading">WARMLY WELCOME</p>
+                <p>BIG LAZY is a specialist wholesale manufacturer.
+Flexible-MOQ OEM/ODM customization and worldwide shipping available.</p>
+                <p>Free Samples &amp; Full Certifications!</p>
+                <a href="https://drive.google.com/file/d/1kyzizv8nHVFPMDYs_b8sMywC-iTVvl-8/view" target="_blank" rel="noopener noreferrer">
+                    <button class="follow-btn">OUR CATALOG</button>
+                </a>
+                <div class="social-icons">
+                    <a href="https://www.linkedin.com/in/delia-zhang-790a32342/"><i class="bi bi-linkedin"></i></a>
+                    <a href="https://www.facebook.com/people/Delia-Zhang/61571027962734/"><i class="bi bi-facebook"></i></a>
+                    <a href="https://www.tiktok.com/@delia.jy?_r=1&_t=ZT-98w7L3wmyuD"><i class="bi bi-tiktok"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <ul class="footer-links">
+                    <li><a href="/delivery.html">Delivery</a></li>
+                    <li><a href="/refund.html">Return/Refund</a></li>
+                    <li><a href="/about.html">About us</a></li>
+                    <li><a href="/contact.html">Contact us</a></li>
+                    <li><a href="/FAQS.html">FAQS</a></li>
+                    <li><a href="/OEM custom.html">OEM/ODM Custom</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <p class="footer-heading">NEW SLETTER</p>
+                <p>Subscribe to receive updates, access to exclusive wholesale deals, and new product releases.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="E-mail">
+                    <button type="submit">SUBSCRIBE</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-copyright">
+            <p>© 2026 - BIG LAZY | Daily Groceries &amp; Kitchenware Wholesale Factory Supplier</p>
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // 汉堡菜单切换
+        const hamburger = document.querySelector('.hamburger');
+        const mobileNav = document.querySelector('.mobile-nav');
+        if (hamburger && mobileNav) {
+            hamburger.addEventListener('click', () => {
+                mobileNav.classList.toggle('show');
+            });
+            mobileNav.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileNav.classList.remove('show');
+                });
+            });
+        }
+        // 询价弹窗
+        const modalEl = document.getElementById('inquireModal');
+        const inquireModal = modalEl ? new bootstrap.Modal(modalEl) : null;
+        const prodNameInput = document.getElementById('prodName');
+        const prodNameText = document.getElementById('prodNameText');
+        function openInquire(name) {
+            if (!inquireModal) return;
+            prodNameInput.value = name;
+            prodNameText.textContent = name;
+            inquireModal.show();
+        }
+        document.querySelectorAll('.product-card').forEach(card => {
+            card.addEventListener('click', () => {
+                openInquire(card.dataset.name);
+            });
+        });
+        document.querySelectorAll('[data-inquire]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                openInquire(btn.dataset.inquire);
+            });
+        });
+        const inquireForm = document.getElementById('inquireForm');
+        if (inquireForm) {
+            inquireForm.addEventListener('submit', function (e) {
+                e.preventDefault();
+                alert('Inquiry submitted successfully!\nOur sales team will send detailed wholesale price, shipping cost & lead time to your email within 24 hours.');
+                inquireForm.reset();
+                inquireModal.hide();
+            });
+        }
+        // 分页：数字与左右箭头联动（只做选中高亮，真实翻页需要更多产品或后端数据）
+        const pagerBtns = Array.from(document.querySelectorAll('.pager-btn'));
+        const pagerPrev = document.getElementById('pagerPrev');
+        const pagerNext = document.getElementById('pagerNext');
+        let pagerIndex = 0;
+        function renderPager() {
+            pagerBtns.forEach((b, i) => b.classList.toggle('active', i === pagerIndex));
+        }
+        if (pagerBtns.length && pagerPrev && pagerNext) {
+            pagerBtns.forEach((btn, i) => {
+                btn.addEventListener('click', () => {
+                    pagerIndex = i;
+                    renderPager();
+                });
+            });
+            pagerPrev.addEventListener('click', () => {
+                pagerIndex = (pagerIndex - 1 + pagerBtns.length) % pagerBtns.length;
+                renderPager();
+            });
+            pagerNext.addEventListener('click', () => {
+                pagerIndex = (pagerIndex + 1) % pagerBtns.length;
+                renderPager();
+            });
+        }
+        // 分类筛选
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const filterCards = document.querySelectorAll('.product-card-wrap');
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const cat = btn.dataset.filter;
+                filterCards.forEach(card => {
+                    card.style.display = (cat === 'all' || card.dataset.cat === cat) ? '' : 'none';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
