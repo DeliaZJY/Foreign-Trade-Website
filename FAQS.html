@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="BIG LAZY FAQs — MOQ, samples, OEM/ODM, payment terms, lead time, shipping, quality certification and packaging for wholesale buyers.">
+    <title>FAQS | BIG LAZY Wholesale Supplier</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.min.css">
+    <style>
+        :root {
+            --cream: #f7f3eb;
+            --yellow: #fada54;
+            --softblue: #81cac3;
+            --darktext: #3a3833;
+            --lightgray: #e9e5dd;
+            --footer-green: #4A5938;
+            --pink: #f390a3;
+            --whatsapp: #25D366;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { background-color: var(--cream); color: var(--darktext); font-family: 'Times New Roman', Georgia, serif; font-size: 15px; line-height: 1.7; }
+        a { text-decoration: none; color: inherit; }
+
+        .top-notice { background-color: var(--yellow); color: #fff; text-align: center; padding: 6px 0; font-size: 12px; letter-spacing: 0.5px; }
+        .header-nav { padding: 16px 0; border-bottom: 1px solid rgba(90, 99, 75, 0.1); }
+        .logo-text { font-weight: 600; letter-spacing: 1px; color: var(--yellow); font-size: 20px; }
+        .nav-menu a { margin: 0 12px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.4px; transition: 0.2s; }
+        .nav-menu a:hover { color: var(--yellow); }
+        .header-icons span { margin-left: 16px; font-size: 16px; cursor: pointer; transition: color 0.2s; }
+        .header-icons span:hover { color: var(--yellow); }
+        .hamburger { display: none; font-size: 24px; cursor: pointer; }
+        .mobile-nav { display: none; width: 100%; padding: 16px; border-top: 1px solid rgba(90, 99, 75, 0.1); flex-direction: column; gap: 14px; }
+        .mobile-nav a { text-transform: uppercase; font-size: 14px; }
+        .mobile-nav.show { display: flex; }
+
+        .page-hero { background-color: var(--footer-green); color: #fff; text-align: center; padding: 56px 24px; }
+        .page-hero h1 { font-size: 30px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px; }
+        .page-hero p { font-size: 14px; opacity: 0.9; max-width: 640px; margin: 0 auto; }
+
+        .faq-wrap { max-width: 960px; margin: 0 auto; padding: 48px 24px 60px; }
+        .faq-group { margin-bottom: 38px; }
+        .faq-group > h2 { font-size: 18px; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 1px solid var(--lightgray); }
+        .faq-group > h2 i { color: var(--softblue); margin-right: 8px; }
+
+        .faq-item { margin-bottom: 14px; }
+        .faq-item summary { cursor: pointer; font-weight: 600; font-size: 15px; padding: 14px 16px; background: #fff; border: 1px solid var(--lightgray); border-radius: 6px; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+        .faq-item summary::after { content: "+"; font-size: 18px; color: var(--softblue); flex-shrink: 0; }
+        .faq-item[open] summary::after { content: "–"; }
+        .faq-item .faq-body { padding: 14px 16px; font-size: 14px; color: #555; }
+
+        .cta-box { background: var(--footer-green); color: #fff; border-radius: 8px; padding: 36px 28px; text-align: center; }
+        .cta-box h2 { color: #fff; border: none; }
+        .cta-box p { opacity: 0.9; max-width: 560px; margin: 0 auto 22px; }
+        .cta-btn { display: inline-block; background: var(--pink); color: #fff; border: none; border-radius: 24px; padding: 12px 32px; font-size: 15px; letter-spacing: 0.5px; transition: 0.2s; }
+        .cta-btn:hover { opacity: 0.9; color: #fff; }
+
+        .whatsapp-float { position: fixed; right: 25px; bottom: 25px; width: 55px; height: 55px; border-radius: 50%; background-color: var(--whatsapp); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 28px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); z-index: 999; transition: 0.2s; }
+        .whatsapp-float:hover { transform: scale(1.1); }
+
+        .site-footer { background-color: var(--footer-green); color: #ffffff; font-family: 'Times New Roman', Georgia, serif; font-size: 13px; line-height: 1.6; padding: 48px 24px 24px; margin-top: 60px; }
+        .footer-container { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+        .footer-heading { font-size: 12px; letter-spacing: 0.5px; margin: 0 0 12px; opacity: 0.9; text-transform: uppercase; }
+        .footer-links { list-style: none; padding: 0; margin: 0; }
+        .footer-links li { margin: 6px 0; }
+        .footer-links a { color: #fff; text-decoration: none; opacity: 0.85; }
+        .footer-links a:hover { opacity: 1; text-decoration: underline; }
+        .follow-btn { background: var(--pink); color: #ffffff; border: none; border-radius: 24px; padding: 12px 30px; font-size: 16px; font-weight: 500; cursor: pointer; white-space: nowrap; }
+        .follow-btn:hover { opacity: 0.9; }
+        .social-icons { display: flex; gap: 12px; opacity: 0.8; margin-top: 12px; }
+        .social-icons i { font-size: 16px; }
+        .newsletter-form { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+        .newsletter-form input { padding: 6px; border: none; }
+        .newsletter-form button { width: fit-content; padding: 5px 14px; border: 0; background: #fff; color: #222; }
+        .footer-copyright { max-width: 1200px; margin: 32px auto 0; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.15); font-size: 11px; opacity: 0.7; }
+
+        @media (max-width: 768px) {
+            .nav-menu { display: none !important; }
+            .hamburger { display: block; }
+            .footer-container { grid-template-columns: 1fr; }
+            .whatsapp-float { width: 48px; height: 48px; font-size: 24px; right: 16px; bottom: 16px; }
+            .page-hero h1 { font-size: 24px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-notice">The best way to predict the future is to invent it</div>
+
+    <header class="header-nav">
+        <div class="container d-flex justify-content-between align-items-center">
+            <div class="logo-text">BIG LAZY</div>
+            <div class="nav-menu d-none d-md-block">
+                <a href="/new.html">NEW</a>
+                <a href="/daily groceries.html">DAILY GROCERIES</a>
+                <a href="/kitchenware.html">KITCHENWARE</a>
+                <a href="/gifts.html">GIFTS</a>
+                <a href="/toys.html">TOYS</a>
+                <a href="/all products.html">ALL PRODUCTS</a>
+                <a href="/about.html">ABOUT US</a>
+                <a href="/contact.html">CONTACT US</a>
+            </div>
+            <div class="hamburger d-md-none"><i class="bi bi-list"></i></div>
+            <div class="header-icons">
+                <span><i class="bi bi-person"></i></span>
+                <span><i class="bi bi-search"></i></span>
+                <span><i class="bi bi-bag"></i> <small>0</small></span>
+            </div>
+        </div>
+        <div class="container mobile-nav">
+            <a href="/new.html">NEW</a>
+            <a href="/daily groceries.html">DAILY GROCERIES</a>
+            <a href="/kitchenware.html">KITCHENWARE</a>
+            <a href="/gifts.html">GIFTS</a>
+            <a href="/toys.html">TOYS</a>
+            <a href="/all products.html">ALL PRODUCTS</a>
+            <a href="/about.html">ABOUT US</a>
+            <a href="/contact.html">CONTACT US</a>
+        </div>
+    </header>
+
+    <section class="page-hero">
+        <h1>Frequently Asked Questions</h1>
+        <p>Quick answers about MOQ, samples, customization, payment, lead time, shipping and quality — everything wholesale buyers usually ask.</p>
+    </section>
+
+    <main class="faq-wrap">
+
+        <!-- 起订量与报价 -->
+        <section class="faq-group">
+            <h2><i class="bi bi-box"></i>MOQ & Quotation</h2>
+            <details class="faq-item">
+                <summary>What is your minimum order quantity (MOQ)?</summary>
+                <div class="faq-body">We offer a flexible MOQ to support growing buyers. For standard stocked items, the MOQ is lower; for customized / OEM products, the MOQ depends on the design and material. Send us your target quantity, and we will advise the best starting order.</div>
+            </details>
+            <details class="faq-item">
+                <summary>How do I get a wholesale price?</summary>
+                <div class="faq-body">Contact us through the inquiry form, email or WhatsApp with the product name, quantity and destination country. We will send a proforma quotation with unit price, shipping options and estimated lead time within 24 hours.</div>
+            </details>
+            <details class="faq-item">
+                <summary>Do prices drop with larger quantity?</summary>
+                <div class="faq-body">Yes. Unit price is tiered by order volume. The larger the quantity, the better the unit price. Bulk container orders receive the most favorable terms.</div>
+            </details>
+        </section>
+
+        <!-- 样品 -->
+        <section class="faq-group">
+            <h2><i class="bi bi-send"></i>Samples</h2>
+            <details class="faq-item">
+                <summary>Can I get a free sample?</summary>
+                <div class="faq-body">Stocked samples can be provided; the sample fee and courier freight are collected in advance. The sample fee can be refunded or deducted from your later bulk order. Customized samples depend on the design.</div>
+            </details>
+            <details class="faq-item">
+                <summary>How long does it take to receive a sample?</summary>
+                <div class="faq-body">Stocked samples are sent within 1–3 working days and arrive by express in 3–7 working days. Customized samples take longer according to the design, material and production schedule.</div>
+            </details>
+        </section>
+
+        <!-- 定制 -->
+        <section class="faq-group">
+            <h2><i class="bi bi-pencil-square"></i>OEM / ODM Customization</h2>
+            <details class="faq-item">
+                <summary>What customization services do you offer?</summary>
+                <div class="faq-body">We support logo printing / engraving, custom labels, branded color boxes, packaging design, custom colors, materials and private-label products under OEM / ODM. See our <a href="/OEM custom.html" style="text-decoration:underline;">OEM Custom page</a> for details.</div>
+            </details>
+            <details class="faq-item">
+                <summary>What files do you need for my logo or design?</summary>
+                <div class="faq-body">Please provide the logo / artwork in vector format such as AI, EPS or PDF, or a high-resolution PNG / JPG with clear background. We will confirm the artwork layout before production.</div>
+            </details>
+            <details class="faq-item">
+                <summary>Can you develop a new product based on my idea?</summary>
+                <div class="faq-body">Yes. Our ODM team can turn your concept or reference sample into a new item. We evaluate feasibility, material, cost and sample development before bulk production.</div>
+            </details>
+        </section>
+
+        <!-- 付款 -->
+        <section class="faq-group">
+            <h2><i class="bi bi-credit-card"></i>Payment Terms</h2>
+            <details class="faq-item">
+                <summary>What payment methods do you accept?</summary>
+                <div class="faq-body">Common terms include T/T (bank transfer), and other methods can be discussed per order. A deposit is usually required to start production, with the balance arranged before shipment. Details are stated on the proforma invoice.</div>
+            </details>
+            <details class="faq-item">
+                <summary>Do you accept small trial orders before bulk purchase?</summary>
+                <div class="faq-body">Yes, trial and small-batch orders are welcome to test the market and product quality. We can scale up production once the trial order performs well.</div>
+            </details>
+        </section>
+
+        <!-- 交期与生产 -->
+        <section class="faq-group">
+            <h2><i class="bi bi-clock-history"></i>Production & Lead Time</h2>
+            <details class="faq-item">
+                <summary>How long is the production lead time?</summary>
+                <div class="faq-body">Stocked items are ready within 3–7 working days after payment confirmation. Customized / OEM orders usually take 15–35 working days, depending on quantity and customization. The exact schedule is confirmed before the order is finalized.</div>
+            </details>
+            <details class="faq-item">
+                <summary>How can I track my order production?</summary>
+                <div class="faq-body">Our sales team updates you at key production stages. Once shipped, you receive the tracking number or booking reference to follow the cargo.</div>
+            </details>
+        </section>
+
+        <!-- 运输与清关 -->
+        <section class="faq-group">
+            <h2><i class="bi bi-truck"></i>Shipping & Customs</h2>
+            <details class="faq-item">
+                <summary>Which countries do you ship to?</summary>
+                <div class="faq-body">We ship worldwide to North America, Europe, Southeast Asia, the Middle East, Australia and other regions. Tell us your destination and we will confirm available routes.</div>
+            </details>
+            <details class="faq-item">
+                <summary>Who pays the import duties and taxes?</summary>
+                <div class="faq-body">Import duties, taxes and local customs clearance are generally borne by the buyer, unless a DDP (Delivered Duty Paid) term is agreed. See our <a href="/delivery.html" style="text-decoration:underline;">Delivery page</a> for trade terms.</div>
+            </details>
+        </section>
+
+        <!-- 质量与认证 -->
+        <section class="faq-group">
+            <h2><i class="bi bi-shield-check"></i>Quality & Certification</h2>
+            <details class="faq-item">
+                <summary>How do you control product quality?</summary>
+                <div class="faq-body">We check raw materials, run in-line inspection during production, and carry out a final inspection before packing. Buyer-side third-party inspection can be arranged on request.</div>
+            </details>
+            <details class="faq-item">
+                <summary>Do you provide product certificates or test reports?</summary>
+                <div class="faq-body">Relevant certifications or test reports can be provided for applicable products. Please tell us the certificate required by your market, and we will confirm availability.</div>
+            </details>
+        </section>
+
+        <!-- 售后 -->
+        <section class="faq-group">
+            <h2><i class="bi bi-arrow-repeat"></i>After-Sales</h2>
+            <details class="faq-item">
+                <summary>What if I receive defective or damaged goods?</summary>
+                <div class="faq-body">Contact us within 7 days of delivery with photos or video of the issue. We review the claim and arrange replacement, re-shipment or refund according to responsibility. See our <a href="/return/refund.html" style="text-decoration:underline;">Return & Refund page</a>.</div>
+            </details>
+            <details class="faq-item">
+                <summary>Still have a question?</summary>
+                <div class="faq-body">Send us your question through the contact page or WhatsApp. Our sales team replies within 24 hours on working days.</div>
+            </details>
+        </section>
+
+        <section class="cta-box">
+            <h2>Didn't Find Your Answer?</h2>
+            <p>Reach out directly — we are happy to help with pricing, samples, customization or shipping.</p>
+            <a href="/contact.html" class="cta-btn">ASK A QUESTION</a>
+        </section>
+
+    </main>
+
+    <a href="https://wa.me/8615267217280?text=Hello,I have a question about wholesale order" target="_blank" class="whatsapp-float">
+        <i class="bi bi-whatsapp"></i>
+    </a>
+
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-col">
+                <p class="footer-heading">WARMLY WELCOME</p>
+                <p>BIG LAZY is a specialist wholesale manufacturer. Flexible-MOQ OEM/ODM customization and worldwide shipping available.</p>
+                <p>Free Samples & Full Certifications!</p>
+                <a href="https://drive.google.com/file/d/1kyzizv8nHVFPMDYs_b8sMywC-iTVvl-8/view" target="_blank" rel="noopener noreferrer">
+                    <button class="follow-btn">OUR CATALOG</button>
+                </a>
+                <div class="social-icons">
+                    <a href="https://www.linkedin.com/in/delia-zhang-790a32342/"><i class="bi bi-linkedin"></i></a>
+                    <a href="https://www.facebook.com/people/Delia-Zhang/61571027962734/"><i class="bi bi-facebook"></i></a>
+                    <a href="https://www.tiktok.com/@delia.jy?_r=1&_t=ZT-98w7L3wmyuD"><i class="bi bi-tiktok"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <ul class="footer-links">
+                    <li><a href="/delivery.html">Delivery</a></li>
+                    <li><a href="/return/refund.html">Return/Refund</a></li>
+                    <li><a href="/about.html">About us</a></li>
+                    <li><a href="/contact.html">Contact us</a></li>
+                    <li><a href="/FAQ.html">FAQS</a></li>
+                    <li><a href="/OEM custom.html">OEM Custom</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <p class="footer-heading">NEWSLETTER</p>
+                <p>Subscribe to receive updates, access to exclusive wholesale deals, and new product releases.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="E-mail">
+                    <button type="submit">SUBSCRIBE</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-copyright">
+            <p>© 2026 - BIG LAZY | Daily Groceries & Kitchenware Wholesale Factory Supplier</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const hamburger = document.querySelector('.hamburger');
+        const mobileNav = document.querySelector('.mobile-nav');
+        hamburger.addEventListener('click', () => { mobileNav.classList.toggle('show'); });
+        mobileNav.querySelectorAll('a').forEach(link => { link.addEventListener('click', () => { mobileNav.classList.remove('show'); }); });
+    </script>
+</body>
+</html>
