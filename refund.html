@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="BIG LAZY Return & Refund Policy — wholesale returns, replacements, quality claims and refund terms for bulk orders.">
+    <title>Return & Refund | BIG LAZY Wholesale Supplier</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.min.css">
+    <style>
+        :root {
+            --cream: #f7f3eb;
+            --yellow: #fada54;
+            --softblue: #81cac3;
+            --darktext: #3a3833;
+            --lightgray: #e9e5dd;
+            --footer-green: #4A5938;
+            --pink: #f390a3;
+            --whatsapp: #25D366;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background-color: var(--cream);
+            color: var(--darktext);
+            font-family: 'Times New Roman', Georgia, serif;
+            font-size: 15px;
+            line-height: 1.7;
+        }
+        a { text-decoration: none; color: inherit; }
+
+        .top-notice { background-color: var(--yellow); color: #fff; text-align: center; padding: 6px 0; font-size: 12px; letter-spacing: 0.5px; }
+        .header-nav { padding: 16px 0; border-bottom: 1px solid rgba(90, 99, 75, 0.1); }
+        .logo-text { font-weight: 600; letter-spacing: 1px; color: var(--yellow); font-size: 20px; }
+        .nav-menu a { margin: 0 12px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.4px; transition: 0.2s; }
+        .nav-menu a:hover { color: var(--yellow); }
+        .header-icons span { margin-left: 16px; font-size: 16px; cursor: pointer; transition: color 0.2s; }
+        .header-icons span:hover { color: var(--yellow); }
+        .hamburger { display: none; font-size: 24px; cursor: pointer; }
+        .mobile-nav { display: none; width: 100%; padding: 16px; border-top: 1px solid rgba(90, 99, 75, 0.1); flex-direction: column; gap: 14px; }
+        .mobile-nav a { text-transform: uppercase; font-size: 14px; }
+        .mobile-nav.show { display: flex; }
+
+        .page-hero { background-color: var(--footer-green); color: #fff; text-align: center; padding: 56px 24px; }
+        .page-hero h1 { font-size: 30px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px; }
+        .page-hero p { font-size: 14px; opacity: 0.9; max-width: 640px; margin: 0 auto; }
+
+        .policy-wrap { max-width: 960px; margin: 0 auto; padding: 48px 24px 60px; }
+        .policy-block { margin-bottom: 40px; }
+        .policy-block h2 { font-size: 20px; letter-spacing: 1px; text-transform: uppercase; color: var(--darktext); margin-bottom: 14px; padding-bottom: 8px; border-bottom: 1px solid var(--lightgray); }
+        .policy-block h2 i { color: var(--softblue); margin-right: 8px; }
+        .policy-block p, .policy-block li { font-size: 15px; }
+        .policy-block ul { padding-left: 20px; }
+        .policy-block li { margin: 6px 0; }
+
+        .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .panel { background: #fff; border: 1px solid var(--lightgray); border-radius: 6px; padding: 24px; }
+        .panel.good { border-top: 3px solid var(--softblue); }
+        .panel.bad { border-top: 3px solid var(--pink); }
+        .panel h3 { font-size: 16px; letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 12px; }
+        .panel ul { padding-left: 18px; }
+        .panel li { margin: 6px 0; font-size: 14px; }
+
+        .step-list { counter-reset: step; list-style: none; padding: 0; }
+        .step-list li { counter-increment: step; position: relative; padding: 12px 0 12px 52px; border-bottom: 1px solid var(--lightgray); }
+        .step-list li::before {
+            content: counter(step);
+            position: absolute; left: 0; top: 12px;
+            width: 32px; height: 32px; border-radius: 50%;
+            background: var(--softblue); color: #fff;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 600;
+        }
+
+        .faq-item { margin-bottom: 16px; }
+        .faq-item summary { cursor: pointer; font-weight: 600; font-size: 15px; padding: 14px 16px; background: #fff; border: 1px solid var(--lightgray); border-radius: 6px; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+        .faq-item summary::after { content: "+"; font-size: 18px; color: var(--softblue); }
+        .faq-item[open] summary::after { content: "–"; }
+        .faq-item .faq-body { padding: 14px 16px; font-size: 14px; color: #555; }
+
+        .cta-box { background: var(--footer-green); color: #fff; border-radius: 8px; padding: 36px 28px; text-align: center; }
+        .cta-box h2 { color: #fff; border: none; }
+        .cta-box p { opacity: 0.9; max-width: 560px; margin: 0 auto 22px; }
+        .cta-btn { display: inline-block; background: var(--pink); color: #fff; border: none; border-radius: 24px; padding: 12px 32px; font-size: 15px; letter-spacing: 0.5px; transition: 0.2s; }
+        .cta-btn:hover { opacity: 0.9; color: #fff; }
+
+        .whatsapp-float { position: fixed; right: 25px; bottom: 25px; width: 55px; height: 55px; border-radius: 50%; background-color: var(--whatsapp); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 28px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); z-index: 999; transition: 0.2s; }
+        .whatsapp-float:hover { transform: scale(1.1); }
+
+        .site-footer { background-color: var(--footer-green); color: #ffffff; font-family: 'Times New Roman', Georgia, serif; font-size: 13px; line-height: 1.6; padding: 48px 24px 24px; margin-top: 60px; }
+        .footer-container { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+        .footer-heading { font-size: 12px; letter-spacing: 0.5px; margin: 0 0 12px; opacity: 0.9; text-transform: uppercase; }
+        .footer-links { list-style: none; padding: 0; margin: 0; }
+        .footer-links li { margin: 6px 0; }
+        .footer-links a { color: #fff; text-decoration: none; opacity: 0.85; }
+        .footer-links a:hover { opacity: 1; text-decoration: underline; }
+        .follow-btn { background: var(--pink); color: #ffffff; border: none; border-radius: 24px; padding: 12px 30px; font-size: 16px; font-weight: 500; cursor: pointer; white-space: nowrap; }
+        .follow-btn:hover { opacity: 0.9; }
+        .social-icons { display: flex; gap: 12px; opacity: 0.8; margin-top: 12px; }
+        .social-icons i { font-size: 16px; }
+        .newsletter-form { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+        .newsletter-form input { padding: 6px; border: none; }
+        .newsletter-form button { width: fit-content; padding: 5px 14px; border: 0; background: #fff; color: #222; }
+        .footer-copyright { max-width: 1200px; margin: 32px auto 0; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.15); font-size: 11px; opacity: 0.7; }
+
+        @media (max-width: 768px) {
+            .nav-menu { display: none !important; }
+            .hamburger { display: block; }
+            .two-col { grid-template-columns: 1fr; }
+            .footer-container { grid-template-columns: 1fr; }
+            .whatsapp-float { width: 48px; height: 48px; font-size: 24px; right: 16px; bottom: 16px; }
+            .page-hero h1 { font-size: 24px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-notice">The best way to predict the future is to invent it</div>
+
+    <header class="header-nav">
+        <div class="container d-flex justify-content-between align-items-center">
+            <div class="logo-text">BIG LAZY</div>
+            <div class="nav-menu d-none d-md-block">
+                <a href="/new.html">NEW</a>
+                <a href="/daily groceries.html">DAILY GROCERIES</a>
+                <a href="/kitchenware.html">KITCHENWARE</a>
+                <a href="/gifts.html">GIFTS</a>
+                <a href="/toys.html">TOYS</a>
+                <a href="/all products.html">ALL PRODUCTS</a>
+                <a href="/about.html">ABOUT US</a>
+                <a href="/contact.html">CONTACT US</a>
+            </div>
+            <div class="hamburger d-md-none"><i class="bi bi-list"></i></div>
+            <div class="header-icons">
+                <span><i class="bi bi-person"></i></span>
+                <span><i class="bi bi-search"></i></span>
+                <span><i class="bi bi-bag"></i> <small>0</small></span>
+            </div>
+        </div>
+        <div class="container mobile-nav">
+            <a href="/new.html">NEW</a>
+            <a href="/daily groceries.html">DAILY GROCERIES</a>
+            <a href="/kitchenware.html">KITCHENWARE</a>
+            <a href="/gifts.html">GIFTS</a>
+            <a href="/toys.html">TOYS</a>
+            <a href="/all products.html">ALL PRODUCTS</a>
+            <a href="/about.html">ABOUT US</a>
+            <a href="/contact.html">CONTACT US</a>
+        </div>
+    </header>
+
+    <section class="page-hero">
+        <h1>Return & Refund</h1>
+        <p>Fair and clear after-sales terms for wholesale buyers — quality claims, replacements and refunds handled step by step.</p>
+    </section>
+
+    <main class="policy-wrap">
+
+        <section class="policy-block">
+            <h2><i class="bi bi-info-circle"></i>Overview</h2>
+            <p>Quality is our first priority. If you receive goods with manufacturing defects, shipping damage, wrong items or missing quantity, please contact our sales team within <strong>7 days</strong> of delivery. We will review the claim and arrange a replacement, re-shipment or refund according to the responsibility and the order terms agreed on the proforma invoice.</p>
+        </section>
+
+        <section class="policy-block">
+            <h2><i class="bi bi-check-circle"></i>When a Return / Replacement Applies</h2>
+            <div class="two-col">
+                <div class="panel good">
+                    <h3>Covered by BIG LAZY</h3>
+                    <ul>
+                        <li>Goods damaged or broken during our arranged shipping</li>
+                        <li>Wrong model, color or specification shipped by our side</li>
+                        <li>Short shipment / missing pieces against the packing list</li>
+                        <li>Manufacturing defects or quality issues not present on the confirmed sample</li>
+                        <li>Items not matching the confirmed sample or approved specification</li>
+                    </ul>
+                </div>
+                <div class="panel bad">
+                    <h3>Not Covered</h3>
+                    <ul>
+                        <li>Customized / OEM items without quality defects (made to buyer's design)</li>
+                        <li>Damage caused by misuse, improper storage or human factors</li>
+                        <li>Normal wear and tear after use</li>
+                        <li>Buyer-requested changes after production has started</li>
+                        <li>Issues arising from buyer's own forwarder or self-arranged pickup</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="policy-block">
+            <h2><i class="bi bi-images"></i>Claim Evidence</h2>
+            <p>To process a claim quickly, please provide the following within the reporting period:</p>
+            <ul>
+                <li>Clear photos or a short video of the defective / damaged goods, the outer carton and the shipping label</li>
+                <li>Invoice, order number and packing list for reference</li>
+                <li>Quantity of affected pieces and a short description of the problem</li>
+            </ul>
+            <p style="font-size:13px;color:#777;">Please keep the original packaging until the case is closed. Claims without valid evidence cannot be assessed.</p>
+        </section>
+
+        <section class="policy-block">
+            <h2><i class="bi bi-arrow-repeat"></i>Resolution Methods</h2>
+            <ul>
+                <li><strong>Replacement / Re-shipment:</strong> Defective or missing pieces are remade and sent with your next order or by express, depending on the quantity and your preference.</li>
+                <li><strong>Refund:</strong> A refund for the affected value is issued to the original payment method after the claim is confirmed.</li>
+                <li><strong>Credit note:</strong> The value can be kept as credit against your future purchase.</li>
+            </ul>
+        </section>
+
+        <section class="policy-block">
+            <h2><i class="bi bi-truck"></i>Return Shipping Cost</h2>
+            <ul>
+                <li>When the issue is our responsibility (quality defect, wrong / missing items), we bear the replacement or return shipping cost.</li>
+                <li>When the return is caused by the buyer's reason, the buyer covers the return freight and related charges.</li>
+                <li>For DDP orders, any additional duties or taxes incurred on returned goods are handled according to the agreed trade terms.</li>
+            </ul>
+        </section>
+
+        <section class="policy-block">
+            <h2><i class="bi bi-list-check"></i>How to File a Claim</h2>
+            <ol class="step-list">
+                <li>Contact our sales team by email or WhatsApp with your order number and issue description.</li>
+                <li>Send the photos / video and supporting documents as listed above.</li>
+                <li>Our team reviews the claim within 1–2 working days and confirms the responsibility.</li>
+                <li>Agree on the solution: replacement, re-shipment, refund or credit note.</li>
+                <li>The replacement is arranged, or the refund is processed to your account.</li>
+            </ol>
+        </section>
+
+        <section class="policy-block">
+            <h2><i class="bi bi-question-circle"></i>Frequently Asked Questions</h2>
+            <details class="faq-item">
+                <summary>How long does a refund take?</summary>
+                <div class="faq-body">After the claim is confirmed and the solution agreed, refund processing usually takes 5–10 working days, depending on your payment provider. Bank transfers may take longer than online payments.</div>
+            </details>
+            <details class="faq-item">
+                <summary>Can I return customized OEM products?</summary>
+                <div class="faq-body">Customized items are made to your own design, logo or packaging, so they cannot be resold. Returns are accepted only when there is a confirmed manufacturing defect or our side error.</div>
+            </details>
+            <details class="faq-item">
+                <summary>What if only part of the order is defective?</summary>
+                <div class="faq-body">Only the affected pieces are assessed. We usually remanufacture and re-ship the defective quantity, or refund / credit the corresponding value, rather than returning the whole order.</div>
+            </details>
+            <details class="faq-item">
+                <summary>I received the goods some time ago. Can I still claim?</summary>
+                <div class="faq-body">Please report any issue within 7 days after delivery. Later claims can still be discussed case by case, but acceptance depends on the condition of the goods and available evidence.</div>
+            </details>
+        </section>
+
+        <section class="cta-box">
+            <h2>Have an Issue with Your Order?</h2>
+            <p>Send us your order number and photos of the goods. Our team will reply within 24 hours with a fair solution.</p>
+            <a href="/contact.html" class="cta-btn">CONTACT US</a>
+        </section>
+
+    </main>
+
+    <a href="https://wa.me/8615267217280?text=Hello,I have an issue with my order" target="_blank" class="whatsapp-float">
+        <i class="bi bi-whatsapp"></i>
+    </a>
+
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-col">
+                <p class="footer-heading">WARMLY WELCOME</p>
+                <p>BIG LAZY is a specialist wholesale manufacturer. Flexible-MOQ OEM/ODM customization and worldwide shipping available.</p>
+                <p>Free Samples & Full Certifications!</p>
+                <a href="https://drive.google.com/file/d/1kyzizv8nHVFPMDYs_b8sMywC-iTVvl-8/view" target="_blank" rel="noopener noreferrer">
+                    <button class="follow-btn">OUR CATALOG</button>
+                </a>
+                <div class="social-icons">
+                    <a href="https://www.linkedin.com/in/delia-zhang-790a32342/"><i class="bi bi-linkedin"></i></a>
+                    <a href="https://www.facebook.com/people/Delia-Zhang/61571027962734/"><i class="bi bi-facebook"></i></a>
+                    <a href="https://www.tiktok.com/@delia.jy?_r=1&_t=ZT-98w7L3wmyuD"><i class="bi bi-tiktok"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <ul class="footer-links">
+                    <li><a href="/delivery.html">Delivery</a></li>
+                    <li><a href="/return/refund.html">Return/Refund</a></li>
+                    <li><a href="/about.html">About us</a></li>
+                    <li><a href="/contact.html">Contact us</a></li>
+                    <li><a href="/FAQ.html">FAQS</a></li>
+                    <li><a href="/OEM custom.html">OEM Custom</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <p class="footer-heading">NEWSLETTER</p>
+                <p>Subscribe to receive updates, access to exclusive wholesale deals, and new product releases.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="E-mail">
+                    <button type="submit">SUBSCRIBE</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-copyright">
+            <p>© 2026 - BIG LAZY | Daily Groceries & Kitchenware Wholesale Factory Supplier</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const hamburger = document.querySelector('.hamburger');
+        const mobileNav = document.querySelector('.mobile-nav');
+        hamburger.addEventListener('click', () => { mobileNav.classList.toggle('show'); });
+        mobileNav.querySelectorAll('a').forEach(link => { link.addEventListener('click', () => { mobileNav.classList.remove('show'); }); });
+    </script>
+</body>
+</html>
