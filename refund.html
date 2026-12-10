@@ -31,7 +31,7 @@
 
         .top-notice { background-color: var(--yellow); color: #fff; text-align: center; padding: 6px 0; font-size: 12px; letter-spacing: 0.5px; }
         .header-nav { padding: 16px 0; border-bottom: 1px solid rgba(90, 99, 75, 0.1); }
-        .logo-text { font-weight: 600; letter-spacing: 1px; color: var(--yellow); font-size: 20px; }
+        .logo-text { display: inline-block; transition: opacity 0.2s; font-weight: 600; letter-spacing: 1px; color: var(--yellow); font-size: 20px; }
         .nav-menu a { margin: 0 12px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.4px; transition: 0.2s; }
         .nav-menu a:hover { color: var(--yellow); }
         .header-icons span { margin-left: 16px; font-size: 16px; cursor: pointer; transition: color 0.2s; }
@@ -94,6 +94,7 @@
         .footer-links li { margin: 6px 0; }
         .footer-links a { color: #fff; text-decoration: none; opacity: 0.85; }
         .footer-links a:hover { opacity: 1; text-decoration: underline; }
+        .logo-text:hover { opacity: 0.8; }
         .follow-btn { background: var(--pink); color: #ffffff; border: none; border-radius: 24px; padding: 12px 30px; font-size: 16px; font-weight: 500; cursor: pointer; white-space: nowrap; }
         .follow-btn:hover { opacity: 0.9; }
         .social-icons { display: flex; gap: 12px; opacity: 0.8; margin-top: 12px; }
@@ -119,7 +120,7 @@
 
     <header class="header-nav">
         <div class="container d-flex justify-content-between align-items-center">
-            <div class="logo-text">BIG LAZY</div>
+            <a href="/" class="logo-text" title="Back to Home">BIG LAZY</a>
             <div class="nav-menu d-none d-md-block">
                 <a href="/new.html">NEW</a>
                 <a href="/daily groceries.html">DAILY GROCERIES</a>
@@ -276,6 +277,7 @@
             </div>
             <div class="footer-col">
                 <ul class="footer-links">
+                    <li><a href="/">Home</a></li>
                     <li><a href="/delivery.html">Delivery</a></li>
                     <li><a href="/return/refund.html">Return/Refund</a></li>
                     <li><a href="/about.html">About us</a></li>
