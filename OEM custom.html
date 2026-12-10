@@ -23,30 +23,29 @@
         body { background-color: var(--cream); color: var(--darktext); font-family: 'Times New Roman', Georgia, serif; font-size: 15px; line-height: 1.7; }
         a { text-decoration: none; color: inherit; }
 
-        .top-notice { background-color: var(--yellow); color: #fff; text-align: center; padding: 7px 12px; font-size: 12px; letter-spacing: 0.6px; font-weight: 600; }
-        .header-nav { background: var(--cream); position: sticky; top: 0; z-index: 1030; }
-        .header-inner { max-width: 1720px; margin: 0 auto; padding: 0 48px; height: 70px; display: flex; align-items: center; gap: 16px; }
-        .logo-text { display: inline-block; transition: opacity 0.2s; font-weight: 700; letter-spacing: 2.5px; color: var(--yellow); font-size: 22px; white-space: nowrap; }
+        .top-notice { background-color: var(--yellow); color: var(--footer-green); text-align: center; padding: 7px 12px; font-size: 12px; letter-spacing: 0.6px; font-weight: 600; }
+        .top-notice { background-color: var(--yellow); color: #fff; text-align: center; padding: 6px 0; font-size: 12px; letter-spacing: 0.5px; }
+
+        /* 头部导航 —— 与首页保持一致 */
+        .header-nav { padding: 16px 0; border-bottom: 1px solid rgba(90, 99, 75, 0.1); }
+        .logo-text { display: inline-block; font-weight: 600; letter-spacing: 1px; color: var(--yellow); font-size: 20px; }
         .logo-text:hover { opacity: 0.8; }
-        .nav-menu { display: flex; align-items: center; gap: 30px; margin-left: 26px; }
-        .nav-menu > a, .nav-item > a { display: flex; align-items: center; gap: 6px; font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.8px; color: var(--darktext); white-space: nowrap; transition: color 0.2s; }
-        .nav-menu > a:hover, .nav-item > a:hover { color: var(--yellow); }
-        .caret { font-size: 7px; color: #6f6d66; }
-        .nav-item { position: relative; }
-        .nav-item::after { content: ''; position: absolute; left: -10px; right: -10px; top: 100%; height: 12px; }
-        .dropdown { position: absolute; left: -14px; top: 100%; min-width: 250px; background: #f9c3ce; padding: 10px 12px; border-radius: 10px; box-shadow: 0 10px 24px rgba(0,0,0,0.12); opacity: 0; visibility: hidden; transform: translateY(6px); transition: 0.22s ease; z-index: 20; }
-        .nav-item:hover .dropdown { opacity: 1; visibility: visible; transform: translateY(0); }
-        .dropdown a { display: block; padding: 12px 26px; border-radius: 6px; font-size: 12.5px; letter-spacing: 1px; text-transform: uppercase; color: #3a3833; transition: 0.18s; }
-        .dropdown a:hover { background: #f7b3c2; color: #ffffff; font-weight: 600; }
-        .header-icons { margin-left: auto; display: flex; align-items: center; gap: 24px; }
-        .header-icons span { display: flex; align-items: center; gap: 4px; font-size: 18px; color: var(--darktext); cursor: pointer; transition: color 0.2s; }
+        .nav-menu { display: flex; align-items: center; gap: 2rem; }
+        .nav-menu a { margin: 0 12px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.4px; transition: 0.2s; }
+        .nav-menu a:hover { color: var(--yellow); }
+
+        /* 下拉面板：粉色，与首页一致 */
+        .dropdown { position: relative; }
+        .dropdown:hover .dropdown-menu { display: block; margin-top: 0; }
+        .dropdown-menu { position: absolute; left: 0; top: 100%; width: max-content; min-width: 240px; z-index: 1000; background-color: #ffc0cb; border: 1px solid #ffb6c1; border-radius: 8px; overflow: hidden; }
+        .dropdown-menu .dropdown-item { color: #4a1a22; white-space: nowrap; }
+        .dropdown-menu .dropdown-item:hover { background-color: #ff9fb0; color: #ffffff; }
+
+        .header-icons span { margin-left: 16px; font-size: 16px; cursor: pointer; transition: color 0.2s; }
         .header-icons span:hover { color: var(--yellow); }
-        .header-icons small { font-size: 13px; }
-        .hamburger { display: none; margin-left: auto; font-size: 24px; cursor: pointer; }
-        .mobile-nav { display: none; width: 100%; padding: 16px 24px 20px; border-top: 1px solid rgba(90, 99, 75, 0.1); background: var(--cream); flex-direction: column; gap: 14px; }
-        .mobile-nav a { text-transform: uppercase; font-size: 14px; letter-spacing: 0.5px; }
-        .mobile-nav a:hover { color: var(--yellow); }
-        .mobile-nav .sub { padding-left: 16px; font-size: 12.5px; opacity: 0.75; }
+        .hamburger { display: none; font-size: 24px; cursor: pointer; }
+        .mobile-nav { display: none; width: 100%; padding: 16px; border-top: 1px solid rgba(90, 99, 75, 0.1); flex-direction: column; gap: 14px; }
+        .mobile-nav a { text-transform: uppercase; font-size: 14px; }
         .mobile-nav.show { display: flex; }
 
         .page-hero { background-color: var(--footer-green); color: #fff; text-align: center; padding: 56px 24px; }
@@ -115,20 +114,12 @@
         .newsletter-form button { width: fit-content; padding: 5px 14px; border: 0; background: #fff; color: #222; }
         .footer-copyright { max-width: 1200px; margin: 32px auto 0; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.15); font-size: 11px; opacity: 0.7; }
 
-        @media (max-width: 1200px) {
-            .header-inner { padding: 0 24px; }
-            .nav-menu { gap: 18px; margin-left: 18px; }
-            .nav-menu > a, .nav-item > a { font-size: 11.5px; letter-spacing: 0.5px; }
-        }
         @media (max-width: 992px) {
             .process-grid { grid-template-columns: repeat(3, 1fr); gap: 22px; }
-            .nav-menu { display: none; }
-            .header-icons { display: none; }
-            .hamburger { display: block; }
-            .header-inner { height: 64px; }
-            .logo-text { font-size: 18px; }
         }
         @media (max-width: 768px) {
+            .nav-menu { display: none !important; }
+            .hamburger { display: block; }
             .custom-grid, .info-grid { grid-template-columns: 1fr; }
             .process-grid { grid-template-columns: repeat(2, 1fr); }
             .footer-container { grid-template-columns: 1fr; }
@@ -142,71 +133,71 @@
     <div class="top-notice">The best way to predict the future is to invent it</div>
 
     <header class="header-nav">
-        <div class="header-inner">
+        <div class="container d-flex justify-content-between align-items-center">
             <a href="/" class="logo-text" title="Back to Home">BIG LAZY</a>
 
-            <nav class="nav-menu">
+            <!-- 桌面导航（与首页一致） -->
+            <div class="nav-menu d-none d-md-block">
                 <a href="/new.html">NEW</a>
 
-                <div class="nav-item">
-                    <a href="/daily groceries.html">DAILY GROCERIES <i class="bi bi-caret-down-fill caret"></i></a>
-                    <div class="dropdown">
-                        <a href="/daily groceries.html">HOUSEHOLD ESSENTIALS</a>
-                        <a href="/daily groceries.html">STORAGE &amp; ORGANIZERS</a>
-                        <a href="/daily groceries.html">CLEANING SUPPLIES</a>
-                    </div>
+                <div class="dropdown d-inline-block">
+                    <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">DAILY GROCERIES</a>
+                    <ul class="dropdown-menu dropdown-menu-start">
+                        <li><a class="dropdown-item" href="#">Home Storage</a></li>
+                        <li><a class="dropdown-item" href="#">Home Cleaning</a></li>
+                        <li><a class="dropdown-item" href="#">Bathroom Supplies</a></li>
+                    </ul>
                 </div>
 
-                <div class="nav-item">
-                    <a href="/kitchenware.html">KITCHENWARE <i class="bi bi-caret-down-fill caret"></i></a>
-                    <div class="dropdown">
-                        <a href="/kitchenware.html">BAKING TOOLS</a>
-                        <a href="/kitchenware.html">KITCHEN GADGETS</a>
-                        <a href="/kitchenware.html">TABLETOP</a>
-                    </div>
+                <div class="dropdown d-inline-block">
+                    <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">KITCHENWARE</a>
+                    <ul class="dropdown-menu dropdown-menu-start">
+                        <li><a class="dropdown-item" href="#">Baking Tools</a></li>
+                        <li><a class="dropdown-item" href="#">Kitchen Gadgets</a></li>
+                        <li><a class="dropdown-item" href="#">Tableware</a></li>
+                    </ul>
                 </div>
 
-                <div class="nav-item">
-                    <a href="/gifts.html">GIFTS <i class="bi bi-caret-down-fill caret"></i></a>
-                    <div class="dropdown">
-                        <a href="/gifts.html">GIFT SETS</a>
-                        <a href="/gifts.html">PROMOTIONAL GIFTS</a>
-                        <a href="/gifts.html">HOLIDAY GIFTS</a>
-                    </div>
+                <div class="dropdown d-inline-block">
+                    <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">Gifts</a>
+                    <ul class="dropdown-menu dropdown-menu-start">
+                        <li><a class="dropdown-item" href="#">Christmas</a></li>
+                        <li><a class="dropdown-item" href="#">Halloween</a></li>
+                        <li><a class="dropdown-item" href="#">Birthday</a></li>
+                    </ul>
                 </div>
 
-                <div class="nav-item">
-                    <a href="/toys.html">TOYS <i class="bi bi-caret-down-fill caret"></i></a>
-                    <div class="dropdown">
-                        <a href="/toys.html">PLUSH TOYS</a>
-                        <a href="/toys.html">EDUCATIONAL TOYS</a>
-                        <a href="/toys.html">OUTDOOR TOYS</a>
-                    </div>
+                <div class="dropdown d-inline-block">
+                    <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">Toys</a>
+                    <ul class="dropdown-menu dropdown-menu-start">
+                        <li><a class="dropdown-item" href="#">Education Toys</a></li>
+                        <li><a class="dropdown-item" href="#">Plush Toys</a></li>
+                        <li><a class="dropdown-item" href="#">Others</a></li>
+                    </ul>
                 </div>
 
                 <a href="/all products.html">ALL PRODUCTS</a>
                 <a href="/about.html">ABOUT US</a>
                 <a href="/contact.html">CONTACT US</a>
-            </nav>
+            </div>
+
+            <!-- 汉堡图标 -->
+            <div class="hamburger d-md-none">
+                <i class="bi bi-list"></i>
+            </div>
 
             <div class="header-icons">
                 <span><i class="bi bi-person"></i></span>
                 <span><i class="bi bi-search"></i></span>
                 <span><i class="bi bi-bag"></i> <small>0</small></span>
             </div>
-
-            <div class="hamburger"><i class="bi bi-list"></i></div>
         </div>
 
-        <div class="mobile-nav">
+        <!-- 移动端下拉菜单 -->
+        <div class="container mobile-nav">
             <a href="/new.html">NEW</a>
             <a href="/daily groceries.html">DAILY GROCERIES</a>
-            <a href="/daily groceries.html" class="sub">HOUSEHOLD ESSENTIALS</a>
-            <a href="/daily groceries.html" class="sub">STORAGE &amp; ORGANIZERS</a>
             <a href="/kitchenware.html">KITCHENWARE</a>
-            <a href="/kitchenware.html" class="sub">BAKING TOOLS</a>
-            <a href="/kitchenware.html" class="sub">KITCHEN GADGETS</a>
-            <a href="/kitchenware.html" class="sub">TABLETOP</a>
             <a href="/gifts.html">GIFTS</a>
             <a href="/toys.html">TOYS</a>
             <a href="/all products.html">ALL PRODUCTS</a>
