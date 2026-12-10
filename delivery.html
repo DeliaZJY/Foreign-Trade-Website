@@ -52,6 +52,11 @@
             transition: opacity 0.2s;
         }
         .logo-text:hover { opacity: 0.8; }
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
         .nav-menu a {
             margin: 0 12px;
             font-size: 13px;
@@ -80,23 +85,60 @@
         .mobile-nav.show { display: flex; }
 
         /* 页面头图 */
+        /* 页面头图 —— 规格与 Contact Us 一致 */
         .page-hero {
+            background: url("images/delivery主图.jpg") center/cover no-repeat;
             background-color: var(--footer-green);
-            color: #fff;
+            aspect-ratio: 1872 / 683;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
             text-align: center;
-            padding: 56px 24px;
+            padding: 40px 24px;
+            border-bottom: 1px solid rgba(90, 99, 75, 0.08);
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+        }
+        .page-hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(26, 24, 19, 0.42);
+            z-index: 1;
+        }
+        .page-hero .eyebrow {
+            font-size: 16px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            opacity: 0.9;
+            color: #fff;
+            position: relative;
+            z-index: 1;
         }
         .page-hero h1 {
-            font-size: 30px;
-            letter-spacing: 2px;
+            font-size: 34px;
+            letter-spacing: 1px;
+            line-height: 1.35;
+            margin: 0 0 24px;
+            font-weight: 400;
             text-transform: uppercase;
-            margin-bottom: 10px;
+            color: #fff;
+            position: relative;
+            z-index: 1;
         }
         .page-hero p {
-            font-size: 14px;
-            opacity: 0.9;
             max-width: 640px;
             margin: 0 auto;
+            font-size: 16px;
+            line-height: 1.7;
+            opacity: 0.92;
+            color: #fff;
+            position: relative;
+            z-index: 1;
         }
 
         /* 正文排版 */
@@ -308,7 +350,12 @@
             .method-grid { grid-template-columns: 1fr; }
             .footer-container { grid-template-columns: 1fr; }
             .whatsapp-float { width: 48px; height: 48px; font-size: 24px; right: 16px; bottom: 16px; }
-            .page-hero h1 { font-size: 24px; }
+            .page-hero { padding: 64px 20px 56px; }
+            .page-hero h1 { font-size: 24px; letter-spacing: 4px; }
+        }
+        @media (max-width: 480px) {
+            .page-hero h1 { font-size: 20px; letter-spacing: 3px; }
+            .page-hero .eyebrow { font-size: 13px; letter-spacing: 3px; margin-bottom: 14px; }
         }
     </style>
 </head>
@@ -321,15 +368,57 @@
     <header class="header-nav">
         <div class="container d-flex justify-content-between align-items-center">
             <a href="/" class="logo-text" title="Back to Home">BIG LAZY</a>
+            <!-- 桌面导航（与主页一致，含下拉） -->
             <div class="nav-menu d-none d-md-block">
                 <a href="/new.html">NEW</a>
-                <a href="/daily groceries.html">DAILY GROCERIES</a>
-                <a href="/kitchenware.html">KITCHENWARE</a>
-                <a href="/gifts.html">GIFTS</a>
-                <a href="/toys.html">TOYS</a>
+                <div class="dropdown d-inline-block">
+                    <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">DAILY GROCERIES</a>
+                    <ul class="dropdown-menu dropdown-menu-start">
+                        <li><a class="dropdown-item" href="#">Home Storage</a></li>
+                        <li><a class="dropdown-item" href="#">Home Cleaning</a></li>
+                        <li><a class="dropdown-item" href="#">Bathroom Supplies</a></li>
+                    </ul>
+                </div>
+                <div class="dropdown d-inline-block">
+                    <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">KITCHENWARE</a>
+                    <ul class="dropdown-menu dropdown-menu-start">
+                        <li><a class="dropdown-item" href="#">Baking Tools</a></li>
+                        <li><a class="dropdown-item" href="#">Kitchen Gadgets</a></li>
+                        <li><a class="dropdown-item" href="#">Tableware</a></li>
+                    </ul>
+                </div>
+                <div class="dropdown d-inline-block">
+                    <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">Gifts</a>
+                    <ul class="dropdown-menu dropdown-menu-start">
+                        <li><a class="dropdown-item" href="#">Christmas</a></li>
+                        <li><a class="dropdown-item" href="#">Halloween</a></li>
+                        <li><a class="dropdown-item" href="#">Birthday</a></li>
+                    </ul>
+                </div>
+                <div class="dropdown d-inline-block">
+                    <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">Toys</a>
+                    <ul class="dropdown-menu dropdown-menu-start">
+                        <li><a class="dropdown-item" href="#">Education Toys</a></li>
+                        <li><a class="dropdown-item" href="#">Plush Toys</a></li>
+                        <li><a class="dropdown-item" href="#">Others</a></li>
+                    </ul>
+                </div>
                 <a href="/all products.html">ALL PRODUCTS</a>
                 <a href="/about.html">ABOUT US</a>
                 <a href="/contact.html">CONTACT US</a>
+                <style>
+                    .dropdown:hover .dropdown-menu { display: block; margin-top: 0; }
+                    /* 下拉面板变粉色（与主页一致） */
+                    .dropdown-menu {
+                        background-color: #ffc0cb;
+                        border: 1px solid #ffb6c1;
+                        border-radius: 8px;
+                        overflow: hidden;
+                        margin-top: 0;
+                    }
+                    .dropdown-menu .dropdown-item { color: #4a1a22; }
+                    .dropdown-menu .dropdown-item:hover { background-color: #ff9fb0; color: #fff; }
+                </style>
             </div>
             <div class="hamburger d-md-none">
                 <i class="bi bi-list"></i>
@@ -354,6 +443,7 @@
 
     <!-- 页面头图 -->
     <section class="page-hero">
+        <div class="eyebrow">SHIPPING & LOGISTICS</div>
         <h1>Delivery & Shipping</h1>
         <p>Reliable wholesale logistics to over 100 countries — sea freight, air freight and express courier, matched to your order size and deadline.</p>
     </section>
