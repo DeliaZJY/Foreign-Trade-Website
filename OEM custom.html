@@ -17,6 +17,8 @@
             --lightgray: #e9e5dd;
             --footer-green: #4A5938;
             --pink: #f390a3;
+            --cta-blue: #81CAC3;
+            --cta-blue-dark: #6bb8b1;
             --whatsapp: #25D366;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -48,7 +50,7 @@
 
         /* 页面头图 —— 规格与 Delivery / Contact Us 页完全一致（1872:683） */
         .page-hero {
-            background: url("images/OEM主图.jpg") center/cover no-repeat;
+            background: url("images/oem主图.jpg") center/cover no-repeat;
             background-color: var(--footer-green);
             aspect-ratio: 1872 / 683;
             min-height: 400px;
@@ -138,11 +140,15 @@
         .faq-item[open] summary::after { content: "\2212"; }
         .faq-item .faq-a { padding: 0 20px 16px; font-size: 13.5px; color: #555; border-top: 1px dashed var(--lightgray); padding-top: 12px; margin-top: -1px; }
 
-        .cta-box { background: var(--footer-green); color: #fff; border-radius: 8px; padding: 36px 28px; text-align: center; }
-        .cta-box h2 { color: #fff; font-size: 22px; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 12px; }
-        .cta-box p { opacity: 0.92; max-width: 560px; margin: 0 auto 22px; }
-        .cta-btn { display: inline-block; background: var(--pink); color: #fff; border: none; border-radius: 24px; padding: 12px 32px; font-size: 15px; letter-spacing: 0.5px; transition: 0.2s; }
-        .cta-btn:hover { opacity: 0.9; color: #fff; }
+        /* CTA —— 与 Delivery 页 CTA 规格一致 */
+        .cta-box { background: var(--cta-blue); color: #fff; border-radius: 8px; padding: 36px 28px; text-align: center; }
+        .cta-box h2 { color: #fff; border: none; margin-bottom: 8px; }
+        .cta-box p { opacity: 0.9; max-width: 560px; margin: 0 auto 22px; }
+        .cta-btn { display: inline-block; background: var(--yellow); color: #5B3B22; border: none; border-radius: 24px; padding: 12px 32px; font-size: 15px; letter-spacing: 0.5px; transition: 0.2s; }
+        .cta-btn:hover { background: #f3cf3d; color: #5B3B22; }
+        .back-home { margin-top: 18px; }
+        .back-home a { color: #fff; font-size: 12px; letter-spacing: 1px; opacity: 0.75; border-bottom: 1px solid rgba(255, 255, 255, 0.5); padding-bottom: 2px; transition: 0.2s; }
+        .back-home a:hover { opacity: 1; }
 
         .whatsapp-float { position: fixed; right: 25px; bottom: 25px; width: 55px; height: 55px; border-radius: 50%; background-color: var(--whatsapp); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 28px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); z-index: 999; transition: 0.2s; }
         .whatsapp-float:hover { transform: scale(1.1); }
@@ -444,7 +450,8 @@
         <section class="cta-box">
             <h2>Start Your Custom Project</h2>
             <p>Tell us your product idea or send your logo. Our team replies within 24 hours with a feasible plan, sample arrangement and quotation.</p>
-            <a href="/contact.html" class="cta-btn">REQUEST CUSTOM QUOTE</a>
+            <a href="/contact.html" class="cta-btn">REQUEST A QUOTE</a>
+            <div class="back-home"><a href="/">← BACK TO HOME</a></div>
         </section>
 
     </main>
