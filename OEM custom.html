@@ -46,9 +46,61 @@
         .mobile-nav a { text-transform: uppercase; font-size: 14px; }
         .mobile-nav.show { display: flex; }
 
-        .page-hero { background-color: var(--footer-green); color: #fff; text-align: center; padding: 56px 24px; }
-        .page-hero h1 { font-size: 30px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px; }
-        .page-hero p { font-size: 14px; opacity: 0.92; max-width: 640px; margin: 0 auto; }
+        /* 页面头图 —— 规格与 Delivery / Contact Us 页完全一致（1872:683） */
+        .page-hero {
+            background: url("images/oem主图.jpg") center/cover no-repeat;
+            background-color: var(--footer-green);
+            aspect-ratio: 1872 / 683;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 40px 24px;
+            border-bottom: 1px solid rgba(90, 99, 75, 0.08);
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+        }
+        .page-hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(26, 24, 19, 0.42);
+            z-index: 1;
+        }
+        .page-hero .eyebrow {
+            font-size: 16px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            opacity: 0.9;
+            color: #fff;
+            position: relative;
+            z-index: 1;
+        }
+        .page-hero h1 {
+            font-size: 34px;
+            letter-spacing: 1px;
+            line-height: 1.35;
+            margin: 0 0 24px;
+            font-weight: 400;
+            text-transform: uppercase;
+            color: #fff;
+            position: relative;
+            z-index: 1;
+        }
+        .page-hero p {
+            max-width: 640px;
+            margin: 0 auto;
+            font-size: 16px;
+            line-height: 1.7;
+            opacity: 0.92;
+            color: #fff;
+            position: relative;
+            z-index: 1;
+        }
 
         .wrap { max-width: 1080px; margin: 0 auto; padding: 48px 24px 60px; }
         .block { margin-bottom: 42px; }
@@ -122,7 +174,13 @@
             .process-grid { grid-template-columns: repeat(2, 1fr); }
             .footer-container { grid-template-columns: 1fr; }
             .whatsapp-float { width: 48px; height: 48px; font-size: 24px; right: 16px; bottom: 16px; }
-            .page-hero h1 { font-size: 24px; }
+            .page-hero { padding: 64px 20px 56px; }
+            .page-hero h1 { font-size: 24px; letter-spacing: 4px; }
+        }
+        @media (max-width: 480px) {
+            .page-hero h1 { font-size: 20px; letter-spacing: 3px; }
+            .page-hero .eyebrow { font-size: 13px; letter-spacing: 3px; margin-bottom: 14px; }
+        }
         }
     </style>
 </head>
@@ -205,6 +263,7 @@
     </header>
 
     <section class="page-hero">
+        <div class="eyebrow">Private Label &amp; Custom Manufacturing</div>
         <h1>OEM / ODM Custom</h1>
         <p>Build your own brand with private-label products, custom packaging and new product development — from artwork to finished cargo.</p>
     </section>
@@ -373,7 +432,7 @@
 
             <details class="faq-item">
                 <summary>Can you arrange certificates for my market?</summary>
-                <p class="faq-a">Yes. We can arrange testing and certificates such as CE, FDA, LFGB or REACH where applicable. Testing cost and lead time depend on the product and the lab, and are quoted separately.</summary>
+                <p class="faq-a">Yes. We can arrange testing and certificates such as CE, FDA, LFGB or REACH where applicable. Testing cost and lead time depend on the product and the lab, and are quoted separately.</p>
             </details>
 
             <details class="faq-item">
