@@ -565,38 +565,41 @@
             object-position: center;
             border-radius: 10px;
         }
-        /* ===== 优势条（大字数字版） ===== */
-  .assurance{
-    background-color:var(--yellow);
-    border-top:1px solid rgba(90,99,75,.08);
-    border-bottom:1px solid rgba(90,99,75,.08);
-    padding:34px 0;
-    margin-top:40px;
-  }
-  .assurance-item{text-align:center;padding:6px 12px;}
-  .assurance-item i{
-    font-size:20px;
-    color:#6f6656;
-    display:block;
-    margin-bottom:14px;
-  }
-  .assurance-item .num{
-    display:block;
-    font-size:30px;
-    font-weight:700;
-    line-height:1.1;
-    letter-spacing:1px;
-    color:#2f2b26;
-    margin-bottom:10px;
-  }
-  .assurance-item .lbl{
-    display:block;
-    font-size:12px;
-    letter-spacing:2px;
-    text-transform:uppercase;
-    color:#5c5347;
-  }
-
+        /* 数据条（通栏 4 列，图标 + 数字 + 标签） */
+        .stat-strip {
+            background-color: var(--yellow);
+            padding: 60px 0 72px;
+        }
+        .stat-inner {
+            display: flex;
+            width: 100%;
+            padding: 0 5%;
+        }
+        .stat-item {
+            flex: 1 1 0;
+            text-align: center;
+        }
+        .stat-icon {
+            width: 40px;
+            height: 40px;
+            display: block;
+            margin: 0 auto 24px;
+            color: var(--darktext);
+            opacity: 0.85;
+        }
+        .stat-item .num {
+            font-size: 45px;
+            font-weight: 700;
+            line-height: 1;
+            letter-spacing: 0;
+        }
+        .stat-item .label {
+            margin-top: 22px;
+            font-size: 18px;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            opacity: 0.8;
+        }
         /* 业务板块卡片 */
         .about-card {
             background: #fff;
