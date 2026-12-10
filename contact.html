@@ -33,9 +33,9 @@
   /* ===== 顶部通知栏 ===== */
   .top-notice{
     background-color:var(--yellow);
-    color:#fff;
+    color:#4a3f1c;
     text-align:center;
-    padding:6px 0;
+    padding:6px 12px;
     font-size:12px;
     letter-spacing:.5px;
   }
@@ -65,12 +65,12 @@
   .nav-menu a:hover{color:var(--yellow);}
   .nav-menu .is-active{color:var(--yellow);}
 
-  .dropdown:hover .dropdown-menu{display:block;margin-top:0;gap:28px;}
   .dropdown-menu{
     background-color:#ffc0cb;
     border:1px solid #ffb6c1;
     border-radius:8px;
     overflow:hidden;
+    margin-top:0;
   }
   .dropdown-menu .dropdown-item{color:#4a1a22;}
   .dropdown-menu .dropdown-item:hover{background-color:#ff9fb0;color:#fff;}
@@ -94,7 +94,7 @@
 
   /* ===== 页面标题横幅 ===== */
 .page-hero{
- background: url("images/contact us主图.jpg") center/cover no-repeat;
+ background: url("images/contact-us-hero.jpg") center/cover no-repeat;
   background-color:#c9c3b8; /* 图片加载失败兜底底色 */
   aspect-ratio: 1872 / 683;
   min-height: 400px;
@@ -193,13 +193,19 @@ font-size:16px;
 
   .tag-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;}
   .tag{
-    border:1px solid rgba(90,99,75,.25);
+    border:1px solid var(--softblue);
     padding:6px 14px;
     font-size:11px;
     letter-spacing:1px;
     text-transform:uppercase;
-    color:#6b6559;
-    background:#fff;
+    color:#2f4642;
+    background:var(--softblue);
+    transition:.2s;
+  }
+  .tag:hover{
+    background:#6fc0b8;
+    border-color:#6fc0b8;
+    color:#fff;
   }
 
   /* ===== 表单卡片 ===== */
@@ -239,6 +245,9 @@ font-size:16px;
   }
   .form-check-label{font-size:13px;color:#5f594e;}
   .form-check-input:checked{background-color:var(--softblue);border-color:var(--softblue);}
+  .invalid-feedback{font-size:11px;color:#c0523f;}
+  .was-validated .form-control:invalid,
+  .was-validated .form-select:invalid{border-color:#c0523f;}
 
   .submit-btn{
     width:100%;
@@ -468,42 +477,42 @@ font-size:16px;
 
     <!-- 桌面导航 -->
     <nav class="nav-menu d-none d-md-flex">
-      <a href="/new.html">NEW</a>
+      <a href="new.html">NEW</a>
       <div class="dropdown">
-        <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">DAILY GROCERIES</a>
+        <a href="daily groceries.html" class="dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">DAILY GROCERIES</a>
         <ul class="dropdown-menu">
-          <li><a class="dropdown-item" href="#">Home Storage</a></li>
-          <li><a class="dropdown-item" href="#">Home Cleaning</a></li>
-          <li><a class="dropdown-item" href="#">Bathroom Supplies</a></li>
+          <li><a class="dropdown-item" href="daily groceries.html">Home Storage</a></li>
+          <li><a class="dropdown-item" href="daily groceries.html">Home Cleaning</a></li>
+          <li><a class="dropdown-item" href="daily groceries.html">Bathroom Supplies</a></li>
         </ul>
       </div>
       <div class="dropdown">
-        <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">KITCHENWARE</a>
+        <a href="kitchenware.html" class="dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">KITCHENWARE</a>
         <ul class="dropdown-menu">
-          <li><a class="dropdown-item" href="#">Baking Tools</a></li>
-          <li><a class="dropdown-item" href="#">Kitchen Gadgets</a></li>
-          <li><a class="dropdown-item" href="#">Tableware</a></li>
+          <li><a class="dropdown-item" href="kitchenware.html">Baking Tools</a></li>
+          <li><a class="dropdown-item" href="kitchenware.html">Kitchen Gadgets</a></li>
+          <li><a class="dropdown-item" href="kitchenware.html">Tableware</a></li>
         </ul>
       </div>
       <div class="dropdown">
-        <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">GIFTS</a>
+        <a href="gifts.html" class="dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">GIFTS</a>
         <ul class="dropdown-menu">
-          <li><a class="dropdown-item" href="#">Christmas</a></li>
-          <li><a class="dropdown-item" href="#">Halloween</a></li>
-          <li><a class="dropdown-item" href="#">Birthday</a></li>
+          <li><a class="dropdown-item" href="gifts.html">Christmas</a></li>
+          <li><a class="dropdown-item" href="gifts.html">Halloween</a></li>
+          <li><a class="dropdown-item" href="gifts.html">Birthday</a></li>
         </ul>
       </div>
       <div class="dropdown">
-        <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">TOYS</a>
+        <a href="toys.html" class="dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">TOYS</a>
         <ul class="dropdown-menu">
-          <li><a class="dropdown-item" href="#">Education Toys</a></li>
-          <li><a class="dropdown-item" href="#">Plush Toys</a></li>
-          <li><a class="dropdown-item" href="#">Others</a></li>
+          <li><a class="dropdown-item" href="toys.html">Education Toys</a></li>
+          <li><a class="dropdown-item" href="toys.html">Plush Toys</a></li>
+          <li><a class="dropdown-item" href="toys.html">Others</a></li>
         </ul>
       </div>
-      <a href="/all products.html">ALL PRODUCTS</a>
-      <a href="/about.html">ABOUT US</a>
-      <a href="/contact.html" class="is-active">CONTACT US</a>
+      <a href="all products.html">ALL PRODUCTS</a>
+      <a href="about.html">ABOUT US</a>
+      <a href="contact.html" class="is-active">CONTACT US</a>
     </nav>
 
     <div class="hamburger d-md-none" id="hamburger"><i class="bi bi-list"></i></div>
@@ -517,14 +526,14 @@ font-size:16px;
 
   <!-- 移动端菜单 -->
   <div class="mobile-nav" id="mobileNav">
-    <a href="/new.html">NEW</a>
-    <a href="/daily groceries.html">DAILY GROCERIES</a>
-    <a href="/kitchenware.html">KITCHENWARE</a>
-    <a href="/gifts.html">GIFTS</a>
-    <a href="/toys.html">TOYS</a>
-    <a href="/all products.html">ALL PRODUCTS</a>
-    <a href="/about.html">ABOUT US</a>
-    <a href="/contact.html" class="is-active">CONTACT US</a>
+    <a href="new.html">NEW</a>
+    <a href="daily groceries.html">DAILY GROCERIES</a>
+    <a href="kitchenware.html">KITCHENWARE</a>
+    <a href="gifts.html">GIFTS</a>
+    <a href="toys.html">TOYS</a>
+    <a href="all products.html">ALL PRODUCTS</a>
+    <a href="about.html">ABOUT US</a>
+    <a href="contact.html" class="is-active">CONTACT US</a>
   </div>
 </header>
 
@@ -596,10 +605,12 @@ font-size:16px;
               <div class="col-md-6">
                 <label class="form-label" for="company">Company / Buyer Name *</label>
                 <input type="text" class="form-control" id="company" required placeholder="Your business name">
+                <div class="invalid-feedback">Please tell us your company or buyer name.</div>
               </div>
               <div class="col-md-6">
                 <label class="form-label" for="email">Business Email *</label>
                 <input type="email" class="form-control" id="email" required placeholder="you@company.com">
+                <div class="invalid-feedback">Please enter a valid business email.</div>
               </div>
               <div class="col-md-6">
                 <label class="form-label" for="country">Shipping Country *</label>
@@ -615,10 +626,12 @@ font-size:16px;
                   <option>Japan</option>
                   <option>Other Countries</option>
                 </select>
+                <div class="invalid-feedback">Please select your shipping country.</div>
               </div>
               <div class="col-md-6">
                 <label class="form-label" for="qty">Order Quantity (pcs / sets) *</label>
                 <input type="number" class="form-control" id="qty" min="1" required placeholder="e.g. 500">
+                <div class="invalid-feedback">Please enter your estimated order quantity.</div>
               </div>
               <div class="col-12">
                 <label class="form-label" for="category">Product Category</label>
@@ -789,11 +802,11 @@ font-size:16px;
     </div>
     <div class="footer-col">
       <ul class="footer-links">
-        <li><a href="/delivery.html">Delivery</a></li>
-        <li><a href="/return/refund.html">Return / Refund</a></li>
-        <li><a href="/about.html">ABOUT US</a></li>
-        <li><a href="/contact.html">Contact us</a></li>
-        <li><a href="/FAQS.html">FAQS</a></li>
+        <li><a href="delivery.html">Delivery</a></li>
+        <li><a href="return/refund.html">Return / Refund</a></li>
+        <li><a href="about.html">ABOUT US</a></li>
+        <li><a href="contact.html">Contact us</a></li>
+        <li><a href="FAQS.html">FAQS</a></li>
         <li><a href="OEM custom.html">OEM Custom</a></li>
       </ul>
     </div>
@@ -821,6 +834,13 @@ font-size:16px;
   });
   mobileNav.querySelectorAll('a').forEach(function(link){
     link.addEventListener('click', function(){ mobileNav.classList.remove('show'); });
+  });
+
+  // 桌面端下拉：点击打开（Bootstrap 原生），同时阻止空链接跳转
+  document.querySelectorAll('.dropdown-toggle').forEach(function(toggle){
+    toggle.addEventListener('click', function(e){
+      if (this.getAttribute('href') === '#') { e.preventDefault(); }
+    });
   });
 
   // 表单：校验 + 生成 WhatsApp 消息
