@@ -23,21 +23,35 @@
         body { background-color: var(--cream); color: var(--darktext); font-family: 'Times New Roman', Georgia, serif; font-size: 15px; line-height: 1.7; }
         a { text-decoration: none; color: inherit; }
 
-        .top-notice { background-color: var(--yellow); color: #fff; text-align: center; padding: 6px 0; font-size: 12px; letter-spacing: 0.5px; }
-        .header-nav { padding: 16px 0; border-bottom: 1px solid rgba(90, 99, 75, 0.1); }
-        .logo-text { display: inline-block; transition: opacity 0.2s; font-weight: 600; letter-spacing: 1px; color: var(--yellow); font-size: 20px; }
-        .nav-menu a { margin: 0 12px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.4px; transition: 0.2s; }
-        .nav-menu a:hover { color: var(--yellow); }
-        .header-icons span { margin-left: 16px; font-size: 16px; cursor: pointer; transition: color 0.2s; }
+        .top-notice { background-color: var(--yellow); color: var(--footer-green); text-align: center; padding: 7px 12px; font-size: 12px; letter-spacing: 0.6px; font-weight: 600; }
+        .header-nav { background: #ffffff; position: sticky; top: 0; z-index: 1030; }
+        .header-inner { max-width: 1600px; margin: 0 auto; padding: 0 40px; height: 86px; display: flex; align-items: center; gap: 16px; }
+        .logo-text { display: inline-block; transition: opacity 0.2s; font-weight: 700; letter-spacing: 2.5px; color: var(--yellow); font-size: 26px; white-space: nowrap; }
+        .logo-text:hover { opacity: 0.8; }
+        .nav-menu { display: flex; align-items: center; gap: 32px; margin-left: 40px; }
+        .nav-menu > a, .nav-item > a { display: flex; align-items: center; gap: 6px; font-size: 13.5px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--darktext); white-space: nowrap; transition: color 0.2s; }
+        .nav-menu > a:hover, .nav-item > a:hover { color: var(--yellow); }
+        .caret { font-size: 8px; color: #8a877e; }
+        .nav-item { position: relative; }
+        .nav-item::after { content: ''; position: absolute; left: -10px; right: -10px; top: 100%; height: 16px; }
+        .dropdown { position: absolute; left: -20px; top: calc(100% + 14px); min-width: 232px; background: #f9bcc7; padding: 6px 0; box-shadow: 0 14px 28px rgba(0,0,0,0.12); opacity: 0; visibility: hidden; transform: translateY(8px); transition: 0.22s ease; z-index: 20; }
+        .nav-item:hover .dropdown { opacity: 1; visibility: visible; transform: translateY(0); }
+        .dropdown a { display: block; padding: 13px 24px; font-size: 12.5px; letter-spacing: 0.9px; text-transform: uppercase; color: #3a3833; transition: 0.18s; }
+        .dropdown a:hover { background: var(--pink); color: #ffffff; }
+        .header-icons { margin-left: auto; display: flex; align-items: center; gap: 24px; }
+        .header-icons span { display: flex; align-items: center; gap: 4px; font-size: 18px; color: var(--darktext); cursor: pointer; transition: color 0.2s; }
         .header-icons span:hover { color: var(--yellow); }
-        .hamburger { display: none; font-size: 24px; cursor: pointer; }
-        .mobile-nav { display: none; width: 100%; padding: 16px; border-top: 1px solid rgba(90, 99, 75, 0.1); flex-direction: column; gap: 14px; }
-        .mobile-nav a { text-transform: uppercase; font-size: 14px; }
+        .header-icons small { font-size: 13px; }
+        .hamburger { display: none; margin-left: auto; font-size: 24px; cursor: pointer; }
+        .mobile-nav { display: none; width: 100%; padding: 16px 24px 20px; border-top: 1px solid rgba(90, 99, 75, 0.1); background: #ffffff; flex-direction: column; gap: 14px; }
+        .mobile-nav a { text-transform: uppercase; font-size: 14px; letter-spacing: 0.5px; }
+        .mobile-nav a:hover { color: var(--yellow); }
+        .mobile-nav .sub { padding-left: 16px; font-size: 12.5px; opacity: 0.75; }
         .mobile-nav.show { display: flex; }
 
         .page-hero { background-color: var(--footer-green); color: #fff; text-align: center; padding: 56px 24px; }
         .page-hero h1 { font-size: 30px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px; }
-        .page-hero p { font-size: 14px; opacity: 0.9; max-width: 640px; margin: 0 auto; }
+        .page-hero p { font-size: 14px; opacity: 0.92; max-width: 640px; margin: 0 auto; }
 
         .wrap { max-width: 1080px; margin: 0 auto; padding: 48px 24px 60px; }
         .block { margin-bottom: 42px; }
@@ -66,9 +80,18 @@
         .info-panel ul { padding-left: 18px; margin: 0; }
         .info-panel li { margin: 6px 0; font-size: 14px; }
 
+        /* FAQ */
+        .faq-item { background: #fff; border: 1px solid var(--lightgray); border-radius: 6px; margin-bottom: 12px; overflow: hidden; }
+        .faq-item summary { list-style: none; cursor: pointer; padding: 15px 20px; font-size: 14.5px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; gap: 12px; transition: color 0.2s; }
+        .faq-item summary::-webkit-details-marker { display: none; }
+        .faq-item summary::after { content: "+"; color: var(--softblue); font-size: 18px; font-weight: 600; line-height: 1; }
+        .faq-item summary:hover { color: var(--softblue); }
+        .faq-item[open] summary::after { content: "\2212"; }
+        .faq-item .faq-a { padding: 0 20px 16px; font-size: 13.5px; color: #555; border-top: 1px dashed var(--lightgray); padding-top: 12px; margin-top: -1px; }
+
         .cta-box { background: var(--footer-green); color: #fff; border-radius: 8px; padding: 36px 28px; text-align: center; }
-        .cta-box h2 { color: #fff; border: none; }
-        .cta-box p { opacity: 0.9; max-width: 560px; margin: 0 auto 22px; }
+        .cta-box h2 { color: #fff; font-size: 22px; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 12px; }
+        .cta-box p { opacity: 0.92; max-width: 560px; margin: 0 auto 22px; }
         .cta-btn { display: inline-block; background: var(--pink); color: #fff; border: none; border-radius: 24px; padding: 12px 32px; font-size: 15px; letter-spacing: 0.5px; transition: 0.2s; }
         .cta-btn:hover { opacity: 0.9; color: #fff; }
 
@@ -92,12 +115,20 @@
         .newsletter-form button { width: fit-content; padding: 5px 14px; border: 0; background: #fff; color: #222; }
         .footer-copyright { max-width: 1200px; margin: 32px auto 0; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.15); font-size: 11px; opacity: 0.7; }
 
+        @media (max-width: 1200px) {
+            .header-inner { padding: 0 24px; }
+            .nav-menu { gap: 22px; margin-left: 24px; }
+            .nav-menu > a, .nav-item > a { font-size: 12.5px; }
+        }
         @media (max-width: 992px) {
             .process-grid { grid-template-columns: repeat(3, 1fr); gap: 22px; }
+            .nav-menu { display: none; }
+            .header-icons { display: none; }
+            .hamburger { display: block; }
+            .header-inner { height: 72px; }
+            .logo-text { font-size: 22px; }
         }
         @media (max-width: 768px) {
-            .nav-menu { display: none !important; }
-            .hamburger { display: block; }
             .custom-grid, .info-grid { grid-template-columns: 1fr; }
             .process-grid { grid-template-columns: repeat(2, 1fr); }
             .footer-container { grid-template-columns: 1fr; }
@@ -111,29 +142,71 @@
     <div class="top-notice">The best way to predict the future is to invent it</div>
 
     <header class="header-nav">
-        <div class="container d-flex justify-content-between align-items-center">
+        <div class="header-inner">
             <a href="/" class="logo-text" title="Back to Home">BIG LAZY</a>
-            <div class="nav-menu d-none d-md-block">
+
+            <nav class="nav-menu">
                 <a href="/new.html">NEW</a>
-                <a href="/daily groceries.html">DAILY GROCERIES</a>
-                <a href="/kitchenware.html">KITCHENWARE</a>
-                <a href="/gifts.html">GIFTS</a>
-                <a href="/toys.html">TOYS</a>
+
+                <div class="nav-item">
+                    <a href="/daily groceries.html">DAILY GROCERIES <i class="bi bi-caret-down-fill caret"></i></a>
+                    <div class="dropdown">
+                        <a href="/daily groceries.html">HOUSEHOLD ESSENTIALS</a>
+                        <a href="/daily groceries.html">STORAGE &amp; ORGANIZERS</a>
+                        <a href="/daily groceries.html">CLEANING SUPPLIES</a>
+                    </div>
+                </div>
+
+                <div class="nav-item">
+                    <a href="/kitchenware.html">KITCHENWARE <i class="bi bi-caret-down-fill caret"></i></a>
+                    <div class="dropdown">
+                        <a href="/kitchenware.html">BAKING TOOLS</a>
+                        <a href="/kitchenware.html">KITCHEN GADGETS</a>
+                        <a href="/kitchenware.html">TABLETOP</a>
+                    </div>
+                </div>
+
+                <div class="nav-item">
+                    <a href="/gifts.html">GIFTS <i class="bi bi-caret-down-fill caret"></i></a>
+                    <div class="dropdown">
+                        <a href="/gifts.html">GIFT SETS</a>
+                        <a href="/gifts.html">PROMOTIONAL GIFTS</a>
+                        <a href="/gifts.html">HOLIDAY GIFTS</a>
+                    </div>
+                </div>
+
+                <div class="nav-item">
+                    <a href="/toys.html">TOYS <i class="bi bi-caret-down-fill caret"></i></a>
+                    <div class="dropdown">
+                        <a href="/toys.html">PLUSH TOYS</a>
+                        <a href="/toys.html">EDUCATIONAL TOYS</a>
+                        <a href="/toys.html">OUTDOOR TOYS</a>
+                    </div>
+                </div>
+
                 <a href="/all products.html">ALL PRODUCTS</a>
                 <a href="/about.html">ABOUT US</a>
                 <a href="/contact.html">CONTACT US</a>
-            </div>
-            <div class="hamburger d-md-none"><i class="bi bi-list"></i></div>
+            </nav>
+
             <div class="header-icons">
                 <span><i class="bi bi-person"></i></span>
                 <span><i class="bi bi-search"></i></span>
                 <span><i class="bi bi-bag"></i> <small>0</small></span>
             </div>
+
+            <div class="hamburger"><i class="bi bi-list"></i></div>
         </div>
-        <div class="container mobile-nav">
+
+        <div class="mobile-nav">
             <a href="/new.html">NEW</a>
             <a href="/daily groceries.html">DAILY GROCERIES</a>
+            <a href="/daily groceries.html" class="sub">HOUSEHOLD ESSENTIALS</a>
+            <a href="/daily groceries.html" class="sub">STORAGE &amp; ORGANIZERS</a>
             <a href="/kitchenware.html">KITCHENWARE</a>
+            <a href="/kitchenware.html" class="sub">BAKING TOOLS</a>
+            <a href="/kitchenware.html" class="sub">KITCHEN GADGETS</a>
+            <a href="/kitchenware.html" class="sub">TABLETOP</a>
             <a href="/gifts.html">GIFTS</a>
             <a href="/toys.html">TOYS</a>
             <a href="/all products.html">ALL PRODUCTS</a>
@@ -155,28 +228,28 @@
             <div class="custom-grid">
                 <div class="custom-card">
                     <div class="icon"><i class="bi bi-tag"></i></div>
-                    <h3>Logo & Label</h3>
-                    <p>Logo printing, embossing, engraving, woven / adhesive labels and hang tags under your own brand name.</p>
+                    <h3>Logo &amp; Label</h3>
+                    <p>Logo printing, embossing, engraving, woven and adhesive labels, and hang tags under your own brand name.</p>
                 </div>
                 <div class="custom-card">
                     <div class="icon"><i class="bi bi-box-seam"></i></div>
                     <h3>Packaging</h3>
-                    <p>Custom color boxes, gift boxes, polybag printing, inserts and branded shipping marks designed for your market.</p>
+                    <p>Custom color boxes, gift boxes, printed polybags, inserts and branded shipping marks designed for your market.</p>
                 </div>
                 <div class="custom-card">
                     <div class="icon"><i class="bi bi-palette"></i></div>
-                    <h3>Color & Material</h3>
-                    <p>Adjust product colors, materials and finishes to match your brand style and target price range.</p>
+                    <h3>Color &amp; Material</h3>
+                    <p>Adjust product colors, materials and surface finishes to match your brand style and target price range.</p>
                 </div>
                 <div class="custom-card">
                     <div class="icon"><i class="bi bi-rulers"></i></div>
-                    <h3>Size & Spec</h3>
-                    <p>Custom dimensions, set contents, bundle combinations and product specifications for your retail channel.</p>
+                    <h3>Size &amp; Spec</h3>
+                    <p>Custom dimensions, set contents, bundle combinations and specifications for your retail channel.</p>
                 </div>
                 <div class="custom-card">
                     <div class="icon"><i class="bi bi-lightbulb"></i></div>
                     <h3>New Product (ODM)</h3>
-                    <p>Develop a brand-new item from your idea, sketch or reference sample, from concept to sample and mass production.</p>
+                    <p>Develop a brand-new item from your idea, sketch or reference sample — from concept to sample and mass production.</p>
                 </div>
                 <div class="custom-card">
                     <div class="icon"><i class="bi bi-award"></i></div>
@@ -197,42 +270,42 @@
                 </div>
                 <div class="process-step">
                     <div class="num">2</div>
-                    <h4>Design & Quote</h4>
-                    <p>We evaluate feasibility, material, cost and provide a quotation.</p>
+                    <h4>Design &amp; Quote</h4>
+                    <p>We check feasibility, material and cost, then send a quotation.</p>
                 </div>
                 <div class="process-step">
                     <div class="num">3</div>
                     <h4>Sample Making</h4>
-                    <p>Custom sample is produced and sent to you for approval.</p>
+                    <p>A custom sample is produced and sent to you for approval.</p>
                 </div>
                 <div class="process-step">
                     <div class="num">4</div>
                     <h4>Confirm Sample</h4>
-                    <p>You confirm the sample, artwork and packaging before mass production.</p>
+                    <p>You sign off the sample, artwork and packaging before bulk.</p>
                 </div>
                 <div class="process-step">
                     <div class="num">5</div>
                     <h4>Production</h4>
-                    <p>Bulk production runs with in-line quality inspection at each stage.</p>
+                    <p>Bulk production with in-line quality inspection at each stage.</p>
                 </div>
                 <div class="process-step">
                     <div class="num">6</div>
-                    <h4>Inspection & Ship</h4>
-                    <p>Final inspection, packing, documentation and worldwide delivery.</p>
+                    <h4>Inspection &amp; Ship</h4>
+                    <p>Final inspection, packing, documents and worldwide delivery.</p>
                 </div>
             </div>
         </section>
 
         <!-- 打样与起订量 -->
         <section class="block">
-            <h2><i class="bi bi-file-earmark-check"></i>Sample & MOQ</h2>
+            <h2><i class="bi bi-file-earmark-check"></i>Sample &amp; MOQ</h2>
             <div class="info-grid">
                 <div class="info-panel">
                     <h3>Sample Policy</h3>
                     <ul>
-                        <li>Custom samples are made after the artwork and specifications are confirmed.</li>
-                        <li>Sample lead time depends on complexity, usually 7–15 working days.</li>
-                        <li>Sample charges and courier freight are collected in advance.</li>
+                        <li>Custom samples are made after artwork and specifications are confirmed.</li>
+                        <li>Sample lead time depends on complexity — usually 7–15 working days.</li>
+                        <li>Sample charge and courier freight are collected in advance.</li>
                         <li>The sample fee can be refunded or credited against your bulk order.</li>
                     </ul>
                 </div>
@@ -241,7 +314,8 @@
                     <ul>
                         <li>MOQ varies by product, customization level and material.</li>
                         <li>Logo-only customization usually has a lower MOQ than full product development.</li>
-                        <li>Tell us your target quantity; we will propose the most workable starting order.</li>
+                        <li>Tell us your target quantity — we will propose the most workable starting order.</li>
+                        <li>Mixed-container orders are accepted to help you test several items at once.</li>
                     </ul>
                 </div>
             </div>
@@ -252,18 +326,18 @@
             <h2><i class="bi bi-pencil"></i>What to Provide Us</h2>
             <div class="info-grid">
                 <div class="info-panel">
-                    <h3>Artwork & Files</h3>
+                    <h3>Artwork &amp; Files</h3>
                     <ul>
                         <li>Logo / design in AI, EPS or PDF vector format, or high-resolution PNG / JPG.</li>
                         <li>Brand color references (Pantone / HEX) if you have them.</li>
-                        <li>Reference samples, pictures or sketches for a new product.</li>
+                        <li>Reference samples, photos or sketches for a new product.</li>
                     </ul>
                 </div>
                 <div class="info-panel">
                     <h3>Order Details</h3>
                     <ul>
                         <li>Product type, target quantity and destination country.</li>
-                        <li>Packaging requirements and any required certificates for your market.</li>
+                        <li>Packaging requirements and certificates needed for your market.</li>
                         <li>Required delivery date and preferred shipping method.</li>
                     </ul>
                 </div>
@@ -282,22 +356,52 @@
                 </div>
                 <div class="info-panel">
                     <ul>
-                        <li>In-line inspection and final quality check before delivery.</li>
+                        <li>In-line inspection and final quality check before every shipment.</li>
                         <li>Experienced in wholesale markets across North America, Europe and Southeast Asia.</li>
                     </ul>
                 </div>
             </div>
         </section>
 
+        <!-- 常见问题 -->
+        <section class="block">
+            <h2><i class="bi bi-question-circle"></i>FAQ</h2>
+
+            <details class="faq-item">
+                <summary>What is the minimum order quantity for a custom order?</summary>
+                <p class="faq-a">It depends on the product, the material and how deep the customization goes. Logo or label changes usually need a smaller quantity than a brand-new mold. Send us your target quantity and we will confirm the lowest workable MOQ.</p>
+            </details>
+
+            <details class="faq-item">
+                <summary>How long does sampling take, and is the sample fee refundable?</summary>
+                <p class="faq-a">Custom samples normally take 7–15 working days after artwork approval, plus courier time. Sample charge and freight are paid in advance and can be credited back against the bulk order.</p>
+            </details>
+
+            <details class="faq-item">
+                <summary>What artwork do you need for custom packaging?</summary>
+                <p class="faq-a">A vector file (AI, EPS or PDF) is best. If you only have a high-resolution PNG or JPG we can still work with it. We can also build the dieline for your box and send a digital proof for approval.</p>
+            </details>
+
+            <details class="faq-item">
+                <summary>Can you arrange certificates for my market?</summary>
+                <p class="faq-a">Yes. We can arrange testing and certificates such as CE, FDA, LFGB or REACH where applicable. Testing cost and lead time depend on the product and the lab, and are quoted separately.</summary>
+            </details>
+
+            <details class="faq-item">
+                <summary>What is the bulk lead time and payment term?</summary>
+                <p class="faq-a">Bulk production usually takes 25–35 days after sample confirmation, longer in peak season. Standard terms are 30% deposit with the balance against the bill of lading copy; other terms can be discussed per order.</p>
+            </details>
+        </section>
+
         <section class="cta-box">
             <h2>Start Your Custom Project</h2>
-            <p>Tell us your product idea or send your logo. Our team will reply within 24 hours with a feasible plan, sample arrangement and quotation.</p>
+            <p>Tell us your product idea or send your logo. Our team replies within 24 hours with a feasible plan, sample arrangement and quotation.</p>
             <a href="/contact.html" class="cta-btn">REQUEST CUSTOM QUOTE</a>
         </section>
 
     </main>
 
-    <a href="https://wa.me/8615267217280?text=Hello,I want to discuss OEM/ODM customization" target="_blank" class="whatsapp-float">
+    <a href="https://wa.me/8615267217280?text=Hello,I%20want%20to%20discuss%20OEM/ODM%20customization" target="_blank" rel="noopener" class="whatsapp-float">
         <i class="bi bi-whatsapp"></i>
     </a>
 
@@ -306,7 +410,7 @@
             <div class="footer-col">
                 <p class="footer-heading">WARMLY WELCOME</p>
                 <p>BIG LAZY is a specialist wholesale manufacturer. Flexible-MOQ OEM/ODM customization and worldwide shipping available.</p>
-                <p>Free Samples & Full Certifications!</p>
+                <p>Free Samples &amp; Full Certifications!</p>
                 <a href="https://drive.google.com/file/d/1kyzizv8nHVFPMDYs_b8sMywC-iTVvl-8/view" target="_blank" rel="noopener noreferrer">
                     <button class="follow-btn">OUR CATALOG</button>
                 </a>
@@ -324,21 +428,20 @@
                     <li><a href="/about.html">About us</a></li>
                     <li><a href="/contact.html">Contact us</a></li>
                     <li><a href="/FAQ.html">FAQS</a></li>
-                    <li><a href="/OEM custom.html">OEM/ODM
-                        Custom</a></li>
+                    <li><a href="/OEM custom.html">OEM/ODM Custom</a></li>
                 </ul>
             </div>
             <div class="footer-col">
                 <p class="footer-heading">NEWSLETTER</p>
                 <p>Subscribe to receive updates, access to exclusive wholesale deals, and new product releases.</p>
-                <form class="newsletter-form">
-                    <input type="email" placeholder="E-mail">
+                <form class="newsletter-form" onsubmit="return false;">
+                    <input type="email" placeholder="E-mail" required>
                     <button type="submit">SUBSCRIBE</button>
                 </form>
             </div>
         </div>
         <div class="footer-copyright">
-            <p>© 2026 - BIG LAZY | Daily Groceries & Kitchenware Wholesale Factory Supplier</p>
+            <p>© 2026 - BIG LAZY | Daily Groceries &amp; Kitchenware Wholesale Factory Supplier</p>
         </div>
     </footer>
 
