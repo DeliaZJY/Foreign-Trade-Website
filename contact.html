@@ -283,27 +283,36 @@ font-size:16px;
   }
   .form-ok.show{display:block;}
 
-  /* ===== 优势条 ===== */
+  /* ===== 优势条（大字数字版） ===== */
   .assurance{
     background-color:var(--yellow);
     border-top:1px solid rgba(90,99,75,.08);
     border-bottom:1px solid rgba(90,99,75,.08);
-    padding:40px 0;
+    padding:52px 0;
     margin-top:40px;
   }
-  .assurance-item{text-align:center;padding:10px 12px;}
-  .assurance-item i{font-size:22px;color:var(--softblue);display:block;margin-bottom:10px;}
-  .assurance-item .t{
+  .assurance-item{text-align:center;padding:6px 12px;}
+  .assurance-item i{
+    font-size:22px;
+    color:#6f6656;
+    display:block;
+    margin-bottom:14px;
+  }
+  .assurance-item .num{
+    display:block;
+    font-size:38px;
+    font-weight:700;
+    line-height:1.1;
+    letter-spacing:1px;
+    color:#2f2b26;
+    margin-bottom:10px;
+  }
+  .assurance-item .lbl{
     display:block;
     font-size:13px;
-    letter-spacing:1px;
+    letter-spacing:2px;
     text-transform:uppercase;
-    margin-bottom:4px;
-  }
-  .assurance-item .d{
-    display:block;
-    font-size:12px;
-    color:#8b8375;
+    color:#5c5347;
   }
 
   /* ===== FAQ ===== */
@@ -432,6 +441,13 @@ font-size:16px;
     .whatsapp-float{width:48px;height:48px;font-size:23px;right:16px;bottom:16px;}
     .contact-wrap{padding:48px 0 24px;}
     .contact-wrap .container{padding-left:24px;padding-right:24px;}
+  }
+  @media (max-width:767px){
+    .assurance{padding:38px 0;}
+    .assurance-item{padding:14px 8px;}
+    .assurance-item i{font-size:19px;margin-bottom:8px;}
+    .assurance-item .num{font-size:28px;margin-bottom:6px;}
+    .assurance-item .lbl{font-size:11px;letter-spacing:1.5px;}
   }
   @media (max-width:480px){
     .page-hero h1{font-size:20px;letter-spacing:3px;}
@@ -658,30 +674,30 @@ font-size:16px;
     <div class="row g-3">
       <div class="col-6 col-md-3">
         <div class="assurance-item">
-          <i class="bi bi-box-seam"></i>
-          <span class="t">Flexible MOQ</span>
-          <span class="d">Small trial orders accepted</span>
-        </div>
-      </div>
-      <div class="col-6 col-md-3">
-        <div class="assurance-item">
-          <i class="bi bi-palette"></i>
-          <span class="t">OEM / ODM</span>
-          <span class="d">Logo, color box, private label</span>
-        </div>
-      </div>
-      <div class="col-6 col-md-3">
-        <div class="assurance-item">
           <i class="bi bi-truck"></i>
-          <span class="t">10+ Years Logistics</span>
-          <span class="d">Sea, air and express</span>
+          <span class="num">10+</span>
+          <span class="lbl">Years in Logistics</span>
         </div>
       </div>
       <div class="col-6 col-md-3">
         <div class="assurance-item">
-          <i class="bi bi-patch-check"></i>
-          <span class="t">Full Certifications</span>
-          <span class="d">LFGB, FDA, CE on request</span>
+          <i class="bi bi-box-seam"></i>
+          <span class="num">4</span>
+          <span class="lbl">Product Categories</span>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="assurance-item">
+          <i class="bi bi-globe2"></i>
+          <span class="num">30+</span>
+          <span class="lbl">Export Countries</span>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="assurance-item">
+          <i class="bi bi-clock-history"></i>
+          <span class="num">24H</span>
+          <span class="lbl">Quotation Reply</span>
         </div>
       </div>
     </div>
