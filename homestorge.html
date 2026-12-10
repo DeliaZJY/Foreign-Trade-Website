@@ -63,19 +63,31 @@
             align-items: center;
             gap: 2rem;
         }
+        /* 与首页导航一致：靠左右外边距拉开间距（首页就是这么写的） */
         .nav-menu > a,
         .nav-menu .dropdown-toggle {
+            margin: 0 12px;
             font-size: 13px;
             text-transform: uppercase;
             letter-spacing: 0.4px;
             transition: 0.2s;
             text-decoration: none;
             color: var(--darktext);
+            white-space: nowrap;
         }
         .nav-menu > a:hover,
         .nav-menu .dropdown-toggle:hover {
             color: var(--yellow);
         }
+        /* 笔记本宽度下略微收紧，避免导航挤到图标 */
+        @media (min-width: 992px) and (max-width: 1199px) {
+            .nav-menu > a,
+            .nav-menu .dropdown-toggle {
+                margin: 0 6px;
+                font-size: 12px;
+            }
+        }
+
         /* 当前所在分类高亮 */
         .nav-menu .dropdown-toggle.active,
         .nav-menu a.active {
@@ -533,7 +545,7 @@
                 <div class="dropdown d-inline-block">
                     <a href="/daily groceries.html" class="dropdown-toggle active">DAILY GROCERIES</a>
                     <ul class="dropdown-menu dropdown-menu-start">
-                        <li><a class="dropdown-item" href="homestorge.html">Home Storage</a></li>
+                        <li><a class="dropdown-item" href="homestorage.html">Home Storage</a></li>
                         <li><a class="dropdown-item" href="#">Home Cleaning</a></li>
                         <li><a class="dropdown-item" href="#">Bathroom Supplies</a></li>
                     </ul>
@@ -583,7 +595,7 @@
         <div class="container mobile-nav">
             <a href="/new.html">NEW</a>
             <a href="/daily groceries.html">DAILY GROCERIES</a>
-            <a href="homestorge.html">HOME STORAGE</a>
+            <a href="homestorage.html">HOME STORAGE</a>
             <a href="/kitchenware.html">KITCHENWARE</a>
             <a href="/gifts.html">GIFTS</a>
             <a href="/toys.html">TOYS</a>
@@ -629,7 +641,7 @@
             <div class="col-6 col-md-4 product-card-wrap" data-cat="bins">
                 <div class="product-card" data-name="Foldable Linen Storage Box with Lid">
                     <div class="product-thumb">
-                        <img src="images/homestorage/HS-1-storage-box.jpg" alt="Foldable Linen Storage Box with Lid" loading="lazy">
+                        <img src="images/Home-Storage-1.jpg" alt="Foldable Linen Storage Box with Lid" loading="lazy">
                         <div class="thumb-cta">Request Wholesale Quote</div>
                     </div>
                     <div class="product-name">Foldable Linen Storage Box with Lid</div>
@@ -646,7 +658,7 @@
             <div class="col-6 col-md-4 product-card-wrap" data-cat="baskets">
                 <div class="product-card" data-name="Seagrass Storage Basket Set of 3">
                     <div class="product-thumb">
-                        <img src="images/homestorage/HS-2-seagrass-baskets.jpg" alt="Seagrass Storage Basket Set of 3" loading="lazy">
+                        <img src="images/Home-Storage-2.jpg" alt="Seagrass Storage Basket Set of 3" loading="lazy">
                         <div class="thumb-cta">Request Wholesale Quote</div>
                     </div>
                     <div class="product-name">Seagrass Storage Basket Set of 3</div>
@@ -663,7 +675,7 @@
             <div class="col-6 col-md-4 product-card-wrap" data-cat="closet">
                 <div class="product-card" data-name="Under-Bed Storage Bag with Clear Window">
                     <div class="product-thumb">
-                        <img src="images/homestorage/HS-3-under-bed-bag.jpg" alt="Under-Bed Storage Bag with Clear Window" loading="lazy">
+                        <img src="images/Home-Storage-3.jpg" alt="Under-Bed Storage Bag with Clear Window" loading="lazy">
                         <div class="thumb-cta">Request Wholesale Quote</div>
                     </div>
                     <div class="product-name">Under-Bed Storage Bag with Clear Window</div>
@@ -680,7 +692,7 @@
             <div class="col-6 col-md-4 product-card-wrap" data-cat="closet">
                 <div class="product-card" data-name="Hanging Closet Organizer 5-Shelf">
                     <div class="product-thumb">
-                        <img src="images/homestorage/HS-4-hanging-organizer.jpg" alt="Hanging Closet Organizer 5-Shelf" loading="lazy">
+                        <img src="images/Home-Storage-4.jpg" alt="Hanging Closet Organizer 5-Shelf" loading="lazy">
                         <div class="thumb-cta">Request Wholesale Quote</div>
                     </div>
                     <div class="product-name">Hanging Closet Organizer 5-Shelf</div>
@@ -697,7 +709,7 @@
             <div class="col-6 col-md-4 product-card-wrap" data-cat="bins">
                 <div class="product-card" data-name="Stackable Clear Drawer Storage Bins">
                     <div class="product-thumb">
-                        <img src="images/homestorage/HS-5-drawer-bins.jpg" alt="Stackable Clear Drawer Storage Bins" loading="lazy">
+                        <img src="images/Home-Storage-5.jpg" alt="Stackable Clear Drawer Storage Bins" loading="lazy">
                         <div class="thumb-cta">Request Wholesale Quote</div>
                     </div>
                     <div class="product-name">Stackable Clear Drawer Storage Bins</div>
@@ -714,7 +726,7 @@
             <div class="col-6 col-md-4 product-card-wrap" data-cat="kitchen">
                 <div class="product-card" data-name="3-Tier Metal Kitchen Storage Rack">
                     <div class="product-thumb">
-                        <img src="images/homestorage/HS-6-kitchen-rack.jpg" alt="3-Tier Metal Kitchen Storage Rack" loading="lazy">
+                        <img src="images/Home-Storage-6.jpg" alt="3-Tier Metal Kitchen Storage Rack" loading="lazy">
                         <div class="thumb-cta">Request Wholesale Quote</div>
                     </div>
                     <div class="product-name">3-Tier Metal Kitchen Storage Rack</div>
