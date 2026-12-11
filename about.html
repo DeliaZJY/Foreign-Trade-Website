@@ -57,16 +57,22 @@
             font-size: 20px;
         }
         .nav-menu {
-            display: flex;
-            align-items: center;
-            gap: 1.5rem;
-        }
-        .nav-menu a {
-            font-size: 13px;
-            text-transform: uppercase;
-            letter-spacing: 0.4px;
-            transition: 0.2s;
-        }
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: nowrap;
+    gap: 0.6rem;
+    flex: 1;
+    min-width: 0;
+}
+
+.nav-menu a {
+    font-size: 12px;
+    white-space: nowrap;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    transition: 0.2s;
+}
         .nav-menu a:hover {
             color: var(--yellow);
         }
