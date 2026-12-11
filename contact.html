@@ -73,25 +73,54 @@
   .nav-menu a:hover{color:var(--yellow);}
   .nav-menu .is-active{color:var(--yellow);}
 
-    .dropdown {
+    /* 桌面下拉菜单：浅粉大圆角卡片，第一项深粉横条 */
+.dropdown {
     position: relative;
-  }
-  .dropdown-menu{
+}
+
+.dropdown-menu {
     display: none;
     position: absolute;
     left: 0;
     top: 100%;
-    background-color:#ffc0cb;
-    border:1px solid #ffb6c1;
-    border-radius:8px;
-    overflow:hidden;
-    margin-top:0;
-  }
-  .dropdown:hover .dropdown-menu {
+    background-color: #ffc8d4;
+    border: none;
+    border-radius: 20px;
+    overflow: hidden;
+    min-width: 340px;
+    padding: 0;
+    margin-top: 0;
+    box-shadow: none;
+}
+
+/* 鼠标悬浮弹出 */
+.dropdown:hover .dropdown-menu {
     display: block;
-  }
-  .dropdown-menu .dropdown-item{color:#4a1a22;}
-  .dropdown-menu .dropdown-item:hover{background-color:#ff9fb0;color:#fff;}
+}
+
+/* 下拉每一项：深色文字，上下排布 */
+.dropdown-item {
+    display: block;
+    padding: 16px 28px;
+    font-size: 28px;
+    line-height: 1.4;
+    color: #3a1f26;
+    background-color: transparent;
+    text-decoration: none;
+    font-weight: 400;
+}
+
+/* 第一条深粉色横条 + 白字 */
+.dropdown-item.active-sub {
+    background-color: #ff9fb0;
+    color: #ffffff;
+}
+
+/* 下面两项 hover 不变色 */
+.dropdown-item:hover {
+    background-color: transparent;
+    color: inherit;
+}
 
 
   .header-icons{
@@ -502,35 +531,33 @@ font-size:16px;
       <a href="new.html">NEW</a>
       <div class="dropdown">
         <a href="daily groceries.html" class="dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">DAILY GROCERIES</a>
-        <ul class="dropdown-menu">
-          <li><a class="dropdown-item" href="daily groceries.html">Home Storage</a></li>
-          <li><a class="dropdown-item" href="daily groceries.html">Home Cleaning</a></li>
-          <li><a class="dropdown-item" href="daily groceries.html">Bathroom Supplies</a></li>
-        </ul>
-      </div>
-      <div class="dropdown">
-        <a href="kitchenware.html" class="dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">KITCHENWARE</a>
-        <ul class="dropdown-menu">
-          <li><a class="dropdown-item" href="kitchenware.html">Baking Tools</a></li>
-          <li><a class="dropdown-item" href="kitchenware.html">Kitchen Gadgets</a></li>
-          <li><a class="dropdown-item" href="kitchenware.html">Tableware</a></li>
-        </ul>
-      </div>
-      <div class="dropdown">
-        <a href="gifts.html" class="dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">GIFTS</a>
-        <ul class="dropdown-menu">
-          <li><a class="dropdown-item" href="gifts.html">Christmas</a></li>
-          <li><a class="dropdown-item" href="gifts.html">Halloween</a></li>
-          <li><a class="dropdown-item" href="gifts.html">Birthday</a></li>
-        </ul>
-      </div>
-      <div class="dropdown">
-        <a href="toys.html" class="dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">TOYS</a>
-        <ul class="dropdown-menu">
-          <li><a class="dropdown-item" href="toys.html">Education Toys</a></li>
-          <li><a class="dropdown-item" href="toys.html">Plush Toys</a></li>
-          <li><a class="dropdown-item" href="toys.html">Others</a></li>
-        </ul>
+        <!-- DAILY GROCERIES -->
+<ul class="dropdown-menu">
+  <li><a class="dropdown-item active-sub" href="daily groceries.html">Home Storage</a></li>
+  <li><a class="dropdown-item" href="daily groceries.html">Home Cleaning</a></li>
+  <li><a class="dropdown-item" href="daily groceries.html">Bathroom Supplies</a></li>
+</ul>
+
+<!-- KITCHENWARE -->
+<ul class="dropdown-menu">
+  <li><a class="dropdown-item active-sub" href="kitchenware.html">Baking Tools</a></li>
+  <li><a class="dropdown-item" href="kitchenware.html">Kitchen Gadgets</a></li>
+  <li><a class="dropdown-item" href="kitchenware.html">Tableware</a></li>
+</ul>
+
+<!-- GIFTS -->
+<ul class="dropdown-menu">
+  <li><a class="dropdown-item active-sub" href="gifts.html">Christmas</a></li>
+  <li><a class="dropdown-item" href="gifts.html">Halloween</a></li>
+  <li><a class="dropdown-item" href="gifts.html">Birthday</a></li>
+</ul>
+
+<!-- TOYS -->
+<ul class="dropdown-menu">
+  <li><a class="dropdown-item active-sub" href="toys.html">Education Toys</a></li>
+  <li><a class="dropdown-item" href="toys.html">Plush Toys</a></li>
+  <li><a class="dropdown-item" href="toys.html">Others</a></li>
+</ul>
       </div>
       <a href="all products.html">ALL PRODUCTS</a>
       <a href="about.html">ABOUT US</a>
