@@ -137,19 +137,18 @@
         .mobile-nav.show {
             display: flex;
         }
-        /* ========== 分类页顶部 Banner：2.4 : 1 图片 + 文字叠加 ========== */
+        /* ========== 分类页顶部 Banner：原图完整显示 + 文字叠在图上（内容不动） ========== */
         .page-hero {
             position: relative;
-            aspect-ratio: 2.4 / 1;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 24px 24px;
-            background: url('images/home-storage-banner.jpg') center center / cover no-repeat;
+            margin: 0;
+            padding: 0;
         }
-        /* 中间柔和奶油色蒙版，图片四周仍能看清，文字不糊 */
+        .page-hero-img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+        /* 图中间一层很淡的奶油色蒙版，保证文字读得清，图片本身不裁不变形 */
         .page-hero::before {
             content: '';
             position: absolute;
@@ -160,9 +159,16 @@
                 rgba(250, 247, 240, 0) 74%);
             pointer-events: none;
         }
-        .page-hero > * {
-            position: relative;
+        .page-hero-inner {
+            position: absolute;
+            inset: 0;
             z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 24px;
         }
         .breadcrumb-line {
             font-size: 11px;
@@ -178,7 +184,7 @@
             font-size: 40px;
             letter-spacing: 3px;
             text-transform: uppercase;
-            margin-bottom: 14px;
+            margin: 0 0 14px;
             color: var(--darktext);
         }
         .page-hero p {
@@ -263,6 +269,10 @@
         .products-section {
             max-width: 980px;
         }
+        /* 筛选后剩下的产品居中排列，不会都挤在左边 */
+        .products-section .row {
+            justify-content: center;
+        }
         /* ========== 分页数字 ========== */
         .pager {
             max-width: 980px;
@@ -329,28 +339,30 @@
         .thumb-strip .container {
             max-width: 980px;
         }
-        /* 六等分，间距由 gutter 统一控制，图与图之间的左右距离一致 */
-        .thumb-strip .row {
-            --bs-gutter-x: 1.25rem;
-            --bs-gutter-y: 1.25rem;
-            justify-content: center;
+        /* 六等分自适应：不管屏幕多宽，圆形始终一样大、始终是正圆 */
+        .thumb-grid {
+            display: grid;
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+            gap: 1.25rem;
         }
         .thumb-item {
             aspect-ratio: 1 / 1;
             border-radius: 50%;
             overflow: hidden;
             background-color: #ffffff;
-            padding: 8%;
+            padding: 0;
             box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
             transition: box-shadow 0.3s ease;
         }
         .thumb-item:hover {
             box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
         }
+        /* 图片撑满整个圆、按圆裁切，四面都不留白 */
         .thumb-item img {
             width: 100%;
             height: 100%;
-            object-fit: contain;
+            object-fit: cover;
+            object-position: center;
             display: block;
             transition: transform 0.4s ease;
         }
@@ -493,15 +505,22 @@
             .hamburger {
                 display: block;
             }
-            /* 手机屏太窄，2.4:1 会压成一条，改成更立体的比例保证文字放得下 */
+            /* 手机上横幅同样按原图比例缩放，不裁切；字号跟着收小 */
             .page-hero {
-                aspect-ratio: 4 / 3;
-                padding: 20px 16px;
-                background-position: center;
+                padding: 0;
             }
             .page-hero h1 {
-                font-size: 26px;
+                font-size: 22px;
                 letter-spacing: 2px;
+                margin-bottom: 8px;
+            }
+            .breadcrumb-line {
+                font-size: 9px;
+                letter-spacing: 1px;
+                margin-bottom: 10px;
+            }
+            .page-hero p {
+                font-size: 11px;
             }
             .filter-bar {
                 padding: 34px 12px 24px;
@@ -509,6 +528,11 @@
             .filter-btn {
                 margin: 0 8px 10px;
                 font-size: 13px;
+            }
+            /* 手机上一行放 3 个圆，大小跟着屏宽自动缩放 */
+            .thumb-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 0.9rem;
             }
             .footer-container {
                 grid-template-columns: 1fr;
@@ -616,107 +640,94 @@
             <a href="/contact.html">CONTACT US</a>
         </div>
     </header>
-    <!-- ================= 分类页顶部 Banner（2.4:1，文字叠在图上） ================= -->
+    <!-- ================= 分类页顶部 Banner（原图完整显示，文字叠在图上） ================= -->
     <section class="page-hero">
-        <div class="breadcrumb-line">
-            <a href="/index.html">Home</a> &nbsp;/&nbsp;
-            <a href="/daily groceries.html">Daily Groceries</a> &nbsp;/&nbsp;
-            <span>HOME STORAGE</span>
+        <img class="page-hero-img"
+             src="images/home-storage-banner.jpg"
+             alt="Home storage wholesale supplier - linen storage boxes, seagrass baskets and clear drawer bins"
+             width="2400" height="1000"
+             fetchpriority="high">
+        <div class="page-hero-inner">
+            <div class="breadcrumb-line">
+                <a href="/index.html">Home</a> &nbsp;/&nbsp;
+                <a href="/daily groceries.html">Daily Groceries</a> &nbsp;/&nbsp;
+                <span>HOME STORAGE</span>
+            </div>
+            <h1>HOME STORAGE</h1>
+            <p>Creating cozy moments in every corner</p>
+            <p>Welcome to storage Home</p>
         </div>
-        <h1>HOME STORAGE</h1>
-        <p>Creating cozy moments in every corner</p>
-        <p>Welcome to storage Home</p>
     </section>
     <!-- ================= 筛选标签 ================= -->
     <div class="filter-bar">
         <small>Filter by style</small>
         <button class="filter-btn active" data-filter="all">ALL</button>
-        <button class="filter-btn" data-filter="bins">PLASTIC&ACRYLIC</button>
-        <button class="filter-btn" data-filter="baskets">METALS</button>
-        <button class="filter-btn" data-filter="closet">BAMBOO/WOOD/RATTAN WEAVING</button>
-        <button class="filter-btn" data-filter="kitchen">FABRIC/COTTON-LINEN</button>
+        <button class="filter-btn" data-filter="plastic">PLASTIC&ACRYLIC</button>
+        <button class="filter-btn" data-filter="metal">METALS</button>
+        <button class="filter-btn" data-filter="rattan">BAMBOO/WOOD/RATTAN WEAVING</button>
+        <button class="filter-btn" data-filter="fabric">FABRIC/COTTON-LINEN</button>
     </div>
     <!-- ================= 产品列表：图片 + 品名 + 价格 ================= -->
     <section class="container products-section pb-2">
         <div class="row g-4">
             <!-- 产品1 -->
-            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="bins">
-                <div class="product-card" data-name="Colorful PP Storage Box with Clip Lid">
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="fabric">
+                <div class="product-card" data-name="Foldable Linen Storage Box with Lid">
                     <div class="product-thumb">
-                        <img src="images/Home-Storage-1.jpg" 
+                        <img src="images/Home-Storage-1.jpg" alt="Foldable Linen Storage Box with Lid" loading="lazy">
                     </div>
-                    <div class="product-name">Colorful PP Storage Box with Clip Lid</div>
-                    <div class="price-block">$0.6/pc</div>
+                    <div class="product-name">Foldable Linen Storage Box with Lid</div>
+                    <div class="price-block">$2.15/pc</div>
                 </div>
             </div>
             <!-- 产品2 -->
-            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="baskets">
-                <div class="product-card" data-name="Multi-Functional Travel Organizer Set">
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="rattan">
+                <div class="product-card" data-name="Seagrass Storage Basket Set of 3">
                     <div class="product-thumb">
-                        <img src="images/Home-Storage-2.jpg" 
+                        <img src="images/Home-Storage-2.jpg" alt="Seagrass Storage Basket Set of 3" loading="lazy">
                     </div>
-                    <div class="product-name">Multi-Functional Travel Organizer Set</div>
-                    <div class="price-block">$1.5/set</div>
+                    <div class="product-name">Seagrass Storage Basket Set of 3</div>
+                    <div class="price-block">$6.40/set</div>
                 </div>
             </div>
             <!-- 产品3 -->
-            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="closet">
-                <div class="product-card" data-name="PET Storage Bin with Carry Grips">
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="fabric">
+                <div class="product-card" data-name="Under-Bed Storage Bag with Clear Window">
                     <div class="product-thumb">
-                        <img src="images/Home-Storage-3.jpg" 
+                        <img src="images/Home-Storage-3.jpg" alt="Under-Bed Storage Bag with Clear Window" loading="lazy">
                     </div>
-                    <div class="product-name">PET Storage Bin with Carry Grips</div>
-                    <div class="price-block">$0.7/pc</div>
+                    <div class="product-name">Under-Bed Storage Bag with Clear Window</div>
+                    <div class="price-block">$1.60/pc</div>
                 </div>
             </div>
             <!-- 产品4 -->
-            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="closet">
-                <div class="product-card" data-name="Stackable Storage Container With Lid">
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="fabric">
+                <div class="product-card" data-name="Hanging Closet Organizer 5-Shelf">
                     <div class="product-thumb">
-                        <img src="images/Home-Storage-4.jpg" 
+                        <img src="images/Home-Storage-4.jpg" alt="Hanging Closet Organizer 5-Shelf" loading="lazy">
                     </div>
-                    <div class="product-name">Stackable Storage Container With Lid</div>
-                    <div class="price-block">$1.5/pc</div>
+                    <div class="product-name">Hanging Closet Organizer 5-Shelf</div>
+                    <div class="price-block">$3.90/pc</div>
                 </div>
             </div>
             <!-- 产品5 -->
-            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="bins">
-                <div class="product-card" data-name="Transparent Superposition Storage Box">
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="plastic">
+                <div class="product-card" data-name="Stackable Clear Drawer Storage Bins">
                     <div class="product-thumb">
-                        <img src="images/Home-Storage-5.jpg" 
+                        <img src="images/Home-Storage-5.jpg" alt="Stackable Clear Drawer Storage Bins" loading="lazy">
                     </div>
-                    <div class="product-name">Transparent Superposition Storage Box</div>
-                    <div class="price-block">$1.5/set</div>
+                    <div class="product-name">Stackable Clear Drawer Storage Bins</div>
+                    <div class="price-block">$4.80/set</div>
                 </div>
             </div>
             <!-- 产品6 -->
-            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="kitchen">
-                <div class="product-card" data-name="Cream-Colored Extra-Large Rectangular Neatening Storage Basket">
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="metal">
+                <div class="product-card" data-name="3-Tier Metal Kitchen Storage Rack">
                     <div class="product-thumb">
-                        <img src="images/Home-Storage-6.jpg" 
+                        <img src="images/Home-Storage-6.jpg" alt="3-Tier Metal Kitchen Storage Rack" loading="lazy">
                     </div>
-                    <div class="product-name">Cream-Colored Extra-Large Rectangular Neatening Storage Basket</div>
-                    <div class="price-block">$0.8/pc</div>
-                </div>
-            </div>
-            <!-- 产品7 -->
-            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="kitchen">
-                <div class="product-card" data-name="Plastic Foldable Stackable Desktop Storage Box">
-                    <div class="product-thumb">
-                        <img src="images/Home-Storage-7.jpg" 
-                    </div>
-                    <div class="product-name">Plastic Foldable Stackable Desktop Storage Box</div>
-                    <div class="price-block">$0.9/pc</div>
-                </div>
-            </div>
-             <!-- 产品8 -->
-            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="kitchen">
-                <div class="product-card" data-name="Plastic Desktop Bins and Baskets With Handles">
-                    <div class="product-thumb">
-                        <img src="images/Home-Storage-8.jpg" alt="Plastic Desktop Bins and Baskets With Handles" loading="lazy">
-                    </div>
-                    <div class="product-name">Plastic Desktop Bins and Baskets With Handles</div>
-                    <div class="price-block">$0.3/pc</div>
+                    <div class="product-name">3-Tier Metal Kitchen Storage Rack</div>
+                    <div class="price-block">$9.20/pc</div>
                 </div>
             </div>
         </div>
@@ -734,36 +745,24 @@
     <section class="thumb-strip">
         <div class="container">
             <p class="thumb-title">YOU MAY LIKE</p>
-            <div class="row">
-                <div class="col-4 col-md-2">
-                    <div class="thumb-item">
-                        <img src="images/Home-Storage-9.jpg" 
-                    </div>
+            <div class="thumb-grid">
+                <div class="thumb-item">
+                    <img src="images/Home-Storage-1.jpg" alt="Foldable Linen Storage Box" loading="lazy">
                 </div>
-                <div class="col-4 col-md-2">
-                    <div class="thumb-item">
-                        <img src="images/Home-Storage-10.jpg" 
-                    </div>
+                <div class="thumb-item">
+                    <img src="images/Home-Storage-2.jpg" alt="Seagrass Storage Basket" loading="lazy">
                 </div>
-                <div class="col-4 col-md-2">
-                    <div class="thumb-item">
-                        <img src="images/Home-Storage-11.jpg" 
-                    </div>
+                <div class="thumb-item">
+                    <img src="images/Home-Storage-3.jpg" alt="Under-Bed Storage Bag" loading="lazy">
                 </div>
-                <div class="col-4 col-md-2">
-                    <div class="thumb-item">
-                        <img src="images/Home-Storage-12.jpg" 
-                    </div>
+                <div class="thumb-item">
+                    <img src="images/Home-Storage-4.jpg" alt="Hanging Closet Organizer" loading="lazy">
                 </div>
-                <div class="col-4 col-md-2">
-                    <div class="thumb-item">
-                        <img src="images/Home-Storage-13.jpg" 
-                    </div>
+                <div class="thumb-item">
+                    <img src="images/Home-Storage-5.jpg" alt="Stackable Clear Drawer Bins" loading="lazy">
                 </div>
-                <div class="col-4 col-md-2">
-                    <div class="thumb-item">
-                        <img src="images/Home-Storage-14.jpg" 
-                    </div>
+                <div class="thumb-item">
+                    <img src="images/Home-Storage-6.jpg" alt="Metal Kitchen Storage Rack" loading="lazy">
                 </div>
             </div>
         </div>
@@ -941,7 +940,22 @@ Flexible-MOQ OEM/ODM customization and worldwide shipping available.</p>
             pagerIndex = (pagerIndex + 1) % pagerBtns.length;
             renderPager();
         });
-        // 分类筛选
+        // 分类筛选：优先看卡片上的 data-cat，没有标记或标记对不上时按品名关键词判断
+        const MATERIAL_KEYWORDS = {
+            plastic: ['pp', 'plastic', 'acrylic', 'pet', 'abs', 'pvc', 'resin'],
+            metal: ['metal', 'steel', 'iron', 'aluminum', 'aluminium', 'stainless', 'wire', 'chrome'],
+            rattan: ['rattan', 'bamboo', 'wood', 'wooden', 'seagrass', 'wicker', 'woven', 'weave', 'straw', 'willow'],
+            fabric: ['fabric', 'linen', 'cotton', 'canvas', 'non-woven', 'nonwoven', 'cloth', 'polyester', 'oxford', 'felt', 'mesh']
+        };
+        function matchCategory(wrap, cat) {
+            if (cat === 'all') return true;
+            const tagged = (wrap.dataset.cat || '').toLowerCase().trim();
+            const card = wrap.querySelector('.product-card');
+            const name = ((wrap.dataset.name || (card && card.dataset.name) || '') + ' ' + (wrap.textContent || '')).toLowerCase();
+            const kws = MATERIAL_KEYWORDS[cat] || [];
+            if (tagged && (tagged === cat || kws.includes(tagged))) return true;
+            return kws.some(k => name.includes(k));
+        }
         const filterBtns = document.querySelectorAll('.filter-btn');
         const cards = document.querySelectorAll('.product-card-wrap');
         filterBtns.forEach(btn => {
@@ -950,7 +964,7 @@ Flexible-MOQ OEM/ODM customization and worldwide shipping available.</p>
                 btn.classList.add('active');
                 const cat = btn.dataset.filter;
                 cards.forEach(card => {
-                    card.style.display = (cat === 'all' || card.dataset.cat === cat) ? '' : 'none';
+                    card.style.display = matchCategory(card, cat) ? '' : 'none';
                 });
             });
         });
