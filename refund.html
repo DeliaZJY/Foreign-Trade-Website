@@ -52,7 +52,13 @@
 
         /* 页面头图 —— 与 Delivery / OEM 页同一规格（1872:683 横幅） */
         .page-hero {
-            background: url("images/Refund主图.jpg") center/cover no-repeat;
+            /* 与 About Us 页一致的暖褐色遮罩 + 原图 */
+            background-image:
+                linear-gradient(rgba(52, 41, 32, 0.42), rgba(52, 41, 32, 0.52)),
+                url("images/Refund主图.jpg");
+            background-position: center, center;
+            background-size: cover, cover;
+            background-repeat: no-repeat, no-repeat;
             background-color: var(--footer-green);
             color: #fff;
             aspect-ratio: 1872 / 683;
@@ -73,8 +79,9 @@
             font-weight: 400;
             text-transform: uppercase;
             color: #fff;
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.32);
         }
-        .page-hero p { max-width: 640px; margin: 0 auto; font-size: 16px; line-height: 1.7; opacity: 0.92; color: #fff; }
+        .page-hero p { max-width: 640px; margin: 0 auto; font-size: 16px; line-height: 1.7; opacity: 0.95; color: #fff; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.3); }
 
         .policy-wrap { max-width: 960px; margin: 0 auto; padding: 48px 24px 60px; }
         .policy-block { margin-bottom: 40px; }
