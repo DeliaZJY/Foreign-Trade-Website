@@ -137,13 +137,14 @@
         .mobile-nav.show {
             display: flex;
         }
-        /* ========== 分类页顶部 Banner：原图完整显示 + 文字叠在图上（内容不动） ========== */
-        /* 横幅高度与 About Us 页一致：短横条，图片按 cover 裁切铺满 */
+        /* ========== 分类页顶部 Banner：固定比例横幅 + 文字叠在图上（内容不动） ========== */
+        /* 横幅比例与 About Us / Delivery / OEM 页统一：1872 : 683 */
         .page-hero {
             position: relative;
             margin: 0;
             padding: 0;
-            height: 355px;
+            aspect-ratio: 1872 / 683;
+            min-height: 400px;
             overflow: hidden;
             background-color: var(--cream);
         }
@@ -515,10 +516,12 @@
             .hamburger {
                 display: block;
             }
-            /* 手机上横幅同样收成短横条（与 About Us 手机端一致），图片 cover 裁切 */
+            /* 手机上不再按 1872:683 压扁，改固定高度（与 About Us 手机端一致），图片仍 cover 铺满 */
             .page-hero {
                 padding: 0;
-                height: 250px;
+                aspect-ratio: auto;
+                min-height: 0;
+                height: 340px;
             }
             .page-hero h1 {
                 font-size: 22px;
@@ -573,6 +576,9 @@
             }
         }
         @media (max-width: 480px) {
+            .page-hero {
+                height: 300px;
+            }
             .page-hero h1 {
                 font-size: 22px;
             }
