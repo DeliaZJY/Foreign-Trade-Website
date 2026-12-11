@@ -73,15 +73,26 @@
   .nav-menu a:hover{color:var(--yellow);}
   .nav-menu .is-active{color:var(--yellow);}
 
+    .dropdown {
+    position: relative;
+  }
   .dropdown-menu{
+    display: none;
+    position: absolute;
+    left: 0;
+    top: 100%;
     background-color:#ffc0cb;
     border:1px solid #ffb6c1;
     border-radius:8px;
     overflow:hidden;
     margin-top:0;
   }
+  .dropdown:hover .dropdown-menu {
+    display: block;
+  }
   .dropdown-menu .dropdown-item{color:#4a1a22;}
   .dropdown-menu .dropdown-item:hover{background-color:#ff9fb0;color:#fff;}
+
 
   .header-icons{
     flex-shrink: 0;
