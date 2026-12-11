@@ -507,39 +507,33 @@
         <div class="container d-flex justify-content-between align-items-center">
             <div class="logo-text">BIG LAZY</div>
             <!-- 桌面导航 -->
-<div class="nav-menu d-none d-md-block">
-    <a href="new.html">NEW</a>
-    <div class="dropdown d-inline-block">
-        <a href="dailygroceries.html" class="dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">DAILY GROCERIES</a>
-        <ul class="dropdown-menu dropdown-menu-start">
-            <li><a class="dropdown-item" href="homestorge.html">Home Storage</a></li>
-            <li><a class="dropdown-item" href="homecleaning.html">Home Cleaning</a></li>
-            <li><a class="dropdown-item" href="bathroomsupplies.html">Bathroom Supplies</a></li>
-        </ul>
-    </div>
-    <div class="dropdown d-inline-block">
-    <a href="kitchenware.html" class="dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">KITCHENWARE</a>
-    <ul class="dropdown-menu dropdown-menu-start">
-        <li><a class="dropdown-item" href="bakingtools.html">Baking Tools</a></li>
-        <li><a class="dropdown-item" href="kitchengadgets,html">Kitchen Gadgets</a></li>
-        <li><a class="dropdown-item" href="tableware.html">Tableware</a></li>
-    </ul>
-</div>
-    <div class="dropdown d-inline-block">
-    <a href="gifts.html" class="dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">Gifts</a>
-    <ul class="dropdown-menu dropdown-menu-start">
-        <li><a class="dropdown-item" href="christmas.html">Christmas</a></li>
-        <li><a class="dropdown-item" href="halloween.html">Halloween</a></li>
-        <li><a class="dropdown-item" href="birthday.html">Birthday</a></li>
-    </ul>
-</div>
-    <div class="dropdown d-inline-block">
-    <a href="toys.html" class="dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">Toys</a>
-    <ul class="dropdown-menu dropdown-menu-start">
-        <li><a class="dropdown-item" href="educationtoys.html">Education Toys</a></li>
-        <li><a class="dropdown-item" href="plushtoys.html">Plush Toys</a></li>
-        <li><a class="dropdown-item" href="others.html">Others</a></li>
-    </ul>
+<!-- DAILY GROCERIES -->
+<ul class="dropdown-menu">
+  <li><a class="dropdown-item active-sub" href="daily groceries.html">Home Storage</a></li>
+  <li><a class="dropdown-item" href="daily groceries.html">Home Cleaning</a></li>
+  <li><a class="dropdown-item" href="daily groceries.html">Bathroom Supplies</a></li>
+</ul>
+
+<!-- KITCHENWARE -->
+<ul class="dropdown-menu">
+  <li><a class="dropdown-item active-sub" href="kitchenware.html">Baking Tools</a></li>
+  <li><a class="dropdown-item" href="kitchenware.html">Kitchen Gadgets</a></li>
+  <li><a class="dropdown-item" href="kitchenware.html">Tableware</a></li>
+</ul>
+
+<!-- GIFTS -->
+<ul class="dropdown-menu">
+  <li><a class="dropdown-item active-sub" href="gifts.html">Christmas</a></li>
+  <li><a class="dropdown-item" href="gifts.html">Halloween</a></li>
+  <li><a class="dropdown-item" href="gifts.html">Birthday</a></li>
+</ul>
+
+<!-- TOYS -->
+<ul class="dropdown-menu">
+  <li><a class="dropdown-item active-sub" href="toys.html">Education Toys</a></li>
+  <li><a class="dropdown-item" href="toys.html">Plush Toys</a></li>
+  <li><a class="dropdown-item" href="toys.html">Others</a></li>
+</ul>
 </div>
     <a href="/all products.html">ALL PRODUCTS</a>
     <a href="/about.html">ABOUT US</a>
@@ -562,18 +556,53 @@
 }
 
 /* ★ 下拉面板变粉色 */
+/* 桌面下拉菜单：浅粉大圆角卡片，第一项深粉横条 */
+.dropdown {
+    position: relative;
+}
+
 .dropdown-menu {
-    background-color: #ffc0cb;          /* 粉红 */
-    border: 1px solid #ffb6c1;          /* 边框同色系，可选 */
-    border-radius: 8px;
+    display: none;
+    position: absolute;
+    left: 0;
+    top: 100%;
+    background-color: #ffc8d4;
+    border: none;
+    border-radius: 20px;
     overflow: hidden;
+    min-width: 340px;
+    padding: 0;
+    margin-top: 0;
+    box-shadow: none;
 }
-.dropdown-menu .dropdown-item {
-    color: #4a1a22;                     /* 深色字，保证粉色底上清晰可读 */
+
+/* 鼠标悬浮弹出 */
+.dropdown:hover .dropdown-menu {
+    display: block;
 }
-.dropdown-menu .dropdown-item:hover {
-    background-color: #ff9fb0;          /* 悬停加深，可选 */
-    color: #fff;
+
+/* 下拉每一项：深色文字，上下排布 */
+.dropdown-item {
+    display: block;
+    padding: 16px 28px;
+    font-size: 28px;
+    line-height: 1.4;
+    color: #3a1f26;
+    background-color: transparent;
+    text-decoration: none;
+    font-weight: 400;
+}
+
+/* 第一条深粉色横条 + 白字 */
+.dropdown-item.active-sub {
+    background-color: #ff9fb0;
+    color: #ffffff;
+}
+
+/* 下面两项 hover 不变色 */
+.dropdown-item:hover {
+    background-color: transparent;
+    color: inherit;
 }
 </style>
             <!-- 汉堡图标 -->
