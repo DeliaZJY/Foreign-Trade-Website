@@ -40,7 +40,7 @@
             background-color: var(--yellow);
             color: #fff;
             text-align: center;
-            padding: 7px 0;
+            padding: 6px 0;
             font-size: 12px;
             letter-spacing: 0.5px;
         }
@@ -52,20 +52,19 @@
         }
         .logo-text {
             font-weight: 600;
-            letter-spacing: 2px;
+            letter-spacing: 1px;
             color: var(--yellow);
             font-size: 20px;
         }
         .nav-menu a {
-            margin: 0;
+            margin: 0 12px;
             font-size: 13px;
             text-transform: uppercase;
             letter-spacing: 0.4px;
-            color: var(--darktext);
-            transition: color 0.2s;
+            transition: 0.2s;
         }
         .nav-menu a:hover {
-            color: #b8891f;
+            color: var(--yellow);
         }
         .header-icons span {
             margin-left: 16px;
@@ -697,39 +696,6 @@
 .stat-item .num { font-size: 28px; }
 .stat-item .label { font-size: 11px; letter-spacing: 2px; margin-top: 14px; }
         }
-
-        /* ====================== 【桌面导航：横向等距排列】 ====================== */
-        .nav-menu {
-            display: flex;
-            align-items: center;
-            gap: 30px;
-        }
-        .nav-menu .dropdown {
-            display: inline-flex;
-            align-items: center;
-        }
-        /* ====================== 【下拉面板：粉色】 ====================== */
-        .dropdown:hover .dropdown-menu {
-            display: block;
-            margin-top: 0;
-        }
-        .dropdown-menu {
-            background-color: #ffc0cb;
-            border: 1px solid #ffb6c1;
-            border-radius: 8px;
-            padding: 10px 0;
-            min-width: 210px;
-            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
-        }
-        .dropdown-menu .dropdown-item {
-            color: #4a1a22;
-            padding: 10px 20px;
-        }
-        .dropdown-menu .dropdown-item:hover,
-        .dropdown-menu .dropdown-item:focus {
-            background-color: #ff9fb0;
-            color: #fff;
-        }
     </style>
 </head>
 <body>
@@ -742,45 +708,75 @@
         <div class="container d-flex justify-content-between align-items-center">
             <a href="index.html" class="logo-text">BIG LAZY</a>
 
-            <!-- 桌面导航 -->
-            <div class="nav-menu">
-                <a href="#">NEW</a>
+            <!-- 桌面导航（与首页 abiglazy.com/index.html 完全一致） -->
+            <div class="nav-menu d-none d-md-block">
+                <a href="new.html">NEW</a>
                 <div class="dropdown d-inline-block">
-                    <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">DAILY GROCERIES</a>
+                    <a href="dailygroceries.html" class="dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">DAILY GROCERIES</a>
                     <ul class="dropdown-menu dropdown-menu-start">
-                        <li><a class="dropdown-item" href="#">Home Storage</a></li>
-                        <li><a class="dropdown-item" href="#">Home Cleaning</a></li>
-                        <li><a class="dropdown-item" href="#">Bathroom Supplies</a></li>
+                        <li><a class="dropdown-item" href="homestorge.html">Home Storage</a></li>
+                        <li><a class="dropdown-item" href="homecleaning.html">Home Cleaning</a></li>
+                        <li><a class="dropdown-item" href="bathroomsupplies.html">Bathroom Supplies</a></li>
                     </ul>
                 </div>
                 <div class="dropdown d-inline-block">
-                    <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">KITCHENWARE</a>
+                    <a href="kitchenware.html" class="dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">KITCHENWARE</a>
                     <ul class="dropdown-menu dropdown-menu-start">
-                        <li><a class="dropdown-item" href="#">Baking Tools</a></li>
-                        <li><a class="dropdown-item" href="#">Kitchen Gadgets</a></li>
-                        <li><a class="dropdown-item" href="#">Tableware</a></li>
+                        <li><a class="dropdown-item" href="bakingtools.html">Baking Tools</a></li>
+                        <li><a class="dropdown-item" href="kitchengadgets,html">Kitchen Gadgets</a></li>
+                        <li><a class="dropdown-item" href="tableware.html">Tableware</a></li>
                     </ul>
                 </div>
                 <div class="dropdown d-inline-block">
-                    <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">GIFTS</a>
+                    <a href="gifts.html" class="dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">Gifts</a>
                     <ul class="dropdown-menu dropdown-menu-start">
-                        <li><a class="dropdown-item" href="#">Christmas</a></li>
-                        <li><a class="dropdown-item" href="#">Halloween</a></li>
-                        <li><a class="dropdown-item" href="#">Birthday</a></li>
+                        <li><a class="dropdown-item" href="christmas.html">Christmas</a></li>
+                        <li><a class="dropdown-item" href="halloween.html">Halloween</a></li>
+                        <li><a class="dropdown-item" href="birthday.html">Birthday</a></li>
                     </ul>
                 </div>
                 <div class="dropdown d-inline-block">
-                    <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">TOYS</a>
+                    <a href="toys.html" class="dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">Toys</a>
                     <ul class="dropdown-menu dropdown-menu-start">
-                        <li><a class="dropdown-item" href="#">Education Toys</a></li>
-                        <li><a class="dropdown-item" href="#">Plush Toys</a></li>
-                        <li><a class="dropdown-item" href="#">Others</a></li>
+                        <li><a class="dropdown-item" href="educationtoys.html">Education Toys</a></li>
+                        <li><a class="dropdown-item" href="plushtoys.html">Plush Toys</a></li>
+                        <li><a class="dropdown-item" href="others.html">Others</a></li>
                     </ul>
                 </div>
-                <a href="/all products.html">ALL PRODUCTS</a>
-                <a href="/about.html">ABOUT US</a>
-                <a href="/contact.html">CONTACT US</a>
+                <a href="all products.html">ALL PRODUCTS</a>
+                <a href="about.html">ABOUT US</a>
+                <a href="contact.html">CONTACT US</a>
             </div>
+            <style>
+                .nav-menu {
+                    display: flex;
+                    align-items: center;
+                    gap: 2rem;
+                }
+                .nav-link-item {
+                    text-decoration: none;
+                    color: #222;
+                    font-weight: 500;
+                }
+                .dropdown:hover .dropdown-menu {
+                    display: block;
+                    margin-top: 0;
+                }
+                /* 下拉面板变粉色 */
+                .dropdown-menu {
+                    background-color: #ffc0cb;
+                    border: 1px solid #ffb6c1;
+                    border-radius: 8px;
+                    overflow: hidden;
+                }
+                .dropdown-menu .dropdown-item {
+                    color: #4a1a22;
+                }
+                .dropdown-menu .dropdown-item:hover {
+                    background-color: #ff9fb0;
+                    color: #fff;
+                }
+            </style>
 
             <!-- 汉堡图标 -->
             <div class="hamburger d-md-none">
