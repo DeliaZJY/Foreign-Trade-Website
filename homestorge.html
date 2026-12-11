@@ -137,19 +137,38 @@
         .mobile-nav.show {
             display: flex;
         }
-        /* ========== 分类页顶部横幅 ========== */
+        /* ========== 分类页顶部 Banner：2.4 : 1 图片 + 文字叠加 ========== */
         .page-hero {
             position: relative;
-            padding: 64px 20px 56px;
+            aspect-ratio: 2.4 / 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
             text-align: center;
-            background-color: #f8f3e9;
-            border-bottom: 1px solid rgba(90, 99, 75, 0.08);
+            padding: 24px 24px;
+            background: url('images/home-storage-banner.jpg') center center / cover no-repeat;
+        }
+        /* 中间柔和奶油色蒙版，图片四周仍能看清，文字不糊 */
+        .page-hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse 62% 72% at 50% 50%,
+                rgba(250, 247, 240, 0.90) 0%,
+                rgba(250, 247, 240, 0.62) 42%,
+                rgba(250, 247, 240, 0) 74%);
+            pointer-events: none;
+        }
+        .page-hero > * {
+            position: relative;
+            z-index: 1;
         }
         .breadcrumb-line {
             font-size: 11px;
             letter-spacing: 1.4px;
             text-transform: uppercase;
-            color: #8a8579;
+            color: #6b6459;
             margin-bottom: 16px;
         }
         .breadcrumb-line a:hover {
@@ -169,25 +188,7 @@
             max-width: 620px;
             margin: 0 auto;
         }
-        /* ========== 信任条 ========== */
-        .trust-strip {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 48px;
-            padding: 18px 20px;
-            background-color: var(--softblue);
-            color: #fff;
-            font-size: 12px;
-            letter-spacing: 0.6px;
-            text-align: center;
-        }
-        .trust-strip i {
-            font-size: 15px;
-            margin-right: 6px;
-            vertical-align: -1px;
-        }
-        /* ========== 筛选标签 ========== */
+        /* ========== 筛选标签：无下划线，悬停 / 选中只用黄色文字 ========== */
         .filter-bar {
             text-align: center;
             padding: 46px 16px 34px;
@@ -203,14 +204,14 @@
         .filter-btn {
             background: transparent;
             border: none;
+            border-bottom: none;
             color: #4f4a42;
             margin: 0 12px 10px;
             font-size: 14px;
             letter-spacing: 0.8px;
             text-transform: uppercase;
-            padding-bottom: 5px;
-            border-bottom: 1px solid transparent;
-            transition: 0.25s;
+            padding: 0;
+            transition: color 0.25s;
             cursor: pointer;
             font-family: inherit;
         }
@@ -218,8 +219,7 @@
             color: var(--yellow);
         }
         .filter-btn.active {
-            color: var(--darktext);
-            border-bottom-color: var(--darktext);
+            color: var(--yellow);
         }
         /* ========== 产品卡片：图片 + 品名 + 价格（图片上无任何文字） ========== */
         .product-card {
@@ -493,18 +493,15 @@
             .hamburger {
                 display: block;
             }
+            /* 手机屏太窄，2.4:1 会压成一条，改成更立体的比例保证文字放得下 */
             .page-hero {
-                padding: 44px 16px 38px;
+                aspect-ratio: 4 / 3;
+                padding: 20px 16px;
+                background-position: center;
             }
             .page-hero h1 {
                 font-size: 26px;
                 letter-spacing: 2px;
-            }
-            .trust-strip {
-                gap: 18px;
-                font-size: 11px;
-                flex-direction: column;
-                padding: 16px;
             }
             .filter-bar {
                 padding: 34px 12px 24px;
@@ -619,7 +616,7 @@
             <a href="/contact.html">CONTACT US</a>
         </div>
     </header>
-    <!-- ================= 分类页顶部横幅 ================= -->
+    <!-- ================= 分类页顶部 Banner（2.4:1，文字叠在图上） ================= -->
     <section class="page-hero">
         <div class="breadcrumb-line">
             <a href="/index.html">Home</a> &nbsp;/&nbsp;
@@ -629,12 +626,6 @@
         <h1>HOME STORAGE</h1>
         <p>Creating cozy moments in every corner</p>
         <p>Welcome to storage Home</p>
-    </section>
-    <!-- 信任条 -->
-    <section class="trust-strip">
-        <div><i class="bi bi-box-seam"></i>FLEXIBLE MOQ FROM 500 PCS</div>
-        <div><i class="bi bi-award"></i>FREE SAMPLE &amp; FULL CERTIFICATIONS</div>
-        <div><i class="bi bi-globe2"></i>WORLDWIDE SHIPPING</div>
     </section>
     <!-- ================= 筛选标签 ================= -->
     <div class="filter-bar">
