@@ -276,6 +276,31 @@
             letter-spacing: 0.3px;
             color: #6f6a60;
         }
+        /* 图片还没上传时的占位块（不会出现破图图标） */
+        .product-thumb.img-missing {
+            aspect-ratio: 1 / 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(180deg, #fbf8f2 0%, #f3eee3 100%);
+        }
+        .product-thumb.img-missing::after {
+            content: "PHOTO COMING SOON";
+            font-size: 10px;
+            letter-spacing: 1.6px;
+            color: #b5ac9a;
+            text-align: center;
+        }
+        /* 该风格下暂无产品时的提示 */
+        .products-empty {
+            display: none;
+            flex: 0 0 100%;
+            text-align: center;
+            padding: 60px 16px;
+            font-size: 14px;
+            letter-spacing: 0.3px;
+            color: #8a8579;
+        }
         /* ========== 产品网格容器整体收窄，图片小一点 ========== */
         .products-section {
             max-width: 980px;
@@ -767,16 +792,135 @@
                     <div class="price-block">$0.3/pc</div>
                 </div>
             </div>
+            <!-- ================= METALS ================= -->
+            <!-- 产品9 -->
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="metal">
+                <div class="product-card" data-name="Metal Wire Under-Sink Storage Rack">
+                    <div class="product-thumb">
+                        <img src="images/Home-Storage-15.jpg" alt="Metal Wire Under-Sink Storage Rack" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Metal Wire Under-Sink Storage Rack</div>
+                    <div class="price-block">$3.2/pc</div>
+                </div>
+            </div>
+            <!-- 产品10 -->
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="metal">
+                <div class="product-card" data-name="3-Tier Steel Kitchen Storage Shelf">
+                    <div class="product-thumb">
+                        <img src="images/Home-Storage-16.jpg" alt="3-Tier Steel Kitchen Storage Shelf" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">3-Tier Steel Kitchen Storage Shelf</div>
+                    <div class="price-block">$14.5/pc</div>
+                </div>
+            </div>
+            <!-- 产品11 -->
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="metal">
+                <div class="product-card" data-name="Gold Metal Desktop Cosmetic Organizer">
+                    <div class="product-thumb">
+                        <img src="images/Home-Storage-17.jpg" alt="Gold Metal Desktop Cosmetic Organizer" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Gold Metal Desktop Cosmetic Organizer</div>
+                    <div class="price-block">$4.2/pc</div>
+                </div>
+            </div>
+            <!-- 产品12 -->
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="metal">
+                <div class="product-card" data-name="Metal Wire Storage Basket with Handles">
+                    <div class="product-thumb">
+                        <img src="images/Home-Storage-18.jpg" alt="Metal Wire Storage Basket with Handles" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Metal Wire Storage Basket with Handles</div>
+                    <div class="price-block">$2.4/pc</div>
+                </div>
+            </div>
+            <!-- ================= BAMBOO/WOOD/RATTAN ================= -->
+            <!-- 产品13 -->
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="rattan">
+                <div class="product-card" data-name="Seagrass Woven Storage Basket with Lid">
+                    <div class="product-thumb">
+                        <img src="images/Home-Storage-19.jpg" alt="Seagrass Woven Storage Basket with Lid" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Seagrass Woven Storage Basket with Lid</div>
+                    <div class="price-block">$3.6/pc</div>
+                </div>
+            </div>
+            <!-- 产品14 -->
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="rattan">
+                <div class="product-card" data-name="Round Rattan Laundry Hamper">
+                    <div class="product-thumb">
+                        <img src="images/Home-Storage-20.jpg" alt="Round Rattan Laundry Hamper" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Round Rattan Laundry Hamper</div>
+                    <div class="price-block">$9.8/pc</div>
+                </div>
+            </div>
+            <!-- 产品15 -->
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="rattan">
+                <div class="product-card" data-name="Bamboo Desktop Storage Box Set">
+                    <div class="product-thumb">
+                        <img src="images/Home-Storage-21.jpg" alt="Bamboo Desktop Storage Box Set" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Bamboo Desktop Storage Box Set</div>
+                    <div class="price-block">$5.5/set</div>
+                </div>
+            </div>
+            <!-- 产品16 -->
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="rattan">
+                <div class="product-card" data-name="Wicker Shelf Basket with Cotton Liner">
+                    <div class="product-thumb">
+                        <img src="images/Home-Storage-22.jpg" alt="Wicker Shelf Basket with Cotton Liner" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Wicker Shelf Basket with Cotton Liner</div>
+                    <div class="price-block">$4.2/pc</div>
+                </div>
+            </div>
+            <!-- ================= FABRIC/COTTON-LINEN ================= -->
+            <!-- 产品17 -->
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="fabric">
+                <div class="product-card" data-name="Foldable Linen Storage Box with Lid">
+                    <div class="product-thumb">
+                        <img src="images/Home-Storage-23.jpg" alt="Foldable Linen Storage Box with Lid" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Foldable Linen Storage Box with Lid</div>
+                    <div class="price-block">$2.9/pc</div>
+                </div>
+            </div>
+            <!-- 产品18 -->
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="fabric">
+                <div class="product-card" data-name="Cotton Canvas Under-Bed Storage Bag">
+                    <div class="product-thumb">
+                        <img src="images/Home-Storage-24.jpg" alt="Cotton Canvas Under-Bed Storage Bag" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Cotton Canvas Under-Bed Storage Bag</div>
+                    <div class="price-block">$3.4/pc</div>
+                </div>
+            </div>
+            <!-- 产品19 -->
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="fabric">
+                <div class="product-card" data-name="Non-Woven Closet Hanging Organizer">
+                    <div class="product-thumb">
+                        <img src="images/Home-Storage-25.jpg" alt="Non-Woven Closet Hanging Organizer" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Non-Woven Closet Hanging Organizer</div>
+                    <div class="price-block">$1.8/pc</div>
+                </div>
+            </div>
+            <!-- 产品20 -->
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="fabric">
+                <div class="product-card" data-name="Cotton Rope Woven Storage Basket">
+                    <div class="product-thumb">
+                        <img src="images/Home-Storage-26.jpg" alt="Cotton Rope Woven Storage Basket" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Cotton Rope Woven Storage Basket</div>
+                    <div class="price-block">$4.6/pc</div>
+                </div>
+            </div>
+            <p class="products-empty" id="productsEmpty">No products in this style yet - please contact us for the full catalogue.</p>
         </div>
     </section>
     <!-- ================= 分页 ================= -->
     <nav class="pager" aria-label="Pagination">
-        <button class="pager-arrow" type="button" id="pagerPrev" aria-label="Previous page"><i class="bi bi-chevron-left"></i></button>
-        <button class="pager-btn active" type="button">1</button>
-        <button class="pager-btn" type="button">2</button>
-        <button class="pager-btn" type="button">3</button>
-        <button class="pager-btn" type="button">4</button>
-        <button class="pager-arrow" type="button" id="pagerNext" aria-label="Next page"><i class="bi bi-chevron-right"></i></button>
+        <!-- 页码由脚本按当前筛选结果自动生成 -->
     </nav>
     <!-- ================= 6 张圆形小图 ================= -->
     <section class="thumb-strip">
@@ -957,27 +1101,7 @@ Flexible-MOQ OEM/ODM customization and worldwide shipping available.</p>
             inquireForm.reset();
             inquireModal.hide();
         });
-        // 分页：数字与左右箭头联动（只做选中高亮，真实翻页需要更多产品或后端数据）
-        const pagerBtns = Array.from(document.querySelectorAll('.pager-btn'));
-        let pagerIndex = 0;
-        function renderPager() {
-            pagerBtns.forEach((b, i) => b.classList.toggle('active', i === pagerIndex));
-        }
-        pagerBtns.forEach((btn, i) => {
-            btn.addEventListener('click', () => {
-                pagerIndex = i;
-                renderPager();
-            });
-        });
-        document.getElementById('pagerPrev').addEventListener('click', () => {
-            pagerIndex = (pagerIndex - 1 + pagerBtns.length) % pagerBtns.length;
-            renderPager();
-        });
-        document.getElementById('pagerNext').addEventListener('click', () => {
-            pagerIndex = (pagerIndex + 1) % pagerBtns.length;
-            renderPager();
-        });
-        // 分类筛选：优先看卡片上的 data-cat，没有标记或标记对不上时按品名关键词判断
+        // 分类筛选 + 分页（每页 8 个，筛选后按剩余数量自动重算页数）
         const MATERIAL_KEYWORDS = {
             plastic: ['pp', 'plastic', 'acrylic', 'pet', 'abs', 'pvc', 'resin'],
             metal: ['metal', 'steel', 'iron', 'aluminum', 'aluminium', 'stainless', 'wire', 'chrome'],
@@ -986,25 +1110,78 @@ Flexible-MOQ OEM/ODM customization and worldwide shipping available.</p>
         };
         function matchCategory(wrap, cat) {
             if (cat === 'all') return true;
+            // 卡片上写了 data-cat 就只认这个标记，避免材质关键词互相串类
             const tagged = (wrap.dataset.cat || '').toLowerCase().trim();
+            if (tagged) return tagged === cat;
             const card = wrap.querySelector('.product-card');
             const name = ((wrap.dataset.name || (card && card.dataset.name) || '') + ' ' + (wrap.textContent || '')).toLowerCase();
-            const kws = MATERIAL_KEYWORDS[cat] || [];
-            if (tagged && (tagged === cat || kws.includes(tagged))) return true;
-            return kws.some(k => name.includes(k));
+            return (MATERIAL_KEYWORDS[cat] || []).some(k => name.includes(k));
         }
+        const PER_PAGE = 8;
         const filterBtns = document.querySelectorAll('.filter-btn');
-        const cards = document.querySelectorAll('.product-card-wrap');
+        const allCards = Array.from(document.querySelectorAll('.product-card-wrap'));
+        const pagerEl = document.querySelector('.pager');
+        const emptyEl = document.getElementById('productsEmpty');
+        let currentFilter = 'all';
+        let currentPage = 1;
+
+        function renderPager(totalPages) {
+            pagerEl.innerHTML = '';
+            if (totalPages <= 1) {
+                pagerEl.style.display = 'none';
+                return;
+            }
+            pagerEl.style.display = '';
+            const prev = document.createElement('button');
+            prev.type = 'button';
+            prev.className = 'pager-arrow';
+            prev.setAttribute('aria-label', 'Previous page');
+            prev.innerHTML = '<i class="bi bi-chevron-left"></i>';
+            prev.addEventListener('click', () => { currentPage = Math.max(1, currentPage - 1); renderProducts(); });
+            pagerEl.appendChild(prev);
+
+            for (let i = 1; i <= totalPages; i++) {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'pager-btn' + (i === currentPage ? ' active' : '');
+                btn.textContent = i;
+                btn.addEventListener('click', () => { currentPage = i; renderProducts(); });
+                pagerEl.appendChild(btn);
+            }
+
+            const next = document.createElement('button');
+            next.type = 'button';
+            next.className = 'pager-arrow';
+            next.setAttribute('aria-label', 'Next page');
+            next.innerHTML = '<i class="bi bi-chevron-right"></i>';
+            next.addEventListener('click', () => { currentPage = Math.min(totalPages, currentPage + 1); renderProducts(); });
+            pagerEl.appendChild(next);
+        }
+
+        function renderProducts() {
+            const matched = allCards.filter(card => matchCategory(card, currentFilter));
+            const totalPages = Math.max(1, Math.ceil(matched.length / PER_PAGE));
+            if (currentPage > totalPages) currentPage = totalPages;
+            const start = (currentPage - 1) * PER_PAGE;
+
+            allCards.forEach(card => { card.style.display = 'none'; });
+            matched.slice(start, start + PER_PAGE).forEach(card => { card.style.display = ''; });
+
+            emptyEl.style.display = matched.length ? 'none' : 'block';
+            renderPager(matched.length ? totalPages : 0);
+        }
+
         filterBtns.forEach(btn => {
             btn.addEventListener('click', () => {
                 filterBtns.forEach(b => b.classList.remove('active'));
                 btn.classList.add('active');
-                const cat = btn.dataset.filter;
-                cards.forEach(card => {
-                    card.style.display = matchCategory(card, cat) ? '' : 'none';
-                });
+                currentFilter = btn.dataset.filter;
+                currentPage = 1;
+                renderProducts();
             });
         });
+
+        renderProducts();
     </script>
 </body>
 </html>
