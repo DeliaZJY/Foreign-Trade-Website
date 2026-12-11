@@ -55,12 +55,20 @@
     color:var(--yellow);
     font-size:20px;
   }
-  .nav-menu{display:flex;align-items:center;gap:28px;}
-  .nav-menu a{
+  .nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    flex: 1;
+    justify-content: center;
+    min-width: 0;
+  }
+  .nav-menu a {
     font-size:13px;
     text-transform:uppercase;
     letter-spacing:.4px;
     transition:.2s;
+    white-space: nowrap;
   }
   .nav-menu a:hover{color:var(--yellow);}
   .nav-menu .is-active{color:var(--yellow);}
@@ -75,6 +83,9 @@
   .dropdown-menu .dropdown-item{color:#4a1a22;}
   .dropdown-menu .dropdown-item:hover{background-color:#ff9fb0;color:#fff;}
 
+  .header-icons{
+    flex-shrink: 0;
+  }
   .header-icons span{margin-left:16px;font-size:16px;cursor:pointer;transition:color .2s;}
   .header-icons span:hover{color:var(--yellow);}
 
@@ -468,7 +479,7 @@ font-size:16px;
 <body>
 
 <!-- ===== 顶部通知栏 ===== -->
-<div class="top-notice">The best way to predict the future is to invent it</div>
+<div class="top-notice">The best way to predict the future is to create it</div>
 
 <!-- ===== 头部导航 ===== -->
 <header class="header-nav">
