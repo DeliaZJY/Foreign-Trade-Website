@@ -59,19 +59,18 @@
         .nav-menu {
     display: flex;
     align-items: center;
-    justify-content: center;
     flex-wrap: nowrap;
-    gap: 0.6rem;
+    gap: 1.4rem; /* 这个值就是菜单项间距，你可以微调：1.2~1.8rem */
     flex: 1;
+    justify-content: center;
     min-width: 0;
 }
 
 .nav-menu a {
-    font-size: 12px;
     white-space: nowrap;
     text-transform: uppercase;
-    letter-spacing: 0.3px;
-    transition: 0.2s;
+    letter-spacing: 0.4px;
+    transition: 0.2s ease;
 }
         .nav-menu a:hover {
             color: var(--yellow);
