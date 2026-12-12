@@ -1,0 +1,137 @@
+<!--
+  ============================================================
+  BIG LAZY —— 头部三图标（账号 / 搜索 / 购物车）可点击版本
+  用法：在每一个页面的 <header> 里，把原来的这段：
+
+      <div class="header-icons">
+          <span><i class="bi bi-person"></i></span>
+          <span><i class="bi bi-search"></i></span>
+          <span><i class="bi bi-bag"></i> <small>0</small></span>
+      </div>
+
+  整段替换成下面的代码即可（建议用编辑器的“全部替换”，19 个页面一次改完）。
+  三个图标分别跳到：account.html、search.html、cart.html
+  ============================================================
+-->
+
+<!-- ① 替换后的头部图标代码（每个页面都要换） -->
+<div class="header-icons">
+    <a class="header-icon-link" href="account.html" aria-label="My account" title="My account">
+        <i class="bi bi-person"></i>
+    </a>
+    <a class="header-icon-link" href="search.html" aria-label="Search products" title="Search">
+        <i class="bi bi-search"></i>
+    </a>
+    <a class="header-icon-link" href="cart.html" aria-label="Shopping cart" title="Shopping cart">
+        <i class="bi bi-bag"></i> <small id="cartCount">0</small>
+    </a>
+</div>
+<!-- ① 结束 -->
+
+<!-- ② 配套 CSS：放在页面的 <style> 里（只需放一次，所有页面都一样） -->
+<style>
+/* 头部三图标：改成链接后统一成原来的字号、间距和悬停变色 */
+.header-icons {
+    display: flex;
+    align-items: center;
+}
+.header-icon-link {
+    display: inline-flex;
+    align-items: center;
+    margin-left: 16px;          /* 与原来的 .header-icons span 间距一致 */
+    font-size: 16px;
+    line-height: 1;
+    color: var(--darktext, #3a3833);
+    cursor: pointer;
+    transition: color 0.2s ease, transform 0.15s ease;
+}
+.header-icons .header-icon-link:hover {
+    color: var(--yellow, #fada54);   /* 沿用全站悬停色 */
+}
+.header-icon-link:active {
+    transform: scale(0.94);
+}
+.header-icon-link small {
+    font-size: 12px;
+    margin-left: 4px;
+}
+/* 键盘 Tab 聚焦时给一个浅黄描边，鼠标点击不会出现 */
+.header-icon-link:focus-visible {
+    outline: 2px solid var(--yellow, #fada54);
+    outline-offset: 3px;
+    border-radius: 2px;
+}
+</style>
+<!-- ② 结束 -->
+
+<!-- ③ 购物车数量：读取本地购物车并同步到右上角数字（放在 </body> 前，或与其他脚本放一起） -->
+<script>
+(function () {
+    /* 读取购物车（localStorage 存储，键名 bl_cart）
+       结构：[{ name: 'Cutting Board', link: 'tableware.html', qty: 2 }] */
+    function getCart() {
+        try {
+            var data = JSON.parse(localStorage.getItem('bl_cart') || '[]');
+            return Array.isArray(data) ? data : [];
+        } catch (e) {
+            return [];
+        }
+    }
+
+    function saveCart(cart) {
+        localStorage.setItem('bl_cart', JSON.stringify(cart));
+        syncCartCount();
+    }
+
+    function cartTotalQty() {
+        return getCart().reduce(function (sum, item) {
+            return sum + (parseInt(item.qty, 10) || 1);
+        }, 0);
+    }
+
+    /* 右上角数字显示“几款商品”（批发单款动辄几百件，显示件数会变成 820 这种怪数字） */
+    function syncCartCount() {
+        var n = getCart().length;
+        document.querySelectorAll('#cartCount').forEach(function (el) {
+            el.textContent = n;
+        });
+    }
+
+    /* 加购函数：产品卡片上加 onclick 或按钮里调用即可
+       例：onclick="blAddToCart('Wooden Cutting Board','tableware.html')" */
+    window.blAddToCart = function (name, link, qty) {
+        qty = parseInt(qty, 10) || 1;
+        var cart = getCart();
+        var found = cart.filter(function (item) {
+            return item.name === name;
+        })[0];
+        if (found) {
+            found.qty = (parseInt(found.qty, 10) || 1) + qty;
+        } else {
+            cart.push({ name: name, link: link || 'index.html', qty: qty });
+        }
+        saveCart(cart);
+    };
+
+    window.blGetCart = getCart;
+    window.blSaveCart = saveCart;
+
+    document.addEventListener('DOMContentLoaded', syncCartCount);
+    syncCartCount();
+})();
+</script>
+<!-- ③ 结束 -->
+
+<!--
+  ============================================================
+  小提示
+  1. index.html 里原来有一段“购物车数量”旧脚本：
+
+         let cartCount = 0;
+         const cartNumDom = document.querySelector('.header-icons small');
+         document.querySelector('.viewall-btn').addEventListener('click', ...);
+
+     这段是演示用的假数字，会和上面的真实数量打架，请整段删掉（或改为调用 blAddToCart）。
+  2. 三个目标页面 account.html / search.html / cart.html 需要和 index.html 放在同一个目录。
+  ============================================================
+-->
