@@ -107,8 +107,96 @@ mark{background:rgba(250,218,84,.55);color:inherit;padding:0 1px}
     .search-bar input{padding:8px 6px;width:100%}
     .search-btn{margin:6px 0 0;width:100%}
 }
+    <style>
+/* 头部三图标：改成链接后统一成原来的字号、间距和悬停变色 */
+.header-icons {
+    display: flex;
+    align-items: center;
+}
+.header-icon-link {
+    display: inline-flex;
+    align-items: center;
+    margin-left: 16px;          /* 与原来的 .header-icons span 间距一致 */
+    font-size: 16px;
+    line-height: 1;
+    color: var(--darktext, #3a3833);
+    cursor: pointer;
+    transition: color 0.2s ease, transform 0.15s ease;
+}
+.header-icons .header-icon-link:hover {
+    color: var(--yellow, #fada54);   /* 沿用全站悬停色 */
+}
+.header-icon-link:active {
+    transform: scale(0.94);
+}
+.header-icon-link small {
+    font-size: 12px;
+    margin-left: 4px;
+}
+/* 键盘 Tab 聚焦时给一个浅黄描边，鼠标点击不会出现 */
+.header-icon-link:focus-visible {
+    outline: 2px solid var(--yellow, #fada54);
+    outline-offset: 3px;
+    border-radius: 2px;
+}
+</style>
 </style>
 </head>
+    <script>
+(function () {
+    /* 读取购物车（localStorage 存储，键名 bl_cart）
+       结构：[{ name: 'Cutting Board', link: 'tableware.html', qty: 2 }] */
+    function getCart() {
+        try {
+            var data = JSON.parse(localStorage.getItem('bl_cart') || '[]');
+            return Array.isArray(data) ? data : [];
+        } catch (e) {
+            return [];
+        }
+    }
+
+    function saveCart(cart) {
+        localStorage.setItem('bl_cart', JSON.stringify(cart));
+        syncCartCount();
+    }
+
+    function cartTotalQty() {
+        return getCart().reduce(function (sum, item) {
+            return sum + (parseInt(item.qty, 10) || 1);
+        }, 0);
+    }
+
+    /* 右上角数字显示“几款商品”（批发单款动辄几百件，显示件数会变成 820 这种怪数字） */
+    function syncCartCount() {
+        var n = getCart().length;
+        document.querySelectorAll('#cartCount').forEach(function (el) {
+            el.textContent = n;
+        });
+    }
+
+    /* 加购函数：产品卡片上加 onclick 或按钮里调用即可
+       例：onclick="blAddToCart('Wooden Cutting Board','tableware.html')" */
+    window.blAddToCart = function (name, link, qty) {
+        qty = parseInt(qty, 10) || 1;
+        var cart = getCart();
+        var found = cart.filter(function (item) {
+            return item.name === name;
+        })[0];
+        if (found) {
+            found.qty = (parseInt(found.qty, 10) || 1) + qty;
+        } else {
+            cart.push({ name: name, link: link || 'index.html', qty: qty });
+        }
+        saveCart(cart);
+    };
+
+    window.blGetCart = getCart;
+    window.blSaveCart = saveCart;
+
+    document.addEventListener('DOMContentLoaded', syncCartCount);
+    syncCartCount();
+})();
+</script>
 <body>
 
 <div class="top-notice">The best way to predict the future is to invent it</div>
@@ -159,16 +247,15 @@ mark{background:rgba(250,218,84,.55);color:inherit;padding:0 1px}
         <div class="hamburger d-md-none"><i class="bi bi-list"></i></div>
 
         <div class="header-icons">
-            <a class="header-icon-link" href="account.html" aria-label="My account" title="My account">
-                <i class="bi bi-person"></i>
-            </a>
-            <a class="header-icon-link is-current" href="search.html" aria-label="Search products" title="Search">
-                <i class="bi bi-search"></i>
-            </a>
-            <a class="header-icon-link" href="cart.html" aria-label="Shopping cart" title="Shopping cart">
-                <i class="bi bi-bag"></i> <small id="cartCount">0</small>
-            </a>
-        </div>
+    <a class="header-icon-link" href="account.html" aria-label="My account" title="My account">
+        <i class="bi bi-person"></i>
+    </a>
+    <a class="header-icon-link" href="search.html" aria-label="Search products" title="Search">
+        <i class="bi bi-search"></i>
+    </a>
+    <a class="header-icon-link" href="cart.html" aria-label="Shopping cart" title="Shopping cart">
+        <i class="bi bi-bag"></i> <small id="cartCount">0</small>
+    </a>
     </div>
 
     <div class="container mobile-nav">
