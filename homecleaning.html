@@ -137,19 +137,55 @@
         .mobile-nav.show {
             display: flex;
         }
-        /* ========== 分类页顶部横幅 ========== */
+        /* ========== 分类页顶部 Banner：固定比例横幅 + 文字叠在图上（与 HOME STORAGE 一致） ========== */
+        /* 横幅比例与 About Us / Delivery / OEM 页统一：1872 : 683 */
         .page-hero {
             position: relative;
-            padding: 64px 20px 56px;
+            margin: 0;
+            padding: 0;
+            aspect-ratio: 1872 / 683;
+            min-height: 400px;
+            overflow: hidden;
+            background-color: var(--cream);
+        }
+        .page-hero-img {
+            position: absolute;
+            inset: 0;
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center center;
+            z-index: 0;
+        }
+        /* 图中间一层很淡的奶油色蒙版，保证文字读得清，图片本身不裁不变形 */
+        .page-hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            background: radial-gradient(ellipse 62% 72% at 50% 50%,
+                rgba(250, 247, 240, 0.90) 0%,
+                rgba(250, 247, 240, 0.62) 42%,
+                rgba(250, 247, 240, 0) 74%);
+            pointer-events: none;
+        }
+        .page-hero-inner {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
             text-align: center;
-            background-color: #f8f3e9;
-            border-bottom: 1px solid rgba(90, 99, 75, 0.08);
+            padding: 0 24px;
         }
         .breadcrumb-line {
             font-size: 11px;
             letter-spacing: 1.4px;
             text-transform: uppercase;
-            color: #8a8579;
+            color: #6b6459;
             margin-bottom: 16px;
         }
         .breadcrumb-line a:hover {
@@ -159,7 +195,7 @@
             font-size: 40px;
             letter-spacing: 3px;
             text-transform: uppercase;
-            margin-bottom: 14px;
+            margin: 0 0 14px;
             color: var(--darktext);
         }
         .page-hero p {
@@ -169,25 +205,7 @@
             max-width: 620px;
             margin: 0 auto;
         }
-        /* ========== 信任条 ========== */
-        .trust-strip {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 48px;
-            padding: 18px 20px;
-            background-color: var(--softblue);
-            color: #fff;
-            font-size: 12px;
-            letter-spacing: 0.6px;
-            text-align: center;
-        }
-        .trust-strip i {
-            font-size: 15px;
-            margin-right: 6px;
-            vertical-align: -1px;
-        }
-        /* ========== 筛选标签 ========== */
+        /* ========== 筛选标签：无下划线，悬停 / 选中只用黄色文字 ========== */
         .filter-bar {
             text-align: center;
             padding: 46px 16px 34px;
@@ -203,14 +221,14 @@
         .filter-btn {
             background: transparent;
             border: none;
+            border-bottom: none;
             color: #4f4a42;
             margin: 0 12px 10px;
             font-size: 14px;
             letter-spacing: 0.8px;
             text-transform: uppercase;
-            padding-bottom: 5px;
-            border-bottom: 1px solid transparent;
-            transition: 0.25s;
+            padding: 0;
+            transition: color 0.25s;
             cursor: pointer;
             font-family: inherit;
         }
@@ -218,8 +236,7 @@
             color: var(--yellow);
         }
         .filter-btn.active {
-            color: var(--darktext);
-            border-bottom-color: var(--darktext);
+            color: var(--yellow);
         }
         /* ========== 产品卡片：图片 + 品名 + 价格（图片上无任何文字） ========== */
         .product-card {
@@ -259,9 +276,38 @@
             letter-spacing: 0.3px;
             color: #6f6a60;
         }
+        /* 图片还没上传时的占位块（不会出现破图图标） */
+        .product-thumb.img-missing {
+            aspect-ratio: 1 / 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(180deg, #fbf8f2 0%, #f3eee3 100%);
+        }
+        .product-thumb.img-missing::after {
+            content: "PHOTO COMING SOON";
+            font-size: 10px;
+            letter-spacing: 1.6px;
+            color: #b5ac9a;
+            text-align: center;
+        }
+        /* 该风格下暂无产品时的提示 */
+        .products-empty {
+            display: none;
+            flex: 0 0 100%;
+            text-align: center;
+            padding: 60px 16px;
+            font-size: 14px;
+            letter-spacing: 0.3px;
+            color: #8a8579;
+        }
         /* ========== 产品网格容器整体收窄，图片小一点 ========== */
         .products-section {
             max-width: 980px;
+        }
+        /* 筛选后剩下的产品居中排列，不会都挤在左边 */
+        .products-section .row {
+            justify-content: center;
         }
         /* ========== 分页数字 ========== */
         .pager {
@@ -329,28 +375,30 @@
         .thumb-strip .container {
             max-width: 980px;
         }
-        /* 六等分，间距由 gutter 统一控制，图与图之间的左右距离一致 */
-        .thumb-strip .row {
-            --bs-gutter-x: 1.25rem;
-            --bs-gutter-y: 1.25rem;
-            justify-content: center;
+        /* 六等分自适应：不管屏幕多宽，圆形始终一样大、始终是正圆 */
+        .thumb-grid {
+            display: grid;
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+            gap: 1.25rem;
         }
         .thumb-item {
             aspect-ratio: 1 / 1;
             border-radius: 50%;
             overflow: hidden;
             background-color: #ffffff;
-            padding: 8%;
+            padding: 0;
             box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
             transition: box-shadow 0.3s ease;
         }
         .thumb-item:hover {
             box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
         }
+        /* 图片撑满整个圆、按圆裁切，四面都不留白 */
         .thumb-item img {
             width: 100%;
             height: 100%;
-            object-fit: contain;
+            object-fit: cover;
+            object-position: center;
             display: block;
             transition: transform 0.4s ease;
         }
@@ -493,18 +541,25 @@
             .hamburger {
                 display: block;
             }
+            /* 手机上不再按 1872:683 压扁，改固定高度（与 HOME STORAGE 手机端一致），图片仍 cover 铺满 */
             .page-hero {
-                padding: 44px 16px 38px;
+                padding: 0;
+                aspect-ratio: auto;
+                min-height: 0;
+                height: 340px;
             }
             .page-hero h1 {
-                font-size: 26px;
+                font-size: 22px;
                 letter-spacing: 2px;
+                margin-bottom: 8px;
             }
-            .trust-strip {
-                gap: 18px;
+            .breadcrumb-line {
+                font-size: 9px;
+                letter-spacing: 1px;
+                margin-bottom: 10px;
+            }
+            .page-hero p {
                 font-size: 11px;
-                flex-direction: column;
-                padding: 16px;
             }
             .filter-bar {
                 padding: 34px 12px 24px;
@@ -512,6 +567,11 @@
             .filter-btn {
                 margin: 0 8px 10px;
                 font-size: 13px;
+            }
+            /* 手机上一行放 3 个圆，大小跟着屏宽自动缩放 */
+            .thumb-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 0.9rem;
             }
             .footer-container {
                 grid-template-columns: 1fr;
@@ -541,6 +601,9 @@
             }
         }
         @media (max-width: 480px) {
+            .page-hero {
+                height: 300px;
+            }
             .page-hero h1 {
                 font-size: 22px;
             }
@@ -551,7 +614,7 @@
     </style>
 </head>
 <body>
-<div class="top-notice">
+    <div class="top-notice">
         The best way to predict the future is to invent it
     </div>
     <header class="header-nav">
@@ -611,6 +674,7 @@
             <a href="/new.html">NEW</a>
             <a href="/daily groceries.html">DAILY GROCERIES</a>
             <a href="homestorage.html">HOME STORAGE</a>
+            <a href="homecleaning.html">HOME CLEANING</a>
             <a href="/kitchenware.html">KITCHENWARE</a>
             <a href="/gifts.html">GIFTS</a>
             <a href="/toys.html">TOYS</a>
@@ -619,25 +683,32 @@
             <a href="/contact.html">CONTACT US</a>
         </div>
     </header>
-    <!-- ================= 分类页顶部横幅 ================= -->
+    <!-- ================= 分类页顶部 Banner（原图完整显示，文字叠在图上） ================= -->
     <section class="page-hero">
-        <div class="breadcrumb-line"><a href="/index.html">Home</a> &nbsp;/&nbsp; <a href="daily groceries.html">Daily Groceries</a> &nbsp;/&nbsp; <span>HOME CLEANING</span></div>
-        <h1>HOME CLEANING</h1>
-        <p>A cleaner home, less effort</p>
-    </section>
-    <section class="trust-strip">
-        <div><i class="bi bi-box-seam"></i>FLEXIBLE MOQ FROM 500 PCS</div>
-        <div><i class="bi bi-award"></i>FREE SAMPLE &amp; FULL CERTIFICATIONS</div>
-        <div><i class="bi bi-globe2"></i>WORLDWIDE SHIPPING</div>
+        <img class="page-hero-img"
+             src="images/home-cleaning-banner.jpg"
+             alt="Home cleaning wholesale supplier - spin mop, broom set, scrub brush and microfiber cloths"
+             width="2400" height="1000"
+             fetchpriority="high"
+             onerror="this.style.display='none'">
+        <div class="page-hero-inner">
+            <div class="breadcrumb-line">
+                <a href="/index.html">Home</a> &nbsp;/&nbsp;
+                <a href="/daily groceries.html">Daily Groceries</a> &nbsp;/&nbsp;
+                <span>HOME CLEANING</span>
+            </div>
+            <h1>HOME CLEANING</h1>
+            <p>A cleaner home, less effort</p>
+        </div>
     </section>
     <!-- ================= 筛选标签 ================= -->
     <div class="filter-bar">
         <small>Filter by style</small>
         <button class="filter-btn active" data-filter="all">ALL</button>
         <button class="filter-btn" data-filter="cleaning">CLEANING TOOLS</button>
-        <button class="filter-btn" data-filter="mops">MOP & BROOM</button>
+        <button class="filter-btn" data-filter="mops">MOP &amp; BROOM</button>
         <button class="filter-btn" data-filter="brushes">BRUSHES</button>
-        <button class="filter-btn" data-filter="cloths">CLOTH & WIPES</button>
+        <button class="filter-btn" data-filter="cloths">CLOTH &amp; WIPES</button>
     </div>
     <!-- ================= 产品列表：图片 + 品名 + 价格 ================= -->
     <section class="container products-section pb-2">
@@ -646,7 +717,7 @@
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="mops">
                 <div class="product-card" data-name="Spin Mop with Bucket Set">
                     <div class="product-thumb">
-                        <img src="images/Home-Cleaning-1.jpg" alt="Spin Mop with Bucket Set" loading="lazy">
+                        <img src="images/Home-Cleaning-1.jpg" alt="Spin Mop with Bucket Set" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Spin Mop with Bucket Set</div>
                     <div class="price-block">$4.60/set</div>
@@ -656,7 +727,7 @@
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cloths">
                 <div class="product-card" data-name="Microfiber Cleaning Cloth 12-Pack">
                     <div class="product-thumb">
-                        <img src="images/Home-Cleaning-2.jpg" alt="Microfiber Cleaning Cloth 12-Pack" loading="lazy">
+                        <img src="images/Home-Cleaning-2.jpg" alt="Microfiber Cleaning Cloth 12-Pack" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Microfiber Cleaning Cloth 12-Pack</div>
                     <div class="price-block">$2.35/pack</div>
@@ -666,7 +737,7 @@
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="brushes">
                 <div class="product-card" data-name="Silicone Dish Scrubber Brush">
                     <div class="product-thumb">
-                        <img src="images/Home-Cleaning-3.jpg" alt="Silicone Dish Scrubber Brush" loading="lazy">
+                        <img src="images/Home-Cleaning-3.jpg" alt="Silicone Dish Scrubber Brush" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Silicone Dish Scrubber Brush</div>
                     <div class="price-block">$0.85/pc</div>
@@ -676,7 +747,7 @@
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cleaning">
                 <div class="product-card" data-name="Extendable Window Squeegee">
                     <div class="product-thumb">
-                        <img src="images/Home-Cleaning-4.jpg" alt="Extendable Window Squeegee" loading="lazy">
+                        <img src="images/Home-Cleaning-4.jpg" alt="Extendable Window Squeegee" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Extendable Window Squeegee</div>
                     <div class="price-block">$3.10/pc</div>
@@ -686,7 +757,7 @@
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="mops">
                 <div class="product-card" data-name="Dustpan and Broom Set">
                     <div class="product-thumb">
-                        <img src="images/Home-Cleaning-5.jpg" alt="Dustpan and Broom Set" loading="lazy">
+                        <img src="images/Home-Cleaning-5.jpg" alt="Dustpan and Broom Set" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Dustpan and Broom Set</div>
                     <div class="price-block">$2.75/set</div>
@@ -696,62 +767,46 @@
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cleaning">
                 <div class="product-card" data-name="3-in-1 Floor Spray Mop">
                     <div class="product-thumb">
-                        <img src="images/Home-Cleaning-6.jpg" alt="3-in-1 Floor Spray Mop" loading="lazy">
+                        <img src="images/Home-Cleaning-6.jpg" alt="3-in-1 Floor Spray Mop" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">3-in-1 Floor Spray Mop</div>
                     <div class="price-block">$5.40/pc</div>
                 </div>
             </div>
+            <p class="products-empty" id="productsEmpty">No products in this style yet - please contact us for the full catalogue.</p>
         </div>
     </section>
     <!-- ================= 分页 ================= -->
     <nav class="pager" aria-label="Pagination">
-        <button class="pager-arrow" type="button" id="pagerPrev" aria-label="Previous page"><i class="bi bi-chevron-left"></i></button>
-        <button class="pager-btn active" type="button">1</button>
-        <button class="pager-btn" type="button">2</button>
-        <button class="pager-btn" type="button">3</button>
-        <button class="pager-btn" type="button">4</button>
-        <button class="pager-arrow" type="button" id="pagerNext" aria-label="Next page"><i class="bi bi-chevron-right"></i></button>
+        <!-- 页码由脚本按当前筛选结果自动生成 -->
     </nav>
     <!-- ================= 6 张圆形小图 ================= -->
     <section class="thumb-strip">
         <div class="container">
             <p class="thumb-title">YOU MAY LIKE</p>
-            <div class="row">
-                <div class="col-4 col-md-2">
-                    <div class="thumb-item">
-                        <img src="images/Home-Cleaning-1.jpg" alt="Spin Mop with Bucket Set" loading="lazy">
-                    </div>
+            <div class="thumb-grid">
+                <div class="thumb-item">
+                    <img src="images/Home-Cleaning-1.jpg" alt="Spin Mop with Bucket Set" loading="lazy">
                 </div>
-                <div class="col-4 col-md-2">
-                    <div class="thumb-item">
-                        <img src="images/Home-Cleaning-2.jpg" alt="Microfiber Cleaning Cloth 12-Pack" loading="lazy">
-                    </div>
+                <div class="thumb-item">
+                    <img src="images/Home-Cleaning-2.jpg" alt="Microfiber Cleaning Cloth 12-Pack" loading="lazy">
                 </div>
-                <div class="col-4 col-md-2">
-                    <div class="thumb-item">
-                        <img src="images/Home-Cleaning-3.jpg" alt="Silicone Dish Scrubber Brush" loading="lazy">
-                    </div>
+                <div class="thumb-item">
+                    <img src="images/Home-Cleaning-3.jpg" alt="Silicone Dish Scrubber Brush" loading="lazy">
                 </div>
-                <div class="col-4 col-md-2">
-                    <div class="thumb-item">
-                        <img src="images/Home-Cleaning-4.jpg" alt="Extendable Window Squeegee" loading="lazy">
-                    </div>
+                <div class="thumb-item">
+                    <img src="images/Home-Cleaning-4.jpg" alt="Extendable Window Squeegee" loading="lazy">
                 </div>
-                <div class="col-4 col-md-2">
-                    <div class="thumb-item">
-                        <img src="images/Home-Cleaning-5.jpg" alt="Dustpan and Broom Set" loading="lazy">
-                    </div>
+                <div class="thumb-item">
+                    <img src="images/Home-Cleaning-5.jpg" alt="Dustpan and Broom Set" loading="lazy">
                 </div>
-                <div class="col-4 col-md-2">
-                    <div class="thumb-item">
-                        <img src="images/Home-Cleaning-6.jpg" alt="3-in-1 Floor Spray Mop" loading="lazy">
-                    </div>
+                <div class="thumb-item">
+                    <img src="images/Home-Cleaning-6.jpg" alt="3-in-1 Floor Spray Mop" loading="lazy">
                 </div>
             </div>
         </div>
     </section>
-    <a href="https://wa.me/8615267217280?text=Hello,I%20want%20to%20inquire%20wholesale%20price%20and%20MOQ" target="_blank" class="whatsapp-float">
+    <a href="https://wa.me/8615267217280?text=Hello,I%20want%20to%20inquire%20home%20cleaning%20wholesale%20price%20and%20MOQ" target="_blank" class="whatsapp-float">
         <i class="bi bi-whatsapp"></i>
     </a>
     <!-- ================= 询价弹窗 ================= -->
@@ -822,7 +877,8 @@
             </div>
         </div>
     </div>
-<footer class="site-footer">
+    <!-- ================= 绿色三栏页脚 ================= -->
+    <footer class="site-footer">
         <div class="footer-container">
             <div class="footer-col">
                 <p class="footer-heading">WARMLY WELCOME</p>
@@ -866,83 +922,116 @@ Flexible-MOQ OEM/ODM customization and worldwide shipping available.</p>
         // 汉堡菜单切换
         const hamburger = document.querySelector('.hamburger');
         const mobileNav = document.querySelector('.mobile-nav');
-        if (hamburger && mobileNav) {
-            hamburger.addEventListener('click', () => {
-                mobileNav.classList.toggle('show');
+        hamburger.addEventListener('click', () => {
+            mobileNav.classList.toggle('show');
+        });
+        mobileNav.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileNav.classList.remove('show');
             });
-            mobileNav.querySelectorAll('a').forEach(link => {
-                link.addEventListener('click', () => {
-                    mobileNav.classList.remove('show');
-                });
-            });
-        }
+        });
         // 询价弹窗
-        const modalEl = document.getElementById('inquireModal');
-        const inquireModal = modalEl ? new bootstrap.Modal(modalEl) : null;
+        const inquireModal = new bootstrap.Modal(document.getElementById('inquireModal'));
         const prodNameInput = document.getElementById('prodName');
         const prodNameText = document.getElementById('prodNameText');
         function openInquire(name) {
-            if (!inquireModal) return;
             prodNameInput.value = name;
             prodNameText.textContent = name;
             inquireModal.show();
         }
+        // 点击产品卡片弹出询价框（图片上不加任何文字，靠整卡点击触发）
         document.querySelectorAll('.product-card').forEach(card => {
             card.addEventListener('click', () => {
                 openInquire(card.dataset.name);
             });
         });
+        // 底部 TAK 按钮
         document.querySelectorAll('[data-inquire]').forEach(btn => {
             btn.addEventListener('click', () => {
                 openInquire(btn.dataset.inquire);
             });
         });
+        // 表单提交
         const inquireForm = document.getElementById('inquireForm');
-        if (inquireForm) {
-            inquireForm.addEventListener('submit', function (e) {
-                e.preventDefault();
-                alert('Inquiry submitted successfully!\nOur sales team will send detailed wholesale price, shipping cost & lead time to your email within 24 hours.');
-                inquireForm.reset();
-                inquireModal.hide();
-            });
+        inquireForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            alert('Inquiry submitted successfully!\nOur sales team will send detailed wholesale price, shipping cost & lead time to your email within 24 hours.');
+            inquireForm.reset();
+            inquireModal.hide();
+        });
+        // 分类筛选 + 分页（每页 8 个，筛选后按剩余数量自动重算页数）
+        const CATEGORY_KEYWORDS = {
+            cleaning: ['cleaning', 'squeegee', 'scraper', 'spray', 'cleaner', 'window', 'glass', 'tool'],
+            mops: ['mop', 'broom', 'dustpan', 'spin', 'bucket', 'floor', 'sweep'],
+            brushes: ['brush', 'scrub', 'scrubber', 'sponge', 'scour', 'bristle'],
+            cloths: ['cloth', 'cloths', 'wipe', 'wipes', 'microfiber', 'towel', 'duster', 'rag']
+        };
+        function matchCategory(wrap, cat) {
+            if (cat === 'all') return true;
+            // 卡片上写了 data-cat 就只认这个标记，避免关键词互相串类
+            const tagged = (wrap.dataset.cat || '').toLowerCase().trim();
+            if (tagged) return tagged === cat;
+            const card = wrap.querySelector('.product-card');
+            const name = ((wrap.dataset.name || (card && card.dataset.name) || '') + ' ' + (wrap.textContent || '')).toLowerCase();
+            return (CATEGORY_KEYWORDS[cat] || []).some(k => name.includes(k));
         }
-        // 分页：数字与左右箭头联动（只做选中高亮，真实翻页需要更多产品或后端数据）
-        const pagerBtns = Array.from(document.querySelectorAll('.pager-btn'));
-        const pagerPrev = document.getElementById('pagerPrev');
-        const pagerNext = document.getElementById('pagerNext');
-        let pagerIndex = 0;
-        function renderPager() {
-            pagerBtns.forEach((b, i) => b.classList.toggle('active', i === pagerIndex));
-        }
-        if (pagerBtns.length && pagerPrev && pagerNext) {
-            pagerBtns.forEach((btn, i) => {
-                btn.addEventListener('click', () => {
-                    pagerIndex = i;
-                    renderPager();
-                });
-            });
-            pagerPrev.addEventListener('click', () => {
-                pagerIndex = (pagerIndex - 1 + pagerBtns.length) % pagerBtns.length;
-                renderPager();
-            });
-            pagerNext.addEventListener('click', () => {
-                pagerIndex = (pagerIndex + 1) % pagerBtns.length;
-                renderPager();
-            });
-        }
-        // 分类筛选
+        const PER_PAGE = 8;
         const filterBtns = document.querySelectorAll('.filter-btn');
-        const filterCards = document.querySelectorAll('.product-card-wrap');
+        const allCards = Array.from(document.querySelectorAll('.product-card-wrap'));
+        const pagerEl = document.querySelector('.pager');
+        const emptyEl = document.getElementById('productsEmpty');
+        let currentFilter = 'all';
+        let currentPage = 1;
+        function renderPager(totalPages) {
+            pagerEl.innerHTML = '';
+            if (totalPages <= 1) {
+                pagerEl.style.display = 'none';
+                return;
+            }
+            pagerEl.style.display = '';
+            const prev = document.createElement('button');
+            prev.type = 'button';
+            prev.className = 'pager-arrow';
+            prev.setAttribute('aria-label', 'Previous page');
+            prev.innerHTML = '<i class="bi bi-chevron-left"></i>';
+            prev.addEventListener('click', () => { currentPage = Math.max(1, currentPage - 1); renderProducts(); });
+            pagerEl.appendChild(prev);
+            for (let i = 1; i <= totalPages; i++) {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'pager-btn' + (i === currentPage ? ' active' : '');
+                btn.textContent = i;
+                btn.addEventListener('click', () => { currentPage = i; renderProducts(); });
+                pagerEl.appendChild(btn);
+            }
+            const next = document.createElement('button');
+            next.type = 'button';
+            next.className = 'pager-arrow';
+            next.setAttribute('aria-label', 'Next page');
+            next.innerHTML = '<i class="bi bi-chevron-right"></i>';
+            next.addEventListener('click', () => { currentPage = Math.min(totalPages, currentPage + 1); renderProducts(); });
+            pagerEl.appendChild(next);
+        }
+        function renderProducts() {
+            const matched = allCards.filter(card => matchCategory(card, currentFilter));
+            const totalPages = Math.max(1, Math.ceil(matched.length / PER_PAGE));
+            if (currentPage > totalPages) currentPage = totalPages;
+            const start = (currentPage - 1) * PER_PAGE;
+            allCards.forEach(card => { card.style.display = 'none'; });
+            matched.slice(start, start + PER_PAGE).forEach(card => { card.style.display = ''; });
+            emptyEl.style.display = matched.length ? 'none' : 'block';
+            renderPager(matched.length ? totalPages : 0);
+        }
         filterBtns.forEach(btn => {
             btn.addEventListener('click', () => {
                 filterBtns.forEach(b => b.classList.remove('active'));
                 btn.classList.add('active');
-                const cat = btn.dataset.filter;
-                filterCards.forEach(card => {
-                    card.style.display = (cat === 'all' || card.dataset.cat === cat) ? '' : 'none';
-                });
+                currentFilter = btn.dataset.filter;
+                currentPage = 1;
+                renderProducts();
             });
         });
+        renderProducts();
     </script>
 </body>
 </html>
