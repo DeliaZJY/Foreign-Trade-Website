@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Your BIG LAZY wholesale cart. Review items, adjust quantities and send a quote request in one click.">
+<title>Shopping Cart - BIG LAZY Wholesale</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.min.css">
+<style>
+:root{
+    --cream:#f7f3eb; --yellow:#fada54; --softblue:#81cac3;
+    --darktext:#3a3833; --lightgray:#e9e5dd; --whatsapp:#25D366;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background-color:var(--cream);color:var(--darktext);font-family:'Times New Roman',Georgia,serif;font-size:15px;line-height:1.7}
+a{text-decoration:none;color:inherit}
+
+.top-notice{background-color:var(--yellow);color:#fff;text-align:center;padding:6px 0;font-size:12px;letter-spacing:.5px}
+.header-nav{padding:16px 0;border-bottom:1px solid rgba(90,99,75,.1)}
+.logo-text{font-weight:600;letter-spacing:1px;color:var(--yellow);font-size:20px}
+.nav-menu{display:flex;align-items:center;gap:2rem}
+.nav-menu a{margin:0 12px;font-size:13px;text-transform:uppercase;letter-spacing:.4px;transition:.2s}
+.nav-menu a:hover{color:var(--yellow)}
+.dropdown-menu{background-color:#ffc0cb;border:1px solid #ffb6c1;border-radius:8px;overflow:hidden}
+.dropdown-menu .dropdown-item{color:#4a1a22}
+.dropdown-menu .dropdown-item:hover{background-color:#ff9fb0;color:#fff}
+@media (hover:hover){.dropdown:hover .dropdown-menu{display:block;margin-top:0}}
+
+.header-icons{display:flex;align-items:center}
+.header-icon-link{display:inline-flex;align-items:center;margin-left:16px;font-size:16px;line-height:1;color:var(--darktext);transition:color .2s,transform .15s}
+.header-icon-link:hover,.header-icon-link.is-current{color:var(--yellow)}
+.header-icon-link:active{transform:scale(.94)}
+.header-icon-link small{font-size:12px;margin-left:4px}
+.header-icon-link:focus-visible{outline:2px solid var(--yellow);outline-offset:3px;border-radius:2px}
+
+.hamburger{display:none;font-size:24px;cursor:pointer}
+.mobile-nav{display:none;width:100%;padding:16px;border-top:1px solid rgba(90,99,75,.1);flex-direction:column;gap:14px}
+.mobile-nav a{text-transform:uppercase;font-size:14px}
+.mobile-nav.show{display:flex}
+
+.page-head{padding:44px 0 22px;text-align:center}
+.page-head h1{font-size:24px;letter-spacing:3px;text-transform:uppercase;font-weight:600}
+.page-head p{font-size:13px;color:#8b8578;letter-spacing:.4px;margin-top:8px}
+.crumb{max-width:1080px;margin:0 auto;padding:20px 20px 0;font-size:12px;color:#8b8578;letter-spacing:.4px}
+.crumb a:hover{color:var(--yellow)}
+.crumb i{font-size:10px;margin:0 6px}
+
+.cart-wrap{max-width:1000px;margin:0 auto;padding:8px 20px 76px}
+
+/* 空购物车 */
+.cart-empty{text-align:center;padding:70px 20px 40px}
+.cart-empty i{font-size:40px;color:#cfc9ba;display:block;margin-bottom:16px}
+.cart-empty h2{font-size:17px;letter-spacing:1.4px;text-transform:uppercase;margin-bottom:10px}
+.cart-empty p{font-size:13px;color:#8b8578;margin-bottom:26px}
+.btn-main{display:inline-block;background-color:var(--yellow);color:#fff;border:none;padding:11px 34px;font-family:inherit;font-size:13px;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:.25s}
+.btn-main:hover{color:#8B5A2B;font-weight:bold}
+.btn-line{display:inline-block;border:1px solid #d8d2c4;padding:10px 26px;font-size:12px;letter-spacing:1px;text-transform:uppercase;transition:.25s;background:none;font-family:inherit;cursor:pointer;color:inherit}
+.btn-line:hover{border-color:var(--yellow);color:#8B5A2B}
+
+/* 购物车表格 */
+.cart-table{background:#fff;border:1px solid var(--lightgray);border-radius:4px;padding:6px 26px}
+.cart-row{display:grid;grid-template-columns:1fr 130px 110px 34px;align-items:center;gap:16px;padding:20px 0;border-bottom:1px solid rgba(90,99,75,.12)}
+.cart-row:last-child{border-bottom:0}
+.cart-head{font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:#a8a294;padding:14px 0}
+.cart-name{font-size:15px}
+.cart-name small{display:block;font-size:11px;letter-spacing:.8px;text-transform:uppercase;color:#a8a294;margin-top:2px}
+.cart-name a:hover{color:var(--yellow)}
+.qty{display:inline-flex;align-items:center;border:1px solid #ded8ca}
+.qty button{width:28px;height:30px;border:0;background:#fbf8f2;font-family:inherit;font-size:15px;line-height:1;cursor:pointer;color:#5f5a4f}
+.qty button:hover{background:var(--yellow);color:#fff}
+.qty span{width:38px;text-align:center;font-size:13px}
+.cart-price{font-size:12px;color:#8b8578;letter-spacing:.3px}
+.del-btn{border:0;background:none;color:#c9c3b4;font-size:15px;cursor:pointer;justify-self:end}
+.del-btn:hover{color:#c0392b}
+
+/* 汇总 */
+.cart-summary{margin-top:26px;display:flex;justify-content:space-between;align-items:flex-start;gap:30px;flex-wrap:wrap}
+.sum-box{background:#fbf8f2;border:1px solid var(--lightgray);border-radius:4px;padding:24px 26px;min-width:280px;flex:1}
+.sum-box h3{font-size:12px;letter-spacing:1.4px;text-transform:uppercase;margin-bottom:14px;font-weight:600}
+.sum-line{display:flex;justify-content:space-between;font-size:13px;padding:7px 0;color:#5f5a4f}
+.sum-line b{font-weight:600;color:var(--darktext)}
+.sum-note{font-size:11px;color:#9a9487;line-height:1.8;margin-top:12px;border-top:1px dashed rgba(90,99,75,.15);padding-top:12px}
+.actions{display:flex;flex-direction:column;gap:12px;min-width:250px}
+.wa-btn{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--whatsapp);color:#fff;border:0;padding:13px 22px;font-family:inherit;font-size:13px;letter-spacing:.8px;cursor:pointer;transition:.2s}
+.wa-btn:hover{filter:brightness(.95)}
+.clear-link{font-size:12px;color:#8b8578;text-decoration:underline;cursor:pointer;background:none;border:0;font-family:inherit;text-align:center}
+.clear-link:hover{color:#c0392b}
+
+/* 页脚 */
+.site-footer{background-color:#4A5938;color:#fff;font-family:'Times New Roman',Georgia,serif;font-size:13px;line-height:1.6;padding:48px 24px 24px;margin-top:20px}
+.footer-container{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.footer-heading{font-size:12px;letter-spacing:.5px;margin:0 0 12px;opacity:.9;text-transform:uppercase}
+.footer-links{list-style:none;padding:0;margin:0}
+.footer-links li{margin:6px 0}
+.footer-links a{color:#fff;opacity:.85}
+.footer-links a:hover{opacity:1;text-decoration:underline}
+.social-icons{display:flex;gap:12px;opacity:.8;margin-top:14px}
+.social-icons i{font-size:16px}
+.follow-btn{background:#f390a3;color:#fff;border:none;border-radius:24px;padding:12px 30px;font-size:16px;font-weight:500;cursor:pointer;white-space:nowrap;font-family:inherit}
+.follow-btn:hover{opacity:.9}
+.newsletter-form{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.newsletter-form input{padding:6px;border:none;font-family:inherit}
+.newsletter-form button{width:fit-content;padding:5px 14px;border:0;background:#fff;color:#222;font-family:inherit;cursor:pointer}
+.footer-copyright{max-width:1200px;margin:32px auto 0;padding-top:16px;border-top:1px solid rgba(255,255,255,.15);font-size:11px;opacity:.7}
+
+@media (max-width:860px){
+    .nav-menu{display:none!important}
+    .hamburger{display:block}
+    .footer-container{grid-template-columns:1fr}
+    .page-head{padding:30px 0 16px}
+    .cart-wrap{padding:4px 16px 56px}
+    .cart-table{padding:4px 16px}
+    .cart-row{grid-template-columns:1fr 34px;grid-template-areas:"name del" "qty qty";row-gap:10px}
+    .cart-row .cart-name{grid-area:name}
+    .cart-row .del-btn{grid-area:del}
+    .cart-row .qty-wrap{grid-area:qty}
+    .cart-head{display:none}
+    .cart-price{display:none}
+    .sum-box,.actions{min-width:100%}
+}
+</style>
+</head>
+<body>
+
+<div class="top-notice">The best way to predict the future is to invent it</div>
+
+<header class="header-nav">
+    <div class="container d-flex justify-content-between align-items-center">
+        <a href="index.html" class="logo-text">BIG LAZY</a>
+
+        <div class="nav-menu d-none d-md-block">
+            <a href="new.html">NEW</a>
+            <div class="dropdown d-inline-block">
+                <a href="dailygroceries.html" class="dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">DAILY GROCERIES</a>
+                <ul class="dropdown-menu dropdown-menu-start">
+                    <li><a class="dropdown-item" href="homestorage.html">Home Storage</a></li>
+                    <li><a class="dropdown-item" href="homecleaning.html">Home Cleaning</a></li>
+                    <li><a class="dropdown-item" href="bathroomsupplies.html">Bathroom Supplies</a></li>
+                </ul>
+            </div>
+            <div class="dropdown d-inline-block">
+                <a href="kitchenware.html" class="dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">KITCHENWARE</a>
+                <ul class="dropdown-menu dropdown-menu-start">
+                    <li><a class="dropdown-item" href="bakingtools.html">Baking Tools</a></li>
+                    <li><a class="dropdown-item" href="kitchengadgets.html">Kitchen Gadgets</a></li>
+                    <li><a class="dropdown-item" href="tableware.html">Tableware</a></li>
+                </ul>
+            </div>
+            <div class="dropdown d-inline-block">
+                <a href="gifts.html" class="dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">GIFTS</a>
+                <ul class="dropdown-menu dropdown-menu-start">
+                    <li><a class="dropdown-item" href="christmas.html">Christmas</a></li>
+                    <li><a class="dropdown-item" href="halloween.html">Halloween</a></li>
+                    <li><a class="dropdown-item" href="birthday.html">Birthday</a></li>
+                </ul>
+            </div>
+            <div class="dropdown d-inline-block">
+                <a href="toys.html" class="dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">TOYS</a>
+                <ul class="dropdown-menu dropdown-menu-start">
+                    <li><a class="dropdown-item" href="educationtoys.html">Education Toys</a></li>
+                    <li><a class="dropdown-item" href="plushtoys.html">Plush Toys</a></li>
+                    <li><a class="dropdown-item" href="others.html">Others</a></li>
+                </ul>
+            </div>
+            <a href="all products.html">ALL PRODUCTS</a>
+            <a href="about.html">ABOUT US</a>
+            <a href="contact.html">CONTACT US</a>
+        </div>
+
+        <div class="hamburger d-md-none"><i class="bi bi-list"></i></div>
+
+        <div class="header-icons">
+            <a class="header-icon-link" href="account.html" aria-label="My account" title="My account">
+                <i class="bi bi-person"></i>
+            </a>
+            <a class="header-icon-link" href="search.html" aria-label="Search products" title="Search">
+                <i class="bi bi-search"></i>
+            </a>
+            <a class="header-icon-link is-current" href="cart.html" aria-label="Shopping cart" title="Shopping cart">
+                <i class="bi bi-bag"></i> <small id="cartCount">0</small>
+            </a>
+        </div>
+    </div>
+
+    <div class="container mobile-nav">
+        <a href="new.html">NEW</a>
+        <a href="dailygroceries.html">DAILY GROCERIES</a>
+        <a href="kitchenware.html">KITCHENWARE</a>
+        <a href="gifts.html">GIFTS</a>
+        <a href="toys.html">TOYS</a>
+        <a href="all products.html">ALL PRODUCTS</a>
+        <a href="about.html">ABOUT US</a>
+        <a href="contact.html">CONTACT US</a>
+    </div>
+</header>
+
+<div class="crumb"><a href="index.html">HOME</a><i class="bi bi-chevron-right"></i>SHOPPING CART</div>
+
+<div class="page-head">
+    <h1>Shopping Cart</h1>
+    <p>Review your items, then send one quote request for all of them</p>
+</div>
+
+<main class="cart-wrap">
+
+    <!-- 空状态 -->
+    <section class="cart-empty" id="cartEmpty">
+        <i class="bi bi-bag"></i>
+        <h2>Your cart is empty</h2>
+        <p>Browse our categories and add the items you need a wholesale price for.</p>
+        <a href="index.html" class="btn-main">Continue Shopping</a>
+    </section>
+
+    <!-- 有商品 -->
+    <section id="cartFull" style="display:none;">
+        <div class="cart-table">
+            <div class="cart-row cart-head">
+                <span>Product</span><span>Quantity</span><span>Price</span><span></span>
+            </div>
+            <div id="cartRows"></div>
+        </div>
+
+        <div class="cart-summary">
+            <div class="sum-box">
+                <h3>Order Summary</h3>
+                <div class="sum-line"><span>Total items</span><b id="sumQty">0</b></div>
+                <div class="sum-line"><span>Unit price</span><b>Quoted per order</b></div>
+                <div class="sum-line"><span>Shipping</span><b>Calculated in quote</b></div>
+                <p class="sum-note">
+                    Wholesale prices depend on quantity, packaging and printing, so we confirm them by quote.
+                    Flexible MOQ · OEM/ODM available · Free samples for qualified buyers.
+                </p>
+            </div>
+            <div class="actions">
+                <button class="wa-btn" id="quoteBtn">
+                    <i class="bi bi-whatsapp"></i> Request A Quote
+                </button>
+                <a href="index.html" class="btn-line" style="text-align:center;">Continue Shopping</a>
+                <button class="clear-link" id="clearBtn">Clear cart</button>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer class="site-footer">
+    <div class="footer-container">
+        <div class="footer-col">
+            <p class="footer-heading">WARMLY WELCOME</p>
+            <p>BIG LAZY is a specialist wholesale manufacturer.
+Flexible-MOQ OEM/ODM customization and worldwide shipping available.</p>
+            <p>Free Samples &amp; Full Certifications!</p>
+            <a href="https://drive.google.com/file/d/1kyzizv8nHVFPMDYs_b8sMywC-iTVvl-8/view" target="_blank" rel="noopener noreferrer">
+                <button class="follow-btn">OUR CATALOG</button>
+            </a>
+            <div class="social-icons">
+                <a href="https://www.linkedin.com/in/delia-zhang-790a32342/"><i class="bi bi-linkedin"></i></a>
+                <a href="https://www.facebook.com/people/Delia-Zhang/61571027962734/"><i class="bi bi-facebook"></i></a>
+                <a href="https://www.tiktok.com/@delia.jy?_r=1&amp;_t=ZT-98w7L3wmyuD"><i class="bi bi-tiktok"></i></a>
+            </div>
+        </div>
+        <div class="footer-col">
+            <ul class="footer-links">
+                <li><a href="delivery.html">Delivery</a></li>
+                <li><a href="refund.html">Return/Refund</a></li>
+                <li><a href="about.html">About us</a></li>
+                <li><a href="contact.html">Contact us</a></li>
+                <li><a href="FAQS.html">FAQS</a></li>
+                <li><a href="OEM custom.html">OEM/ODM Custom</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <p class="footer-heading">NEW SLETTER</p>
+            <p>Subscribe to receive updates, access to exclusive wholesale deals, and new product releases.</p>
+            <form class="newsletter-form">
+                <input type="email" placeholder="E-mail" required>
+                <button type="submit">SUBSCRIBE</button>
+            </form>
+        </div>
+    </div>
+    <div class="footer-copyright">
+        <p>© 2026 - BIG LAZY | Daily Groceries &amp; Kitchenware Wholesale Factory Supplier</p>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+var WHATSAPP_NUMBER = '8615267217280';   /* 与首页悬浮按钮同一个号 */
+
+var cartRows = document.getElementById('cartRows');
+var cartEmpty = document.getElementById('cartEmpty');
+var cartFull = document.getElementById('cartFull');
+var sumQty = document.getElementById('sumQty');
+
+function getCart() {
+    try {
+        var d = JSON.parse(localStorage.getItem('bl_cart') || '[]');
+        return Array.isArray(d) ? d : [];
+    } catch (e) { return []; }
+}
+
+function saveCart(cart) {
+    localStorage.setItem('bl_cart', JSON.stringify(cart));
+    render();
+}
+
+/* 同步右上角数字（所有页面同一套 id）：显示“几款商品”，汇总里显示总件数 */
+function syncCount(cart) {
+    var pieces = cart.reduce(function (s, i) { return s + (parseInt(i.qty, 10) || 1); }, 0);
+    document.querySelectorAll('#cartCount').forEach(function (el) { el.textContent = cart.length; });
+    sumQty.textContent = pieces;
+}
+
+function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+}
+
+function render() {
+    var cart = getCart();
+    syncCount(cart);
+
+    if (!cart.length) {
+        cartEmpty.style.display = 'block';
+        cartFull.style.display = 'none';
+        return;
+    }
+
+    cartEmpty.style.display = 'none';
+    cartFull.style.display = 'block';
+
+    cartRows.innerHTML = cart.map(function (item, i) {
+        var qty = parseInt(item.qty, 10) || 1;
+        return '<div class="cart-row">' +
+            '<div class="cart-name"><a href="' + escapeHtml(item.link || 'index.html') + '">' +
+                escapeHtml(item.name) + '</a><small>Wholesale · MOQ confirmed by quote</small></div>' +
+            '<div class="qty-wrap"><span class="qty">' +
+                '<button type="button" data-act="minus" data-i="' + i + '" aria-label="Decrease">&minus;</button>' +
+                '<span>' + qty + '</span>' +
+                '<button type="button" data-act="plus" data-i="' + i + '" aria-label="Increase">+</button>' +
+            '</span></div>' +
+            '<div class="cart-price">Ask for price</div>' +
+            '<button type="button" class="del-btn" data-act="del" data-i="' + i + '" aria-label="Remove item">' +
+                '<i class="bi bi-x-lg"></i></button>' +
+        '</div>';
+    }).join('');
+}
+
+/* 数量加减 / 删除 */
+cartRows.addEventListener('click', function (e) {
+    var btn = e.target.closest('button[data-act]');
+    if (!btn) return;
+    var cart = getCart();
+    var i = parseInt(btn.dataset.i, 10);
+    var act = btn.dataset.act;
+
+    if (act === 'plus') {
+        cart[i].qty = (parseInt(cart[i].qty, 10) || 1) + 1;
+    } else if (act === 'minus') {
+        cart[i].qty = Math.max(1, (parseInt(cart[i].qty, 10) || 1) - 1);
+    } else if (act === 'del') {
+        cart.splice(i, 1);
+    }
+    saveCart(cart);
+});
+
+/* 一键询价：把所有商品拼进 WhatsApp 消息 */
+document.getElementById('quoteBtn').addEventListener('click', function () {
+    var cart = getCart();
+    if (!cart.length) return;
+    var lines = cart.map(function (item, i) {
+        return (i + 1) + '. ' + item.name + ' x ' + (parseInt(item.qty, 10) || 1) + ' pcs';
+    }).join('\n');
+    var msg = 'Hello BIG LAZY, I would like a wholesale quote for:\n' + lines +
+              '\n\nShipping country: \nTarget quantity total: ' + cart.reduce(function (s, i) { return s + (parseInt(i.qty, 10) || 1); }, 0) +
+              ' pcs\nOEM / Custom packaging: ';
+    window.open('https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(msg), '_blank');
+});
+
+/* 清空 */
+document.getElementById('clearBtn').addEventListener('click', function () {
+    if (!getCart().length) return;
+    if (confirm('Remove all items from your cart?')) {
+        saveCart([]);
+    }
+});
+
+/* 汉堡菜单 */
+var hamburger = document.querySelector('.hamburger');
+var mobileNav = document.querySelector('.mobile-nav');
+if (hamburger) {
+    hamburger.addEventListener('click', function () { mobileNav.classList.toggle('show'); });
+    mobileNav.querySelectorAll('a').forEach(function (l) {
+        l.addEventListener('click', function () { mobileNav.classList.remove('show'); });
+    });
+}
+
+/* 订阅表单 */
+var news = document.querySelector('.newsletter-form');
+news.addEventListener('submit', function (e) {
+    e.preventDefault();
+    alert('Thank you for subscribing! We will keep you posted on new arrivals and wholesale deals.');
+    news.reset();
+});
+
+/* 初始化 */
+render();
+
+/* 说明：测试效果可在浏览器控制台执行
+   blAddToCart('Wooden Cutting Board','tableware.html', 2)  → 再刷新本页
+   （加购函数在 header-icons.html 的脚本里，装到其他页面后就能直接用） */
+</script>
+</body>
+</html>
