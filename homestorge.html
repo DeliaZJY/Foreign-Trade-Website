@@ -6,6 +6,7 @@
     <meta name="description" content="Home Storage Wholesale Supplier - Storage boxes, seagrass baskets, under-bed bags, closet organizers and kitchen racks. Flexible MOQ, OEM/ODM custom, worldwide shipping.">
     <meta name="keywords" content="home storage wholesale, storage basket supplier, storage box bulk, closet organizer, under bed storage bag, kitchen rack wholesale, OEM ODM storage">
     <title>Home Storage - BIG LAZY Wholesale Supplier</title>
+    <link rel="canonical" href="https://abiglazy.com/homestorage.html">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.min.css">
     <style>
@@ -382,11 +383,15 @@
             gap: 1.25rem;
         }
         .thumb-item {
+            display: block;
             aspect-ratio: 1 / 1;
             border-radius: 50%;
             overflow: hidden;
             background-color: #ffffff;
             padding: 0;
+            border: 0;
+            font: inherit;
+            cursor: pointer;
             box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
             transition: box-shadow 0.3s ease;
         }
@@ -404,6 +409,20 @@
         }
         .thumb-item:hover img {
             transform: scale(1.06);
+        }
+        /* 圆图还没上传时的占位（不会出现破图图标） */
+        .thumb-item.img-missing {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(180deg, #fbf8f2 0%, #eee8db 100%);
+        }
+        .thumb-item.img-missing::after {
+            content: "COMING SOON";
+            font-size: 9px;
+            letter-spacing: 1.2px;
+            color: #b5ac9a;
+            text-align: center;
         }
         /* ========== 产品详情弹窗：主图 + 副图 + 参数 ========== */
         .detail-modal {
@@ -1202,30 +1221,13 @@
     <nav class="pager" aria-label="Pagination">
         <!-- 页码由脚本按当前筛选结果自动生成 -->
     </nav>
-    <!-- ================= 6 张圆形小图 ================= -->
+    <!-- ================= YOU MAY LIKE：6 张圆形小图 =================
+         图片不写在这里！改页面最底部脚本里的 MAY_LIKE 数组即可替换（6 条，一条一张图）
+         每个子目录页各有一份自己的 MAY_LIKE，互不影响 -->
     <section class="thumb-strip">
         <div class="container">
             <p class="thumb-title">YOU MAY LIKE</p>
-            <div class="thumb-grid">
-                <div class="thumb-item">
-                    <img src="images/Home-Storage-9.jpg" alt="Foldable Linen Storage Box" loading="lazy">
-                </div>
-                <div class="thumb-item">
-                    <img src="images/Home-Storage-10.jpg" alt="Seagrass Storage Basket" loading="lazy">
-                </div>
-                <div class="thumb-item">
-                    <img src="images/Home-Storage-11.jpg" alt="Under-Bed Storage Bag" loading="lazy">
-                </div>
-                <div class="thumb-item">
-                    <img src="images/Home-Storage-12.jpg" alt="Hanging Closet Organizer" loading="lazy">
-                </div>
-                <div class="thumb-item">
-                    <img src="images/Home-Storage-13.jpg" alt="Stackable Clear Drawer Bins" loading="lazy">
-                </div>
-                <div class="thumb-item">
-                    <img src="images/Home-Storage-14.jpg" alt="Metal Kitchen Storage Rack" loading="lazy">
-                </div>
-            </div>
+            <div class="thumb-grid" id="mayLikeGrid"></div>
         </div>
     </section>
     <a href="https://wa.me/8615267217280?text=Hello,I%20want%20to%20inquire%20home%20storage%20wholesale%20price%20and%20MOQ" target="_blank" class="whatsapp-float">
@@ -1376,6 +1378,44 @@ Flexible-MOQ OEM/ODM customization and worldwide shipping available.</p>
     </footer>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script>
+        /* ============================================================
+           ★ YOU MAY LIKE 圆图（每个子目录页只改这一块，别处不用动）
+           一行 = 一张圆图，共 6 行，从左到右排列；点击圆图会弹出该产品的详情窗
+           （主图 + 参数 + Inquire Now + WhatsApp，和产品卡片的详情完全一致）。
+             img   : 主图路径（建议放 images/may-like/ 下按页面命名，以后整批替换最省事）
+             name  : 产品名 → 详情窗标题，也是询价单里带出的品名
+             price : 价格，如 '$1.5/pc'；留空 '' 则详情窗不显示价格行
+             cat   : 材质 plastic / metal / rattan / fabric → 决定详情窗里的默认参数
+             alt   : 图片说明（英文，利于 Google 收录）
+           ============================================================ */
+        const MAY_LIKE = [
+            { img: 'images/Home-Storage-9.jpg',  name: 'Foldable Linen Storage Box',  price: '', cat: 'fabric', alt: 'Foldable Linen Storage Box' },
+            { img: 'images/Home-Storage-10.jpg', name: 'Seagrass Storage Basket',     price: '', cat: 'rattan', alt: 'Seagrass Storage Basket' },
+            { img: 'images/Home-Storage-11.jpg', name: 'Under-Bed Storage Bag',       price: '', cat: 'fabric', alt: 'Under-Bed Storage Bag' },
+            { img: 'images/Home-Storage-12.jpg', name: 'Hanging Closet Organizer',    price: '', cat: 'fabric', alt: 'Hanging Closet Organizer' },
+            { img: 'images/Home-Storage-13.jpg', name: 'Stackable Clear Drawer Bins', price: '', cat: 'plastic', alt: 'Stackable Clear Drawer Bins' },
+            { img: 'images/Home-Storage-14.jpg', name: 'Metal Kitchen Storage Rack',  price: '', cat: 'metal', alt: 'Metal Kitchen Storage Rack' }
+        ];
+        (function renderMayLike() {
+            const grid = document.getElementById('mayLikeGrid');
+            if (!grid) return;
+            MAY_LIKE.forEach(item => {
+                const cell = document.createElement('button');
+                cell.type = 'button';
+                cell.className = 'thumb-item';
+                cell.setAttribute('aria-label', 'View details of ' + (item.name || item.alt || 'product'));
+                const im = document.createElement('img');
+                im.src = item.img;
+                im.alt = item.alt || item.name || '';
+                im.loading = 'lazy';
+                // 图片还没上传时显示占位，不会出现破图图标
+                im.onerror = () => { im.remove(); cell.classList.add('img-missing'); };
+                cell.appendChild(im);
+                // 点击圆图 = 打开同一个详情弹窗（参数、询价、WhatsApp 都在里面）
+                cell.addEventListener('click', () => { showDetail(item); });
+                grid.appendChild(cell);
+            });
+        })();
         // 汉堡菜单切换
         const hamburger = document.querySelector('.hamburger');
         const mobileNav = document.querySelector('.mobile-nav');
@@ -1502,19 +1542,20 @@ Flexible-MOQ OEM/ODM customization and worldwide shipping available.</p>
             });
         }
 
-        function openDetail(card) {
-            const wrap = card.closest('.product-card-wrap');
-            const cat = (wrap.dataset.cat || 'plastic').toLowerCase();
-            const name = card.dataset.name;
-            const price = card.querySelector('.price-block').textContent.trim();
-            const imgEl = card.querySelector('img');
-            const mainImg = imgEl ? imgEl.src : 'images/Home-Storage-1.jpg';
-            const gallery = buildGallery(mainImg);
+        // ===== 详情弹窗统一入口：产品卡片 / YOU MAY LIKE 圆图 都走这里 =====
+        // opt = { cat, name, price, img, gallery? }
+        function showDetail(opt) {
+            const cat = (opt.cat || 'plastic').toLowerCase();
+            const name = opt.name || '';
+            const price = (opt.price || '').trim();
+            const mainImg = opt.img || 'images/Home-Storage-1.jpg';
+            const gallery = opt.gallery || buildGallery(mainImg);
             const specs = SPEC_OVERRIDE[name] || CAT_SPECS[cat] || CAT_SPECS.plastic;
 
             detailCat.textContent = CAT_LABEL[cat] || CAT_LABEL.plastic;
             detailName.textContent = name;
             detailPrice.textContent = price;
+            detailPrice.style.display = price ? '' : 'none';   // 没填价格就不留空行
             detailDesc.textContent = CAT_DESC[cat] || CAT_DESC.plastic;
 
             detailSpecBody.innerHTML = '';
@@ -1544,6 +1585,19 @@ Flexible-MOQ OEM/ODM customization and worldwide shipping available.</p>
             };
 
             detailModal.show();
+        }
+
+        // 产品卡片 → 详情（价格、分类、主图都从卡片上读）
+        function openDetail(card) {
+            const wrap = card.closest('.product-card-wrap');
+            const imgEl = card.querySelector('img');
+            const priceEl = card.querySelector('.price-block');
+            showDetail({
+                cat: (wrap && wrap.dataset.cat) || 'plastic',
+                name: card.dataset.name,
+                price: priceEl ? priceEl.textContent : '',
+                img: imgEl ? imgEl.src : 'images/Home-Storage-1.jpg'
+            });
         }
 
         // 点击产品卡片：先打开详情（图片 + 参数 + 副图），详情里再发起询价
