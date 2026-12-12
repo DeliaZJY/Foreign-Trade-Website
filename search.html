@@ -7,100 +7,108 @@
 <title>Search - BIG LAZY Wholesale</title>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.min.css">
-<style><!-- ② 配套 CSS：放在页面的 <style> 里（只需放一次，所有页面都一样） -->
 <style>
-/* 头部三图标：改成链接后统一成原来的字号、间距和悬停变色 */
-.header-icons {
-    display: flex;
-    align-items: center;
+:root{
+    --cream:#f7f3eb; --yellow:#fada54; --softblue:#81cac3;
+    --darktext:#3a3833; --lightgray:#e9e5dd;
 }
-.header-icon-link {
-    display: inline-flex;
-    align-items: center;
-    margin-left: 16px;          /* 与原来的 .header-icons span 间距一致 */
-    font-size: 16px;
-    line-height: 1;
-    color: var(--darktext, #3a3833);
-    cursor: pointer;
-    transition: color 0.2s ease, transform 0.15s ease;
-}
-.header-icons .header-icon-link:hover {
-    color: var(--yellow, #fada54);   /* 沿用全站悬停色 */
-}
-.header-icon-link:active {
-    transform: scale(0.94);
-}
-.header-icon-link small {
-    font-size: 12px;
-    margin-left: 4px;
-}
-/* 键盘 Tab 聚焦时给一个浅黄描边，鼠标点击不会出现 */
-.header-icon-link:focus-visible {
-    outline: 2px solid var(--yellow, #fada54);
-    outline-offset: 3px;
-    border-radius: 2px;
+*{box-sizing:border-box;margin:0;padding:0}
+body{background-color:var(--cream);color:var(--darktext);font-family:'Times New Roman',Georgia,serif;font-size:15px;line-height:1.7}
+a{text-decoration:none;color:inherit}
+
+.top-notice{background-color:var(--yellow);color:#fff;text-align:center;padding:6px 0;font-size:12px;letter-spacing:.5px}
+.header-nav{padding:16px 0;border-bottom:1px solid rgba(90,99,75,.1)}
+.logo-text{font-weight:600;letter-spacing:1px;color:var(--yellow);font-size:20px}
+.nav-menu{display:flex;align-items:center;gap:2rem}
+.nav-menu a{margin:0 12px;font-size:13px;text-transform:uppercase;letter-spacing:.4px;transition:.2s}
+.nav-menu a:hover{color:var(--yellow)}
+.dropdown-menu{background-color:#ffc0cb;border:1px solid #ffb6c1;border-radius:8px;overflow:hidden}
+.dropdown-menu .dropdown-item{color:#4a1a22}
+.dropdown-menu .dropdown-item:hover{background-color:#ff9fb0;color:#fff}
+@media (hover:hover){.dropdown:hover .dropdown-menu{display:block;margin-top:0}}
+
+.header-icons{display:flex;align-items:center}
+.header-icon-link{display:inline-flex;align-items:center;margin-left:16px;font-size:16px;line-height:1;color:var(--darktext);transition:color .2s,transform .15s}
+.header-icon-link:hover,.header-icon-link.is-current{color:var(--yellow)}
+.header-icon-link:active{transform:scale(.94)}
+.header-icon-link small{font-size:12px;margin-left:4px}
+.header-icon-link:focus-visible{outline:2px solid var(--yellow);outline-offset:3px;border-radius:2px}
+
+.hamburger{display:none;font-size:24px;cursor:pointer}
+.mobile-nav{display:none;width:100%;padding:16px;border-top:1px solid rgba(90,99,75,.1);flex-direction:column;gap:14px}
+.mobile-nav a{text-transform:uppercase;font-size:14px}
+.mobile-nav.show{display:flex}
+
+.page-head{padding:44px 0 22px;text-align:center}
+.page-head h1{font-size:24px;letter-spacing:3px;text-transform:uppercase;font-weight:600}
+.page-head p{font-size:13px;color:#8b8578;letter-spacing:.4px;margin-top:8px}
+
+/* 搜索区 */
+.search-wrap{max-width:1000px;margin:0 auto;padding:6px 20px 76px}
+.search-bar{display:flex;align-items:center;background:#fff;border:1px solid var(--lightgray);border-radius:2px;padding:0 14px;transition:border-color .2s}
+.search-bar:focus-within{border-color:var(--yellow)}
+.search-bar i{color:#a8a294;font-size:15px}
+.search-bar input{flex:1;border:0;outline:none;background:transparent;padding:14px 12px;font-family:inherit;font-size:15px;color:var(--darktext)}
+.search-bar input::placeholder{color:#a8a294}
+.search-bar input::-webkit-search-cancel-button,
+.search-bar input::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
+.search-clear{border:0;background:none;color:#a8a294;font-size:18px;line-height:1;cursor:pointer;padding:4px;display:none}
+.search-clear:hover{color:var(--darktext)}
+.search-btn{background-color:var(--yellow);color:#fff;border:0;padding:9px 26px;font-family:inherit;font-size:12px;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:.25s;margin-left:10px}
+.search-btn:hover{color:#8B5A2B;font-weight:bold}
+
+.popular{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0 30px;font-size:12px;color:#8b8578}
+.chip{border:1px solid #ded8ca;background:#fbf8f2;padding:5px 14px;font-size:12px;letter-spacing:.3px;color:#5f5a4f;cursor:pointer;transition:.2s;font-family:inherit}
+.chip:hover{border-color:var(--yellow);color:#8B5A2B;background:#fff}
+
+.result-meta{font-size:12px;letter-spacing:.6px;color:#8b8578;text-transform:uppercase;padding-bottom:12px;border-bottom:1px solid var(--lightgray);margin-bottom:6px}
+.result-meta b{color:var(--darktext);font-weight:600}
+
+.result-list{list-style:none}
+.result-item{border-bottom:1px solid rgba(90,99,75,.12)}
+.result-item a{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:16px 4px;transition:.2s}
+.result-item a:hover{background:#fff;padding-left:12px}
+.result-item .title{font-size:15px}
+.result-item .cat{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#a8a294;display:block;margin-top:3px}
+.result-item .arrow{font-size:12px;color:#c9c3b4;transition:.2s;white-space:nowrap}
+.result-item a:hover .arrow{color:var(--yellow);transform:translateX(3px)}
+mark{background:rgba(250,218,84,.55);color:inherit;padding:0 1px}
+
+.empty{text-align:center;padding:56px 0 40px;color:#8b8578}
+.empty i{font-size:34px;color:#cfc9ba;display:block;margin-bottom:14px}
+.empty h2{font-size:16px;letter-spacing:1px;text-transform:uppercase;color:var(--darktext);margin-bottom:8px}
+.empty p{font-size:13px;line-height:1.9}
+.empty a{color:#8B5A2B;border-bottom:1px solid rgba(139,90,43,.35)}
+
+/* 页脚 */
+.site-footer{background-color:#4A5938;color:#fff;font-family:'Times New Roman',Georgia,serif;font-size:13px;line-height:1.6;padding:48px 24px 24px;margin-top:20px}
+.footer-container{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.footer-heading{font-size:12px;letter-spacing:.5px;margin:0 0 12px;opacity:.9;text-transform:uppercase}
+.footer-links{list-style:none;padding:0;margin:0}
+.footer-links li{margin:6px 0}
+.footer-links a{color:#fff;opacity:.85}
+.footer-links a:hover{opacity:1;text-decoration:underline}
+.social-icons{display:flex;gap:12px;opacity:.8;margin-top:14px}
+.social-icons i{font-size:16px}
+.follow-btn{background:#f390a3;color:#fff;border:none;border-radius:24px;padding:12px 30px;font-size:16px;font-weight:500;cursor:pointer;white-space:nowrap;font-family:inherit}
+.follow-btn:hover{opacity:.9}
+.newsletter-form{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.newsletter-form input{padding:6px;border:none;font-family:inherit}
+.newsletter-form button{width:fit-content;padding:5px 14px;border:0;background:#fff;color:#222;font-family:inherit;cursor:pointer}
+.footer-copyright{max-width:1200px;margin:32px auto 0;padding-top:16px;border-top:1px solid rgba(255,255,255,.15);font-size:11px;opacity:.7}
+
+@media (max-width:860px){
+    .nav-menu{display:none!important}
+    .hamburger{display:block}
+    .footer-container{grid-template-columns:1fr}
+    .page-head{padding:30px 0 16px}
+    .search-wrap{padding:4px 16px 56px}
+    .search-bar{flex-wrap:wrap;padding:8px 10px}
+    .search-bar input{padding:8px 6px;width:100%}
+    .search-btn{margin:6px 0 0;width:100%}
 }
 </style>
-<!-- ② 结束 -->
 </head>
-    <!-- ③ 购物车数量：读取本地购物车并同步到右上角数字（放在 </body> 前，或与其他脚本放一起） -->
-<script>
-(function () {
-    /* 读取购物车（localStorage 存储，键名 bl_cart）
-       结构：[{ name: 'Cutting Board', link: 'tableware.html', qty: 2 }] */
-    function getCart() {
-        try {
-            var data = JSON.parse(localStorage.getItem('bl_cart') || '[]');
-            return Array.isArray(data) ? data : [];
-        } catch (e) {
-            return [];
-        }
-    }
-
-    function saveCart(cart) {
-        localStorage.setItem('bl_cart', JSON.stringify(cart));
-        syncCartCount();
-    }
-
-    function cartTotalQty() {
-        return getCart().reduce(function (sum, item) {
-            return sum + (parseInt(item.qty, 10) || 1);
-        }, 0);
-    }
-
-    /* 右上角数字显示“几款商品”（批发单款动辄几百件，显示件数会变成 820 这种怪数字） */
-    function syncCartCount() {
-        var n = getCart().length;
-        document.querySelectorAll('#cartCount').forEach(function (el) {
-            el.textContent = n;
-        });
-    }
-
-    /* 加购函数：产品卡片上加 onclick 或按钮里调用即可
-       例：onclick="blAddToCart('Wooden Cutting Board','tableware.html')" */
-    window.blAddToCart = function (name, link, qty) {
-        qty = parseInt(qty, 10) || 1;
-        var cart = getCart();
-        var found = cart.filter(function (item) {
-            return item.name === name;
-        })[0];
-        if (found) {
-            found.qty = (parseInt(found.qty, 10) || 1) + qty;
-        } else {
-            cart.push({ name: name, link: link || 'index.html', qty: qty });
-        }
-        saveCart(cart);
-    };
-
-    window.blGetCart = getCart;
-    window.blSaveCart = saveCart;
-
-    document.addEventListener('DOMContentLoaded', syncCartCount);
-    syncCartCount();
-})();
-</script>
-<!-- ③ 结束 -->
-
 <body>
 
 <div class="top-notice">The best way to predict the future is to invent it</div>
@@ -151,16 +159,17 @@
         <div class="hamburger d-md-none"><i class="bi bi-list"></i></div>
 
         <div class="header-icons">
-    <a class="header-icon-link" href="account.html" aria-label="My account" title="My account">
-        <i class="bi bi-person"></i>
-    </a>
-    <a class="header-icon-link" href="search.html" aria-label="Search products" title="Search">
-        <i class="bi bi-search"></i>
-    </a>
-    <a class="header-icon-link" href="cart.html" aria-label="Shopping cart" title="Shopping cart">
-        <i class="bi bi-bag"></i> <small id="cartCount">0</small>
-    </a>
-</div>
+            <a class="header-icon-link" href="account.html" aria-label="My account" title="My account">
+                <i class="bi bi-person"></i>
+            </a>
+            <a class="header-icon-link is-current" href="search.html" aria-label="Search products" title="Search">
+                <i class="bi bi-search"></i>
+            </a>
+            <a class="header-icon-link" href="cart.html" aria-label="Shopping cart" title="Shopping cart">
+                <i class="bi bi-bag"></i> <small id="cartCount">0</small>
+            </a>
+        </div>
+    </div>
 
     <div class="container mobile-nav">
         <a href="new.html">NEW</a>
