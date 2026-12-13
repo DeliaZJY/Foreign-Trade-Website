@@ -340,13 +340,18 @@
             text-decoration: underline;
         }
         .follow-btn {
-            background: #7b4bff;
-            color: white;
-            border: 0;
-            border-radius: 4px;
-            padding: 4px 10px;
-            font-size:12px;
-            margin:12px 0;
+            background: #f390a3;
+            color: #ffffff;
+            border: none;
+            border-radius: 24px;
+            padding: 12px 30px;
+            font-size:16px;
+            font-weight:500;
+            cursor:pointer;
+            white-space:nowrap;
+        }
+        .follow-btn:hover {
+            opacity:0.9;
         }
         .social-icons {
             display:flex;
@@ -411,20 +416,92 @@
           color: #ffcc00;
         }
 
-        /* ====== 页脚CATALOG按钮（修复溢出） ====== */
-        .follow-btn {
-          background: #f390a3;
-          color: #ffffff;
-          border: none;
-          border-radius: 24px;
-          padding: 12px 30px;
-          font-size:16px;
-          font-weight:500;
-          cursor:pointer;
-          white-space:nowrap;
+        .category-section {
+          background-color: #f8f3e9; /* 米奶油底色 */
         }
-        .follow-btn:hover {
-          opacity:0.9;
+        .category-img-wrap {
+          overflow: hidden;
+          border-radius: 42%; /* 椭圆圆角，42%更还原截图的扁椭圆 */
+          aspect-ratio: 1.4 / 1;
+          transition: transform 0.3s ease;
+        }
+        .category-img-wrap:hover {
+          transform: scale(1.05); /* 鼠标悬浮轻微放大 */
+        }
+        .category-img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+        }
+        .category-title {
+          color: #554b42;
+          font-weight: 500;
+          letter-spacing: 1px;
+          margin-top: 0.75rem;
+          transition: color 0.2s;
+        }
+        .category-link:hover .category-title {
+          color: #fada54; /* hover文字变色，适配网站暖黄风格 */
+        }
+
+        .bestsell-title {
+            text-align: center;
+            margin: 3rem 0 2rem;
+        }
+        .product-img {
+            max-width: 270px;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+            border: 6px solid #ffffff;
+            border-radius: 20px;
+            padding: 2px;
+            background-color: #ffffff;
+            transition: all 0.3s ease;
+        }
+        /* 鼠标悬浮效果 */
+        .product-img:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 22px rgba(0,0,0,0.12);
+        }
+
+        /* 下拉菜单 */
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+        .nav-link-item {
+            text-decoration: none;
+            color: #222;
+            font-weight: 500;
+        }
+        .dropdown:hover .dropdown-menu {
+            display: block;
+            margin-top: 0;
+        }
+        .dropdown-menu {
+            background-color: #ffc0cb;
+            border: 1px solid #ffb6c1;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .dropdown-menu .dropdown-item {
+            color: #4a1a22;
+            margin: 0;
+        }
+        .dropdown-menu .dropdown-item:hover {
+            background-color: #ff9fb0;
+            color: #fff;
+        }
+
+        /* 搜索弹窗美化，和网站风格统一 */
+        #searchModal .modal-content{
+            background:var(--cream);
+        }
+        #headerSearchInput{
+            padding:12px 14px;
+            font-size:15px;
         }
 
         /* ====================== 【移动端统一适配】 ====================== */
@@ -521,7 +598,7 @@
     <a href="kitchenware.html" class="dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">KITCHENWARE</a>
     <ul class="dropdown-menu dropdown-menu-start">
         <li><a class="dropdown-item" href="bakingtools.html">Baking Tools</a></li>
-        <li><a class="dropdown-item" href="kitchengadgets,html">Kitchen Gadgets</a></li>
+        <li><a class="dropdown-item" href="kitchengadgets.html">Kitchen Gadgets</a></li>
         <li><a class="dropdown-item" href="tableware.html">Tableware</a></li>
     </ul>
 </div>
@@ -541,62 +618,31 @@
         <li><a class="dropdown-item" href="others.html">Others</a></li>
     </ul>
 </div>
-    <a href="/all products.html">ALL PRODUCTS</a>
-    <a href="/about.html">ABOUT US</a>
-    <a href="/contact.html">CONTACT US</a>
+    <a href="allproducts.html">ALL PRODUCTS</a>
+    <a href="about.html">ABOUT US</a>
+    <a href="contact.html">CONTACT US</a>
 </div>
-            <style>
-.nav-menu {
-    display: flex;
-    align-items: center;
-    gap: 2rem;
-}
-.nav-link-item {
-    text-decoration: none;
-    color: #222;
-    font-weight: 500;
-}
-.dropdown:hover .dropdown-menu {
-    display: block;
-    margin-top: 0;
-}
-
-/* ★ 下拉面板变粉色 */
-.dropdown-menu {
-    background-color: #ffc0cb;          /* 粉红 */
-    border: 1px solid #ffb6c1;          /* 边框同色系，可选 */
-    border-radius: 8px;
-    overflow: hidden;
-}
-.dropdown-menu .dropdown-item {
-    color: #4a1a22;
-    margin: 0;              /* 取消左右 12px 留白，贴齐面板左边 */
-}
-.dropdown-menu .dropdown-item:hover {
-    background-color: #ff9fb0;          /* 悬停加深，可选 */
-    color: #fff;
-}
-</style>
             <!-- 汉堡图标 -->
             <div class="hamburger d-md-none">
                 <i class="bi bi-list"></i>
             </div>
             <div class="header-icons">
                 <span><i class="bi bi-person"></i></span>
-                <span><i class="bi bi-search"></i></span>
+                <!-- ✅ 放大镜绑定搜索弹窗 -->
+                <span data-bs-toggle="modal" data-bs-target="#searchModal" style="cursor:pointer;"><i class="bi bi-search"></i></span>
                 <span><i class="bi bi-bag"></i> <small>0</small></span>
             </div>
         </div>
         <!-- 移动端下拉菜单 -->
         <div class="container mobile-nav">
-            <a href="/new.html">NEW</a>
-            <a href="/dailygroceries.html">DAILY GROCERIES</a>
-            <a href="/kitchenware.html">KITCHENWARE</a>
-            <a href="/gifts.html">GIFTS</a>
-            <a href="/toys.html">TOYS</a>
-            <a href="/allproducts.html">ALL PRODUCTS</a>
-            <a href="/about.html">ABOUT US</a>
-            <a href="/contact.html">CONTACT US</a>
+            <a href="new.html">NEW</a>
+            <a href="dailygroceries.html">DAILY GROCERIES</a>
+            <a href="kitchenware.html">KITCHENWARE</a>
+            <a href="gifts.html">GIFTS</a>
+            <a href="toys.html">TOYS</a>
+            <a href="allproducts.html">ALL PRODUCTS</a>
+            <a href="about.html">ABOUT US</a>
+            <a href="contact.html">CONTACT US</a>
         </div>
     </header>
 
@@ -697,94 +743,9 @@
     </div>
   </div>
 </section>
-
-<style>
-.category-section {
-  background-color: #f8f9fa;
-  border-top: 4px solid #7fcdc8; /* 顶部青绿色边框，匹配截图 */
-}
-.category-img-wrap {
-  overflow: hidden;
-  border-radius: 42%;
-  aspect-ratio: 1.4 / 1;
-  background-color: #e9ecef; /* 图片加载失败时的占位背景色 */
-  transition: transform 0.3s ease;
-}
-.category-img-wrap:hover {
-  transform: scale(1.05);
-}
-.category-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-.category-title {
-  color: #4a4a4a;
-  font-weight: 500;
-  letter-spacing: 1px;
-  margin-top: 0.75rem;
-  font-family: Georgia, 'Times New Roman', serif; /* 衬线字体，匹配截图 */
-  transition: color 0.2s;
-}
-.category-link:hover .category-title {
-  color: #c49847;
-}
-<style>
-.category-section {
-  background-color: #f8f3e9; /* 米奶油底色 */
-}
-.category-img-wrap {
-  overflow: hidden;
-  border-radius: 42%; /* 椭圆圆角，42%更还原截图的扁椭圆 */
-  aspect-ratio: 1.4 / 1;
-  transition: transform 0.3s ease;
-}
-.category-img-wrap:hover {
-  transform: scale(1.05); /* 鼠标悬浮轻微放大 */
-}
-.category-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.category-title {
-  color: #554b42;
-  font-weight: 500;
-  letter-spacing: 1px;
-  margin-top: 0.75rem;
-  transition: color 0.2s;
-}
-.category-link:hover .category-title {
-  color: #fada54; /* hover文字变色，适配网站暖黄风格 */
-}
-</style>
         <button class="viewall-btn">VIEW ALL</button>
-    </div>
 
    <section>
-<style>
-.bestsell-title {
-    text-align: center;
-    margin: 3rem 0 2rem;
-}
-.product-img {
-    max-width: 270px;
-    height: auto;
-    display: block;
-    margin: 0 auto;
-    border: 6px solid #ffffff;
-    border-radius: 20px;
-    padding: 2px;
-    background-color: #ffffff;
-    transition: all 0.3s ease;
-}
-/* 鼠标悬浮效果 */
-.product-img:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 10px 22px rgba(0,0,0,0.12);
-}
-</style>
 <h2 class="bestsell-title" 
 style="text-align:center;margin:3rem 0 2rem;color:#222;cursor:pointer;"
 onmouseover="this.style.color='#fada54'"
@@ -883,6 +844,19 @@ BEST SELLING PRODUCTS
         </div>
     </div>
 
+    <!-- 搜索弹窗 -->
+<div class="modal fade" id="searchModal" tabindex="-1" aria-labelledby="searchModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-body">
+        <form onsubmit="goSearch(event)">
+          <input type="search" id="headerSearchInput" class="form-control" placeholder="Search products..." autofocus>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
     <!-- ====================== 【绿色三栏页脚HTML】 ====================== -->
     <footer class="site-footer">
         <div class="footer-container">
@@ -939,6 +913,15 @@ Flexible-MOQ OEM/ODM customization and worldwide shipping available.</p>
                 mobileNav.classList.remove('show');
             })
         })
+
+        // 搜索跳转
+        function goSearch(e){
+          e.preventDefault();
+          const val = document.getElementById('headerSearchInput').value.trim();
+          if(val){
+            location.href = `search.html?q=${encodeURIComponent(val)}`;
+          }
+        }
 
         const inquireModal = new bootstrap.Modal(document.getElementById('inquireModal'));
         const productItems = document.querySelectorAll('.product-item');
