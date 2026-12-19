@@ -916,7 +916,7 @@
                 </div>
             </div>
             <!-- 产品2 -->
-            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cloths">
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="mops">
                 <div class="product-card" data-name="Long Handle Upright Standing Broom and Dustpan Set">
                     <div class="product-thumb">
                         <img src="images/home-cleaning-2.jpg" alt="Long Handle Upright Standing Broom and Dustpan Set" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
@@ -926,7 +926,7 @@
                 </div>
             </div>
             <!-- 产品3 -->
-            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="brushes">
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="mops">
                 <div class="product-card" data-name="Floor Cleaning Mop with Stainless Handle">
                     <div class="product-thumb">
                         <img src="images/home-cleaning-3.jpg" alt="Floor Cleaning Mop with Stainless Handle" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
@@ -936,7 +936,7 @@
                 </div>
             </div>
             <!-- 产品4 -->
-            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cleaning">
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="mops">
                 <div class="product-card" data-name="Multi Size Self Wringing Flat Mop Hands Free Microfiber Floor Mop">
                     <div class="product-thumb">
                         <img src="images/home-cleaning-4.jpg" alt="Multi Size Self Wringing Flat Mop Hands Free Microfiber Floor Mop" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
@@ -956,7 +956,7 @@
                 </div>
             </div>
             <!-- 产品6 -->
-            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cleaning">
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="mops">
                 <div class="product-card" data-name="Mini Sponge Mop">
                     <div class="product-thumb">
                         <img src="images/home-cleaning-6.jpg" alt="Mini Sponge Mop" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
@@ -966,7 +966,7 @@
                 </div>
             </div>
             <!-- 产品7 -->
-            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cleaning">
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="mops">
                 <div class="product-card" data-name="Detachable Dual Bucket Clean Dirty Water Separation Stackable Spin Mop Bucket Set">
                     <div class="product-thumb">
                         <img src="images/home-cleaning-7.jpg" alt="Detachable Dual Bucket Clean Dirty Water Separation Stackable Spin Mop Bucket Set" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
@@ -976,7 +976,7 @@
                 </div>
             </div>
             <!-- 产品8 -->
-            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cleaning">
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="mops">
                 <div class="product-card" data-name="Mini Broom Dustpan Set Table Sweep for School">
                     <div class="product-thumb">
                         <img src="images/home-cleaning-8.jpg" alt="Mini Broom Dustpan Set Table Sweep for School" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
@@ -1271,7 +1271,7 @@ Flexible-MOQ OEM/ODM customization and worldwide shipping available.</p>
         // 副图命名：主图 home-cleaning-1.jpg → home-cleaning-1-2.jpg / -3.jpg / -4.jpg
         // 上传几张就显示几张，缺失的副图自动跳过，不会出现破图或重复缩略图。
         // 暂时没有副图时，把下面的 [2, 3, 4] 改成 [] 即可，页面就不会再去探测副图。
-        const EXTRA_THUMB_SLOTS = [1, 2, 3];
+        const EXTRA_THUMB_SLOTS = [2, 3, 4];
 
         function detailGallerySources(mainSrc) {
             const extras = EXTRA_THUMB_SLOTS.map(n => mainSrc.replace(/(\.(jpg|jpeg|png|webp))$/i, `-${n}$1`));
@@ -1402,6 +1402,11 @@ Flexible-MOQ OEM/ODM customization and worldwide shipping available.</p>
             return (CATEGORY_KEYWORDS[cat] || []).some(k => name.includes(k));
         }
         const PER_PAGE = 8;
+        // 分页条最少显示到第几页（和 homestorage 页一样出现 1 2 3 4）
+        // 产品补齐后页码会自动按实际页数增加，不需要再改代码；不想补页就改成 1
+        const MIN_PAGER_PAGES = 4;
+        const EMPTY_CATEGORY_TEXT = 'No products in this style yet - please contact us for the full catalogue.';
+        const EMPTY_PAGE_TEXT = 'More products coming soon - please contact us for the full catalogue.';
         const filterBtns = document.querySelectorAll('.filter-btn');
         const allCards = Array.from(document.querySelectorAll('.product-card-wrap'));
         const pagerEl = document.querySelector('.pager');
@@ -1440,12 +1445,25 @@ Flexible-MOQ OEM/ODM customization and worldwide shipping available.</p>
         }
         function renderProducts() {
             const matched = allCards.filter(card => matchCategory(card, currentFilter));
-            const totalPages = Math.max(1, Math.ceil(matched.length / PER_PAGE));
-            if (currentPage > totalPages) currentPage = totalPages;
+            const realPages = Math.max(1, Math.ceil(matched.length / PER_PAGE));
+            const totalPages = matched.length ? Math.max(realPages, MIN_PAGER_PAGES) : 1;
+            if (currentPage > totalPages) currentPage = 1;
             const start = (currentPage - 1) * PER_PAGE;
+            const pageCards = matched.slice(start, start + PER_PAGE);
             allCards.forEach(card => { card.style.display = 'none'; });
-            matched.slice(start, start + PER_PAGE).forEach(card => { card.style.display = ''; });
-            emptyEl.style.display = matched.length ? 'none' : 'block';
+            pageCards.forEach(card => { card.style.display = ''; });
+
+            if (!matched.length) {
+                emptyEl.textContent = EMPTY_CATEGORY_TEXT;
+                emptyEl.style.display = 'block';
+            } else if (!pageCards.length) {
+                // 页码补位的那几页暂时没有产品
+                emptyEl.textContent = EMPTY_PAGE_TEXT;
+                emptyEl.style.display = 'block';
+            } else {
+                emptyEl.style.display = 'none';
+            }
+
             renderPager(matched.length ? totalPages : 0);
         }
         filterBtns.forEach(btn => {
