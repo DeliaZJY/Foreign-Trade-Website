@@ -1536,7 +1536,7 @@ Flexible-MOQ OEM/ODM customization and worldwide shipping available.</p>
         // 副图命名：主图 home-cleaning-1.jpg → home-cleaning-1-2.jpg / -3.jpg / -4.jpg
         // 上传几张就显示几张，缺失的副图自动跳过，不会出现破图或重复缩略图。
         // 暂时没有副图时，把下面的 [2, 3, 4] 改成 [] 即可，页面就不会再去探测副图。
-        const EXTRA_THUMB_SLOTS = [2, 3, 4];
+        const EXTRA_THUMB_SLOTS = [1，2, 3, 4];
 
         function detailGallerySources(mainSrc) {
             const extras = EXTRA_THUMB_SLOTS.map(n => mainSrc.replace(/(\.(jpg|jpeg|png|webp))$/i, `-${n}$1`));
