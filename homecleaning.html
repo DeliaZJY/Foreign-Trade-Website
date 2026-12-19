@@ -405,6 +405,198 @@
         .thumb-item:hover img {
             transform: scale(1.06);
         }
+        /* ========== 产品详情弹窗：左图 + 副图缩略，右侧参数 ========== */
+        .detail-dialog {
+            max-width: 1100px;
+        }
+        .detail-modal {
+            position: relative;
+            background-color: var(--cream);
+            border: none;
+            border-radius: 10px;
+            padding: 24px 26px 28px !important;
+        }
+        .detail-close {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            z-index: 5;
+            width: 36px;
+            height: 36px;
+            border: none;
+            border-radius: 50%;
+            background: #fff;
+            color: #4f4a42;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            transition: 0.2s;
+        }
+        .detail-close:hover {
+            background: var(--yellow);
+            color: #fff;
+        }
+        .detail-main-img {
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            aspect-ratio: 1 / 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .detail-main-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .detail-thumbs {
+            display: flex;
+            gap: 14px;
+            margin-top: 16px;
+            flex-wrap: wrap;
+        }
+        .detail-thumb {
+            width: 66px;
+            height: 66px;
+            border-radius: 8px;
+            overflow: hidden;
+            background: #fff;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .detail-thumb.active {
+            border-color: var(--yellow);
+        }
+        .detail-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .detail-info {
+            padding-left: 34px;
+        }
+        @media (min-width: 768px) {
+            .detail-img-col {
+                flex: 0 0 44%;
+                max-width: 44%;
+            }
+            .detail-info-col {
+                flex: 0 0 56%;
+                max-width: 56%;
+            }
+        }
+        .detail-cat {
+            display: inline-block;
+            font-size: 12px;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            color: #6f6a60;
+            background: #fff;
+            border-radius: 20px;
+            padding: 7px 18px;
+            margin-bottom: 18px;
+        }
+        .detail-name {
+            font-size: 24px;
+            line-height: 1.35;
+            color: var(--darktext);
+            margin: 0 0 14px;
+        }
+        .detail-price {
+            font-size: 19px;
+            color: #6f6a60;
+            letter-spacing: 0.3px;
+            margin-bottom: 16px;
+        }
+        .detail-desc {
+            font-size: 14px;
+            color: #6f6a60;
+            margin-bottom: 22px;
+        }
+        .detail-spec {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+            margin-bottom: 24px;
+        }
+        .detail-spec tr {
+            border-bottom: 1px solid rgba(90,99,75,0.12);
+        }
+        .detail-spec tr:last-child {
+            border-bottom: none;
+        }
+        .detail-spec td {
+            padding: 12px 0;
+            vertical-align: top;
+        }
+        .detail-spec td.spec-label {
+            width: 44%;
+            color: #7a7568;
+            letter-spacing: 0.2px;
+        }
+        .detail-spec td.spec-value {
+            color: var(--darktext);
+            padding-left: 16px;
+        }
+        .detail-actions {
+            display: flex;
+            gap: 14px;
+            align-items: stretch;
+        }
+        .btn-inquire {
+            flex: 1.15;
+            background: var(--yellow);
+            color: #fff;
+            border: none;
+            border-radius: 999px;
+            padding: 17px 24px;
+            font-size: 16px;
+            letter-spacing: 0.3px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-inquire:hover {
+            opacity: 0.9;
+        }
+        .btn-whatsapp {
+            flex: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: var(--whatsapp);
+            color: #fff;
+            border-radius: 999px;
+            padding: 17px 24px;
+            font-size: 16px;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+        .btn-whatsapp:hover {
+            opacity: 0.9;
+            color: #fff;
+        }
+        @media (max-width: 991px) {
+            .detail-info {
+                padding-left: 12px;
+                padding-top: 10px;
+            }
+            .detail-name { font-size: 20px; }
+            .detail-main-img { aspect-ratio: 1 / 1; }
+        }
+        @media (max-width: 768px) {
+            .detail-modal { padding: 18px 16px 22px !important; }
+            .detail-name { font-size: 18px; }
+            .detail-thumb { width: 56px; height: 56px; }
+            .btn-inquire, .btn-whatsapp { font-size: 14px; padding: 14px 16px; }
+        }
         /* WhatsApp悬浮按钮 */
         .whatsapp-float {
             position: fixed;
@@ -829,6 +1021,43 @@
     <a href="https://wa.me/8615267217280?text=Hello,I%20want%20to%20inquire%20home%20cleaning%20wholesale%20price%20and%20MOQ" target="_blank" class="whatsapp-float">
         <i class="bi bi-whatsapp"></i>
     </a>
+    <!-- ================= 产品详情弹窗（左图 + 副图，右侧参数） ================= -->
+    <div class="modal fade" id="productDetailModal" tabindex="-1" aria-labelledby="detailName" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered detail-dialog">
+            <div class="modal-content detail-modal">
+                <button type="button" class="detail-close" data-bs-dismiss="modal" aria-label="Close">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+                <div class="row g-4">
+                    <!-- 左侧：主图 + 副图缩略 -->
+                    <div class="col-12 col-md-5 detail-img-col">
+                        <div class="detail-main-img">
+                            <img id="detailMainImg" src="" alt="">
+                        </div>
+                        <div class="detail-thumbs" id="detailThumbs"></div>
+                    </div>
+                    <!-- 右侧：分类 / 品名 / 价格 / 参数 / 按钮 -->
+                    <div class="col-12 col-md-7 detail-info-col">
+                        <div class="detail-info">
+                            <span class="detail-cat" id="detailCat"></span>
+                            <h4 class="detail-name" id="detailName"></h4>
+                            <div class="detail-price" id="detailPrice"></div>
+                            <p class="detail-desc" id="detailDesc"></p>
+                            <table class="detail-spec">
+                                <tbody id="detailSpecBody"></tbody>
+                            </table>
+                            <div class="detail-actions">
+                                <button type="button" class="btn-inquire" id="detailInquireBtn">Inquire Now</button>
+                                <a class="btn-whatsapp" id="detailWaBtn" target="_blank" rel="noopener noreferrer">
+                                    <i class="bi bi-whatsapp"></i> WhatsApp
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
     <!-- ================= 询价弹窗 ================= -->
     <div class="modal fade" id="inquireModal" tabindex="-1" aria-labelledby="modalTitle" aria-hidden="true">
         <div class="modal-dialog modal-lg modal-dialog-centered">
@@ -959,10 +1188,187 @@ Flexible-MOQ OEM/ODM customization and worldwide shipping available.</p>
             prodNameText.textContent = name;
             inquireModal.show();
         }
-        // 点击产品卡片弹出询价框（图片上不加任何文字，靠整卡点击触发）
+        // ========== 产品详情弹窗：主图 + 副图 + 参数 ==========
+        const detailModal = new bootstrap.Modal(document.getElementById('productDetailModal'));
+        const detailMainImg = document.getElementById('detailMainImg');
+        const detailThumbs = document.getElementById('detailThumbs');
+        const detailCat = document.getElementById('detailCat');
+        const detailName = document.getElementById('detailName');
+        const detailPrice = document.getElementById('detailPrice');
+        const detailDesc = document.getElementById('detailDesc');
+        const detailSpecBody = document.getElementById('detailSpecBody');
+        const detailWaBtn = document.getElementById('detailWaBtn');
+        const detailInquireBtn = document.getElementById('detailInquireBtn');
+
+        // 分类胶囊文字（与顶部筛选按钮对应）
+        const DETAIL_CAT_LABEL = {
+            mops: 'MOP & BROOM',
+            brushes: 'BRUSHES',
+            cloths: 'CLOTH & WIPES',
+            cleaning: 'OTHER CLEANING TOOLS'
+        };
+
+        // 各分类默认参数：拿到工厂实际参数后，直接改这里即可
+        const DETAIL_SPECS = {
+            mops: [
+                ['Material', 'PP + stainless steel handle'],
+                ['Size', 'Customizable (refer to sample photo)'],
+                ['Color', 'Assorted / customizable'],
+                ['MOQ', '500 pcs'],
+                ['Packaging', 'Customizable'],
+                ['Weight', 'Customizable'],
+                ['Custom Logo', 'OEM / ODM accepted'],
+                ['Lead Time', '30–45 days']
+            ],
+            brushes: [
+                ['Material', 'PP + PET bristles'],
+                ['Size', 'Customizable (refer to sample photo)'],
+                ['Color', 'Assorted / customizable'],
+                ['MOQ', '500 pcs'],
+                ['Packaging', 'Customizable'],
+                ['Weight', 'Customizable'],
+                ['Custom Logo', 'OEM / ODM accepted'],
+                ['Lead Time', '30–45 days']
+            ],
+            cloths: [
+                ['Material', 'Microfiber / cotton'],
+                ['Size', 'Customizable (refer to sample photo)'],
+                ['Color', 'Assorted / customizable'],
+                ['MOQ', '1000 pcs'],
+                ['Packaging', 'Customizable'],
+                ['Weight', 'Customizable'],
+                ['Custom Logo', 'OEM / ODM accepted'],
+                ['Lead Time', '25–35 days']
+            ],
+            cleaning: [
+                ['Material', 'PP / silicone / stainless steel'],
+                ['Size', 'Customizable (refer to sample photo)'],
+                ['Color', 'Assorted / customizable'],
+                ['MOQ', '500 pcs'],
+                ['Packaging', 'Customizable'],
+                ['Weight', 'Customizable'],
+                ['Custom Logo', 'OEM / ODM accepted'],
+                ['Lead Time', '30–45 days']
+            ]
+        };
+
+        const DETAIL_DESC = {
+            mops: 'Practical floor cleaning tool with an ergonomic handle, built for daily household and commercial use.',
+            brushes: 'Durable cleaning brush with dense bristles, works on floors, dishes, sinks and tile surfaces.',
+            cloths: 'Soft absorbent cloth for wiping, dusting and polishing, machine washable and reusable.',
+            cleaning: 'Handy cleaning accessory that reaches corners and tight spaces, saving time and effort.'
+        };
+
+        // 单个产品参数覆盖：key 为产品名，值为 [label, value] 数组；留空则用分类默认值
+        const DETAIL_SPEC_OVERRIDE = {
+            // 'Mini Sponge Mop': [
+            //     ['Material', 'PVA sponge + PP handle'],
+            //     ['Size', '28 cm head'],
+            //     ['MOQ', '800 pcs']
+            // ]
+        };
+
+        // 副图命名：主图 home-cleaning-1.jpg → home-cleaning-1-2.jpg / -3.jpg / -4.jpg
+        // 上传几张就显示几张，缺失的副图自动跳过，不会出现破图或重复缩略图。
+        // 暂时没有副图时，把下面的 [2, 3, 4] 改成 [] 即可，页面就不会再去探测副图。
+        const EXTRA_THUMB_SLOTS = [1, 2, 3];
+
+        function detailGallerySources(mainSrc) {
+            const extras = EXTRA_THUMB_SLOTS.map(n => mainSrc.replace(/(\.(jpg|jpeg|png|webp))$/i, `-${n}$1`));
+            return [mainSrc, ...extras];
+        }
+
+        function probeImage(src) {
+            return new Promise(resolve => {
+                const im = new Image();
+                im.onload = () => resolve(true);
+                im.onerror = () => resolve(false);
+                im.src = src;
+            });
+        }
+
+        function setActiveThumb(idx) {
+            detailThumbs.querySelectorAll('.detail-thumb').forEach((el, i) => {
+                el.classList.toggle('active', i === idx);
+            });
+        }
+
+        function addThumb(src, name, idx) {
+            const t = document.createElement('div');
+            t.className = 'detail-thumb' + (idx === 0 ? ' active' : '');
+            const im = new Image();
+            im.src = src;
+            im.alt = name;
+            t.appendChild(im);
+            t.addEventListener('click', () => {
+                detailMainImg.src = src;
+                setActiveThumb(Array.prototype.indexOf.call(detailThumbs.children, t));
+            });
+            detailThumbs.appendChild(t);
+        }
+
+        async function buildDetailGallery(mainSrc, name) {
+            detailThumbs.innerHTML = '';
+            if (!mainSrc) return;
+            addThumb(mainSrc, name, 0);
+            const extras = detailGallerySources(mainSrc).slice(1);
+            const results = await Promise.all(extras.map(probeImage));
+            // 弹窗可能已切到别的产品，避免串图
+            if (detailMainImg.dataset.name !== name) return;
+            extras.forEach((src, i) => {
+                if (results[i]) addThumb(src, name, detailThumbs.children.length);
+            });
+        }
+
+        function openDetail(card) {
+            const wrap = card.closest('.product-card-wrap');
+            const cat = (wrap && wrap.dataset.cat ? wrap.dataset.cat : 'cleaning').toLowerCase();
+            const name = card.dataset.name;
+            const priceEl = card.querySelector('.price-block');
+            const price = priceEl ? priceEl.textContent.trim() : '';
+            const imgEl = card.querySelector('img');
+            const mainSrc = imgEl ? imgEl.src : '';
+            const specs = DETAIL_SPEC_OVERRIDE[name] || DETAIL_SPECS[cat] || DETAIL_SPECS.cleaning;
+
+            detailCat.textContent = DETAIL_CAT_LABEL[cat] || DETAIL_CAT_LABEL.cleaning;
+            detailName.textContent = name;
+            detailPrice.textContent = price;
+            detailDesc.textContent = DETAIL_DESC[cat] || DETAIL_DESC.cleaning;
+
+            detailSpecBody.innerHTML = '';
+            specs.forEach(([label, value]) => {
+                const tr = document.createElement('tr');
+                const tdL = document.createElement('td');
+                tdL.className = 'spec-label';
+                tdL.textContent = label;
+                const tdV = document.createElement('td');
+                tdV.className = 'spec-value';
+                tdV.textContent = value;
+                tr.appendChild(tdL);
+                tr.appendChild(tdV);
+                detailSpecBody.appendChild(tr);
+            });
+
+            detailMainImg.dataset.name = name;
+            detailMainImg.src = mainSrc;
+            detailMainImg.alt = name;
+            buildDetailGallery(mainSrc, name);
+
+            detailWaBtn.href = 'https://wa.me/8615267217280?text=' +
+                encodeURIComponent(`Hello, I want to inquire about "${name}" - wholesale price and MOQ.`);
+
+            detailInquireBtn.onclick = () => {
+                detailModal.hide();
+                openInquire(name);
+            };
+
+            detailModal.show();
+        }
+
+        // 点击产品卡片：先显示详情（图片 + 副图 + 参数），详情里再发起询价
         document.querySelectorAll('.product-card').forEach(card => {
             card.addEventListener('click', () => {
-                openInquire(card.dataset.name);
+                openDetail(card);
             });
         });
         // 底部 TAK 按钮
