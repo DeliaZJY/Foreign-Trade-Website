@@ -389,9 +389,34 @@
             padding: 0;
             box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
             transition: box-shadow 0.3s ease;
+            position: relative;
+            cursor: pointer;
         }
         .thumb-item:hover {
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
+        }
+        /* 悬停时圆图上浮现 VIEW DETAILS */
+        .thumb-item::after {
+            content: "VIEW DETAILS";
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(58, 56, 51, 0.42);
+            color: #ffffff;
+            font-size: 11px;
+            letter-spacing: 1.6px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .thumb-item:hover::after,
+        .thumb-item:focus-visible::after {
+            opacity: 1;
+        }
+        .thumb-item:focus-visible {
+            outline: 2px solid var(--yellow);
+            outline-offset: 3px;
         }
         /* 图片撑满整个圆、按圆裁切，四面都不留白 */
         .thumb-item img {
@@ -1237,23 +1262,23 @@
         <div class="container">
             <p class="thumb-title">YOU MAY LIKE</p>
             <div class="thumb-grid">
-                <div class="thumb-item">
-                    <img src="images/home-cleaning-3.jpg" alt="Spin Mop with Bucket Set" loading="lazy">
+                <div class="thumb-item" data-name="Floor Cleaning Mop with Stainless Handle" data-cat="mops" role="button" tabindex="0" aria-label="View details: Floor Cleaning Mop with Stainless Handle">
+                    <img src="images/home-cleaning-3.jpg" alt="Floor Cleaning Mop with Stainless Handle" loading="lazy">
                 </div>
-                <div class="thumb-item">
-                    <img src="images/home-cleaning-7.jpg" alt="Microfiber Cleaning Cloth 12-Pack" loading="lazy">
+                <div class="thumb-item" data-name="Detachable Dual Bucket Clean Dirty Water Separation Stackable Spin Mop Bucket Set" data-cat="mops" role="button" tabindex="0" aria-label="View details: Detachable Dual Bucket Spin Mop Bucket Set">
+                    <img src="images/home-cleaning-7.jpg" alt="Detachable Dual Bucket Clean Dirty Water Separation Stackable Spin Mop Bucket Set" loading="lazy">
                 </div>
-                <div class="thumb-item">
-                    <img src="images/home-cleaning-12.jpg" alt="Silicone Dish Scrubber Brush" loading="lazy">
+                <div class="thumb-item" data-name="Long-handled Plastic Kitchen Scrubbing Brush" data-cat="brushes" role="button" tabindex="0" aria-label="View details: Long-handled Plastic Kitchen Scrubbing Brush">
+                    <img src="images/home-cleaning-12.jpg" alt="Long-handled Plastic Kitchen Scrubbing Brush" loading="lazy">
                 </div>
-                <div class="thumb-item">
-                    <img src="images/home-cleaning-18.jpg" alt="Extendable Window Squeegee" loading="lazy">
+                <div class="thumb-item" data-name="Microfiber Pile Auto Care Microfibre Detailing Microfiber Car Wash Cleaning Cloth" data-cat="cloths" role="button" tabindex="0" aria-label="View details: Microfiber Car Wash Cleaning Cloth">
+                    <img src="images/home-cleaning-18.jpg" alt="Microfiber Pile Auto Care Microfibre Detailing Microfiber Car Wash Cleaning Cloth" loading="lazy">
                 </div>
-                <div class="thumb-item">
-                    <img src="images/home-cleaning-22.jpg" alt="Dustpan and Broom Set" loading="lazy">
+                <div class="thumb-item" data-name="Customized Logo Cut-Edge Coral Velvet Housekeeping Cleaning Towel" data-cat="cloths" role="button" tabindex="0" aria-label="View details: Customized Logo Cut-Edge Coral Velvet Housekeeping Cleaning Towel">
+                    <img src="images/home-cleaning-22.jpg" alt="Customized Logo Cut-Edge Coral Velvet Housekeeping Cleaning Towel" loading="lazy">
                 </div>
-                <div class="thumb-item">
-                    <img src="images/home-cleaning-28.jpg" alt="3-in-1 Floor Spray Mop" loading="lazy">
+                <div class="thumb-item" data-name="Reversible Vintage Wood-patterned Trash Can" data-cat="cleaning" role="button" tabindex="0" aria-label="View details: Reversible Vintage Wood-patterned Trash Can">
+                    <img src="images/home-cleaning-28.jpg" alt="Reversible Vintage Wood-patterned Trash Can" loading="lazy">
                 </div>
             </div>
         </div>
@@ -1560,14 +1585,12 @@ Flexible-MOQ OEM/ODM customization and worldwide shipping available.</p>
             });
         }
 
-        function openDetail(card) {
-            const wrap = card.closest('.product-card-wrap');
-            const cat = (wrap && wrap.dataset.cat ? wrap.dataset.cat : 'cleaning').toLowerCase();
-            const name = card.dataset.name;
-            const priceEl = card.querySelector('.price-block');
-            const price = priceEl ? priceEl.textContent.trim() : '';
-            const imgEl = card.querySelector('img');
-            const mainSrc = imgEl ? imgEl.src : '';
+        // 统一入口：产品卡片和底部圆形小图都走这里
+        function renderDetail(data) {
+            const cat = (data.cat || 'cleaning').toLowerCase();
+            const name = data.name || '';
+            const price = data.price || '';
+            const mainSrc = data.mainSrc || '';
             const specs = DETAIL_SPEC_OVERRIDE[name] || DETAIL_SPECS[cat] || DETAIL_SPECS.cleaning;
 
             detailCat.textContent = DETAIL_CAT_LABEL[cat] || DETAIL_CAT_LABEL.cleaning;
@@ -1604,6 +1627,48 @@ Flexible-MOQ OEM/ODM customization and worldwide shipping available.</p>
 
             detailModal.show();
         }
+
+        // 从产品卡片取数据（价格、分类、图片都以卡片为准）
+        function openDetail(card) {
+            const wrap = card.closest('.product-card-wrap');
+            const priceEl = card.querySelector('.price-block');
+            const imgEl = card.querySelector('img');
+            renderDetail({
+                cat: wrap && wrap.dataset.cat ? wrap.dataset.cat : 'cleaning',
+                name: card.dataset.name,
+                price: priceEl ? priceEl.textContent.trim() : '',
+                mainSrc: imgEl ? imgEl.src : ''
+            });
+        }
+
+        // 底部 6 张圆形小图：点击也打开对应产品的详情（数据和卡片同一个来源）
+        document.querySelectorAll('.thumb-item').forEach(item => {
+            const open = () => {
+                const name = item.dataset.name;
+                if (!name) return;
+                const card = Array.from(document.querySelectorAll('.product-card'))
+                    .find(c => c.dataset.name === name);
+                if (card) {
+                    openDetail(card);
+                    return;
+                }
+                // 找不到卡片时，用小图自身的数据兜底
+                const img = item.querySelector('img');
+                renderDetail({
+                    cat: item.dataset.cat || 'cleaning',
+                    name: name,
+                    price: item.dataset.price || '',
+                    mainSrc: img ? img.src : ''
+                });
+            };
+            item.addEventListener('click', open);
+            item.addEventListener('keydown', e => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    open();
+                }
+            });
+        });
 
         // 点击产品卡片：先显示详情（图片 + 副图 + 参数），详情里再发起询价
         document.querySelectorAll('.product-card').forEach(card => {
