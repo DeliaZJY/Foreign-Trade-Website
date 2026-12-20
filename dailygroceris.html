@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Daily groceries wholesale - home storage, home cleaning and bathroom supplies. Flexible MOQ, OEM/ODM custom, worldwide shipping.">
-    <meta name="keywords" content="daily groceries wholesale, home storage supplier, home cleaning bulk, bathroom supplies OEM">
+    <meta name="description" content="Bathroom supplies wholesale - shower curtains, toothbrush holders, soap dishes, laundry baskets and bath mats. Flexible MOQ, OEM/ODM custom, worldwide shipping.">
+    <meta name="keywords" content="bathroom supplies wholesale, shower curtain supplier, toothbrush holder bulk, bath mat wholesale, laundry basket OEM">
     <title>Daily Groceries - BIG LAZY Wholesale Supplier</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.min.css">
@@ -137,19 +137,55 @@
         .mobile-nav.show {
             display: flex;
         }
-        /* ========== 分类页顶部横幅 ========== */
+        /* ========== 分类页顶部 Banner：固定比例横幅 + 文字叠在图上（与 HOME STORAGE 一致） ========== */
+        /* 横幅比例与 About Us / Delivery / OEM 页统一：1872 : 683 */
         .page-hero {
             position: relative;
-            padding: 64px 20px 56px;
+            margin: 0;
+            padding: 0;
+            aspect-ratio: 1872 / 683;
+            min-height: 400px;
+            overflow: hidden;
+            background-color: var(--cream);
+        }
+        .page-hero-img {
+            position: absolute;
+            inset: 0;
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center center;
+            z-index: 0;
+        }
+        /* 图中间一层很淡的奶油色蒙版，保证文字读得清，图片本身不裁不变形 */
+        .page-hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            background: radial-gradient(ellipse 62% 72% at 50% 50%,
+                rgba(250, 247, 240, 0.90) 0%,
+                rgba(250, 247, 240, 0.62) 42%,
+                rgba(250, 247, 240, 0) 74%);
+            pointer-events: none;
+        }
+        .page-hero-inner {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
             text-align: center;
-            background-color: #f8f3e9;
-            border-bottom: 1px solid rgba(90, 99, 75, 0.08);
+            padding: 0 24px;
         }
         .breadcrumb-line {
             font-size: 11px;
             letter-spacing: 1.4px;
             text-transform: uppercase;
-            color: #8a8579;
+            color: #6b6459;
             margin-bottom: 16px;
         }
         .breadcrumb-line a:hover {
@@ -159,7 +195,7 @@
             font-size: 40px;
             letter-spacing: 3px;
             text-transform: uppercase;
-            margin-bottom: 14px;
+            margin: 0 0 14px;
             color: var(--darktext);
         }
         .page-hero p {
@@ -169,25 +205,7 @@
             max-width: 620px;
             margin: 0 auto;
         }
-        /* ========== 信任条 ========== */
-        .trust-strip {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 48px;
-            padding: 18px 20px;
-            background-color: var(--softblue);
-            color: #fff;
-            font-size: 12px;
-            letter-spacing: 0.6px;
-            text-align: center;
-        }
-        .trust-strip i {
-            font-size: 15px;
-            margin-right: 6px;
-            vertical-align: -1px;
-        }
-        /* ========== 筛选标签 ========== */
+        /* ========== 筛选标签：无下划线，悬停 / 选中只用黄色文字 ========== */
         .filter-bar {
             text-align: center;
             padding: 46px 16px 34px;
@@ -203,14 +221,14 @@
         .filter-btn {
             background: transparent;
             border: none;
+            border-bottom: none;
             color: #4f4a42;
             margin: 0 12px 10px;
             font-size: 14px;
             letter-spacing: 0.8px;
             text-transform: uppercase;
-            padding-bottom: 5px;
-            border-bottom: 1px solid transparent;
-            transition: 0.25s;
+            padding: 0;
+            transition: color 0.25s;
             cursor: pointer;
             font-family: inherit;
         }
@@ -218,8 +236,7 @@
             color: var(--yellow);
         }
         .filter-btn.active {
-            color: var(--darktext);
-            border-bottom-color: var(--darktext);
+            color: var(--yellow);
         }
         /* ========== 产品卡片：图片 + 品名 + 价格（图片上无任何文字） ========== */
         .product-card {
@@ -259,9 +276,38 @@
             letter-spacing: 0.3px;
             color: #6f6a60;
         }
+        /* 图片还没上传时的占位块（不会出现破图图标） */
+        .product-thumb.img-missing {
+            aspect-ratio: 1 / 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(180deg, #fbf8f2 0%, #f3eee3 100%);
+        }
+        .product-thumb.img-missing::after {
+            content: "PHOTO COMING SOON";
+            font-size: 10px;
+            letter-spacing: 1.6px;
+            color: #b5ac9a;
+            text-align: center;
+        }
+        /* 该风格下暂无产品时的提示 */
+        .products-empty {
+            display: none;
+            flex: 0 0 100%;
+            text-align: center;
+            padding: 60px 16px;
+            font-size: 14px;
+            letter-spacing: 0.3px;
+            color: #8a8579;
+        }
         /* ========== 产品网格容器整体收窄，图片小一点 ========== */
         .products-section {
             max-width: 980px;
+        }
+        /* 筛选后剩下的产品居中排列，不会都挤在左边 */
+        .products-section .row {
+            justify-content: center;
         }
         /* ========== 分页数字 ========== */
         .pager {
@@ -329,33 +375,392 @@
         .thumb-strip .container {
             max-width: 980px;
         }
-        /* 六等分，间距由 gutter 统一控制，图与图之间的左右距离一致 */
-        .thumb-strip .row {
-            --bs-gutter-x: 1.25rem;
-            --bs-gutter-y: 1.25rem;
-            justify-content: center;
+        /* 六等分自适应：不管屏幕多宽，圆形始终一样大、始终是正圆 */
+        .thumb-grid {
+            display: grid;
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+            gap: 1.25rem;
         }
         .thumb-item {
             aspect-ratio: 1 / 1;
             border-radius: 50%;
             overflow: hidden;
             background-color: #ffffff;
-            padding: 8%;
+            padding: 0;
             box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
             transition: box-shadow 0.3s ease;
+            position: relative;
+            cursor: pointer;
         }
         .thumb-item:hover {
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
         }
+        /* 悬停时圆图上浮现 VIEW DETAILS */
+        .thumb-item::after {
+            content: "VIEW DETAILS";
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(58, 56, 51, 0.42);
+            color: #ffffff;
+            font-size: 11px;
+            letter-spacing: 1.6px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .thumb-item:hover::after,
+        .thumb-item:focus-visible::after {
+            opacity: 1;
+        }
+        .thumb-item:focus-visible {
+            outline: 2px solid var(--yellow);
+            outline-offset: 3px;
+        }
+        /* ============ 搜索弹窗（与 homestorage 一致） ============ */
+        #searchModal .modal-content {
+            background: var(--cream);
+        }
+        /* 弹窗宽度：电脑上和 homestorage 一样是一张“宽横幅”，约占屏幕 2/3 */
+        @media (min-width: 992px) {
+            #searchModal .modal-dialog {
+                max-width: clamp(800px, 66vw, 1150px);
+            }
+        }
+        #headerSearchInput {
+            padding: 12px 14px;
+            font-size: 15px;
+            font-family: inherit;
+            border: 1px solid var(--lightgray);
+        }
+        #headerSearchInput:focus {
+            border-color: var(--yellow);
+            box-shadow: none;
+        }
+        .search-hint {
+            font-size: 12px;
+            color: #8b8578;
+            margin-top: 14px;
+            letter-spacing: .3px;
+        }
+        .search-chips {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            margin-top: 12px;
+            font-size: 12px;
+            color: #8b8578;
+        }
+        .search-chips button {
+            border: 1px solid #ded8ca;
+            background: #fbf8f2;
+            padding: 5px 12px;
+            font-size: 12px;
+            color: #5f5a4f;
+            font-family: inherit;
+            cursor: pointer;
+            transition: .2s;
+        }
+        .search-chips button:hover {
+            border-color: var(--yellow);
+            color: #8B5A2B;
+            background: #fff;
+        }
+        #searchSuggest {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            z-index: 9999;
+            display: none;
+            max-height: 320px;
+            overflow-y: auto;
+            background: #fff;
+            border: 1px solid var(--lightgray);
+            border-top: 0;
+            box-shadow: 0 10px 22px rgba(0,0,0,.08);
+            scrollbar-width: thin;
+        }
+        @media (max-width: 767.98px) {
+            #searchModal .modal-content { min-height: 0; }
+            #searchSuggest {
+                position: static;
+                max-height: 46vh;
+                box-shadow: none;
+                border-top: 1px solid var(--lightgray);
+            }
+        }
+        .suggest-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            padding: 11px 14px;
+            cursor: pointer;
+            border-bottom: 1px solid rgba(90,99,75,.08);
+            transition: .15s;
+        }
+        .suggest-item:last-child {
+            border-bottom: 0;
+        }
+        .suggest-item:hover,
+        .suggest-item.active {
+            background: #fffdf5;
+            padding-left: 18px;
+        }
+        .suggest-item .s-name {
+            font-size: 14px;
+            color: var(--darktext);
+            flex: 1 1 auto;
+            min-width: 0;
+            overflow-wrap: anywhere;
+        }
+        .suggest-item .s-name mark {
+            background: rgba(250,218,84,.6);
+            color: inherit;
+            padding: 0 1px;
+        }
+        .suggest-item .s-cat {
+            font-size: 11px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #a8a294;
+            white-space: nowrap;
+            flex: 0 0 auto;
+        }
+        @media (max-width: 575.98px) {
+            .suggest-item { gap: 8px; padding: 10px 12px; }
+            .suggest-item .s-cat { font-size: 10px; letter-spacing: .5px; }
+        }
+        .suggest-empty {
+            padding: 16px 14px;
+            font-size: 13px;
+            color: #8b8578;
+        }
+        .suggest-empty a {
+            color: #8B5A2B;
+            border-bottom: 1px solid rgba(139,90,43,.35);
+        }
+        /* 图片撑满整个圆、按圆裁切，四面都不留白 */
         .thumb-item img {
             width: 100%;
             height: 100%;
-            object-fit: contain;
+            object-fit: cover;
+            object-position: center;
             display: block;
             transition: transform 0.4s ease;
         }
         .thumb-item:hover img {
             transform: scale(1.06);
+        }
+        /* ========== 产品详情弹窗：左图 + 副图缩略，右侧参数 ========== */
+        .detail-dialog {
+            max-width: 1100px;
+        }
+        .detail-modal {
+            position: relative;
+            background-color: var(--cream);
+            border: none;
+            border-radius: 10px;
+            padding: 24px 26px 28px !important;
+        }
+        .detail-close {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            z-index: 5;
+            width: 36px;
+            height: 36px;
+            border: none;
+            border-radius: 50%;
+            background: #fff;
+            color: #4f4a42;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            transition: 0.2s;
+        }
+        .detail-close:hover {
+            background: var(--yellow);
+            color: #fff;
+        }
+        .detail-main-img {
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            aspect-ratio: 1 / 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .detail-main-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        /* 图片还没上传时，弹窗主图位置显示 PHOTO COMING SOON，不出现破图 */
+        .detail-main-img.img-missing img {
+            display: none;
+        }
+        .detail-main-img.img-missing::after {
+            content: "PHOTO COMING SOON";
+            font-size: 11px;
+            letter-spacing: 1.8px;
+            color: #b5ac9a;
+        }
+        @media (max-width: 767.98px) {
+            .detail-main-img.img-missing {
+                aspect-ratio: auto;
+                height: 210px;
+            }
+        }
+        .detail-thumbs {
+            display: flex;
+            gap: 14px;
+            margin-top: 16px;
+            flex-wrap: wrap;
+        }
+        .detail-thumb {
+            width: 66px;
+            height: 66px;
+            border-radius: 8px;
+            overflow: hidden;
+            background: #fff;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .detail-thumb.active {
+            border-color: var(--yellow);
+        }
+        .detail-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .detail-info {
+            padding-left: 34px;
+        }
+        @media (min-width: 768px) {
+            .detail-img-col {
+                flex: 0 0 44%;
+                max-width: 44%;
+            }
+            .detail-info-col {
+                flex: 0 0 56%;
+                max-width: 56%;
+            }
+        }
+        .detail-cat {
+            display: inline-block;
+            font-size: 12px;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            color: #6f6a60;
+            background: #fff;
+            border-radius: 20px;
+            padding: 7px 18px;
+            margin-bottom: 18px;
+        }
+        .detail-name {
+            font-size: 24px;
+            line-height: 1.35;
+            color: var(--darktext);
+            margin: 0 0 14px;
+        }
+        .detail-price {
+            font-size: 19px;
+            color: #6f6a60;
+            letter-spacing: 0.3px;
+            margin-bottom: 16px;
+        }
+        .detail-desc {
+            font-size: 14px;
+            color: #6f6a60;
+            margin-bottom: 22px;
+        }
+        .detail-spec {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+            margin-bottom: 24px;
+        }
+        .detail-spec tr {
+            border-bottom: 1px solid rgba(90,99,75,0.12);
+        }
+        .detail-spec tr:last-child {
+            border-bottom: none;
+        }
+        .detail-spec td {
+            padding: 12px 0;
+            vertical-align: top;
+        }
+        .detail-spec td.spec-label {
+            width: 44%;
+            color: #7a7568;
+            letter-spacing: 0.2px;
+        }
+        .detail-spec td.spec-value {
+            color: var(--darktext);
+            padding-left: 16px;
+        }
+        .detail-actions {
+            display: flex;
+            gap: 14px;
+            align-items: stretch;
+        }
+        .btn-inquire {
+            flex: 1.15;
+            background: var(--yellow);
+            color: #fff;
+            border: none;
+            border-radius: 999px;
+            padding: 17px 24px;
+            font-size: 16px;
+            letter-spacing: 0.3px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-inquire:hover {
+            opacity: 0.9;
+        }
+        .btn-whatsapp {
+            flex: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: var(--whatsapp);
+            color: #fff;
+            border-radius: 999px;
+            padding: 17px 24px;
+            font-size: 16px;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+        .btn-whatsapp:hover {
+            opacity: 0.9;
+            color: #fff;
+        }
+        @media (max-width: 991px) {
+            .detail-info {
+                padding-left: 12px;
+                padding-top: 10px;
+            }
+            .detail-name { font-size: 20px; }
+        }
+        @media (max-width: 768px) {
+            .detail-modal { padding: 18px 16px 22px !important; }
+            .detail-name { font-size: 18px; }
+            .detail-thumb { width: 56px; height: 56px; }
+            .btn-inquire, .btn-whatsapp { font-size: 14px; padding: 14px 16px; }
         }
         /* WhatsApp悬浮按钮 */
         .whatsapp-float {
@@ -493,18 +898,25 @@
             .hamburger {
                 display: block;
             }
+            /* 手机上不再按 1872:683 压扁，改固定高度（与 HOME STORAGE 手机端一致），图片仍 cover 铺满 */
             .page-hero {
-                padding: 44px 16px 38px;
+                padding: 0;
+                aspect-ratio: auto;
+                min-height: 0;
+                height: 340px;
             }
             .page-hero h1 {
-                font-size: 26px;
+                font-size: 22px;
                 letter-spacing: 2px;
+                margin-bottom: 8px;
             }
-            .trust-strip {
-                gap: 18px;
+            .breadcrumb-line {
+                font-size: 9px;
+                letter-spacing: 1px;
+                margin-bottom: 10px;
+            }
+            .page-hero p {
                 font-size: 11px;
-                flex-direction: column;
-                padding: 16px;
             }
             .filter-bar {
                 padding: 34px 12px 24px;
@@ -512,6 +924,11 @@
             .filter-btn {
                 margin: 0 8px 10px;
                 font-size: 13px;
+            }
+            /* 手机上一行放 3 个圆，大小跟着屏宽自动缩放 */
+            .thumb-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 0.9rem;
             }
             .footer-container {
                 grid-template-columns: 1fr;
@@ -541,6 +958,9 @@
             }
         }
         @media (max-width: 480px) {
+            .page-hero {
+                height: 300px;
+            }
             .page-hero h1 {
                 font-size: 22px;
             }
@@ -549,111 +969,9 @@
             }
         }
     </style>
-    <style>
-        /* ========== 大类页：分类入口卡 ========== */
-        .cat-section {
-            max-width: 980px;
-            margin: 0 auto;
-            padding: 44px 12px 8px;
-        }
-        .cat-card {
-            display: block;
-            text-align: center;
-        }
-        .cat-thumb {
-            background-color: #ffffff;
-            border-radius: 14px;
-            overflow: hidden;
-            padding: 16px;
-            aspect-ratio: 1 / 1;
-            transition: box-shadow 0.3s ease;
-        }
-        .cat-card:hover .cat-thumb {
-            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
-        }
-        .cat-thumb img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            display: block;
-            transition: transform 0.4s ease;
-        }
-        .cat-card:hover .cat-thumb img {
-            transform: scale(1.04);
-        }
-        .cat-name {
-            font-size: 16px;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            color: var(--darktext);
-            margin: 18px 0 6px;
-        }
-        .cat-link {
-            font-size: 12px;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            color: #8a8579;
-            transition: color 0.25s;
-        }
-        .cat-card:hover .cat-link {
-            color: var(--yellow);
-        }
-        .best-section {
-            max-width: 980px;
-            margin: 0 auto;
-            padding: 18px 12px 30px;
-        }
-        .best-title {
-            text-align: center;
-            font-size: 15px;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            color: var(--darktext);
-            margin: 30px 0 26px;
-        }
-        @media (max-width: 768px) {
-            .cat-section, .best-section {
-                padding-left: 16px;
-                padding-right: 16px;
-            }
-            .cat-name { font-size: 14px; }
-        }
-            /* ============ 该分类下全部产品 ============ */
-        .all-section {
-            max-width: 980px;
-            margin: 0 auto 60px;
-            padding: 0 16px;
-        }
-        .all-sub {
-            text-align: center;
-            font-size: 12px;
-            letter-spacing: .6px;
-            color: #8a8579;
-            margin: -6px 0 26px;
-        }
-        #dgGrid .product-card,
-        #dgGrid .product-card:hover {
-            display: block;
-            color: inherit;
-            text-decoration: none;
-        }
-        .product-cat {
-            font-size: 10.5px;
-            letter-spacing: 1px;
-            color: #a8a294;
-            text-transform: uppercase;
-            margin-top: 3px;
-        }
-        .all-empty {
-            text-align: center;
-            font-size: 13px;
-            color: #8a8579;
-            padding: 40px 0;
-        }
-        #dgPager { margin-top: 6px; }
-    </style></head>
+</head>
 <body>
-<div class="top-notice">
+    <div class="top-notice">
         The best way to predict the future is to invent it
     </div>
     <header class="header-nav">
@@ -704,7 +1022,7 @@
             </div>
             <div class="header-icons">
                 <span><i class="bi bi-person"></i></span>
-                <span><i class="bi bi-search"></i></span>
+                <span data-bs-toggle="modal" data-bs-target="#searchModal" role="button" aria-label="Search"><i class="bi bi-search"></i></span>
                 <span><i class="bi bi-bag"></i> <small>0</small></span>
             </div>
         </div>
@@ -713,6 +1031,8 @@
             <a href="/new.html">NEW</a>
             <a href="dailygroceries.html">DAILY GROCERIES</a>
             <a href="homestorage.html">HOME STORAGE</a>
+            <a href="homecleaning.html">HOME CLEANING</a>
+            <a href="bathroomsupplies.html">BATHROOM SUPPLIES</a>
             <a href="/kitchenware.html">KITCHENWARE</a>
             <a href="/gifts.html">GIFTS</a>
             <a href="/toys.html">TOYS</a>
@@ -721,1027 +1041,1004 @@
             <a href="/contact.html">CONTACT US</a>
         </div>
     </header>
-    <!-- ================= 分类页顶部横幅 ================= -->
+    <!-- ================= 分类页顶部 Banner（原图完整显示，文字叠在图上） ================= -->
     <section class="page-hero">
-        <div class="breadcrumb-line"><a href="/index.html">Home</a> &nbsp;/&nbsp; <span>DAILY GROCERIES</span></div>
-        <h1>DAILY GROCERIES</h1>
-        <p>Everyday essentials, factory direct</p>
+        <img class="page-hero-img"
+             src="images/home-storage-banner.jpg"
+             alt="Daily groceries wholesale supplier - home storage, home cleaning and bathroom supplies"
+             width="2400" height="1000"
+             fetchpriority="high"
+             onerror="this.style.display='none'">
+        <div class="page-hero-inner">
+            <div class="breadcrumb-line">
+                <a href="/index.html">Home</a> &nbsp;/&nbsp;
+                <span>DAILY GROCERIES</span>
+            </div>
+            <h1>DAILY GROCERIES</h1>
+            <p>Everyday essentials, factory direct</p>
+        </div>
     </section>
-    <section class="trust-strip">
-        <div><i class="bi bi-box-seam"></i>FLEXIBLE MOQ FROM 500 PCS</div>
-        <div><i class="bi bi-award"></i>FREE SAMPLE &amp; FULL CERTIFICATIONS</div>
-        <div><i class="bi bi-globe2"></i>WORLDWIDE SHIPPING</div>
-    </section>
-    <!-- ================= 子分类入口 ================= -->
-    <section class="cat-section">
+    <!-- ================= 筛选标签 ================= -->
+    <div class="filter-bar">
+        <small>Filter by style</small>
+        <button class="filter-btn active" data-filter="all">ALL</button>
+        <button class="filter-btn" data-filter="storage">HOME STORAGE</button>
+        <button class="filter-btn" data-filter="cleaning">HOME CLEANING</button>
+        <button class="filter-btn" data-filter="bathroom">BATHROOM SUPPLIES</button>
+    </div>
+    <!-- ================= 产品列表：图片 + 品名 + 价格 ================= -->
+    <section class="container products-section pb-2">
         <div class="row g-4">
-                <div class="col-md-4">
-                    <a class="cat-card" href="homestorage.html">
-                        <div class="cat-thumb">
-                            <img src="images/Home-Storage-1.jpg" alt="HOME STORAGE" loading="lazy">
-                        </div>
-                        <div class="cat-name">HOME STORAGE</div>
-                        <div class="cat-link">View Collection</div>
-                    </a>
-                </div>
-                <div class="col-md-4">
-                    <a class="cat-card" href="homecleaning.html">
-                        <div class="cat-thumb">
-                            <img src="images/Home-Cleaning-1.jpg" alt="HOME CLEANING" loading="lazy">
-                        </div>
-                        <div class="cat-name">HOME CLEANING</div>
-                        <div class="cat-link">View Collection</div>
-                    </a>
-                </div>
-                <div class="col-md-4">
-                    <a class="cat-card" href="bathroomsupplies.html">
-                        <div class="cat-thumb">
-                            <img src="images/Bathroom-Supplies-1.jpg" alt="BATHROOM SUPPLIES" loading="lazy">
-                        </div>
-                        <div class="cat-name">BATHROOM SUPPLIES</div>
-                        <div class="cat-link">View Collection</div>
-                    </a>
-                </div>
-        </div>
-    </section>
-    <!-- ================= 该分类下的全部产品（自动汇总三个子分类页） ================= -->
-    <section class="all-section">
-        <p class="best-title">ALL PRODUCTS IN DAILY GROCERIES</p>
-        <p class="all-sub">96 items in total &middot; flexible MOQ &middot; OEM / ODM accepted &middot; click a product to open its category page</p>
-        <div class="filter-bar">
-            <button class="filter-btn active" data-filter="all">ALL</button>
-            <button class="filter-btn" data-filter="storage">HOME STORAGE</button>
-            <button class="filter-btn" data-filter="cleaning">HOME CLEANING</button>
-            <button class="filter-btn" data-filter="bathroom">BATHROOM SUPPLIES</button>
-        </div>
-        <div class="row g-4" id="dgGrid">
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="storage">
-                <a class="product-card" href="homestorage.html" data-name="Colorful Storage Box with Clip Lid" title="Colorful Storage Box with Clip Lid - HOME STORAGE">
+                <div class="product-card" data-name="Colorful Storage Box with Clip Lid">
                     <div class="product-thumb">
-                        <img src="images/Home-Storage-1.jpg" alt="Colorful Storage Box with Clip Lid" loading="lazy">
+                        <img src="images/Home-Storage-1.jpg" alt="Colorful Storage Box with Clip Lid" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Colorful Storage Box with Clip Lid</div>
                     <div class="price-block">$0.6/pc</div>
-                    <div class="product-cat">HOME STORAGE</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="storage">
-                <a class="product-card" href="homestorage.html" data-name="Multi-Functional Travel Organizer Set" title="Multi-Functional Travel Organizer Set - HOME STORAGE">
+                <div class="product-card" data-name="Multi-Functional Travel Organizer Set">
                     <div class="product-thumb">
-                        <img src="images/Home-Storage-2.jpg" alt="Multi-Functional Travel Organizer Set" loading="lazy">
+                        <img src="images/Home-Storage-2.jpg" alt="Multi-Functional Travel Organizer Set" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Multi-Functional Travel Organizer Set</div>
                     <div class="price-block">$1.5/set</div>
-                    <div class="product-cat">HOME STORAGE</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="storage">
-                <a class="product-card" href="homestorage.html" data-name="PET Storage Bin with Carry Grips" title="PET Storage Bin with Carry Grips - HOME STORAGE">
+                <div class="product-card" data-name="PET Storage Bin with Carry Grips">
                     <div class="product-thumb">
-                        <img src="images/Home-Storage-3.jpg" alt="PET Storage Bin with Carry Grips" loading="lazy">
+                        <img src="images/Home-Storage-3.jpg" alt="PET Storage Bin with Carry Grips" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">PET Storage Bin with Carry Grips</div>
                     <div class="price-block">$0.7/pc</div>
-                    <div class="product-cat">HOME STORAGE</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="storage">
-                <a class="product-card" href="homestorage.html" data-name="Stackable Storage Container With Lid" title="Stackable Storage Container With Lid - HOME STORAGE">
+                <div class="product-card" data-name="Stackable Storage Container With Lid">
                     <div class="product-thumb">
-                        <img src="images/Home-Storage-4.jpg" alt="Stackable Storage Container With Lid" loading="lazy">
+                        <img src="images/Home-Storage-4.jpg" alt="Stackable Storage Container With Lid" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Stackable Storage Container With Lid</div>
                     <div class="price-block">$1.5/pc</div>
-                    <div class="product-cat">HOME STORAGE</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="storage">
-                <a class="product-card" href="homestorage.html" data-name="Transparent Superposition Storage Box" title="Transparent Superposition Storage Box - HOME STORAGE">
+                <div class="product-card" data-name="Transparent Superposition Storage Box">
                     <div class="product-thumb">
-                        <img src="images/Home-Storage-5.jpg" alt="Transparent Superposition Storage Box" loading="lazy">
+                        <img src="images/Home-Storage-5.jpg" alt="Transparent Superposition Storage Box" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Transparent Superposition Storage Box</div>
                     <div class="price-block">$1.5/set</div>
-                    <div class="product-cat">HOME STORAGE</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="storage">
-                <a class="product-card" href="homestorage.html" data-name="Cream-Colored Extra-Large Rectangular Neatening Storage Basket" title="Cream-Colored Extra-Large Rectangular Neatening Storage Basket - HOME STORAGE">
+                <div class="product-card" data-name="Cream-Colored Extra-Large Rectangular Neatening Storage Basket">
                     <div class="product-thumb">
-                        <img src="images/Home-Storage-6.jpg" alt="Cream-Colored Extra-Large Rectangular Neatening Storage Basket" loading="lazy">
+                        <img src="images/Home-Storage-6.jpg" alt="Cream-Colored Extra-Large Rectangular Neatening Storage Basket" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Cream-Colored Extra-Large Rectangular Neatening Storage Basket</div>
                     <div class="price-block">$0.8/pc</div>
-                    <div class="product-cat">HOME STORAGE</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="storage">
-                <a class="product-card" href="homestorage.html" data-name="Plastic Foldable Stackable Desktop Storage Box" title="Plastic Foldable Stackable Desktop Storage Box - HOME STORAGE">
+                <div class="product-card" data-name="Plastic Foldable Stackable Desktop Storage Box">
                     <div class="product-thumb">
-                        <img src="images/Home-Storage-7.jpg" alt="Plastic Foldable Stackable Desktop Storage Box" loading="lazy">
+                        <img src="images/Home-Storage-7.jpg" alt="Plastic Foldable Stackable Desktop Storage Box" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Plastic Foldable Stackable Desktop Storage Box</div>
                     <div class="price-block">$0.9/pc</div>
-                    <div class="product-cat">HOME STORAGE</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="storage">
-                <a class="product-card" href="homestorage.html" data-name="Plastic Desktop Bins and Baskets With Handles" title="Plastic Desktop Bins and Baskets With Handles - HOME STORAGE">
+                <div class="product-card" data-name="Plastic Desktop Bins and Baskets With Handles">
                     <div class="product-thumb">
-                        <img src="images/Home-Storage-8.jpg" alt="Plastic Desktop Bins and Baskets With Handles" loading="lazy">
+                        <img src="images/Home-Storage-8.jpg" alt="Plastic Desktop Bins and Baskets With Handles" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Plastic Desktop Bins and Baskets With Handles</div>
                     <div class="price-block">$0.3/pc</div>
-                    <div class="product-cat">HOME STORAGE</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="storage">
-                <a class="product-card" href="homestorage.html" data-name="Stainless Steel Organizer Tray with Handles" title="Stainless Steel Organizer Tray with Handles - HOME STORAGE">
+                <div class="product-card" data-name="Stainless Steel Organizer Tray with Handles">
                     <div class="product-thumb">
-                        <img src="images/Home-Storage-15.jpg" alt="Stainless Steel Organizer Tray with Handles" loading="lazy">
+                        <img src="images/Home-Storage-15.jpg" alt="Stainless Steel Organizer Tray with Handles" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Stainless Steel Organizer Tray with Handles</div>
                     <div class="price-block">$0.85/pc</div>
-                    <div class="product-cat">HOME STORAGE</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="storage">
-                <a class="product-card" href="homestorage.html" data-name="Iron Storage Basket Square Portable Versatile Modern Storage Bin" title="Iron Storage Basket Square Portable Versatile Modern Storage Bin - HOME STORAGE">
+                <div class="product-card" data-name="Iron Storage Basket Square Portable Versatile Modern Storage Bin">
                     <div class="product-thumb">
-                        <img src="images/Home-Storage-16.jpg" alt="Iron Storage Basket Square Portable Versatile Modern Storage Bin" loading="lazy">
+                        <img src="images/Home-Storage-16.jpg" alt="Iron Storage Basket Square Portable Versatile Modern Storage Bin" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Iron Storage Basket Square Portable Versatile Modern Storage Bin</div>
                     <div class="price-block">$0.75/pc</div>
-                    <div class="product-cat">HOME STORAGE</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="storage">
-                <a class="product-card" href="homestorage.html" data-name="Aromatic Jewelry Tray for Earrings and Necklace Display" title="Aromatic Jewelry Tray for Earrings and Necklace Display - HOME STORAGE">
+                <div class="product-card" data-name="Aromatic Jewelry Tray for Earrings and Necklace Display">
                     <div class="product-thumb">
-                        <img src="images/Home-Storage-17.jpg" alt="Aromatic Jewelry Tray for Earrings and Necklace Display" loading="lazy">
+                        <img src="images/Home-Storage-17.jpg" alt="Aromatic Jewelry Tray for Earrings and Necklace Display" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Aromatic Jewelry Tray for Earrings and Necklace Display</div>
                     <div class="price-block">$2.5/pc</div>
-                    <div class="product-cat">HOME STORAGE</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="storage">
-                <a class="product-card" href="homestorage.html" data-name="Luxury Wrought-iron Non-folding Standing Double-tier Storage Rack" title="Luxury Wrought-iron Non-folding Standing Double-tier Storage Rack - HOME STORAGE">
+                <div class="product-card" data-name="Luxury Wrought-iron Non-folding Standing Double-tier Storage Rack">
                     <div class="product-thumb">
-                        <img src="images/Home-Storage-18.jpg" alt="Luxury Wrought-iron Non-folding Standing Double-tier Storage Rack" loading="lazy">
+                        <img src="images/Home-Storage-18.jpg" alt="Luxury Wrought-iron Non-folding Standing Double-tier Storage Rack" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Luxury Wrought-iron Non-folding Standing Double-tier Storage Rack</div>
                     <div class="price-block">$2.5/pc</div>
-                    <div class="product-cat">HOME STORAGE</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="storage">
-                <a class="product-card" href="homestorage.html" data-name="Metal Storage Basket Desktop Sundries Organizer" title="Metal Storage Basket Desktop Sundries Organizer - HOME STORAGE">
+                <div class="product-card" data-name="Metal Storage Basket Desktop Sundries Organizer">
                     <div class="product-thumb">
-                        <img src="images/Home-Storage-19.jpg" alt="Metal Storage Basket Desktop Sundries Organizer" loading="lazy">
+                        <img src="images/Home-Storage-19.jpg" alt="Metal Storage Basket Desktop Sundries Organizer" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Metal Storage Basket Desktop Sundries Organizer</div>
                     <div class="price-block">$1.8/pc</div>
-                    <div class="product-cat">HOME STORAGE</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="storage">
-                <a class="product-card" href="homestorage.html" data-name="Toothbrush Stainless Steel Holder" title="Toothbrush Stainless Steel Holder - HOME STORAGE">
+                <div class="product-card" data-name="Toothbrush Stainless Steel Holder">
                     <div class="product-thumb">
-                        <img src="images/Home-Storage-20.jpg" alt="Toothbrush Stainless Steel Holder" loading="lazy">
+                        <img src="images/Home-Storage-20.jpg" alt="Toothbrush Stainless Steel Holder" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Toothbrush Stainless Steel Holder</div>
                     <div class="price-block">$0.5/pc</div>
-                    <div class="product-cat">HOME STORAGE</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="storage">
-                <a class="product-card" href="homestorage.html" data-name="Wrought Iron Single Modern Hanging Storage Basket" title="Wrought Iron Single Modern Hanging Storage Basket - HOME STORAGE">
+                <div class="product-card" data-name="Wrought Iron Single Modern Hanging Storage Basket">
                     <div class="product-thumb">
-                        <img src="images/Home-Storage-21.jpg" alt="Wrought Iron Single Modern Hanging Storage Basket" loading="lazy">
+                        <img src="images/Home-Storage-21.jpg" alt="Wrought Iron Single Modern Hanging Storage Basket" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Wrought Iron Single Modern Hanging Storage Basket</div>
                     <div class="price-block">$1.5/pc</div>
-                    <div class="product-cat">HOME STORAGE</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="storage">
-                <a class="product-card" href="homestorage.html" data-name="Iron Egg Basket Fruit Storage Basket Snack Nut Organizer with Solid Wood Handle" title="Iron Egg Basket Fruit Storage Basket Snack Nut Organizer with Solid Wood Handle - HOME STORAGE">
+                <div class="product-card" data-name="Iron Egg Basket Fruit Storage Basket Snack Nut Organizer with Solid Wood Handle">
                     <div class="product-thumb">
-                        <img src="images/Home-Storage-22.jpg" alt="Iron Egg Basket Fruit Storage Basket Snack Nut Organizer with Solid Wood Handle" loading="lazy">
+                        <img src="images/Home-Storage-22.jpg" alt="Iron Egg Basket Fruit Storage Basket Snack Nut Organizer with Solid Wood Handle" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Iron Egg Basket Fruit Storage Basket Snack Nut Organizer with Solid Wood Handle</div>
                     <div class="price-block">$3.0/pc</div>
-                    <div class="product-cat">HOME STORAGE</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="storage">
-                <a class="product-card" href="homestorage.html" data-name="Handwoven Rattan Storage Tray Organizer Basket" title="Handwoven Rattan Storage Tray Organizer Basket - HOME STORAGE">
+                <div class="product-card" data-name="Handwoven Rattan Storage Tray Organizer Basket">
                     <div class="product-thumb">
-                        <img src="images/Home-Storage-23.jpg" alt="Handwoven Rattan Storage Tray Organizer Basket" loading="lazy">
+                        <img src="images/Home-Storage-23.jpg" alt="Handwoven Rattan Storage Tray Organizer Basket" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Handwoven Rattan Storage Tray Organizer Basket</div>
                     <div class="price-block">$6/pc</div>
-                    <div class="product-cat">HOME STORAGE</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="storage">
-                <a class="product-card" href="homestorage.html" data-name="Woven Fabric Rattan Storage Basket" title="Woven Fabric Rattan Storage Basket - HOME STORAGE">
+                <div class="product-card" data-name="Woven Fabric Rattan Storage Basket">
                     <div class="product-thumb">
-                        <img src="images/Home-Storage-24.jpg" alt="Woven Fabric Rattan Storage Basket" loading="lazy">
+                        <img src="images/Home-Storage-24.jpg" alt="Woven Fabric Rattan Storage Basket" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Woven Fabric Rattan Storage Basket</div>
                     <div class="price-block">$4/pc</div>
-                    <div class="product-cat">HOME STORAGE</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="storage">
-                <a class="product-card" href="homestorage.html" data-name="Rattan Woven Hanging Basket" title="Rattan Woven Hanging Basket - HOME STORAGE">
+                <div class="product-card" data-name="Rattan Woven Hanging Basket">
                     <div class="product-thumb">
-                        <img src="images/Home-Storage-25.jpg" alt="Rattan Woven Hanging Basket" loading="lazy">
+                        <img src="images/Home-Storage-25.jpg" alt="Rattan Woven Hanging Basket" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Rattan Woven Hanging Basket</div>
                     <div class="price-block">$3/set</div>
-                    <div class="product-cat">HOME STORAGE</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="storage">
-                <a class="product-card" href="homestorage.html" data-name="Hand-Woven Rattan Storage Basket" title="Hand-Woven Rattan Storage Basket - HOME STORAGE">
+                <div class="product-card" data-name="Hand-Woven Rattan Storage Basket">
                     <div class="product-thumb">
-                        <img src="images/Home-Storage-26.jpg" alt="Hand-Woven Rattan Storage Basket" loading="lazy">
+                        <img src="images/Home-Storage-26.jpg" alt="Hand-Woven Rattan Storage Basket" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Hand-Woven Rattan Storage Basket</div>
                     <div class="price-block">$3.5/pc</div>
-                    <div class="product-cat">HOME STORAGE</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="storage">
-                <a class="product-card" href="homestorage.html" data-name="Triangular Sanitary Pad Storage Rack" title="Triangular Sanitary Pad Storage Rack - HOME STORAGE">
+                <div class="product-card" data-name="Triangular Sanitary Pad Storage Rack">
                     <div class="product-thumb">
-                        <img src="images/Home-Storage-27.jpg" alt="Triangular Sanitary Pad Storage Rack" loading="lazy">
+                        <img src="images/Home-Storage-27.jpg" alt="Triangular Sanitary Pad Storage Rack" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Triangular Sanitary Pad Storage Rack</div>
                     <div class="price-block">$4/pc</div>
-                    <div class="product-cat">HOME STORAGE</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="storage">
-                <a class="product-card" href="homestorage.html" data-name="Wall Shelves Floating Wood Storage Holders &amp; Racks" title="Wall Shelves Floating Wood Storage Holders &amp; Racks - HOME STORAGE">
+                <div class="product-card" data-name="Wall Shelves Floating Wood Storage Holders &amp; Racks">
                     <div class="product-thumb">
-                        <img src="images/Home-Storage-28.jpg" alt="Wall Shelves Floating Wood Storage Holders &amp; Racks" loading="lazy">
+                        <img src="images/Home-Storage-28.jpg" alt="Wall Shelves Floating Wood Storage Holders &amp; Racks" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Wall Shelves Floating Wood Storage Holders &amp; Racks</div>
                     <div class="price-block">$7/pc</div>
-                    <div class="product-cat">HOME STORAGE</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="storage">
-                <a class="product-card" href="homestorage.html" data-name="Wooden Wall Shelf Rectangular Single Tier Detachable Display Rack" title="Wooden Wall Shelf Rectangular Single Tier Detachable Display Rack - HOME STORAGE">
+                <div class="product-card" data-name="Wooden Wall Shelf Rectangular Single Tier Detachable Display Rack">
                     <div class="product-thumb">
-                        <img src="images/Home-Storage-29.jpg" alt="Wooden Wall Shelf Rectangular Single Tier Detachable Display Rack" loading="lazy">
+                        <img src="images/Home-Storage-29.jpg" alt="Wooden Wall Shelf Rectangular Single Tier Detachable Display Rack" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Wooden Wall Shelf Rectangular Single Tier Detachable Display Rack</div>
                     <div class="price-block">$4/pc</div>
-                    <div class="product-cat">HOME STORAGE</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="storage">
-                <a class="product-card" href="homestorage.html" data-name="Wood Hexagon Wall Mounted Floating Shelf" title="Wood Hexagon Wall Mounted Floating Shelf - HOME STORAGE">
+                <div class="product-card" data-name="Wood Hexagon Wall Mounted Floating Shelf">
                     <div class="product-thumb">
-                        <img src="images/Home-Storage-30.jpg" alt="Wood Hexagon Wall Mounted Floating Shelf" loading="lazy">
+                        <img src="images/Home-Storage-30.jpg" alt="Wood Hexagon Wall Mounted Floating Shelf" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Wood Hexagon Wall Mounted Floating Shelf</div>
                     <div class="price-block">$7/pc</div>
-                    <div class="product-cat">HOME STORAGE</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="storage">
-                <a class="product-card" href="homestorage.html" data-name="Portable Makeup Bag" title="Portable Makeup Bag - HOME STORAGE">
+                <div class="product-card" data-name="Portable Makeup Bag">
                     <div class="product-thumb">
-                        <img src="images/Home-Storage-31.jpg" alt="Portable Makeup Bag" loading="lazy">
+                        <img src="images/Home-Storage-31.jpg" alt="Portable Makeup Bag" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Portable Makeup Bag</div>
                     <div class="price-block">$1.5/pc</div>
-                    <div class="product-cat">HOME STORAGE</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="storage">
-                <a class="product-card" href="homestorage.html" data-name="Travel Portable Mini Plaid Makeup Pouchg" title="Travel Portable Mini Plaid Makeup Pouchg - HOME STORAGE">
+                <div class="product-card" data-name="Travel Portable Mini Plaid Makeup Pouchg">
                     <div class="product-thumb">
-                        <img src="images/Home-Storage-32.jpg" alt="Travel Portable Mini Plaid Makeup Pouchg" loading="lazy">
+                        <img src="images/Home-Storage-32.jpg" alt="Travel Portable Mini Plaid Makeup Pouchg" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Travel Portable Mini Plaid Makeup Pouchg</div>
                     <div class="price-block">$1/pc</div>
-                    <div class="product-cat">HOME STORAGE</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="storage">
-                <a class="product-card" href="homestorage.html" data-name="Foldable Eco-Friendly Lightweight Makeup Bag" title="Foldable Eco-Friendly Lightweight Makeup Bag - HOME STORAGE">
+                <div class="product-card" data-name="Foldable Eco-Friendly Lightweight Makeup Bag">
                     <div class="product-thumb">
-                        <img src="images/Home-Storage-33.jpg" alt="Foldable Eco-Friendly Lightweight Makeup Bag" loading="lazy">
+                        <img src="images/Home-Storage-33.jpg" alt="Foldable Eco-Friendly Lightweight Makeup Bag" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Foldable Eco-Friendly Lightweight Makeup Bag</div>
                     <div class="price-block">$1.5/pc</div>
-                    <div class="product-cat">HOME STORAGE</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="storage">
-                <a class="product-card" href="homestorage.html" data-name="Waterproof Canvas Small Storage Organizer" title="Waterproof Canvas Small Storage Organizer - HOME STORAGE">
+                <div class="product-card" data-name="Waterproof Canvas Small Storage Organizer">
                     <div class="product-thumb">
-                        <img src="images/Home-Storage-34.jpg" alt="Waterproof Canvas Small Storage Organizer" loading="lazy">
+                        <img src="images/Home-Storage-34.jpg" alt="Waterproof Canvas Small Storage Organizer" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Waterproof Canvas Small Storage Organizer</div>
                     <div class="price-block">$0.5/pc</div>
-                    <div class="product-cat">HOME STORAGE</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="storage">
-                <a class="product-card" href="homestorage.html" data-name="Large Foldable Canvas Storage Bag" title="Large Foldable Canvas Storage Bag - HOME STORAGE">
+                <div class="product-card" data-name="Large Foldable Canvas Storage Bag">
                     <div class="product-thumb">
-                        <img src="images/Home-Storage-35.jpg" alt="Large Foldable Canvas Storage Bag" loading="lazy">
+                        <img src="images/Home-Storage-35.jpg" alt="Large Foldable Canvas Storage Bag" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Large Foldable Canvas Storage Bag</div>
                     <div class="price-block">$2.5/pc</div>
-                    <div class="product-cat">HOME STORAGE</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="storage">
-                <a class="product-card" href="homestorage.html" data-name="Foldable Canvas Laundry Basket Storage" title="Foldable Canvas Laundry Basket Storage - HOME STORAGE">
+                <div class="product-card" data-name="Foldable Canvas Laundry Basket Storage">
                     <div class="product-thumb">
-                        <img src="images/Home-Storage-36.jpg" alt="Foldable Canvas Laundry Basket Storage" loading="lazy">
+                        <img src="images/Home-Storage-36.jpg" alt="Foldable Canvas Laundry Basket Storage" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Foldable Canvas Laundry Basket Storage</div>
                     <div class="price-block">$2/pc</div>
-                    <div class="product-cat">HOME STORAGE</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="storage">
-                <a class="product-card" href="homestorage.html" data-name="Portable Large Clothes Organizer Storage Box With Handle" title="Portable Large Clothes Organizer Storage Box With Handle - HOME STORAGE">
+                <div class="product-card" data-name="Portable Large Clothes Organizer Storage Box With Handle">
                     <div class="product-thumb">
-                        <img src="images/Home-Storage-37.jpg" alt="Portable Large Clothes Organizer Storage Box With Handle" loading="lazy">
+                        <img src="images/Home-Storage-37.jpg" alt="Portable Large Clothes Organizer Storage Box With Handle" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Portable Large Clothes Organizer Storage Box With Handle</div>
                     <div class="price-block">$3/pc</div>
-                    <div class="product-cat">HOME STORAGE</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="storage">
-                <a class="product-card" href="homestorage.html" data-name="Natural Cotton Canvas Shopping Bag" title="Natural Cotton Canvas Shopping Bag - HOME STORAGE">
+                <div class="product-card" data-name="Natural Cotton Canvas Shopping Bag">
                     <div class="product-thumb">
-                        <img src="images/Home-Storage-38.jpg" alt="Natural Cotton Canvas Shopping Bag" loading="lazy">
+                        <img src="images/Home-Storage-38.jpg" alt="Natural Cotton Canvas Shopping Bag" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Natural Cotton Canvas Shopping Bag</div>
                     <div class="price-block">$0.5/pc</div>
-                    <div class="product-cat">HOME STORAGE</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cleaning">
-                <a class="product-card" href="homecleaning.html" data-name="Silicone Magic Rubber Broom Mop" title="Silicone Magic Rubber Broom Mop - HOME CLEANING">
+                <div class="product-card" data-name="Silicone Magic Rubber Broom Mop">
                     <div class="product-thumb">
-                        <img src="images/home-cleaning-1.jpg" alt="Silicone Magic Rubber Broom Mop" loading="lazy">
+                        <img src="images/home-cleaning-1.jpg" alt="Silicone Magic Rubber Broom Mop" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Silicone Magic Rubber Broom Mop</div>
                     <div class="price-block">$0.60/set</div>
-                    <div class="product-cat">HOME CLEANING</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cleaning">
-                <a class="product-card" href="homecleaning.html" data-name="Long Handle Upright Standing Broom and Dustpan Set" title="Long Handle Upright Standing Broom and Dustpan Set - HOME CLEANING">
+                <div class="product-card" data-name="Long Handle Upright Standing Broom and Dustpan Set">
                     <div class="product-thumb">
-                        <img src="images/home-cleaning-2.jpg" alt="Long Handle Upright Standing Broom and Dustpan Set" loading="lazy">
+                        <img src="images/home-cleaning-2.jpg" alt="Long Handle Upright Standing Broom and Dustpan Set" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Long Handle Upright Standing Broom and Dustpan Set</div>
                     <div class="price-block">$1.4/pack</div>
-                    <div class="product-cat">HOME CLEANING</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cleaning">
-                <a class="product-card" href="homecleaning.html" data-name="Floor Cleaning Mop with Stainless Handle" title="Floor Cleaning Mop with Stainless Handle - HOME CLEANING">
+                <div class="product-card" data-name="Floor Cleaning Mop with Stainless Handle">
                     <div class="product-thumb">
-                        <img src="images/home-cleaning-3.jpg" alt="Floor Cleaning Mop with Stainless Handle" loading="lazy">
+                        <img src="images/home-cleaning-3.jpg" alt="Floor Cleaning Mop with Stainless Handle" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Floor Cleaning Mop with Stainless Handle</div>
                     <div class="price-block">$1.3/pc</div>
-                    <div class="product-cat">HOME CLEANING</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cleaning">
-                <a class="product-card" href="homecleaning.html" data-name="Multi Size Self Wringing Flat Mop Hands Free Microfiber Floor Mop" title="Multi Size Self Wringing Flat Mop Hands Free Microfiber Floor Mop - HOME CLEANING">
+                <div class="product-card" data-name="Multi Size Self Wringing Flat Mop Hands Free Microfiber Floor Mop">
                     <div class="product-thumb">
-                        <img src="images/home-cleaning-4.jpg" alt="Multi Size Self Wringing Flat Mop Hands Free Microfiber Floor Mop" loading="lazy">
+                        <img src="images/home-cleaning-4.jpg" alt="Multi Size Self Wringing Flat Mop Hands Free Microfiber Floor Mop" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Multi Size Self Wringing Flat Mop Hands Free Microfiber Floor Mop</div>
                     <div class="price-block">$2.5/pc</div>
-                    <div class="product-cat">HOME CLEANING</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cleaning">
-                <a class="product-card" href="homecleaning.html" data-name="Silicone Scraper Squeegee Window Cleaner Wiper " title="Silicone Scraper Squeegee Window Cleaner Wiper  - HOME CLEANING">
+                <div class="product-card" data-name="Silicone Scraper Squeegee Window Cleaner Wiper ">
                     <div class="product-thumb">
-                        <img src="images/home-cleaning-5.jpg" alt="Silicone Scraper Squeegee Window Cleaner Wiper " loading="lazy">
+                        <img src="images/home-cleaning-5.jpg" alt="Silicone Scraper Squeegee Window Cleaner Wiper " loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Silicone Scraper Squeegee Window Cleaner Wiper </div>
                     <div class="price-block">$2.8/set</div>
-                    <div class="product-cat">HOME CLEANING</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cleaning">
-                <a class="product-card" href="homecleaning.html" data-name="Mini Sponge Mop" title="Mini Sponge Mop - HOME CLEANING">
+                <div class="product-card" data-name="Mini Sponge Mop">
                     <div class="product-thumb">
-                        <img src="images/home-cleaning-6.jpg" alt="Mini Sponge Mop" loading="lazy">
+                        <img src="images/home-cleaning-6.jpg" alt="Mini Sponge Mop" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Mini Sponge Mop</div>
                     <div class="price-block">$0.6/pc</div>
-                    <div class="product-cat">HOME CLEANING</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cleaning">
-                <a class="product-card" href="homecleaning.html" data-name="Detachable Dual Bucket Clean Dirty Water Separation Stackable Spin Mop Bucket Set" title="Detachable Dual Bucket Clean Dirty Water Separation Stackable Spin Mop Bucket Set - HOME CLEANING">
+                <div class="product-card" data-name="Detachable Dual Bucket Clean Dirty Water Separation Stackable Spin Mop Bucket Set">
                     <div class="product-thumb">
-                        <img src="images/home-cleaning-7.jpg" alt="Detachable Dual Bucket Clean Dirty Water Separation Stackable Spin Mop Bucket Set" loading="lazy">
+                        <img src="images/home-cleaning-7.jpg" alt="Detachable Dual Bucket Clean Dirty Water Separation Stackable Spin Mop Bucket Set" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Detachable Dual Bucket Clean Dirty Water Separation Stackable Spin Mop Bucket Set</div>
                     <div class="price-block">$6.6/pc</div>
-                    <div class="product-cat">HOME CLEANING</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cleaning">
-                <a class="product-card" href="homecleaning.html" data-name="Mini Broom Dustpan Set Table Sweep for School" title="Mini Broom Dustpan Set Table Sweep for School - HOME CLEANING">
+                <div class="product-card" data-name="Mini Broom Dustpan Set Table Sweep for School">
                     <div class="product-thumb">
-                        <img src="images/home-cleaning-8.jpg" alt="Mini Broom Dustpan Set Table Sweep for School" loading="lazy">
+                        <img src="images/home-cleaning-8.jpg" alt="Mini Broom Dustpan Set Table Sweep for School" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Mini Broom Dustpan Set Table Sweep for School</div>
                     <div class="price-block">$0.7/pc</div>
-                    <div class="product-cat">HOME CLEANING</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cleaning">
-                <a class="product-card" href="homecleaning.html" data-name="Soft Bristle Portable Toilet Brush" title="Soft Bristle Portable Toilet Brush - HOME CLEANING">
+                <div class="product-card" data-name="Soft Bristle Portable Toilet Brush">
                     <div class="product-thumb">
-                        <img src="images/home-cleaning-9.jpg" alt="Soft Bristle Portable Toilet Brush" loading="lazy">
+                        <img src="images/home-cleaning-9.jpg" alt="Soft Bristle Portable Toilet Brush" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Soft Bristle Portable Toilet Brush</div>
                     <div class="price-block">$1.7/pc</div>
-                    <div class="product-cat">HOME CLEANING</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cleaning">
-                <a class="product-card" href="homecleaning.html" data-name="Double-Sided Sponge &amp; Bristle Cup Washer 5-in-1 Household Cleaning Tool" title="Double-Sided Sponge &amp; Bristle Cup Washer 5-in-1 Household Cleaning Tool - HOME CLEANING">
+                <div class="product-card" data-name="Double-Sided Sponge &amp; Bristle Cup Washer 5-in-1 Household Cleaning Tool">
                     <div class="product-thumb">
-                        <img src="images/home-cleaning-10.jpg" alt="Double-Sided Sponge &amp; Bristle Cup Washer 5-in-1 Household Cleaning Tool" loading="lazy">
+                        <img src="images/home-cleaning-10.jpg" alt="Double-Sided Sponge &amp; Bristle Cup Washer 5-in-1 Household Cleaning Tool" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Double-Sided Sponge &amp; Bristle Cup Washer 5-in-1 Household Cleaning Tool</div>
                     <div class="price-block">$01.2/pc</div>
-                    <div class="product-cat">HOME CLEANING</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cleaning">
-                <a class="product-card" href="homecleaning.html" data-name="Kitchen Washing Pot Brush" title="Kitchen Washing Pot Brush - HOME CLEANING">
+                <div class="product-card" data-name="Kitchen Washing Pot Brush">
                     <div class="product-thumb">
-                        <img src="images/home-cleaning-11.jpg" alt="Kitchen Washing Pot Brush" loading="lazy">
+                        <img src="images/home-cleaning-11.jpg" alt="Kitchen Washing Pot Brush" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Kitchen Washing Pot Brush</div>
                     <div class="price-block">$1.2/pc</div>
-                    <div class="product-cat">HOME CLEANING</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cleaning">
-                <a class="product-card" href="homecleaning.html" data-name="Long-handled Plastic Kitchen Scrubbing Brush" title="Long-handled Plastic Kitchen Scrubbing Brush - HOME CLEANING">
+                <div class="product-card" data-name="Long-handled Plastic Kitchen Scrubbing Brush">
                     <div class="product-thumb">
-                        <img src="images/home-cleaning-12.jpg" alt="Long-handled Plastic Kitchen Scrubbing Brush" loading="lazy">
+                        <img src="images/home-cleaning-12.jpg" alt="Long-handled Plastic Kitchen Scrubbing Brush" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Long-handled Plastic Kitchen Scrubbing Brush</div>
                     <div class="price-block">$0.8/pc</div>
-                    <div class="product-cat">HOME CLEANING</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cleaning">
-                <a class="product-card" href="homecleaning.html" data-name="Household Multi-functional Laundry Brush Soft Bristles" title="Household Multi-functional Laundry Brush Soft Bristles - HOME CLEANING">
+                <div class="product-card" data-name="Household Multi-functional Laundry Brush Soft Bristles">
                     <div class="product-thumb">
-                        <img src="images/home-cleaning-13.jpg" alt="Household Multi-functional Laundry Brush Soft Bristles" loading="lazy">
+                        <img src="images/home-cleaning-13.jpg" alt="Household Multi-functional Laundry Brush Soft Bristles" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Household Multi-functional Laundry Brush Soft Bristles</div>
                     <div class="price-block">$0.5/pc</div>
-                    <div class="product-cat">HOME CLEANING</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cleaning">
-                <a class="product-card" href="homecleaning.html" data-name="Multifunctional Baby Bottle Brush Set" title="Multifunctional Baby Bottle Brush Set - HOME CLEANING">
+                <div class="product-card" data-name="Multifunctional Baby Bottle Brush Set">
                     <div class="product-thumb">
-                        <img src="images/home-cleaning-14.jpg" alt="Multifunctional Baby Bottle Brush Set" loading="lazy">
+                        <img src="images/home-cleaning-14.jpg" alt="Multifunctional Baby Bottle Brush Set" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Multifunctional Baby Bottle Brush Set</div>
                     <div class="price-block">$0.7/pc</div>
-                    <div class="product-cat">HOME CLEANING</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cleaning">
-                <a class="product-card" href="homecleaning.html" data-name="Soft Hair Liquid Laundry Cleaning Brush" title="Soft Hair Liquid Laundry Cleaning Brush - HOME CLEANING">
+                <div class="product-card" data-name="Soft Hair Liquid Laundry Cleaning Brush">
                     <div class="product-thumb">
-                        <img src="images/home-cleaning-15.jpg" alt="Soft Hair Liquid Laundry Cleaning Brush" loading="lazy">
+                        <img src="images/home-cleaning-15.jpg" alt="Soft Hair Liquid Laundry Cleaning Brush" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Soft Hair Liquid Laundry Cleaning Brush</div>
                     <div class="price-block">$0.5/pc</div>
-                    <div class="product-cat">HOME CLEANING</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cleaning">
-                <a class="product-card" href="homecleaning.html" data-name="Magic Electric Scrubber Rechargeable Cleaning Tools" title="Magic Electric Scrubber Rechargeable Cleaning Tools - HOME CLEANING">
+                <div class="product-card" data-name="Magic Electric Scrubber Rechargeable Cleaning Tools">
                     <div class="product-thumb">
-                        <img src="images/home-cleaning-16.jpg" alt="Magic Electric Scrubber Rechargeable Cleaning Tools" loading="lazy">
+                        <img src="images/home-cleaning-16.jpg" alt="Magic Electric Scrubber Rechargeable Cleaning Tools" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Magic Electric Scrubber Rechargeable Cleaning Tools</div>
                     <div class="price-block">$5/pc</div>
-                    <div class="product-cat">HOME CLEANING</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cleaning">
-                <a class="product-card" href="homecleaning.html" data-name="Cartoon French Fries Absorbent Hand Drying Towel" title="Cartoon French Fries Absorbent Hand Drying Towel - HOME CLEANING">
+                <div class="product-card" data-name="Cartoon French Fries Absorbent Hand Drying Towel">
                     <div class="product-thumb">
-                        <img src="images/home-cleaning-17.jpg" alt="Cartoon French Fries Absorbent Hand Drying Towel" loading="lazy">
+                        <img src="images/home-cleaning-17.jpg" alt="Cartoon French Fries Absorbent Hand Drying Towel" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Cartoon French Fries Absorbent Hand Drying Towel</div>
                     <div class="price-block">$1.2/pc</div>
-                    <div class="product-cat">HOME CLEANING</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cleaning">
-                <a class="product-card" href="homecleaning.html" data-name="Microfiber Pile Auto Care Microfibre Detailing Microfiber Car Wash Cleaning Cloth" title="Microfiber Pile Auto Care Microfibre Detailing Microfiber Car Wash Cleaning Cloth - HOME CLEANING">
+                <div class="product-card" data-name="Microfiber Pile Auto Care Microfibre Detailing Microfiber Car Wash Cleaning Cloth">
                     <div class="product-thumb">
-                        <img src="images/home-cleaning-18.jpg" alt="Microfiber Pile Auto Care Microfibre Detailing Microfiber Car Wash Cleaning Cloth" loading="lazy">
+                        <img src="images/home-cleaning-18.jpg" alt="Microfiber Pile Auto Care Microfibre Detailing Microfiber Car Wash Cleaning Cloth" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Microfiber Pile Auto Care Microfibre Detailing Microfiber Car Wash Cleaning Cloth</div>
                     <div class="price-block">$0.8/pc</div>
-                    <div class="product-cat">HOME CLEANING</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cleaning">
-                <a class="product-card" href="homecleaning.html" data-name="Quick Dry Soft Customized Microfiber Knitted Bath Towel" title="Quick Dry Soft Customized Microfiber Knitted Bath Towel - HOME CLEANING">
+                <div class="product-card" data-name="Quick Dry Soft Customized Microfiber Knitted Bath Towel">
                     <div class="product-thumb">
-                        <img src="images/home-cleaning-19.jpg" alt="Quick Dry Soft Customized Microfiber Knitted Bath Towel" loading="lazy">
+                        <img src="images/home-cleaning-19.jpg" alt="Quick Dry Soft Customized Microfiber Knitted Bath Towel" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Quick Dry Soft Customized Microfiber Knitted Bath Towel</div>
                     <div class="price-block">$1.9/pc</div>
-                    <div class="product-cat">HOME CLEANING</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cleaning">
-                <a class="product-card" href="homecleaning.html" data-name="Multipurpose Highly Absorbent Thicker Microfiber Bath Towel" title="Multipurpose Highly Absorbent Thicker Microfiber Bath Towel - HOME CLEANING">
+                <div class="product-card" data-name="Multipurpose Highly Absorbent Thicker Microfiber Bath Towel">
                     <div class="product-thumb">
-                        <img src="images/home-cleaning-20.jpg" alt="Multipurpose Highly Absorbent Thicker Microfiber Bath Towel" loading="lazy">
+                        <img src="images/home-cleaning-20.jpg" alt="Multipurpose Highly Absorbent Thicker Microfiber Bath Towel" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Multipurpose Highly Absorbent Thicker Microfiber Bath Towel</div>
                     <div class="price-block">$1.0/pc</div>
-                    <div class="product-cat">HOME CLEANING</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cleaning">
-                <a class="product-card" href="homecleaning.html" data-name="Premium Microfiber Sports Fitness Gym Towel" title="Premium Microfiber Sports Fitness Gym Towel - HOME CLEANING">
+                <div class="product-card" data-name="Premium Microfiber Sports Fitness Gym Towel">
                     <div class="product-thumb">
-                        <img src="images/home-cleaning-21.jpg" alt="Premium Microfiber Sports Fitness Gym Towel" loading="lazy">
+                        <img src="images/home-cleaning-21.jpg" alt="Premium Microfiber Sports Fitness Gym Towel" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Premium Microfiber Sports Fitness Gym Towel</div>
                     <div class="price-block">$1.0/pc</div>
-                    <div class="product-cat">HOME CLEANING</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cleaning">
-                <a class="product-card" href="homecleaning.html" data-name="Customized Logo Cut-Edge Coral Velvet Housekeeping Cleaning Towel" title="Customized Logo Cut-Edge Coral Velvet Housekeeping Cleaning Towel - HOME CLEANING">
+                <div class="product-card" data-name="Customized Logo Cut-Edge Coral Velvet Housekeeping Cleaning Towel">
                     <div class="product-thumb">
-                        <img src="images/home-cleaning-22.jpg" alt="Customized Logo Cut-Edge Coral Velvet Housekeeping Cleaning Towel" loading="lazy">
+                        <img src="images/home-cleaning-22.jpg" alt="Customized Logo Cut-Edge Coral Velvet Housekeeping Cleaning Towel" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Customized Logo Cut-Edge Coral Velvet Housekeeping Cleaning Towel</div>
                     <div class="price-block">$0.3/pc</div>
-                    <div class="product-cat">HOME CLEANING</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cleaning">
-                <a class="product-card" href="homecleaning.html" data-name="Car Products 30*30cm Microfiber Towel Car Drying Towels" title="Car Products 30*30cm Microfiber Towel Car Drying Towels - HOME CLEANING">
+                <div class="product-card" data-name="Car Products 30*30cm Microfiber Towel Car Drying Towels">
                     <div class="product-thumb">
-                        <img src="images/home-cleaning-23.jpg" alt="Car Products 30*30cm Microfiber Towel Car Drying Towels" loading="lazy">
+                        <img src="images/home-cleaning-23.jpg" alt="Car Products 30*30cm Microfiber Towel Car Drying Towels" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Car Products 30*30cm Microfiber Towel Car Drying Towels</div>
                     <div class="price-block">$0.3/pc</div>
-                    <div class="product-cat">HOME CLEANING</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cleaning">
-                <a class="product-card" href="homecleaning.html" data-name="Magic Electric Scrubber Rechargeable Cleaning Tools" title="Magic Electric Scrubber Rechargeable Cleaning Tools - HOME CLEANING">
+                <div class="product-card" data-name="Magic Electric Scrubber Rechargeable Cleaning Tools">
                     <div class="product-thumb">
-                        <img src="images/home-cleaning-24.jpg" alt="Magic Electric Scrubber Rechargeable Cleaning Tools" loading="lazy">
+                        <img src="images/home-cleaning-24.jpg" alt="Magic Electric Scrubber Rechargeable Cleaning Tools" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Magic Electric Scrubber Rechargeable Cleaning Tools</div>
                     <div class="price-block">$0.8/pc</div>
-                    <div class="product-cat">HOME CLEANING</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cleaning">
-                <a class="product-card" href="homecleaning.html" data-name="Flexible Fit Reusable Rubber Hand Protection Kitchen Gloves" title="Flexible Fit Reusable Rubber Hand Protection Kitchen Gloves - HOME CLEANING">
+                <div class="product-card" data-name="Flexible Fit Reusable Rubber Hand Protection Kitchen Gloves">
                     <div class="product-thumb">
-                        <img src="images/home-cleaning-25.jpg" alt="Flexible Fit Reusable Rubber Hand Protection Kitchen Gloves" loading="lazy">
+                        <img src="images/home-cleaning-25.jpg" alt="Flexible Fit Reusable Rubber Hand Protection Kitchen Gloves" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Flexible Fit Reusable Rubber Hand Protection Kitchen Gloves</div>
                     <div class="price-block">$0.5/pc</div>
-                    <div class="product-cat">HOME CLEANING</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cleaning">
-                <a class="product-card" href="homecleaning.html" data-name="Custom Logo Food Grade Silicone Cleaning Gloves" title="Custom Logo Food Grade Silicone Cleaning Gloves - HOME CLEANING">
+                <div class="product-card" data-name="Custom Logo Food Grade Silicone Cleaning Gloves">
                     <div class="product-thumb">
-                        <img src="images/home-cleaning-26.jpg" alt="Custom Logo Food Grade Silicone Cleaning Gloves" loading="lazy">
+                        <img src="images/home-cleaning-26.jpg" alt="Custom Logo Food Grade Silicone Cleaning Gloves" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Custom Logo Food Grade Silicone Cleaning Gloves</div>
                     <div class="price-block">$1.8/pc</div>
-                    <div class="product-cat">HOME CLEANING</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cleaning">
-                <a class="product-card" href="homecleaning.html" data-name="Large Capacity Round Garbage Bin" title="Large Capacity Round Garbage Bin - HOME CLEANING">
+                <div class="product-card" data-name="Large Capacity Round Garbage Bin">
                     <div class="product-thumb">
-                        <img src="images/home-cleaning-27.jpg" alt="Large Capacity Round Garbage Bin" loading="lazy">
+                        <img src="images/home-cleaning-27.jpg" alt="Large Capacity Round Garbage Bin" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Large Capacity Round Garbage Bin</div>
                     <div class="price-block">$2.0/pc</div>
-                    <div class="product-cat">HOME CLEANING</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cleaning">
-                <a class="product-card" href="homecleaning.html" data-name="Reversible Vintage Wood-patterned Trash Can" title="Reversible Vintage Wood-patterned Trash Can - HOME CLEANING">
+                <div class="product-card" data-name="Reversible Vintage Wood-patterned Trash Can">
                     <div class="product-thumb">
-                        <img src="images/home-cleaning-28.jpg" alt="Reversible Vintage Wood-patterned Trash Can" loading="lazy">
+                        <img src="images/home-cleaning-28.jpg" alt="Reversible Vintage Wood-patterned Trash Can" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Reversible Vintage Wood-patterned Trash Can</div>
                     <div class="price-block">$4.0/pc</div>
-                    <div class="product-cat">HOME CLEANING</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cleaning">
-                <a class="product-card" href="homecleaning.html" data-name="Mid-Century Modern Round Wheeled Trash Can" title="Mid-Century Modern Round Wheeled Trash Can - HOME CLEANING">
+                <div class="product-card" data-name="Mid-Century Modern Round Wheeled Trash Can">
                     <div class="product-thumb">
-                        <img src="images/home-cleaning-29.jpg" alt="Mid-Century Modern Round Wheeled Trash Can" loading="lazy">
+                        <img src="images/home-cleaning-29.jpg" alt="Mid-Century Modern Round Wheeled Trash Can" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Mid-Century Modern Round Wheeled Trash Can</div>
                     <div class="price-block">$2.5/pc</div>
-                    <div class="product-cat">HOME CLEANING</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cleaning">
-                <a class="product-card" href="homecleaning.html" data-name="High Leg Kitchen Trash Bin with Wheels" title="High Leg Kitchen Trash Bin with Wheels - HOME CLEANING">
+                <div class="product-card" data-name="High Leg Kitchen Trash Bin with Wheels">
                     <div class="product-thumb">
-                        <img src="images/home-cleaning-30.jpg" alt="High Leg Kitchen Trash Bin with Wheels" loading="lazy">
+                        <img src="images/home-cleaning-30.jpg" alt="High Leg Kitchen Trash Bin with Wheels" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">High Leg Kitchen Trash Bin with Wheels</div>
                     <div class="price-block">$7.5/pc</div>
-                    <div class="product-cat">HOME CLEANING</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cleaning">
-                <a class="product-card" href="homecleaning.html" data-name="Bathroom Sink Drain Hair Cleaning Claw" title="Bathroom Sink Drain Hair Cleaning Claw - HOME CLEANING">
+                <div class="product-card" data-name="Bathroom Sink Drain Hair Cleaning Claw">
                     <div class="product-thumb">
-                        <img src="images/home-cleaning-31.jpg" alt="Bathroom Sink Drain Hair Cleaning Claw" loading="lazy">
+                        <img src="images/home-cleaning-31.jpg" alt="Bathroom Sink Drain Hair Cleaning Claw" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Bathroom Sink Drain Hair Cleaning Claw</div>
                     <div class="price-block">$0.8/pc</div>
-                    <div class="product-cat">HOME CLEANING</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cleaning">
-                <a class="product-card" href="homecleaning.html" data-name="Soft Fiber Pet Tear Stain Brush" title="Soft Fiber Pet Tear Stain Brush - HOME CLEANING">
+                <div class="product-card" data-name="Soft Fiber Pet Tear Stain Brush">
                     <div class="product-thumb">
-                        <img src="images/home-cleaning-32.jpg" alt="Soft Fiber Pet Tear Stain Brush" loading="lazy">
+                        <img src="images/home-cleaning-32.jpg" alt="Soft Fiber Pet Tear Stain Brush" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Soft Fiber Pet Tear Stain Brush</div>
                     <div class="price-block">$0.6/pc</div>
-                    <div class="product-cat">HOME CLEANING</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="bathroom">
-                <a class="product-card" href="bathroomsupplies.html" data-name="Soft Pet Shampoo Bath Brush" title="Soft Pet Shampoo Bath Brush - BATHROOM SUPPLIES">
+                <div class="product-card" data-name="Soft Pet Shampoo Bath Brush">
                     <div class="product-thumb">
-                        <img src="images/Bathroom-Supplies-1.jpg" alt="Soft Pet Shampoo Bath Brush" loading="lazy">
+                        <img src="images/Bathroom-Supplies-1.jpg" alt="Soft Pet Shampoo Bath Brush" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Soft Pet Shampoo Bath Brush</div>
                     <div class="price-block">$0.80/pc</div>
-                    <div class="product-cat">BATHROOM SUPPLIES</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="bathroom">
-                <a class="product-card" href="bathroomsupplies.html" data-name="Back Scrubber Long Handle Shower Body Brush" title="Back Scrubber Long Handle Shower Body Brush - BATHROOM SUPPLIES">
+                <div class="product-card" data-name="Back Scrubber Long Handle Shower Body Brush">
                     <div class="product-thumb">
-                        <img src="images/Bathroom-Supplies-2.jpg" alt="Back Scrubber Long Handle Shower Body Brush" loading="lazy">
+                        <img src="images/Bathroom-Supplies-2.jpg" alt="Back Scrubber Long Handle Shower Body Brush" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Back Scrubber Long Handle Shower Body Brush</div>
                     <div class="price-block">$3.0/pc</div>
-                    <div class="product-cat">BATHROOM SUPPLIES</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="bathroom">
-                <a class="product-card" href="bathroomsupplies.html" data-name="Long-Handled Soft Boar Bristles Scrubbing Brush" title="Long-Handled Soft Boar Bristles Scrubbing Brush - BATHROOM SUPPLIES">
+                <div class="product-card" data-name="Long-Handled Soft Boar Bristles Scrubbing Brush">
                     <div class="product-thumb">
-                        <img src="images/Bathroom-Supplies-3.jpg" alt="Long-Handled Soft Boar Bristles Scrubbing Brush" loading="lazy">
+                        <img src="images/Bathroom-Supplies-3.jpg" alt="Long-Handled Soft Boar Bristles Scrubbing Brush" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Long-Handled Soft Boar Bristles Scrubbing Brush</div>
                     <div class="price-block">$6.5/pc</div>
-                    <div class="product-cat">BATHROOM SUPPLIES</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="bathroom">
-                <a class="product-card" href="bathroomsupplies.html" data-name="Body Deep Cleaning Exfoliating Gloves" title="Body Deep Cleaning Exfoliating Gloves - BATHROOM SUPPLIES">
+                <div class="product-card" data-name="Body Deep Cleaning Exfoliating Gloves">
                     <div class="product-thumb">
-                        <img src="images/Bathroom-Supplies-4.jpg" alt="Body Deep Cleaning Exfoliating Gloves" loading="lazy">
+                        <img src="images/Bathroom-Supplies-4.jpg" alt="Body Deep Cleaning Exfoliating Gloves" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Body Deep Cleaning Exfoliating Gloves</div>
                     <div class="price-block">$0.75/pc</div>
-                    <div class="product-cat">BATHROOM SUPPLIES</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="bathroom">
-                <a class="product-card" href="bathroomsupplies.html" data-name="Foldable Washbasin Household Portable Travel Plastic Basin" title="Foldable Washbasin Household Portable Travel Plastic Basin - BATHROOM SUPPLIES">
+                <div class="product-card" data-name="Foldable Washbasin Household Portable Travel Plastic Basin">
                     <div class="product-thumb">
-                        <img src="images/Bathroom-Supplies-5.jpg" alt="Foldable Washbasin Household Portable Travel Plastic Basin" loading="lazy">
+                        <img src="images/Bathroom-Supplies-5.jpg" alt="Foldable Washbasin Household Portable Travel Plastic Basin" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Foldable Washbasin Household Portable Travel Plastic Basin</div>
                     <div class="price-block">$1.10/pc</div>
-                    <div class="product-cat">BATHROOM SUPPLIES</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="bathroom">
-                <a class="product-card" href="bathroomsupplies.html" data-name="Lazy Person TPE Anti-Slip massage mat" title="Lazy Person TPE Anti-Slip massage mat - BATHROOM SUPPLIES">
+                <div class="product-card" data-name="Lazy Person TPE Anti-Slip massage mat">
                     <div class="product-thumb">
-                        <img src="images/Bathroom-Supplies-6.jpg" alt="Lazy Person TPE Anti-Slip massage mat" loading="lazy">
+                        <img src="images/Bathroom-Supplies-6.jpg" alt="Lazy Person TPE Anti-Slip massage mat" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Lazy Person TPE Anti-Slip massage mat</div>
                     <div class="price-block">$0.60/pc</div>
-                    <div class="product-cat">BATHROOM SUPPLIES</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="bathroom">
-                <a class="product-card" href="bathroomsupplies.html" data-name="Cute Mesh Soap Pouch" title="Cute Mesh Soap Pouch - BATHROOM SUPPLIES">
+                <div class="product-card" data-name="Cute Mesh Soap Pouch">
                     <div class="product-thumb">
-                        <img src="images/Bathroom-Supplies-7.jpg" alt="Cute Mesh Soap Pouch" loading="lazy">
+                        <img src="images/Bathroom-Supplies-7.jpg" alt="Cute Mesh Soap Pouch" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Cute Mesh Soap Pouch</div>
                     <div class="price-block">$0.5/pc</div>
-                    <div class="product-cat">BATHROOM SUPPLIES</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="bathroom">
-                <a class="product-card" href="bathroomsupplies.html" data-name="Soft Sole Cozy Flat slippers" title="Soft Sole Cozy Flat slippers - BATHROOM SUPPLIES">
+                <div class="product-card" data-name="Soft Sole Cozy Flat slippers">
                     <div class="product-thumb">
-                        <img src="images/Bathroom-Supplies-8.jpg" alt="Soft Sole Cozy Flat slippers" loading="lazy">
+                        <img src="images/Bathroom-Supplies-8.jpg" alt="Soft Sole Cozy Flat slippers" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Soft Sole Cozy Flat slippers</div>
                     <div class="price-block">$2.00/pc</div>
-                    <div class="product-cat">BATHROOM SUPPLIES</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="bathroom">
-                <a class="product-card" href="bathroomsupplies.html" data-name="High-End Walnut Wood Beech J Shaped Wall Hooks" title="High-End Walnut Wood Beech J Shaped Wall Hooks - BATHROOM SUPPLIES">
+                <div class="product-card" data-name="High-End Walnut Wood Beech J Shaped Wall Hooks">
                     <div class="product-thumb">
-                        <img src="images/Bathroom-Supplies-9.jpg" alt="High-End Walnut Wood Beech J Shaped Wall Hooks" loading="lazy">
+                        <img src="images/Bathroom-Supplies-9.jpg" alt="High-End Walnut Wood Beech J Shaped Wall Hooks" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">High-End Walnut Wood Beech J Shaped Wall Hooks</div>
                     <div class="price-block">$0.90/pc</div>
-                    <div class="product-cat">BATHROOM SUPPLIES</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="bathroom">
-                <a class="product-card" href="bathroomsupplies.html" data-name="Suction Cup Hook with Vacuum Suction Round Shape Essential for Home Use" title="Suction Cup Hook with Vacuum Suction Round Shape Essential for Home Use - BATHROOM SUPPLIES">
+                <div class="product-card" data-name="Suction Cup Hook with Vacuum Suction Round Shape Essential for Home Use">
                     <div class="product-thumb">
-                        <img src="images/Bathroom-Supplies-10.jpg" alt="Suction Cup Hook with Vacuum Suction Round Shape Essential for Home Use" loading="lazy">
+                        <img src="images/Bathroom-Supplies-10.jpg" alt="Suction Cup Hook with Vacuum Suction Round Shape Essential for Home Use" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Suction Cup Hook with Vacuum Suction Round Shape Essential for Home Use</div>
                     <div class="price-block">$0.10/pc</div>
-                    <div class="product-cat">BATHROOM SUPPLIES</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="bathroom">
-                <a class="product-card" href="bathroomsupplies.html" data-name="Drill-free colorful hooks" title="Drill-free colorful hooks - BATHROOM SUPPLIES">
+                <div class="product-card" data-name="Drill-free colorful hooks">
                     <div class="product-thumb">
-                        <img src="images/Bathroom-Supplies-11.jpg" alt="Drill-free colorful hooks" loading="lazy">
+                        <img src="images/Bathroom-Supplies-11.jpg" alt="Drill-free colorful hooks" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Drill-free colorful hooks</div>
                     <div class="price-block">$0.40/set</div>
-                    <div class="product-cat">BATHROOM SUPPLIES</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="bathroom">
-                <a class="product-card" href="bathroomsupplies.html" data-name="Wood-grain Style Modern Minimalist Bathroom Home Adhesive Hooks" title="Wood-grain Style Modern Minimalist Bathroom Home Adhesive Hooks - BATHROOM SUPPLIES">
+                <div class="product-card" data-name="Wood-grain Style Modern Minimalist Bathroom Home Adhesive Hooks">
                     <div class="product-thumb">
-                        <img src="images/Bathroom-Supplies-12.jpg" alt="Wood-grain Style Modern Minimalist Bathroom Home Adhesive Hooks" loading="lazy">
+                        <img src="images/Bathroom-Supplies-12.jpg" alt="Wood-grain Style Modern Minimalist Bathroom Home Adhesive Hooks" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Wood-grain Style Modern Minimalist Bathroom Home Adhesive Hooks</div>
                     <div class="price-block">$0.35/pc</div>
-                    <div class="product-cat">BATHROOM SUPPLIES</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="bathroom">
-                <a class="product-card" href="bathroomsupplies.html" data-name="Modern Stainless Steel Hook " title="Modern Stainless Steel Hook  - BATHROOM SUPPLIES">
+                <div class="product-card" data-name="Modern Stainless Steel Hook ">
                     <div class="product-thumb">
-                        <img src="images/Bathroom-Supplies-15.jpg" alt="Modern Stainless Steel Hook " loading="lazy">
+                        <img src="images/Bathroom-Supplies-15.jpg" alt="Modern Stainless Steel Hook " loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Modern Stainless Steel Hook </div>
                     <div class="price-block">$0.30/pc</div>
-                    <div class="product-cat">BATHROOM SUPPLIES</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="bathroom">
-                <a class="product-card" href="bathroomsupplies.html" data-name="Metal Wall Hanging Shoe Storage Rack" title="Metal Wall Hanging Shoe Storage Rack - BATHROOM SUPPLIES">
+                <div class="product-card" data-name="Metal Wall Hanging Shoe Storage Rack">
                     <div class="product-thumb">
-                        <img src="images/Bathroom-Supplies-14.jpg" alt="Metal Wall Hanging Shoe Storage Rack" loading="lazy">
+                        <img src="images/Bathroom-Supplies-14.jpg" alt="Metal Wall Hanging Shoe Storage Rack" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Metal Wall Hanging Shoe Storage Rack</div>
                     <div class="price-block">$0.65/pc</div>
-                    <div class="product-cat">BATHROOM SUPPLIES</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="bathroom">
-                <a class="product-card" href="bathroomsupplies.html" data-name="Modern Cream-colored Metal Wall-Mounted Self-adhesive Bathroom Slipper Rack" title="Modern Cream-colored Metal Wall-Mounted Self-adhesive Bathroom Slipper Rack - BATHROOM SUPPLIES">
+                <div class="product-card" data-name="Modern Cream-colored Metal Wall-Mounted Self-adhesive Bathroom Slipper Rack">
                     <div class="product-thumb">
-                        <img src="images/Bathroom-Supplies-15.jpg" alt="Modern Cream-colored Metal Wall-Mounted Self-adhesive Bathroom Slipper Rack" loading="lazy">
+                        <img src="images/Bathroom-Supplies-15.jpg" alt="Modern Cream-colored Metal Wall-Mounted Self-adhesive Bathroom Slipper Rack" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Modern Cream-colored Metal Wall-Mounted Self-adhesive Bathroom Slipper Rack</div>
                     <div class="price-block">$1.00/pc</div>
-                    <div class="product-cat">BATHROOM SUPPLIES</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="bathroom">
-                <a class="product-card" href="bathroomsupplies.html" data-name="Double Tier Metal Bathroom Shelf &amp; Wall-Mounted Storage Rack" title="Double Tier Metal Bathroom Shelf &amp; Wall-Mounted Storage Rack - BATHROOM SUPPLIES">
+                <div class="product-card" data-name="Double Tier Metal Bathroom Shelf &amp; Wall-Mounted Storage Rack">
                     <div class="product-thumb">
-                        <img src="images/Bathroom-Supplies-16.jpg" alt="Double Tier Metal Bathroom Shelf &amp; Wall-Mounted Storage Rack" loading="lazy">
+                        <img src="images/Bathroom-Supplies-16.jpg" alt="Double Tier Metal Bathroom Shelf &amp; Wall-Mounted Storage Rack" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Double Tier Metal Bathroom Shelf &amp; Wall-Mounted Storage Rack</div>
                     <div class="price-block">$6.00/pc</div>
-                    <div class="product-cat">BATHROOM SUPPLIES</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="bathroom">
-                <a class="product-card" href="bathroomsupplies.html" data-name="Foldable Laundry Basket 40L" title="Foldable Laundry Basket 40L - BATHROOM SUPPLIES">
+                <div class="product-card" data-name="Foldable Laundry Basket 40L">
                     <div class="product-thumb">
-                        <img src="images/Bathroom-Supplies-25.jpg" alt="Foldable Laundry Basket 40L" loading="lazy">
+                        <img src="images/Bathroom-Supplies-25.jpg" alt="Foldable Laundry Basket 40L" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Foldable Laundry Basket 40L</div>
                     <div class="price-block">$2.60/pc</div>
-                    <div class="product-cat">BATHROOM SUPPLIES</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="bathroom">
-                <a class="product-card" href="bathroomsupplies.html" data-name="Collapsible Laundry Hamper with Lid 60L" title="Collapsible Laundry Hamper with Lid 60L - BATHROOM SUPPLIES">
+                <div class="product-card" data-name="Collapsible Laundry Hamper with Lid 60L">
                     <div class="product-thumb">
-                        <img src="images/Bathroom-Supplies-26.jpg" alt="Collapsible Laundry Hamper with Lid 60L" loading="lazy">
+                        <img src="images/Bathroom-Supplies-26.jpg" alt="Collapsible Laundry Hamper with Lid 60L" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Collapsible Laundry Hamper with Lid 60L</div>
                     <div class="price-block">$3.90/pc</div>
-                    <div class="product-cat">BATHROOM SUPPLIES</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="bathroom">
-                <a class="product-card" href="bathroomsupplies.html" data-name="Hanging Laundry Bag with Straps" title="Hanging Laundry Bag with Straps - BATHROOM SUPPLIES">
+                <div class="product-card" data-name="Hanging Laundry Bag with Straps">
                     <div class="product-thumb">
-                        <img src="images/Bathroom-Supplies-27.jpg" alt="Hanging Laundry Bag with Straps" loading="lazy">
+                        <img src="images/Bathroom-Supplies-27.jpg" alt="Hanging Laundry Bag with Straps" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Hanging Laundry Bag with Straps</div>
                     <div class="price-block">$1.05/pc</div>
-                    <div class="product-cat">BATHROOM SUPPLIES</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="bathroom">
-                <a class="product-card" href="bathroomsupplies.html" data-name="3-Section Laundry Sorter Cart" title="3-Section Laundry Sorter Cart - BATHROOM SUPPLIES">
+                <div class="product-card" data-name="3-Section Laundry Sorter Cart">
                     <div class="product-thumb">
-                        <img src="images/Bathroom-Supplies-28.jpg" alt="3-Section Laundry Sorter Cart" loading="lazy">
+                        <img src="images/Bathroom-Supplies-28.jpg" alt="3-Section Laundry Sorter Cart" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">3-Section Laundry Sorter Cart</div>
                     <div class="price-block">$7.20/pc</div>
-                    <div class="product-cat">BATHROOM SUPPLIES</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="bathroom">
-                <a class="product-card" href="bathroomsupplies.html" data-name="Wall-Mount Foldable Laundry Basket" title="Wall-Mount Foldable Laundry Basket - BATHROOM SUPPLIES">
+                <div class="product-card" data-name="Wall-Mount Foldable Laundry Basket">
                     <div class="product-thumb">
-                        <img src="images/Bathroom-Supplies-29.jpg" alt="Wall-Mount Foldable Laundry Basket" loading="lazy">
+                        <img src="images/Bathroom-Supplies-29.jpg" alt="Wall-Mount Foldable Laundry Basket" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Wall-Mount Foldable Laundry Basket</div>
                     <div class="price-block">$2.95/pc</div>
-                    <div class="product-cat">BATHROOM SUPPLIES</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="bathroom">
-                <a class="product-card" href="bathroomsupplies.html" data-name="Mesh Laundry Wash Bag Set 6 pcs" title="Mesh Laundry Wash Bag Set 6 pcs - BATHROOM SUPPLIES">
+                <div class="product-card" data-name="Mesh Laundry Wash Bag Set 6 pcs">
                     <div class="product-thumb">
-                        <img src="images/Bathroom-Supplies-30.jpg" alt="Mesh Laundry Wash Bag Set 6 pcs" loading="lazy">
+                        <img src="images/Bathroom-Supplies-30.jpg" alt="Mesh Laundry Wash Bag Set 6 pcs" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Mesh Laundry Wash Bag Set 6 pcs</div>
                     <div class="price-block">$0.65/set</div>
-                    <div class="product-cat">BATHROOM SUPPLIES</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="bathroom">
-                <a class="product-card" href="bathroomsupplies.html" data-name="Slim Rolling Laundry Hamper" title="Slim Rolling Laundry Hamper - BATHROOM SUPPLIES">
+                <div class="product-card" data-name="Slim Rolling Laundry Hamper">
                     <div class="product-thumb">
-                        <img src="images/Bathroom-Supplies-31.jpg" alt="Slim Rolling Laundry Hamper" loading="lazy">
+                        <img src="images/Bathroom-Supplies-31.jpg" alt="Slim Rolling Laundry Hamper" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Slim Rolling Laundry Hamper</div>
                     <div class="price-block">$4.60/pc</div>
-                    <div class="product-cat">BATHROOM SUPPLIES</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="bathroom">
-                <a class="product-card" href="bathroomsupplies.html" data-name="Bamboo Laundry Hamper with Liner" title="Bamboo Laundry Hamper with Liner - BATHROOM SUPPLIES">
+                <div class="product-card" data-name="Bamboo Laundry Hamper with Liner">
                     <div class="product-thumb">
-                        <img src="images/Bathroom-Supplies-32.jpg" alt="Bamboo Laundry Hamper with Liner" loading="lazy">
+                        <img src="images/Bathroom-Supplies-32.jpg" alt="Bamboo Laundry Hamper with Liner" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Bamboo Laundry Hamper with Liner</div>
                     <div class="price-block">$8.40/pc</div>
-                    <div class="product-cat">BATHROOM SUPPLIES</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="bathroom">
-                <a class="product-card" href="bathroomsupplies.html" data-name="Polyester Bathroom Flocked Rug" title="Polyester Bathroom Flocked Rug - BATHROOM SUPPLIES">
+                <div class="product-card" data-name="Polyester Bathroom Flocked Rug">
                     <div class="product-thumb">
-                        <img src="images/Bathroom-Supplies-17.jpg" alt="Polyester Bathroom Flocked Rug" loading="lazy">
+                        <img src="images/Bathroom-Supplies-17.jpg" alt="Polyester Bathroom Flocked Rug" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Polyester Bathroom Flocked Rug</div>
                     <div class="price-block">$5.00/pc</div>
-                    <div class="product-cat">BATHROOM SUPPLIES</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="bathroom">
-                <a class="product-card" href="bathroomsupplies.html" data-name="TPE Solid Eco-Friendly Non-Slip Bath Mat" title="TPE Solid Eco-Friendly Non-Slip Bath Mat - BATHROOM SUPPLIES">
+                <div class="product-card" data-name="TPE Solid Eco-Friendly Non-Slip Bath Mat">
                     <div class="product-thumb">
-                        <img src="images/Bathroom-Supplies-18.jpg" alt="TPE Solid Eco-Friendly Non-Slip Bath Mat" loading="lazy">
+                        <img src="images/Bathroom-Supplies-18.jpg" alt="TPE Solid Eco-Friendly Non-Slip Bath Mat" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">TPE Solid Eco-Friendly Non-Slip Bath Mat</div>
                     <div class="price-block">$2.50/pc</div>
-                    <div class="product-cat">BATHROOM SUPPLIES</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="bathroom">
-                <a class="product-card" href="bathroomsupplies.html" data-name="Polyester Coral Fleece Shower Bath Mats" title="Polyester Coral Fleece Shower Bath Mats - BATHROOM SUPPLIES">
+                <div class="product-card" data-name="Polyester Coral Fleece Shower Bath Mats">
                     <div class="product-thumb">
-                        <img src="images/Bathroom-Supplies-19.jpg" alt="Polyester Coral Fleece Shower Bath Mats" loading="lazy">
+                        <img src="images/Bathroom-Supplies-19.jpg" alt="Polyester Coral Fleece Shower Bath Mats" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Polyester Coral Fleece Shower Bath Mats</div>
                     <div class="price-block">$1.20/pc</div>
-                    <div class="product-cat">BATHROOM SUPPLIES</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="bathroom">
-                <a class="product-card" href="bathroomsupplies.html" data-name="Soft Funny Bath Rug for Bathroom" title="Soft Funny Bath Rug for Bathroom - BATHROOM SUPPLIES">
+                <div class="product-card" data-name="Soft Funny Bath Rug for Bathroom">
                     <div class="product-thumb">
-                        <img src="images/Bathroom-Supplies-20.jpg" alt="Soft Funny Bath Rug for Bathroom" loading="lazy">
+                        <img src="images/Bathroom-Supplies-20.jpg" alt="Soft Funny Bath Rug for Bathroom" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Soft Funny Bath Rug for Bathroom</div>
                     <div class="price-block">$3.00/pc</div>
-                    <div class="product-cat">BATHROOM SUPPLIES</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="bathroom">
-                <a class="product-card" href="bathroomsupplies.html" data-name="Anti-Bacteria Machine Made Bathroom Mat for Bathroom Toilet" title="Anti-Bacteria Machine Made Bathroom Mat for Bathroom Toilet - BATHROOM SUPPLIES">
+                <div class="product-card" data-name="Anti-Bacteria Machine Made Bathroom Mat for Bathroom Toilet">
                     <div class="product-thumb">
-                        <img src="images/Bathroom-Supplies-21.jpg" alt="Anti-Bacteria Machine Made Bathroom Mat for Bathroom Toilet" loading="lazy">
+                        <img src="images/Bathroom-Supplies-21.jpg" alt="Anti-Bacteria Machine Made Bathroom Mat for Bathroom Toilet" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Anti-Bacteria Machine Made Bathroom Mat for Bathroom Toilet</div>
                     <div class="price-block">$5.00/set</div>
-                    <div class="product-cat">BATHROOM SUPPLIES</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="bathroom">
-                <a class="product-card" href="bathroomsupplies.html" data-name="Customizable Modern Polyester Faux Linen Bath Mat" title="Customizable Modern Polyester Faux Linen Bath Mat - BATHROOM SUPPLIES">
+                <div class="product-card" data-name="Customizable Modern Polyester Faux Linen Bath Mat">
                     <div class="product-thumb">
-                        <img src="images/Bathroom-Supplies-22.jpg" alt="Customizable Modern Polyester Faux Linen Bath Mat" loading="lazy">
+                        <img src="images/Bathroom-Supplies-22.jpg" alt="Customizable Modern Polyester Faux Linen Bath Mat" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Customizable Modern Polyester Faux Linen Bath Mat</div>
                     <div class="price-block">$4.00/set</div>
-                    <div class="product-cat">BATHROOM SUPPLIES</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="bathroom">
-                <a class="product-card" href="bathroomsupplies.html" data-name="Cross-border Ins Style Black White Bathroom Absorbent Polyester Floor Mat" title="Cross-border Ins Style Black White Bathroom Absorbent Polyester Floor Mat - BATHROOM SUPPLIES">
+                <div class="product-card" data-name="Cross-border Ins Style Black White Bathroom Absorbent Polyester Floor Mat">
                     <div class="product-thumb">
-                        <img src="images/Bathroom-Supplies-23.jpg" alt="Cross-border Ins Style Black White Bathroom Absorbent Polyester Floor Mat" loading="lazy">
+                        <img src="images/Bathroom-Supplies-23.jpg" alt="Cross-border Ins Style Black White Bathroom Absorbent Polyester Floor Mat" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Cross-border Ins Style Black White Bathroom Absorbent Polyester Floor Mat</div>
                     <div class="price-block">$3.00/pc</div>
-                    <div class="product-cat">BATHROOM SUPPLIES</div>
-                </a>
+                </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="bathroom">
-                <a class="product-card" href="bathroomsupplies.html" data-name="Customizable Diatom Rubber Bath Mat" title="Customizable Diatom Rubber Bath Mat - BATHROOM SUPPLIES">
+                <div class="product-card" data-name="Customizable Diatom Rubber Bath Mat">
                     <div class="product-thumb">
-                        <img src="images/Bathroom-Supplies-24.jpg" alt="Customizable Diatom Rubber Bath Mat" loading="lazy">
+                        <img src="images/Bathroom-Supplies-24.jpg" alt="Customizable Diatom Rubber Bath Mat" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Customizable Diatom Rubber Bath Mat</div>
                     <div class="price-block">$2.5/pc</div>
-                    <div class="product-cat">BATHROOM SUPPLIES</div>
-                </a>
+                </div>
             </div>
         </div>
-        <div id="dgEmpty" class="all-empty" style="display:none;">No products in this category yet.</div>
-        <nav class="pager" id="dgPager" aria-label="Pagination"></nav>
+        <p class="products-empty" id="productsEmpty">No products in this style yet - please contact us for the full catalogue.</p>
+        </div>
     </section>
-    <a href="https://wa.me/8615267217280?text=Hello,I%20want%20to%20inquire%20wholesale%20price%20and%20MOQ" target="_blank" class="whatsapp-float">
+    <!-- ================= 分页 ================= -->
+    <nav class="pager" aria-label="Pagination">
+        <!-- 页码由脚本按当前筛选结果自动生成 -->
+    </nav>
+    <!-- ================= 6 张圆形小图 ================= -->
+    <section class="thumb-strip">
+        <div class="container">
+            <p class="thumb-title">YOU MAY LIKE</p>
+            <div class="thumb-grid">
+                <div class="thumb-item" data-name="Colorful Storage Box with Clip Lid" data-cat="storage" role="button" tabindex="0" aria-label="View details: Colorful Storage Box with Clip Lid">
+                    <img src="images/Home-Storage-1.jpg" alt="Colorful Storage Box with Clip Lid" loading="lazy" onerror="this.style.display='none'">
+                </div>
+                <div class="thumb-item" data-name="Silicone Magic Rubber Broom Mop" data-cat="cleaning" role="button" tabindex="0" aria-label="View details: Silicone Magic Rubber Broom Mop">
+                    <img src="images/home-cleaning-1.jpg" alt="Silicone Magic Rubber Broom Mop" loading="lazy" onerror="this.style.display='none'">
+                </div>
+                <div class="thumb-item" data-name="Soft Pet Shampoo Bath Brush" data-cat="bathroom" role="button" tabindex="0" aria-label="View details: Soft Pet Shampoo Bath Brush">
+                    <img src="images/Bathroom-Supplies-1.jpg" alt="Soft Pet Shampoo Bath Brush" loading="lazy" onerror="this.style.display='none'">
+                </div>
+                <div class="thumb-item" data-name="Iron Storage Basket Square Portable Versatile Modern Storage Bin" data-cat="storage" role="button" tabindex="0" aria-label="View details: Iron Storage Basket Square Portable Versatile Modern Storage Bin">
+                    <img src="images/Home-Storage-16.jpg" alt="Iron Storage Basket Square Portable Versatile Modern Storage Bin" loading="lazy" onerror="this.style.display='none'">
+                </div>
+                <div class="thumb-item" data-name="Long-handled Plastic Kitchen Scrubbing Brush" data-cat="cleaning" role="button" tabindex="0" aria-label="View details: Long-handled Plastic Kitchen Scrubbing Brush">
+                    <img src="images/home-cleaning-12.jpg" alt="Long-handled Plastic Kitchen Scrubbing Brush" loading="lazy" onerror="this.style.display='none'">
+                </div>
+                <div class="thumb-item" data-name="Collapsible Laundry Hamper with Lid 60L" data-cat="bathroom" role="button" tabindex="0" aria-label="View details: Collapsible Laundry Hamper with Lid 60L">
+                    <img src="images/Bathroom-Supplies-26.jpg" alt="Collapsible Laundry Hamper with Lid 60L" loading="lazy" onerror="this.style.display='none'">
+                </div>
+            </div>
+        </div>
+    </section>
+    <a href="https://wa.me/8615267217280?text=Hello,I%20want%20to%20inquire%20daily%20groceries%20wholesale%20price%20and%20MOQ" target="_blank" class="whatsapp-float">
         <i class="bi bi-whatsapp"></i>
     </a>
+    <!-- ================= 搜索弹窗 ================= -->
+    <div class="modal fade" id="searchModal" tabindex="-1" aria-labelledby="searchModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-body p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="mb-0 fw-bold" id="searchModalLabel">Search Products</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="position-relative">
+                        <form id="searchForm" autocomplete="off">
+                            <div class="input-group">
+                                <span class="input-group-text bg-white border-end-0"><i class="bi bi-search"></i></span>
+                                <input type="search" id="headerSearchInput" class="form-control border-start-0"
+                                       placeholder="Search products, e.g. storage box, mop, bath mat...">
+                            </div>
+                        </form>
+                        <div id="searchSuggest"></div>
+                    </div>
+                    <p class="search-hint mb-0">Type a keyword, then press Enter or click a product to view it.</p>
+                    <div class="search-chips">
+                        <span>POPULAR:</span>
+                        <button type="button" data-q="storage box">Storage Box</button>
+                        <button type="button" data-q="mop">Mop</button>
+                        <button type="button" data-q="cleaning cloth">Cleaning Cloth</button>
+                        <button type="button" data-q="bath mat">Bath Mat</button>
+                        <button type="button" data-q="laundry basket">Laundry Basket</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- ================= 产品详情弹窗（左图 + 副图，右侧参数） ================= -->
+    <div class="modal fade" id="productDetailModal" tabindex="-1" aria-labelledby="detailName" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered detail-dialog">
+            <div class="modal-content detail-modal">
+                <button type="button" class="detail-close" data-bs-dismiss="modal" aria-label="Close">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+                <div class="row g-4">
+                    <!-- 左侧：主图 + 副图缩略 -->
+                    <div class="col-12 col-md-5 detail-img-col">
+                        <div class="detail-main-img">
+                            <img id="detailMainImg" src="" alt="">
+                        </div>
+                        <div class="detail-thumbs" id="detailThumbs"></div>
+                    </div>
+                    <!-- 右侧：分类 / 品名 / 价格 / 参数 / 按钮 -->
+                    <div class="col-12 col-md-7 detail-info-col">
+                        <div class="detail-info">
+                            <span class="detail-cat" id="detailCat"></span>
+                            <h4 class="detail-name" id="detailName"></h4>
+                            <div class="detail-price" id="detailPrice"></div>
+                            <p class="detail-desc" id="detailDesc"></p>
+                            <table class="detail-spec">
+                                <tbody id="detailSpecBody"></tbody>
+                            </table>
+                            <div class="detail-actions">
+                                <button type="button" class="btn-inquire" id="detailInquireBtn">Inquire Now</button>
+                                <a class="btn-whatsapp" id="detailWaBtn" target="_blank" rel="noopener noreferrer">
+                                    <i class="bi bi-whatsapp"></i> WhatsApp
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
     <!-- ================= 询价弹窗 ================= -->
     <div class="modal fade" id="inquireModal" tabindex="-1" aria-labelledby="modalTitle" aria-hidden="true">
         <div class="modal-dialog modal-lg modal-dialog-centered">
@@ -1810,7 +2107,8 @@
             </div>
         </div>
     </div>
-<footer class="site-footer">
+    <!-- ================= 绿色三栏页脚 ================= -->
+    <footer class="site-footer">
         <div class="footer-container">
             <div class="footer-col">
                 <p class="footer-heading">WARMLY WELCOME</p>
@@ -1854,115 +2152,567 @@ Flexible-MOQ OEM/ODM customization and worldwide shipping available.</p>
         // 汉堡菜单切换
         const hamburger = document.querySelector('.hamburger');
         const mobileNav = document.querySelector('.mobile-nav');
-        if (hamburger && mobileNav) {
-            hamburger.addEventListener('click', () => {
-                mobileNav.classList.toggle('show');
+        hamburger.addEventListener('click', () => {
+            mobileNav.classList.toggle('show');
+        });
+        mobileNav.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileNav.classList.remove('show');
             });
-            mobileNav.querySelectorAll('a').forEach(link => {
-                link.addEventListener('click', () => {
-                    mobileNav.classList.remove('show');
-                });
-            });
-        }
+        });
         // 询价弹窗
-        const modalEl = document.getElementById('inquireModal');
-        const inquireModal = modalEl ? new bootstrap.Modal(modalEl) : null;
+        const inquireModal = new bootstrap.Modal(document.getElementById('inquireModal'));
         const prodNameInput = document.getElementById('prodName');
         const prodNameText = document.getElementById('prodNameText');
         function openInquire(name) {
-            if (!inquireModal) return;
             prodNameInput.value = name;
             prodNameText.textContent = name;
             inquireModal.show();
         }
+        // ========== 产品详情弹窗：主图 + 副图 + 参数 ==========
+        const detailModal = new bootstrap.Modal(document.getElementById('productDetailModal'));
+        const detailMainImg = document.getElementById('detailMainImg');
+        const detailThumbs = document.getElementById('detailThumbs');
+        const detailCat = document.getElementById('detailCat');
+        const detailName = document.getElementById('detailName');
+        const detailPrice = document.getElementById('detailPrice');
+        const detailDesc = document.getElementById('detailDesc');
+        const detailSpecBody = document.getElementById('detailSpecBody');
+        const detailWaBtn = document.getElementById('detailWaBtn');
+        const detailInquireBtn = document.getElementById('detailInquireBtn');
 
+        // 分类胶囊文字（与顶部筛选按钮对应）
+        const DETAIL_CAT_LABEL = {
+            storage: 'HOME STORAGE',
+            cleaning: 'HOME CLEANING',
+            bathroom: 'BATHROOM SUPPLIES'
+        };
+
+        // 各分类默认参数：拿到工厂实际参数后，直接改这里即可
+        const DETAIL_SPECS = {
+            storage: [
+                ['Material', 'Polyester linen / PP / metal / rattan'],
+                ['Size', 'Customizable (refer to sample photo)'],
+                ['Color', 'Assorted / customizable'],
+                ['MOQ', '500 pcs'],
+                ['Packaging', 'Customizable'],
+                ['Weight', 'Customizable'],
+                ['Custom Logo', 'OEM / ODM accepted'],
+                ['Lead Time', '25–35 days']
+            ],
+            cleaning: [
+                ['Material', 'PP / microfiber / stainless steel'],
+                ['Size', 'Customizable (refer to sample photo)'],
+                ['Color', 'Assorted / customizable'],
+                ['MOQ', '500 pcs'],
+                ['Packaging', 'Customizable'],
+                ['Weight', 'Customizable'],
+                ['Custom Logo', 'OEM / ODM accepted'],
+                ['Lead Time', '25–35 days']
+            ],
+            bathroom: [
+                ['Material', 'PEVA / PP / microfiber / TPE'],
+                ['Size', 'Customizable (refer to sample photo)'],
+                ['Color', 'Assorted / customizable'],
+                ['MOQ', '500 pcs'],
+                ['Packaging', 'Customizable'],
+                ['Weight', 'Customizable'],
+                ['Custom Logo', 'OEM / ODM accepted'],
+                ['Lead Time', '25–35 days']
+            ]
+        };
+
+        const DETAIL_DESC = {
+            storage: 'Practical storage solution that keeps the home tidy, stackable and easy to clean, suitable for retail and hotel projects.',
+            cleaning: 'Durable cleaning tool for daily household use, ergonomic handle and replaceable parts for long service life.',
+            bathroom: 'Water-resistant bathroom essential for daily use, easy to clean and suitable for homes, hotels and apartment projects.'
+        };
+
+        // 单个产品参数覆盖：key 为产品名，值为 [label, value] 数组；留空则用分类默认值
+        const DETAIL_SPEC_OVERRIDE = {
+            // 'Waterproof Shower Curtain 180x180 cm': [
+            //     ['Material', 'PEVA'],
+            //     ['Size', '180 x 180 cm'],
+            //     ['MOQ', '500 pcs']
+            // ]
+        };
+
+        // 副图命名：主图 Bathroom-Supplies-2.jpg → Bathroom-Supplies-2-2.jpg / -3.jpg / -4.jpg
+        // 上传几张就显示几张，缺失的副图自动跳过，不会出现破图或重复缩略图。
+        const EXTRA_THUMB_SLOTS = [1,2,3,4];
+
+        function detailGallerySources(mainSrc) {
+            const extras = EXTRA_THUMB_SLOTS.map(n => mainSrc.replace(/(\.(jpg|jpeg|png|webp))$/i, `-${n}$1`));
+            return [mainSrc, ...extras];
+        }
+
+        function probeImage(src) {
+            return new Promise(resolve => {
+                const im = new Image();
+                im.onload = () => resolve(true);
+                im.onerror = () => resolve(false);
+                im.src = src;
+            });
+        }
+
+        function setActiveThumb(idx) {
+            detailThumbs.querySelectorAll('.detail-thumb').forEach((el, i) => {
+                el.classList.toggle('active', i === idx);
+            });
+        }
+
+        function addThumb(src, name, idx) {
+            const t = document.createElement('div');
+            t.className = 'detail-thumb' + (idx === 0 ? ' active' : '');
+            const im = new Image();
+            im.src = src;
+            im.alt = name;
+            t.appendChild(im);
+            t.addEventListener('click', () => {
+                detailMainImg.src = src;
+                setActiveThumb(Array.prototype.indexOf.call(detailThumbs.children, t));
+            });
+            detailThumbs.appendChild(t);
+        }
+
+        async function buildDetailGallery(mainSrc, name) {
+            detailThumbs.innerHTML = '';
+            if (!mainSrc) return;
+            const all = detailGallerySources(mainSrc);
+            const results = await Promise.all(all.map(probeImage));
+            // 弹窗可能已切到别的产品，避免串图
+            if (detailMainImg.dataset.name !== name) return;
+            // 只放能加载出来的图（主图或副图没上传就自动跳过，不会出现破图）
+            all.forEach((src, i) => {
+                if (results[i]) addThumb(src, name, detailThumbs.children.length);
+            });
+        }
+
+        // 统一入口：产品卡片和底部圆形小图都走这里
+        function renderDetail(data) {
+            const cat = (data.cat || 'storage').toLowerCase();
+            const name = data.name || '';
+            const price = data.price || '';
+            const mainSrc = data.mainSrc || '';
+            const specs = DETAIL_SPEC_OVERRIDE[name] || DETAIL_SPECS[cat] || DETAIL_SPECS.storage;
+
+            detailCat.textContent = DETAIL_CAT_LABEL[cat] || DETAIL_CAT_LABEL.storage;
+            detailName.textContent = name;
+            detailPrice.textContent = price;
+            detailDesc.textContent = DETAIL_DESC[cat] || DETAIL_DESC.storage;
+
+            detailSpecBody.innerHTML = '';
+            specs.forEach(([label, value]) => {
+                const tr = document.createElement('tr');
+                const tdL = document.createElement('td');
+                tdL.className = 'spec-label';
+                tdL.textContent = label;
+                const tdV = document.createElement('td');
+                tdV.className = 'spec-value';
+                tdV.textContent = value;
+                tr.appendChild(tdL);
+                tr.appendChild(tdV);
+                detailSpecBody.appendChild(tr);
+            });
+
+            detailMainImg.dataset.name = name;
+            const mainBox = detailMainImg.parentNode;
+            mainBox.classList.toggle('img-missing', !mainSrc);
+            detailMainImg.onload = () => mainBox.classList.remove('img-missing');
+            detailMainImg.onerror = () => mainBox.classList.add('img-missing');
+            detailMainImg.src = mainSrc;
+            detailMainImg.alt = name;
+            buildDetailGallery(mainSrc, name);
+
+            detailWaBtn.href = 'https://wa.me/8615267217280?text=' +
+                encodeURIComponent(`Hello, I want to inquire about "${name}" - wholesale price and MOQ.`);
+
+            detailInquireBtn.onclick = () => {
+                detailModal.hide();
+                openInquire(name);
+            };
+
+            detailModal.show();
+        }
+
+        // 从产品卡片取数据（价格、分类、图片都以卡片为准）
+        function openDetail(card) {
+            const wrap = card.closest('.product-card-wrap');
+            const priceEl = card.querySelector('.price-block');
+            const imgEl = card.querySelector('img');
+            renderDetail({
+                cat: wrap && wrap.dataset.cat ? wrap.dataset.cat : 'storage',
+                name: card.dataset.name,
+                price: priceEl ? priceEl.textContent.trim() : '',
+                mainSrc: imgEl ? imgEl.src : ''
+            });
+        }
+
+        // 底部 6 张圆形小图：点击也打开对应产品的详情
+        document.querySelectorAll('.thumb-item').forEach(item => {
+            const open = () => {
+                const name = item.dataset.name;
+                if (!name) return;
+                const card = Array.from(document.querySelectorAll('.product-card'))
+                    .find(c => c.dataset.name === name);
+                if (card) {
+                    openDetail(card);
+                    return;
+                }
+                const img = item.querySelector('img');
+                renderDetail({
+                    cat: item.dataset.cat || 'storage',
+                    name: name,
+                    price: item.dataset.price || '',
+                    mainSrc: img ? img.src : ''
+                });
+            };
+            item.addEventListener('click', open);
+            item.addEventListener('keydown', e => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    open();
+                }
+            });
+        });
+
+        // 点击产品卡片弹出产品详情（图片 + 副图 + 参数），详情里再发起询价
+        document.querySelectorAll('.product-card').forEach(card => {
+            card.addEventListener('click', () => {
+                openDetail(card);
+            });
+        });
+
+        // ============================================================
+        // 搜索：产品索引 + 联想下拉 + 回车打开详情
+        // ============================================================
+        // 站内其他分类（本页产品会自动从页面上抓取，不用写在这里）
+        const SITE_PRODUCTS = [
+            { name: 'Foldable Linen Storage Box', cat: 'Home Storage', url: 'homestorage.html' },
+            { name: 'Seagrass Storage Basket', cat: 'Home Storage', url: 'homestorage.html' },
+            { name: 'Stackable Clear Drawer Bins', cat: 'Home Storage', url: 'homestorage.html' },
+            { name: 'Metal Kitchen Storage Rack', cat: 'Home Storage', url: 'homestorage.html' },
+            { name: 'Spin Mop Bucket Set', cat: 'Home Cleaning', url: 'homecleaning.html' },
+            { name: 'Microfiber Cleaning Cloth', cat: 'Home Cleaning', url: 'homecleaning.html' },
+            { name: 'Rubber Broom Mop', cat: 'Home Cleaning', url: 'homecleaning.html' },
+            { name: 'Wooden Cutting Board', cat: 'Kitchen Gadgets', url: 'kitchengadgets.html' },
+            { name: 'T-shaped Spatula', cat: 'Kitchen Gadgets', url: 'kitchengadgets.html' },
+            { name: 'Baking Gloves', cat: 'Baking Tools', url: 'bakingtools.html' },
+            { name: 'Silicone Baking Mat', cat: 'Baking Tools', url: 'bakingtools.html' },
+            { name: 'Ceramic Dinner Plate', cat: 'Tableware', url: 'tableware.html' },
+            { name: 'Stainless Steel Cutlery Set', cat: 'Tableware', url: 'tableware.html' },
+            { name: 'Christmas Ornament Set', cat: 'Christmas', url: 'christmas.html' },
+            { name: 'Halloween Pumpkin Decor', cat: 'Halloween', url: 'halloween.html' },
+            { name: 'Birthday Party Banner', cat: 'Birthday', url: 'birthday.html' },
+            { name: 'Wooden Puzzle Toys', cat: 'Education Toys', url: 'educationtoys.html' },
+            { name: 'Plush Stuffed Animal', cat: 'Plush Toys', url: 'plushtoys.html' },
+            { name: 'OEM / ODM Custom Service', cat: 'Service', url: 'OEM custom.html' }
+        ];
+
+        // 本页所有产品 → 自动进入索引
+        const LOCAL_PRODUCTS = [];
+        document.querySelectorAll('.product-card-wrap').forEach(wrap => {
+            const card = wrap.querySelector('.product-card');
+            if (!card) return;
+            const img = card.querySelector('img');
+            const priceEl = card.querySelector('.price-block');
+            LOCAL_PRODUCTS.push({
+                name: card.dataset.name || '',
+                cat: (wrap.dataset.cat || 'storage'),
+                url: '',
+                local: true,
+                img: img ? img.getAttribute('src') : '',
+                price: priceEl ? priceEl.textContent.trim() : ''
+            });
+        });
+
+        const SEARCH_INDEX = LOCAL_PRODUCTS.concat(SITE_PRODUCTS);
+
+        function normalize(str) {
+            return String(str || '')
+                .toLowerCase()
+                .replace(/[^a-z0-9\u4e00-\u9fa5]+/g, ' ')
+                .replace(/\s+/g, ' ')
+                .trim();
+        }
+
+        function escapeHtml(str) {
+            return String(str).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+        }
+
+        function highlight(text, query) {
+            const safe = escapeHtml(text);
+            const q = (query || '').trim();
+            if (!q) return safe;
+            const re = new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'ig');
+            return safe.replace(re, '<mark>$1</mark>');
+        }
+
+        function catLabel(key) {
+            return DETAIL_CAT_LABEL[(key || '').toLowerCase()] ||
+                   (key || '').replace(/\b\w/g, c => c.toUpperCase());
+        }
+
+        function scoreItem(item, query) {
+            const q = normalize(query);
+            if (!q) return 0;
+
+            const name = normalize(item.name);
+            const cat = normalize(catLabel(item.cat));
+            const hay = name + ' ' + cat;
+
+            if (name === q) return 100;
+            if (name.indexOf(q) === 0) return 95;
+
+            const idx = name.indexOf(q);
+            if (idx > -1) return 90 - Math.min(idx, 10);
+
+            const words = q.split(' ').filter(Boolean);
+            if (words.length > 1) {
+                if (words.every(w => name.indexOf(w) > -1)) return 85;
+                if (words.every(w => hay.indexOf(w) > -1)) return 75;
+            }
+
+            if (cat.indexOf(q) > -1) return 60;
+            if (cat.split(' ').some(w => w.indexOf(q) === 0)) return 55;
+
+            const tokens = hay.split(' ');
+            if (tokens.some(t => t.indexOf(q) === 0)) return 50;
+
+            if (q.length >= 2 && q.length <= 6) {
+                let i = 0;
+                for (let k = 0; k < name.length && i < q.length; k++) {
+                    if (name[k] === q[i]) i++;
+                }
+                if (i === q.length) return 30;
+            }
+            return 0;
+        }
+
+        function searchProducts(query, limit) {
+            const q = (query || '').trim();
+            if (!q) return [];
+            return SEARCH_INDEX
+                .map(item => ({ item, s: scoreItem(item, q) }))
+                .filter(r => r.s > 0)
+                .sort((a, b) => b.s - a.s)
+                .slice(0, limit || 8)
+                .map(r => r.item);
+        }
+
+        // 打开某条搜索结果：本页产品 → 详情弹窗；其他分类 → 跳到对应分类页
+        function openSearchHit(item) {
+            const sm = bootstrap.Modal.getInstance(document.getElementById('searchModal'));
+            if (sm) sm.hide();
+
+            if (item.local) {
+                setTimeout(() => {
+                    renderDetail({ cat: item.cat, name: item.name, price: item.price, mainSrc: item.img });
+                }, 220);
+            } else if (item.url) {
+                window.location.href = item.url;
+            }
+        }
+
+        (function () {
+            const input = document.getElementById('headerSearchInput');
+            const suggestBox = document.getElementById('searchSuggest');
+            const form = document.getElementById('searchForm');
+            const modalEl = document.getElementById('searchModal');
+            if (!input || !suggestBox || !form) return;
+
+            let activeIndex = -1;
+            let currentHits = [];
+
+            function hideSuggest() {
+                suggestBox.style.display = 'none';
+                suggestBox.innerHTML = '';
+                activeIndex = -1;
+                currentHits = [];
+            }
+
+            function renderSuggest(hits, query) {
+                currentHits = hits;
+                activeIndex = -1;
+
+                if (!hits.length) {
+                    suggestBox.innerHTML = '<div class="suggest-empty">No match for “' + escapeHtml(query) + '”. ' +
+                        'Try a shorter keyword, or <a href="contact.html">tell us what you need</a>.</div>';
+                    suggestBox.style.display = 'block';
+                    return;
+                }
+
+                suggestBox.innerHTML = hits.map((item, i) => {
+                    return '<div class="suggest-item" data-index="' + i + '">' +
+                             '<span class="s-name">' + highlight(item.name, query) + '</span>' +
+                             '<span class="s-cat">' + escapeHtml(catLabel(item.cat)) + '</span>' +
+                           '</div>';
+                }).join('');
+                suggestBox.style.display = 'block';
+            }
+
+            input.addEventListener('input', function () {
+                const q = this.value.trim();
+                if (!q) { hideSuggest(); return; }
+                renderSuggest(searchProducts(q, 8), q);
+            });
+
+            suggestBox.addEventListener('mousedown', function (e) {
+                const row = e.target.closest('.suggest-item');
+                if (!row) return;
+                e.preventDefault();
+                const hit = currentHits[parseInt(row.getAttribute('data-index'), 10)];
+                if (hit) openSearchHit(hit);
+            });
+
+            input.addEventListener('keydown', function (e) {
+                const rows = suggestBox.querySelectorAll('.suggest-item');
+
+                if (e.key === 'ArrowDown' && rows.length) {
+                    e.preventDefault();
+                    activeIndex = (activeIndex + 1) % rows.length;
+                    rows.forEach((r, i) => r.classList.toggle('active', i === activeIndex));
+                    return;
+                }
+                if (e.key === 'ArrowUp' && rows.length) {
+                    e.preventDefault();
+                    activeIndex = (activeIndex - 1 + rows.length) % rows.length;
+                    rows.forEach((r, i) => r.classList.toggle('active', i === activeIndex));
+                    return;
+                }
+                if (e.key === 'Escape') hideSuggest();
+            });
+
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+                const q = input.value.trim();
+                if (!q) { input.focus(); return; }
+
+                if (activeIndex > -1 && currentHits[activeIndex]) {
+                    openSearchHit(currentHits[activeIndex]);
+                    return;
+                }
+
+                const hits = searchProducts(q, 1);
+                if (hits.length) {
+                    openSearchHit(hits[0]);
+                } else {
+                    window.location.href = 'allproducts.html';
+                }
+            });
+
+            document.addEventListener('click', function (e) {
+                if (!suggestBox.contains(e.target) && e.target !== input) hideSuggest();
+            });
+
+            document.querySelectorAll('.search-chips [data-q]').forEach(btn => {
+                btn.addEventListener('click', function () {
+                    const q = btn.getAttribute('data-q');
+                    input.value = q;
+                    const hits = searchProducts(q, 1);
+                    if (hits.length) openSearchHit(hits[0]);
+                    else window.location.href = 'allproducts.html';
+                });
+            });
+
+            if (modalEl) {
+                modalEl.addEventListener('shown.bs.modal', function () {
+                    input.value = '';
+                    hideSuggest();
+                    setTimeout(() => input.focus(), 60);
+                });
+                modalEl.addEventListener('hidden.bs.modal', hideSuggest);
+            }
+        })();
+
+        // 底部 TAK 按钮
         document.querySelectorAll('[data-inquire]').forEach(btn => {
             btn.addEventListener('click', () => {
                 openInquire(btn.dataset.inquire);
             });
         });
+        // 表单提交
         const inquireForm = document.getElementById('inquireForm');
-        if (inquireForm) {
-            inquireForm.addEventListener('submit', function (e) {
-                e.preventDefault();
-                alert('Inquiry submitted successfully!\nOur sales team will send detailed wholesale price, shipping cost & lead time to your email within 24 hours.');
-                inquireForm.reset();
-                inquireModal.hide();
-            });
+        inquireForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            alert('Inquiry submitted successfully!\nOur sales team will send detailed wholesale price, shipping cost & lead time to your email within 24 hours.');
+            inquireForm.reset();
+            inquireModal.hide();
+        });
+        // 分类筛选 + 分页（每页 8 个，筛选后按剩余数量自动重算页数）
+        const CATEGORY_KEYWORDS = {
+            storage: ['storage', 'box', 'basket', 'bin', 'rack', 'shelf', 'drawer', 'organizer'],
+            cleaning: ['mop', 'broom', 'brush', 'cloth', 'wipe', 'sponge', 'bucket', 'clean'],
+            bathroom: ['bath', 'shower', 'hook', 'mat', 'laundry', 'soap', 'toilet', 'towel']
+        };
+        function matchCategory(wrap, cat) {
+            if (cat === 'all') return true;
+            // 卡片上写了 data-cat 就只认这个标记，避免关键词互相串类
+            const tagged = (wrap.dataset.cat || '').toLowerCase().trim();
+            if (tagged) return tagged === cat;
+            const card = wrap.querySelector('.product-card');
+            const name = ((wrap.dataset.name || (card && card.dataset.name) || '') + ' ' + (wrap.textContent || '')).toLowerCase();
+            return (CATEGORY_KEYWORDS[cat] || []).some(k => name.includes(k));
         }
-        // ================= 该分类下全部产品：筛选 + 真实分页 =================
-        (function () {
-            const PER_PAGE = 8;
-            const filterBtns = document.querySelectorAll('.filter-btn');
-            const allCards = Array.from(document.querySelectorAll('#dgGrid .product-card-wrap'));
-            const pagerEl = document.getElementById('dgPager');
-            const emptyEl = document.getElementById('dgEmpty');
-            if (!allCards.length || !pagerEl) return;
-
-            let currentFilter = 'all';
-            let currentPage = 1;
-
-            function matchedCards() {
-                return allCards.filter(card => currentFilter === 'all' || card.dataset.cat === currentFilter);
+        const PER_PAGE = 8;
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const allCards = Array.from(document.querySelectorAll('.product-card-wrap'));
+        const pagerEl = document.querySelector('.pager');
+        const emptyEl = document.getElementById('productsEmpty');
+        let currentFilter = 'all';
+        let currentPage = 1;
+        function renderPager(totalPages) {
+            pagerEl.innerHTML = '';
+            if (totalPages <= 1) {
+                pagerEl.style.display = 'none';
+                return;
             }
-
-            function renderPager(totalPages) {
-                pagerEl.innerHTML = '';
-                if (totalPages <= 1) { pagerEl.style.display = 'none'; return; }
-                pagerEl.style.display = '';
-
-                const prev = document.createElement('button');
-                prev.type = 'button';
-                prev.className = 'pager-arrow';
-                prev.setAttribute('aria-label', 'Previous page');
-                prev.innerHTML = '<i class="bi bi-chevron-left"></i>';
-                prev.addEventListener('click', () => { currentPage = Math.max(1, currentPage - 1); renderProducts(); });
-                pagerEl.appendChild(prev);
-
-                for (let i = 1; i <= totalPages; i++) {
-                    const btn = document.createElement('button');
-                    btn.type = 'button';
-                    btn.className = 'pager-btn' + (i === currentPage ? ' active' : '');
-                    btn.textContent = i;
-                    btn.addEventListener('click', () => { currentPage = i; renderProducts(); });
-                    pagerEl.appendChild(btn);
-                }
-
-                const next = document.createElement('button');
-                next.type = 'button';
-                next.className = 'pager-arrow';
-                next.setAttribute('aria-label', 'Next page');
-                next.innerHTML = '<i class="bi bi-chevron-right"></i>';
-                next.addEventListener('click', () => { currentPage = Math.min(totalPages, currentPage + 1); renderProducts(); });
-                pagerEl.appendChild(next);
+            pagerEl.style.display = '';
+            const prev = document.createElement('button');
+            prev.type = 'button';
+            prev.className = 'pager-arrow';
+            prev.setAttribute('aria-label', 'Previous page');
+            prev.innerHTML = '<i class="bi bi-chevron-left"></i>';
+            prev.addEventListener('click', () => { currentPage = Math.max(1, currentPage - 1); renderProducts(); });
+            pagerEl.appendChild(prev);
+            for (let i = 1; i <= totalPages; i++) {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'pager-btn' + (i === currentPage ? ' active' : '');
+                btn.textContent = i;
+                btn.addEventListener('click', () => { currentPage = i; renderProducts(); });
+                pagerEl.appendChild(btn);
             }
-
-            function renderProducts() {
-                const matched = matchedCards();
-                const totalPages = Math.max(1, Math.ceil(matched.length / PER_PAGE));
-                if (currentPage > totalPages) currentPage = totalPages;
-                const start = (currentPage - 1) * PER_PAGE;
-
-                allCards.forEach(card => { card.style.display = 'none'; });
-                matched.slice(start, start + PER_PAGE).forEach(card => { card.style.display = ''; });
-
-                if (emptyEl) emptyEl.style.display = matched.length ? 'none' : 'block';
-                renderPager(matched.length ? totalPages : 0);
-            }
-
-            filterBtns.forEach(btn => {
-                btn.addEventListener('click', () => {
-                    filterBtns.forEach(b => b.classList.remove('active'));
-                    btn.classList.add('active');
-                    currentFilter = btn.dataset.filter;
-                    currentPage = 1;
-                    renderProducts();
-                });
+            const next = document.createElement('button');
+            next.type = 'button';
+            next.className = 'pager-arrow';
+            next.setAttribute('aria-label', 'Next page');
+            next.innerHTML = '<i class="bi bi-chevron-right"></i>';
+            next.addEventListener('click', () => { currentPage = Math.min(totalPages, currentPage + 1); renderProducts(); });
+            pagerEl.appendChild(next);
+        }
+        function renderProducts() {
+            const matched = allCards.filter(card => matchCategory(card, currentFilter));
+            const totalPages = Math.max(1, Math.ceil(matched.length / PER_PAGE));
+            if (currentPage > totalPages) currentPage = totalPages;
+            const start = (currentPage - 1) * PER_PAGE;
+            allCards.forEach(card => { card.style.display = 'none'; });
+            matched.slice(start, start + PER_PAGE).forEach(card => { card.style.display = ''; });
+            emptyEl.style.display = matched.length ? 'none' : 'block';
+            renderPager(matched.length ? totalPages : 0);
+        }
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentFilter = btn.dataset.filter;
+                currentPage = 1;
+                renderProducts();
             });
-
-            renderProducts();
-        })();
+        });
+        renderProducts();
     </script>
 </body>
 </html>
+
 
