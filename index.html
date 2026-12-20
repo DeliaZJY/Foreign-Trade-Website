@@ -464,7 +464,7 @@ a{text-decoration:none;color:inherit}
         </div>
 
         <div class="header-icons">
-            <span><i class="bi bi-person"></i></span>
+            <span id="headerInquireBtn" role="button" tabindex="0" aria-label="Wholesale inquiry" style="cursor:pointer;"><i class="bi bi-person"></i></span>
             <span data-bs-toggle="modal" data-bs-target="#searchModal" aria-label="Search"><i class="bi bi-search"></i></span>
             <span><i class="bi bi-bag"></i> <small id="cartCount">0</small></span>
         </div>
@@ -1036,6 +1036,21 @@ function searchProducts(query, limit){
             inquireModal.show();
         });
     });
+
+    /* 顶部人像图标 → 打开询价弹窗（通用询价，不带具体产品） */
+    const headerInquireBtn = document.getElementById("headerInquireBtn");
+    if (headerInquireBtn) {
+        const openGeneralInquire = function(e){
+            if (e) e.preventDefault();
+            const prodNameInput = document.getElementById("prodName");
+            if (prodNameInput) prodNameInput.value = "";
+            inquireModal.show();
+        };
+        headerInquireBtn.addEventListener("click", openGeneralInquire);
+        headerInquireBtn.addEventListener("keydown", function(e){
+            if (e.key === "Enter" || e.key === " ") openGeneralInquire(e);
+        });
+    }
 
     formEl.addEventListener("submit", function(e){
         e.preventDefault();
