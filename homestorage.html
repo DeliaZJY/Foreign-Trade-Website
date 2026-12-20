@@ -684,7 +684,7 @@ a{text-decoration:none;color:inherit}
         </div>
 
         <div class="header-icons">
-            <span><i class="bi bi-person"></i></span>
+            <span id="headerInquireBtn" role="button" tabindex="0" aria-label="Wholesale inquiry" style="cursor:pointer;"><i class="bi bi-person"></i></span>
             <span data-bs-toggle="modal" data-bs-target="#searchModal" aria-label="Search"><i class="bi bi-search"></i></span>
             <span><i class="bi bi-bag"></i> <small id="cartCount">0</small></span>
         </div>
@@ -1340,13 +1340,28 @@ const inquireModal = new bootstrap.Modal(document.getElementById('inquireModal')
 const prodNameInput = document.getElementById('prodName');
 const prodNameText = document.getElementById('prodNameText');
 function openInquire(name){
-    prodNameInput.value = name;
-    prodNameText.textContent = name;
+    prodNameInput.value = name || '';
+    prodNameText.textContent = name || '';
+    // 顶部人像图标进来时没有具体产品，隐藏 “Item:” 这一行
+    const itemRow = prodNameText.parentNode;
+    if (itemRow) itemRow.style.display = name ? '' : 'none';
     inquireModal.show();
 }
 document.querySelectorAll('[data-inquire]').forEach(btn => {
     btn.addEventListener('click', () => openInquire(btn.dataset.inquire));
 });
+// 顶部人像图标 → 打开询价弹窗（通用询价）
+const headerInquireBtn = document.getElementById('headerInquireBtn');
+if (headerInquireBtn) {
+    const openGeneralInquire = e => {
+        if (e) e.preventDefault();
+        openInquire('');
+    };
+    headerInquireBtn.addEventListener('click', openGeneralInquire);
+    headerInquireBtn.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') openGeneralInquire(e);
+    });
+}
 const inquireForm = document.getElementById('inquireForm');
 inquireForm.addEventListener('submit', function(e){
     e.preventDefault();
