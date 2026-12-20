@@ -454,7 +454,7 @@ a{text-decoration:none;color:inherit}
                 </ul>
             </div>
 
-            <a href="allproducts.html">ALL PRODUCTS</a>
+            <a href="all products.html">ALL PRODUCTS</a>
             <a href="about.html">ABOUT US</a>
             <a href="contact.html">CONTACT US</a>
         </div>
@@ -477,7 +477,7 @@ a{text-decoration:none;color:inherit}
         <a href="kitchenware.html">KITCHENWARE</a>
         <a href="gifts.html">GIFTS</a>
         <a href="toys.html">TOYS</a>
-        <a href="allproducts.html">ALL PRODUCTS</a>
+        <a href="all products.html">ALL PRODUCTS</a>
         <a href="about.html">ABOUT US</a>
         <a href="contact.html">CONTACT US</a>
     </div>
@@ -497,7 +497,7 @@ a{text-decoration:none;color:inherit}
             <div class="carousel-overlay carousel-content">
                 <p>GET MORE DISCOUNTS</p>
                 <h2>Welcome to BIG LAZY</h2>
-                <button class="shopnow-btn">SHOP NOW</button>
+                <button class="shopnow-btn" onclick="window.location.href='contact.html'">SHOP NOW</button>
             </div>
         </div>
         <div class="carousel-item">
@@ -505,7 +505,7 @@ a{text-decoration:none;color:inherit}
             <div class="carousel-overlay carousel-content">
                 <p>OEM &amp; ODM Custom Available</p>
                 <h2>Professional Factory</h2>
-                <button class="shopnow-btn">VIEW PRODUCTS</button>
+                <button class="shopnow-btn" onclick="window.location.href='all products.html'">VIEW PRODUCTS</button>
             </div>
         </div>
         <div class="carousel-item">
@@ -513,7 +513,7 @@ a{text-decoration:none;color:inherit}
             <div class="carousel-overlay carousel-content">
                 <p>Flexible MOQ | Global Shipping</p>
                 <h2>Wide Range Items</h2>
-                <button class="shopnow-btn">INQUIRE PRICE</button>
+                <button class="shopnow-btn" data-inquire="">INQUIRE PRICE</button>
             </div>
         </div>
     </div>
@@ -572,7 +572,7 @@ a{text-decoration:none;color:inherit}
     </div>
 </section>
 
-<a href="allproducts.html" class="viewall-btn text-center">VIEW ALL</a>
+<a href="all products.html" class="viewall-btn text-center">VIEW ALL</a>
 
 <section>
     <h2 class="bestsell-title"
@@ -892,7 +892,7 @@ function searchProducts(query, limit){
         if (!hits.length){
             suggestBox.innerHTML =
                 '<div class="suggest-empty">No match for “' + escapeHtml(query) + '”. ' +
-                'Try a shorter keyword, or <a href="allproducts.html">browse all products</a>.</div>';
+                'Try a shorter keyword, or <a href="all products.html">browse all products</a>.</div>';
             suggestBox.style.display = "block";
             return;
         }
@@ -967,7 +967,7 @@ function searchProducts(query, limit){
         if (hits.length){
             window.location.href = hits[0].url;
         } else {
-            window.location.href = "allproducts.html";
+            window.location.href = "all products.html";
         }
     });
 
@@ -987,7 +987,7 @@ function searchProducts(query, limit){
             if (hits.length){
                 window.location.href = hits[0].url;
             } else {
-                window.location.href = "allproducts.html";
+                window.location.href = "all products.html";
             }
         });
     });
@@ -1091,3 +1091,5 @@ document.querySelectorAll('a[href^="#"]').forEach(function(anchor){
 </script>
 </body>
 </html>
+
+
