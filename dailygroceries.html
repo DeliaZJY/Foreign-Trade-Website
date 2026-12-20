@@ -2600,7 +2600,7 @@ Flexible-MOQ OEM/ODM customization and worldwide shipping available.</p>
             const name = ((wrap.dataset.name || (card && card.dataset.name) || '') + ' ' + (wrap.textContent || '')).toLowerCase();
             return (CATEGORY_KEYWORDS[cat] || []).some(k => name.includes(k));
         }
-        const PER_PAGE = 16;
+        const PER_PAGE = 24;
         const filterBtns = document.querySelectorAll('.filter-btn');
         const allCards = Array.from(document.querySelectorAll('.product-card-wrap'));
         const pagerEl = document.querySelector('.pager');
@@ -2660,5 +2660,6 @@ Flexible-MOQ OEM/ODM customization and worldwide shipping available.</p>
     </script>
 </body>
 </html>
+
 
 
