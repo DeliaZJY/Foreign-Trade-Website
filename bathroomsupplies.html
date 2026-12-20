@@ -421,7 +421,12 @@
         /* ============ 搜索弹窗（与 homestorage 一致） ============ */
         #searchModal .modal-content {
             background: var(--cream);
-            min-height: 470px;
+        }
+        /* 弹窗宽度：电脑上和 homestorage 一样是一张“宽横幅”，约占屏幕 2/3 */
+        @media (min-width: 992px) {
+            #searchModal .modal-dialog {
+                max-width: clamp(800px, 66vw, 1150px);
+            }
         }
         #headerSearchInput {
             padding: 12px 14px;
