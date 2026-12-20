@@ -418,6 +418,126 @@
             outline: 2px solid var(--yellow);
             outline-offset: 3px;
         }
+        /* ============ 搜索弹窗（与 homestorage 一致） ============ */
+        #searchModal .modal-content {
+            background: var(--cream);
+            min-height: 470px;
+        }
+        #headerSearchInput {
+            padding: 12px 14px;
+            font-size: 15px;
+            font-family: inherit;
+            border: 1px solid var(--lightgray);
+        }
+        #headerSearchInput:focus {
+            border-color: var(--yellow);
+            box-shadow: none;
+        }
+        .search-hint {
+            font-size: 12px;
+            color: #8b8578;
+            margin-top: 14px;
+            letter-spacing: .3px;
+        }
+        .search-chips {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            margin-top: 12px;
+            font-size: 12px;
+            color: #8b8578;
+        }
+        .search-chips button {
+            border: 1px solid #ded8ca;
+            background: #fbf8f2;
+            padding: 5px 12px;
+            font-size: 12px;
+            color: #5f5a4f;
+            font-family: inherit;
+            cursor: pointer;
+            transition: .2s;
+        }
+        .search-chips button:hover {
+            border-color: var(--yellow);
+            color: #8B5A2B;
+            background: #fff;
+        }
+        #searchSuggest {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            z-index: 9999;
+            display: none;
+            max-height: 320px;
+            overflow-y: auto;
+            background: #fff;
+            border: 1px solid var(--lightgray);
+            border-top: 0;
+            box-shadow: 0 10px 22px rgba(0,0,0,.08);
+            scrollbar-width: thin;
+        }
+        @media (max-width: 767.98px) {
+            #searchModal .modal-content { min-height: 0; }
+            #searchSuggest {
+                position: static;
+                max-height: 46vh;
+                box-shadow: none;
+                border-top: 1px solid var(--lightgray);
+            }
+        }
+        .suggest-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            padding: 11px 14px;
+            cursor: pointer;
+            border-bottom: 1px solid rgba(90,99,75,.08);
+            transition: .15s;
+        }
+        .suggest-item:last-child {
+            border-bottom: 0;
+        }
+        .suggest-item:hover,
+        .suggest-item.active {
+            background: #fffdf5;
+            padding-left: 18px;
+        }
+        .suggest-item .s-name {
+            font-size: 14px;
+            color: var(--darktext);
+            flex: 1 1 auto;
+            min-width: 0;
+            overflow-wrap: anywhere;
+        }
+        .suggest-item .s-name mark {
+            background: rgba(250,218,84,.6);
+            color: inherit;
+            padding: 0 1px;
+        }
+        .suggest-item .s-cat {
+            font-size: 11px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #a8a294;
+            white-space: nowrap;
+            flex: 0 0 auto;
+        }
+        @media (max-width: 575.98px) {
+            .suggest-item { gap: 8px; padding: 10px 12px; }
+            .suggest-item .s-cat { font-size: 10px; letter-spacing: .5px; }
+        }
+        .suggest-empty {
+            padding: 16px 14px;
+            font-size: 13px;
+            color: #8b8578;
+        }
+        .suggest-empty a {
+            color: #8B5A2B;
+            border-bottom: 1px solid rgba(139,90,43,.35);
+        }
         /* 图片撑满整个圆、按圆裁切，四面都不留白 */
         .thumb-item img {
             width: 100%;
@@ -897,7 +1017,7 @@
             </div>
             <div class="header-icons">
                 <span><i class="bi bi-person"></i></span>
-                <span><i class="bi bi-search"></i></span>
+                <span data-bs-toggle="modal" data-bs-target="#searchModal" role="button" aria-label="Search"><i class="bi bi-search"></i></span>
                 <span><i class="bi bi-bag"></i> <small>0</small></span>
             </div>
         </div>
@@ -940,6 +1060,7 @@
         <button class="filter-btn active" data-filter="all">ALL</button>
         <button class="filter-btn" data-filter="bath">SHOWER &amp; BATH</button>
         <button class="filter-btn" data-filter="holders">HOLDERS &amp; HOOKS</button>
+        <button class="filter-btn" data-filter="laundry">LAUNDRY</button>
         <button class="filter-btn" data-filter="mats">MATS</button>
     </div>
     <!-- ================= 产品列表：图片 + 品名 + 价格 ================= -->
@@ -1071,7 +1192,7 @@
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="holders">
                 <div class="product-card" data-name="Modern Stainless Steel Hook ">
                     <div class="product-thumb">
-                        <img src="images/Bathroom-Supplies-13.jpg" alt="Modern Stainless Steel Hook " loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                        <img src="images/Bathroom-Supplies-15.jpg" alt="Modern Stainless Steel Hook " loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
                     <div class="product-name">Modern Stainless Steel Hook </div>
                     <div class="price-block">$0.30/pc</div>
@@ -1105,6 +1226,87 @@
                     </div>
                     <div class="product-name">Double Tier Metal Bathroom Shelf & Wall-Mounted Storage Rack</div>
                     <div class="price-block">$6.00/pc</div>
+                </div>
+            </div>
+            <!-- ========== LAUNDRY ========== -->
+            <!-- 产品17 -->
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="laundry">
+                <div class="product-card" data-name="Foldable Laundry Basket 40L">
+                    <div class="product-thumb">
+                        <img src="images/Bathroom-Supplies-25.jpg" alt="Foldable Laundry Basket 40L" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Foldable Laundry Basket 40L</div>
+                    <div class="price-block">$2.60/pc</div>
+                </div>
+            </div>
+            <!-- 产品18 -->
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="laundry">
+                <div class="product-card" data-name="Collapsible Laundry Hamper with Lid 60L">
+                    <div class="product-thumb">
+                        <img src="images/Bathroom-Supplies-26.jpg" alt="Collapsible Laundry Hamper with Lid 60L" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Collapsible Laundry Hamper with Lid 60L</div>
+                    <div class="price-block">$3.90/pc</div>
+                </div>
+            </div>
+            <!-- 产品19 -->
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="laundry">
+                <div class="product-card" data-name="Hanging Laundry Bag with Straps">
+                    <div class="product-thumb">
+                        <img src="images/Bathroom-Supplies-27.jpg" alt="Hanging Laundry Bag with Straps" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Hanging Laundry Bag with Straps</div>
+                    <div class="price-block">$1.05/pc</div>
+                </div>
+            </div>
+            <!-- 产品20 -->
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="laundry">
+                <div class="product-card" data-name="3-Section Laundry Sorter Cart">
+                    <div class="product-thumb">
+                        <img src="images/Bathroom-Supplies-28.jpg" alt="3-Section Laundry Sorter Cart" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">3-Section Laundry Sorter Cart</div>
+                    <div class="price-block">$7.20/pc</div>
+                </div>
+            </div>
+            <!-- 产品21 -->
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="laundry">
+                <div class="product-card" data-name="Wall-Mount Foldable Laundry Basket">
+                    <div class="product-thumb">
+                        <img src="images/Bathroom-Supplies-29.jpg" alt="Wall-Mount Foldable Laundry Basket" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Wall-Mount Foldable Laundry Basket</div>
+                    <div class="price-block">$2.95/pc</div>
+                </div>
+            </div>
+            <!-- 产品22 -->
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="laundry">
+                <div class="product-card" data-name="Mesh Laundry Wash Bag Set 6 pcs">
+                    <div class="product-thumb">
+                        <img src="images/Bathroom-Supplies-30.jpg" alt="Mesh Laundry Wash Bag Set 6 pcs" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Mesh Laundry Wash Bag Set 6 pcs</div>
+                    <div class="price-block">$0.65/set</div>
+                </div>
+            </div>
+            <!-- 产品23 -->
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="laundry">
+                <div class="product-card" data-name="Slim Rolling Laundry Hamper">
+                    <div class="product-thumb">
+                        <img src="images/Bathroom-Supplies-31.jpg" alt="Slim Rolling Laundry Hamper" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Slim Rolling Laundry Hamper</div>
+                    <div class="price-block">$4.60/pc</div>
+                </div>
+            </div>
+            <!-- 产品24 -->
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="laundry">
+                <div class="product-card" data-name="Bamboo Laundry Hamper with Liner">
+                    <div class="product-thumb">
+                        <img src="images/Bathroom-Supplies-32.jpg" alt="Bamboo Laundry Hamper with Liner" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Bamboo Laundry Hamper with Liner</div>
+                    <div class="price-block">$8.40/pc</div>
                 </div>
             </div>
             <!-- ========== MATS ========== -->
@@ -1200,23 +1402,23 @@
         <div class="container">
             <p class="thumb-title">YOU MAY LIKE</p>
             <div class="thumb-grid">
-                <div class="thumb-item" data-name="Waterproof Shower Curtain 180x180 cm" data-cat="bath" role="button" tabindex="0" aria-label="View details: Waterproof Shower Curtain">
-                    <img src="images/Bathroom-Supplies-4.jpg" alt="Waterproof Shower Curtain 180x180 cm" loading="lazy">
+                <div class="thumb-item" data-name="Body Deep Cleaning Exfoliating Gloves" data-cat="bath" role="button" tabindex="0" aria-label="View details: Body Deep Cleaning Exfoliating Gloves">
+                    <img src="images/Bathroom-Supplies-4.jpg" alt="Body Deep Cleaning Exfoliating Gloves" loading="lazy">
                 </div>
-                <div class="thumb-item" data-name="Suction Cup Shower Caddy" data-cat="bath" role="button" tabindex="0" aria-label="View details: Suction Cup Shower Caddy">
-                    <img src="images/Bathroom-Supplies-10.jpg" alt="Suction Cup Shower Caddy" loading="lazy">
+                <div class="thumb-item" data-name="Suction Cup Hook with Vacuum Suction Round Shape Essential for Home Use" data-cat="holders" role="button" tabindex="0" aria-label="View details: Suction Cup Hook with Vacuum Suction">
+                    <img src="images/Bathroom-Supplies-10.jpg" alt="Suction Cup Hook with Vacuum Suction Round Shape Essential for Home Use" loading="lazy">
                 </div>
-                <div class="thumb-item" data-name="Bamboo Toothbrush Holder" data-cat="holders" role="button" tabindex="0" aria-label="View details: Bamboo Toothbrush Holder">
-                    <img src="images/Bathroom-Supplies-18.jpg" alt="Bamboo Toothbrush Holder" loading="lazy">
+                <div class="thumb-item" data-name="TPE Solid Eco-Friendly Non-Slip Bath Mat" data-cat="mats" role="button" tabindex="0" aria-label="View details: TPE Solid Eco-Friendly Non-Slip Bath Mat">
+                    <img src="images/Bathroom-Supplies-18.jpg" alt="TPE Solid Eco-Friendly Non-Slip Bath Mat" loading="lazy">
                 </div>
-                <div class="thumb-item" data-name="Bamboo 3-Tier Bathroom Storage Rack" data-cat="holders" role="button" tabindex="0" aria-label="View details: Bamboo 3-Tier Bathroom Storage Rack">
-                    <img src="images/Bathroom-Supplies-20.jpg" alt="Bamboo 3-Tier Bathroom Storage Rack" loading="lazy">
+                <div class="thumb-item" data-name="Soft Funny Bath Rug for Bathroom" data-cat="mats" role="button" tabindex="0" aria-label="View details: Soft Funny Bath Rug for Bathroom">
+                    <img src="images/Bathroom-Supplies-20.jpg" alt="Soft Funny Bath Rug for Bathroom" loading="lazy">
                 </div>
-                <div class="thumb-item" data-name="Foldable Laundry Basket 40L" data-cat="laundry" role="button" tabindex="0" aria-label="View details: Foldable Laundry Basket 40L">
-                    <img src="images/Bathroom-Supplies-24.jpg" alt="Foldable Laundry Basket 40L" loading="lazy">
+                <div class="thumb-item" data-name="Customizable Diatom Rubber Bath Mat" data-cat="mats" role="button" tabindex="0" aria-label="View details: Customizable Diatom Rubber Bath Mat">
+                    <img src="images/Bathroom-Supplies-24.jpg" alt="Customizable Diatom Rubber Bath Mat" loading="lazy">
                 </div>
-                <div class="thumb-item" data-name="Quick-Dry Bath Mat 40x60 cm" data-cat="mats" role="button" tabindex="0" aria-label="View details: Quick-Dry Bath Mat 40x60 cm">
-                    <img src="images/Bathroom-Supplies-14.jpg" alt="Quick-Dry Bath Mat 40x60 cm" loading="lazy">
+                <div class="thumb-item" data-name="Metal Wall Hanging Shoe Storage Rack" data-cat="holders" role="button" tabindex="0" aria-label="View details: Metal Wall Hanging Shoe Storage Rack">
+                    <img src="images/Bathroom-Supplies-14.jpg" alt="Metal Wall Hanging Shoe Storage Rack" loading="lazy">
                 </div>
             </div>
         </div>
@@ -1224,6 +1426,38 @@
     <a href="https://wa.me/8615267217280?text=Hello,I%20want%20to%20inquire%20bathroom%20supplies%20wholesale%20price%20and%20MOQ" target="_blank" class="whatsapp-float">
         <i class="bi bi-whatsapp"></i>
     </a>
+    <!-- ================= 搜索弹窗 ================= -->
+    <div class="modal fade" id="searchModal" tabindex="-1" aria-labelledby="searchModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-body p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="mb-0 fw-bold" id="searchModalLabel">Search Products</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="position-relative">
+                        <form id="searchForm" autocomplete="off">
+                            <div class="input-group">
+                                <span class="input-group-text bg-white border-end-0"><i class="bi bi-search"></i></span>
+                                <input type="search" id="headerSearchInput" class="form-control border-start-0"
+                                       placeholder="Search products, e.g. shower curtain, hooks, bath mat...">
+                            </div>
+                        </form>
+                        <div id="searchSuggest"></div>
+                    </div>
+                    <p class="search-hint mb-0">Type a keyword, then press Enter or click a product to view it.</p>
+                    <div class="search-chips">
+                        <span>POPULAR:</span>
+                        <button type="button" data-q="scrub brush">Scrub Brush</button>
+                        <button type="button" data-q="hook">Hooks</button>
+                        <button type="button" data-q="bath mat">Bath Mat</button>
+                        <button type="button" data-q="laundry">Laundry</button>
+                        <button type="button" data-q="shower curtain">Shower Curtain</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
     <!-- ================= 产品详情弹窗（左图 + 副图，右侧参数） ================= -->
     <div class="modal fade" id="productDetailModal" tabindex="-1" aria-labelledby="detailName" aria-hidden="true">
         <div class="modal-dialog modal-lg modal-dialog-centered detail-dialog">
@@ -1616,6 +1850,249 @@ Flexible-MOQ OEM/ODM customization and worldwide shipping available.</p>
                 openDetail(card);
             });
         });
+
+        // ============================================================
+        // 搜索：产品索引 + 联想下拉 + 回车打开详情
+        // ============================================================
+        // 站内其他分类（本页产品会自动从页面上抓取，不用写在这里）
+        const SITE_PRODUCTS = [
+            { name: 'Foldable Linen Storage Box', cat: 'Home Storage', url: 'homestorage.html' },
+            { name: 'Seagrass Storage Basket', cat: 'Home Storage', url: 'homestorage.html' },
+            { name: 'Stackable Clear Drawer Bins', cat: 'Home Storage', url: 'homestorage.html' },
+            { name: 'Metal Kitchen Storage Rack', cat: 'Home Storage', url: 'homestorage.html' },
+            { name: 'Spin Mop Bucket Set', cat: 'Home Cleaning', url: 'homecleaning.html' },
+            { name: 'Microfiber Cleaning Cloth', cat: 'Home Cleaning', url: 'homecleaning.html' },
+            { name: 'Rubber Broom Mop', cat: 'Home Cleaning', url: 'homecleaning.html' },
+            { name: 'Wooden Cutting Board', cat: 'Kitchen Gadgets', url: 'kitchengadgets.html' },
+            { name: 'T-shaped Spatula', cat: 'Kitchen Gadgets', url: 'kitchengadgets.html' },
+            { name: 'Baking Gloves', cat: 'Baking Tools', url: 'bakingtools.html' },
+            { name: 'Silicone Baking Mat', cat: 'Baking Tools', url: 'bakingtools.html' },
+            { name: 'Ceramic Dinner Plate', cat: 'Tableware', url: 'tableware.html' },
+            { name: 'Stainless Steel Cutlery Set', cat: 'Tableware', url: 'tableware.html' },
+            { name: 'Christmas Ornament Set', cat: 'Christmas', url: 'christmas.html' },
+            { name: 'Halloween Pumpkin Decor', cat: 'Halloween', url: 'halloween.html' },
+            { name: 'Birthday Party Banner', cat: 'Birthday', url: 'birthday.html' },
+            { name: 'Wooden Puzzle Toys', cat: 'Education Toys', url: 'educationtoys.html' },
+            { name: 'Plush Stuffed Animal', cat: 'Plush Toys', url: 'plushtoys.html' },
+            { name: 'OEM / ODM Custom Service', cat: 'Service', url: 'OEM custom.html' }
+        ];
+
+        // 本页所有产品 → 自动进入索引
+        const LOCAL_PRODUCTS = [];
+        document.querySelectorAll('.product-card-wrap').forEach(wrap => {
+            const card = wrap.querySelector('.product-card');
+            if (!card) return;
+            const img = card.querySelector('img');
+            const priceEl = card.querySelector('.price-block');
+            LOCAL_PRODUCTS.push({
+                name: card.dataset.name || '',
+                cat: (wrap.dataset.cat || 'bath'),
+                url: '',
+                local: true,
+                img: img ? img.getAttribute('src') : '',
+                price: priceEl ? priceEl.textContent.trim() : ''
+            });
+        });
+
+        const SEARCH_INDEX = LOCAL_PRODUCTS.concat(SITE_PRODUCTS);
+
+        function normalize(str) {
+            return String(str || '')
+                .toLowerCase()
+                .replace(/[^a-z0-9\u4e00-\u9fa5]+/g, ' ')
+                .replace(/\s+/g, ' ')
+                .trim();
+        }
+
+        function escapeHtml(str) {
+            return String(str).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+        }
+
+        function highlight(text, query) {
+            const safe = escapeHtml(text);
+            const q = (query || '').trim();
+            if (!q) return safe;
+            const re = new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'ig');
+            return safe.replace(re, '<mark>$1</mark>');
+        }
+
+        function catLabel(key) {
+            return DETAIL_CAT_LABEL[(key || '').toLowerCase()] ||
+                   (key || '').replace(/\b\w/g, c => c.toUpperCase());
+        }
+
+        function scoreItem(item, query) {
+            const q = normalize(query);
+            if (!q) return 0;
+
+            const name = normalize(item.name);
+            const cat = normalize(catLabel(item.cat));
+            const hay = name + ' ' + cat;
+
+            if (name === q) return 100;
+            if (name.indexOf(q) === 0) return 95;
+
+            const idx = name.indexOf(q);
+            if (idx > -1) return 90 - Math.min(idx, 10);
+
+            const words = q.split(' ').filter(Boolean);
+            if (words.length > 1) {
+                if (words.every(w => name.indexOf(w) > -1)) return 85;
+                if (words.every(w => hay.indexOf(w) > -1)) return 75;
+            }
+
+            if (cat.indexOf(q) > -1) return 60;
+            if (cat.split(' ').some(w => w.indexOf(q) === 0)) return 55;
+
+            const tokens = hay.split(' ');
+            if (tokens.some(t => t.indexOf(q) === 0)) return 50;
+
+            if (q.length >= 2 && q.length <= 6) {
+                let i = 0;
+                for (let k = 0; k < name.length && i < q.length; k++) {
+                    if (name[k] === q[i]) i++;
+                }
+                if (i === q.length) return 30;
+            }
+            return 0;
+        }
+
+        function searchProducts(query, limit) {
+            const q = (query || '').trim();
+            if (!q) return [];
+            return SEARCH_INDEX
+                .map(item => ({ item, s: scoreItem(item, q) }))
+                .filter(r => r.s > 0)
+                .sort((a, b) => b.s - a.s)
+                .slice(0, limit || 8)
+                .map(r => r.item);
+        }
+
+        // 打开某条搜索结果：本页产品 → 详情弹窗；其他分类 → 跳到对应分类页
+        function openSearchHit(item) {
+            const sm = bootstrap.Modal.getInstance(document.getElementById('searchModal'));
+            if (sm) sm.hide();
+
+            if (item.local) {
+                setTimeout(() => {
+                    renderDetail({ cat: item.cat, name: item.name, price: item.price, mainSrc: item.img });
+                }, 220);
+            } else if (item.url) {
+                window.location.href = item.url;
+            }
+        }
+
+        (function () {
+            const input = document.getElementById('headerSearchInput');
+            const suggestBox = document.getElementById('searchSuggest');
+            const form = document.getElementById('searchForm');
+            const modalEl = document.getElementById('searchModal');
+            if (!input || !suggestBox || !form) return;
+
+            let activeIndex = -1;
+            let currentHits = [];
+
+            function hideSuggest() {
+                suggestBox.style.display = 'none';
+                suggestBox.innerHTML = '';
+                activeIndex = -1;
+                currentHits = [];
+            }
+
+            function renderSuggest(hits, query) {
+                currentHits = hits;
+                activeIndex = -1;
+
+                if (!hits.length) {
+                    suggestBox.innerHTML = '<div class="suggest-empty">No match for “' + escapeHtml(query) + '”. ' +
+                        'Try a shorter keyword, or <a href="contact.html">tell us what you need</a>.</div>';
+                    suggestBox.style.display = 'block';
+                    return;
+                }
+
+                suggestBox.innerHTML = hits.map((item, i) => {
+                    return '<div class="suggest-item" data-index="' + i + '">' +
+                             '<span class="s-name">' + highlight(item.name, query) + '</span>' +
+                             '<span class="s-cat">' + escapeHtml(catLabel(item.cat)) + '</span>' +
+                           '</div>';
+                }).join('');
+                suggestBox.style.display = 'block';
+            }
+
+            input.addEventListener('input', function () {
+                const q = this.value.trim();
+                if (!q) { hideSuggest(); return; }
+                renderSuggest(searchProducts(q, 8), q);
+            });
+
+            suggestBox.addEventListener('mousedown', function (e) {
+                const row = e.target.closest('.suggest-item');
+                if (!row) return;
+                e.preventDefault();
+                const hit = currentHits[parseInt(row.getAttribute('data-index'), 10)];
+                if (hit) openSearchHit(hit);
+            });
+
+            input.addEventListener('keydown', function (e) {
+                const rows = suggestBox.querySelectorAll('.suggest-item');
+
+                if (e.key === 'ArrowDown' && rows.length) {
+                    e.preventDefault();
+                    activeIndex = (activeIndex + 1) % rows.length;
+                    rows.forEach((r, i) => r.classList.toggle('active', i === activeIndex));
+                    return;
+                }
+                if (e.key === 'ArrowUp' && rows.length) {
+                    e.preventDefault();
+                    activeIndex = (activeIndex - 1 + rows.length) % rows.length;
+                    rows.forEach((r, i) => r.classList.toggle('active', i === activeIndex));
+                    return;
+                }
+                if (e.key === 'Escape') hideSuggest();
+            });
+
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+                const q = input.value.trim();
+                if (!q) { input.focus(); return; }
+
+                if (activeIndex > -1 && currentHits[activeIndex]) {
+                    openSearchHit(currentHits[activeIndex]);
+                    return;
+                }
+
+                const hits = searchProducts(q, 1);
+                if (hits.length) {
+                    openSearchHit(hits[0]);
+                } else {
+                    window.location.href = 'allproducts.html';
+                }
+            });
+
+            document.addEventListener('click', function (e) {
+                if (!suggestBox.contains(e.target) && e.target !== input) hideSuggest();
+            });
+
+            document.querySelectorAll('.search-chips [data-q]').forEach(btn => {
+                btn.addEventListener('click', function () {
+                    const q = btn.getAttribute('data-q');
+                    input.value = q;
+                    const hits = searchProducts(q, 1);
+                    if (hits.length) openSearchHit(hits[0]);
+                    else window.location.href = 'allproducts.html';
+                });
+            });
+
+            if (modalEl) {
+                modalEl.addEventListener('shown.bs.modal', function () {
+                    input.value = '';
+                    hideSuggest();
+                    setTimeout(() => input.focus(), 60);
+                });
+                modalEl.addEventListener('hidden.bs.modal', hideSuggest);
+            }
+        })();
+
         // 底部 TAK 按钮
         document.querySelectorAll('[data-inquire]').forEach(btn => {
             btn.addEventListener('click', () => {
