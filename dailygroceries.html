@@ -205,6 +205,27 @@
             max-width: 620px;
             margin: 0 auto;
         }
+        /* ========== 无 banner 图版本：只有标题文字，产品紧跟其后 ========== */
+        .page-hero-plain {
+            aspect-ratio: auto;
+            min-height: 0;
+            padding: 44px 16px 8px;
+            background-color: var(--cream);
+        }
+        .page-hero-plain::before {
+            display: none;
+        }
+        .page-hero-plain .page-hero-inner {
+            position: static;
+            inset: auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 0;
+        }
+        .page-hero-plain + .filter-bar {
+            padding-top: 18px;
+        }
         /* ========== 筛选标签：无下划线，悬停 / 选中只用黄色文字 ========== */
         .filter-bar {
             text-align: center;
@@ -918,6 +939,10 @@
             .page-hero p {
                 font-size: 11px;
             }
+            .page-hero-plain {
+                height: auto;
+                padding: 26px 12px 4px;
+            }
             .filter-bar {
                 padding: 34px 12px 24px;
             }
@@ -960,6 +985,10 @@
         @media (max-width: 480px) {
             .page-hero {
                 height: 300px;
+            }
+            .page-hero-plain {
+                height: auto;
+                padding: 22px 12px 4px;
             }
             .page-hero h1 {
                 font-size: 22px;
@@ -1041,14 +1070,8 @@
             <a href="/contact.html">CONTACT US</a>
         </div>
     </header>
-    <!-- ================= 分类页顶部 Banner（原图完整显示，文字叠在图上） ================= -->
-    <section class="page-hero">
-        <img class="page-hero-img"
-             src="images/home-storage-banner.jpg"
-             alt="Daily groceries wholesale supplier - home storage, home cleaning and bathroom supplies"
-             width="2400" height="1000"
-             fetchpriority="high"
-             onerror="this.style.display='none'">
+    <!-- ================= 分类页标题（无 banner 图，产品直接跟在下面） ================= -->
+    <section class="page-hero page-hero-plain">
         <div class="page-hero-inner">
             <div class="breadcrumb-line">
                 <a href="/index.html">Home</a> &nbsp;/&nbsp;
@@ -2654,7 +2677,7 @@ Flexible-MOQ OEM/ODM customization and worldwide shipping available.</p>
             const name = ((wrap.dataset.name || (card && card.dataset.name) || '') + ' ' + (wrap.textContent || '')).toLowerCase();
             return (CATEGORY_KEYWORDS[cat] || []).some(k => name.includes(k));
         }
-        const PER_PAGE = 8;
+        const PER_PAGE = 16;
         const filterBtns = document.querySelectorAll('.filter-btn');
         const allCards = Array.from(document.querySelectorAll('.product-card-wrap'));
         const pagerEl = document.querySelector('.pager');
