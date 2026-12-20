@@ -1050,7 +1050,7 @@
                 <i class="bi bi-list"></i>
             </div>
             <div class="header-icons">
-                <span><i class="bi bi-person"></i></span>
+                <span id="headerInquireBtn" role="button" tabindex="0" aria-label="Wholesale inquiry" style="cursor:pointer;"><i class="bi bi-person"></i></span>
                 <span data-bs-toggle="modal" data-bs-target="#searchModal" role="button" aria-label="Search"><i class="bi bi-search"></i></span>
                 <span><i class="bi bi-bag"></i> <small>0</small></span>
             </div>
@@ -2111,8 +2111,11 @@ Flexible-MOQ OEM/ODM customization and worldwide shipping available.</p>
         const prodNameInput = document.getElementById('prodName');
         const prodNameText = document.getElementById('prodNameText');
         function openInquire(name) {
-            prodNameInput.value = name;
-            prodNameText.textContent = name;
+            prodNameInput.value = name || '';
+            prodNameText.textContent = name || '';
+            // 从顶部人像图标进来时没有具体产品，隐藏 “Item:” 这一行
+            const itemRow = prodNameText.parentNode;
+            if (itemRow) itemRow.style.display = name ? '' : 'none';
             inquireModal.show();
         }
         // ========== 产品详情弹窗：主图 + 副图 + 参数 ==========
@@ -2577,6 +2580,14 @@ Flexible-MOQ OEM/ODM customization and worldwide shipping available.</p>
                 openInquire(btn.dataset.inquire);
             });
         });
+        // 顶部人像图标 → 打开询价弹窗（通用询价，不带具体产品）
+        const headerInquireBtn = document.getElementById('headerInquireBtn');
+        if (headerInquireBtn) {
+            headerInquireBtn.addEventListener('click', () => openInquire(''));
+            headerInquireBtn.addEventListener('keydown', e => {
+                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openInquire(''); }
+            });
+        }
         // 表单提交
         const inquireForm = document.getElementById('inquireForm');
         inquireForm.addEventListener('submit', function (e) {
