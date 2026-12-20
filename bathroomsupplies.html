@@ -389,9 +389,34 @@
             padding: 0;
             box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
             transition: box-shadow 0.3s ease;
+            position: relative;
+            cursor: pointer;
         }
         .thumb-item:hover {
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
+        }
+        /* 悬停时圆图上浮现 VIEW DETAILS */
+        .thumb-item::after {
+            content: "VIEW DETAILS";
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(58, 56, 51, 0.42);
+            color: #ffffff;
+            font-size: 11px;
+            letter-spacing: 1.6px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .thumb-item:hover::after,
+        .thumb-item:focus-visible::after {
+            opacity: 1;
+        }
+        .thumb-item:focus-visible {
+            outline: 2px solid var(--yellow);
+            outline-offset: 3px;
         }
         /* 图片撑满整个圆、按圆裁切，四面都不留白 */
         .thumb-item img {
@@ -404,6 +429,213 @@
         }
         .thumb-item:hover img {
             transform: scale(1.06);
+        }
+        /* ========== 产品详情弹窗：左图 + 副图缩略，右侧参数 ========== */
+        .detail-dialog {
+            max-width: 1100px;
+        }
+        .detail-modal {
+            position: relative;
+            background-color: var(--cream);
+            border: none;
+            border-radius: 10px;
+            padding: 24px 26px 28px !important;
+        }
+        .detail-close {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            z-index: 5;
+            width: 36px;
+            height: 36px;
+            border: none;
+            border-radius: 50%;
+            background: #fff;
+            color: #4f4a42;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            transition: 0.2s;
+        }
+        .detail-close:hover {
+            background: var(--yellow);
+            color: #fff;
+        }
+        .detail-main-img {
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            aspect-ratio: 1 / 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .detail-main-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        /* 图片还没上传时，弹窗主图位置显示 PHOTO COMING SOON，不出现破图 */
+        .detail-main-img.img-missing img {
+            display: none;
+        }
+        .detail-main-img.img-missing::after {
+            content: "PHOTO COMING SOON";
+            font-size: 11px;
+            letter-spacing: 1.8px;
+            color: #b5ac9a;
+        }
+        @media (max-width: 767.98px) {
+            .detail-main-img.img-missing {
+                aspect-ratio: auto;
+                height: 210px;
+            }
+        }
+        .detail-thumbs {
+            display: flex;
+            gap: 14px;
+            margin-top: 16px;
+            flex-wrap: wrap;
+        }
+        .detail-thumb {
+            width: 66px;
+            height: 66px;
+            border-radius: 8px;
+            overflow: hidden;
+            background: #fff;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .detail-thumb.active {
+            border-color: var(--yellow);
+        }
+        .detail-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .detail-info {
+            padding-left: 34px;
+        }
+        @media (min-width: 768px) {
+            .detail-img-col {
+                flex: 0 0 44%;
+                max-width: 44%;
+            }
+            .detail-info-col {
+                flex: 0 0 56%;
+                max-width: 56%;
+            }
+        }
+        .detail-cat {
+            display: inline-block;
+            font-size: 12px;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            color: #6f6a60;
+            background: #fff;
+            border-radius: 20px;
+            padding: 7px 18px;
+            margin-bottom: 18px;
+        }
+        .detail-name {
+            font-size: 24px;
+            line-height: 1.35;
+            color: var(--darktext);
+            margin: 0 0 14px;
+        }
+        .detail-price {
+            font-size: 19px;
+            color: #6f6a60;
+            letter-spacing: 0.3px;
+            margin-bottom: 16px;
+        }
+        .detail-desc {
+            font-size: 14px;
+            color: #6f6a60;
+            margin-bottom: 22px;
+        }
+        .detail-spec {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+            margin-bottom: 24px;
+        }
+        .detail-spec tr {
+            border-bottom: 1px solid rgba(90,99,75,0.12);
+        }
+        .detail-spec tr:last-child {
+            border-bottom: none;
+        }
+        .detail-spec td {
+            padding: 12px 0;
+            vertical-align: top;
+        }
+        .detail-spec td.spec-label {
+            width: 44%;
+            color: #7a7568;
+            letter-spacing: 0.2px;
+        }
+        .detail-spec td.spec-value {
+            color: var(--darktext);
+            padding-left: 16px;
+        }
+        .detail-actions {
+            display: flex;
+            gap: 14px;
+            align-items: stretch;
+        }
+        .btn-inquire {
+            flex: 1.15;
+            background: var(--yellow);
+            color: #fff;
+            border: none;
+            border-radius: 999px;
+            padding: 17px 24px;
+            font-size: 16px;
+            letter-spacing: 0.3px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-inquire:hover {
+            opacity: 0.9;
+        }
+        .btn-whatsapp {
+            flex: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: var(--whatsapp);
+            color: #fff;
+            border-radius: 999px;
+            padding: 17px 24px;
+            font-size: 16px;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+        .btn-whatsapp:hover {
+            opacity: 0.9;
+            color: #fff;
+        }
+        @media (max-width: 991px) {
+            .detail-info {
+                padding-left: 12px;
+                padding-top: 10px;
+            }
+            .detail-name { font-size: 20px; }
+        }
+        @media (max-width: 768px) {
+            .detail-modal { padding: 18px 16px 22px !important; }
+            .detail-name { font-size: 18px; }
+            .detail-thumb { width: 56px; height: 56px; }
+            .btn-inquire, .btn-whatsapp { font-size: 14px; padding: 14px 16px; }
         }
         /* WhatsApp悬浮按钮 */
         .whatsapp-float {
@@ -714,17 +946,8 @@
     <!-- ================= 产品列表：图片 + 品名 + 价格 ================= -->
     <section class="container products-section pb-2">
         <div class="row g-4">
+            <!-- ========== SHOWER & BATH ========== -->
             <!-- 产品1 -->
-            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="holders">
-                <div class="product-card" data-name="Bamboo Toothbrush Holder">
-                    <div class="product-thumb">
-                        <img src="images/Bathroom-Supplies-1.jpg" alt="Bamboo Toothbrush Holder" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
-                    </div>
-                    <div class="product-name">Bamboo Toothbrush Holder</div>
-                    <div class="price-block">$1.45/pc</div>
-                </div>
-            </div>
-            <!-- 产品2 -->
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="bath">
                 <div class="product-card" data-name="Waterproof Shower Curtain 180x180 cm">
                     <div class="product-thumb">
@@ -734,7 +957,88 @@
                     <div class="price-block">$3.80/pc</div>
                 </div>
             </div>
+            <!-- 产品2 -->
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="bath">
+                <div class="product-card" data-name="Suction Cup Shower Caddy">
+                    <div class="product-thumb">
+                        <img src="images/Bathroom-Supplies-6.jpg" alt="Suction Cup Shower Caddy" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Suction Cup Shower Caddy</div>
+                    <div class="price-block">$3.35/pc</div>
+                </div>
+            </div>
             <!-- 产品3 -->
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="bath">
+                <div class="product-card" data-name="Anti-Mould Shower Curtain with Hooks 180x200 cm">
+                    <div class="product-thumb">
+                        <img src="images/Bathroom-Supplies-7.jpg" alt="Anti-Mould Shower Curtain with Hooks 180x200 cm" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Anti-Mould Shower Curtain with Hooks 180x200 cm</div>
+                    <div class="price-block">$4.20/pc</div>
+                </div>
+            </div>
+            <!-- 产品4 -->
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="bath">
+                <div class="product-card" data-name="Bath Pillow with Suction Cups">
+                    <div class="product-thumb">
+                        <img src="images/Bathroom-Supplies-8.jpg" alt="Bath Pillow with Suction Cups" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Bath Pillow with Suction Cups</div>
+                    <div class="price-block">$1.80/pc</div>
+                </div>
+            </div>
+            <!-- 产品5 -->
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="bath">
+                <div class="product-card" data-name="Wall-Mount Aluminum Shower Shelf">
+                    <div class="product-thumb">
+                        <img src="images/Bathroom-Supplies-9.jpg" alt="Wall-Mount Aluminum Shower Shelf" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Wall-Mount Aluminum Shower Shelf</div>
+                    <div class="price-block">$5.60/pc</div>
+                </div>
+            </div>
+            <!-- 产品6 -->
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="bath">
+                <div class="product-card" data-name="Bathtub Overflow Drain Cover">
+                    <div class="product-thumb">
+                        <img src="images/Bathroom-Supplies-10.jpg" alt="Bathtub Overflow Drain Cover" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Bathtub Overflow Drain Cover</div>
+                    <div class="price-block">$0.85/pc</div>
+                </div>
+            </div>
+            <!-- 产品7 -->
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="bath">
+                <div class="product-card" data-name="Handheld Shower Head with Filter">
+                    <div class="product-thumb">
+                        <img src="images/Bathroom-Supplies-11.jpg" alt="Handheld Shower Head with Filter" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Handheld Shower Head with Filter</div>
+                    <div class="price-block">$3.10/pc</div>
+                </div>
+            </div>
+            <!-- 产品8 -->
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="bath">
+                <div class="product-card" data-name="Toilet Brush and Holder Set Ceramic">
+                    <div class="product-thumb">
+                        <img src="images/Bathroom-Supplies-12.jpg" alt="Toilet Brush and Holder Set Ceramic" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Toilet Brush and Holder Set Ceramic</div>
+                    <div class="price-block">$2.40/pc</div>
+                </div>
+            </div>
+            <!-- ========== HOLDERS & HOOKS ========== -->
+            <!-- 产品9 -->
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="holders">
+                <div class="product-card" data-name="Bamboo Toothbrush Holder">
+                    <div class="product-thumb">
+                        <img src="images/Bathroom-Supplies-1.jpg" alt="Bamboo Toothbrush Holder" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Bamboo Toothbrush Holder</div>
+                    <div class="price-block">$1.45/pc</div>
+                </div>
+            </div>
+            <!-- 产品10 -->
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="holders">
                 <div class="product-card" data-name="Wall-Mount Soap Dish">
                     <div class="product-thumb">
@@ -744,7 +1048,68 @@
                     <div class="price-block">$0.95/pc</div>
                 </div>
             </div>
-            <!-- 产品4 -->
+            <!-- 产品11 -->
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="holders">
+                <div class="product-card" data-name="Adhesive Towel Hook Set 6 pcs">
+                    <div class="product-thumb">
+                        <img src="images/Bathroom-Supplies-13.jpg" alt="Adhesive Towel Hook Set 6 pcs" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Adhesive Towel Hook Set 6 pcs</div>
+                    <div class="price-block">$0.70/set</div>
+                </div>
+            </div>
+            <!-- 产品12 -->
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="holders">
+                <div class="product-card" data-name="Stainless Steel Robe Hook">
+                    <div class="product-thumb">
+                        <img src="images/Bathroom-Supplies-14.jpg" alt="Stainless Steel Robe Hook" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Stainless Steel Robe Hook</div>
+                    <div class="price-block">$0.45/pc</div>
+                </div>
+            </div>
+            <!-- 产品13 -->
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="holders">
+                <div class="product-card" data-name="Wall-Mount Toothbrush Cup Holder">
+                    <div class="product-thumb">
+                        <img src="images/Bathroom-Supplies-15.jpg" alt="Wall-Mount Toothbrush Cup Holder" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Wall-Mount Toothbrush Cup Holder</div>
+                    <div class="price-block">$1.10/pc</div>
+                </div>
+            </div>
+            <!-- 产品14 -->
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="holders">
+                <div class="product-card" data-name="Over-Door Hanging Hook Rack 5 Hooks">
+                    <div class="product-thumb">
+                        <img src="images/Bathroom-Supplies-16.jpg" alt="Over-Door Hanging Hook Rack 5 Hooks" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Over-Door Hanging Hook Rack 5 Hooks</div>
+                    <div class="price-block">$1.60/pc</div>
+                </div>
+            </div>
+            <!-- 产品15 -->
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="holders">
+                <div class="product-card" data-name="Adhesive Toilet Paper Holder with Shelf">
+                    <div class="product-thumb">
+                        <img src="images/Bathroom-Supplies-17.jpg" alt="Adhesive Toilet Paper Holder with Shelf" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Adhesive Toilet Paper Holder with Shelf</div>
+                    <div class="price-block">$1.35/pc</div>
+                </div>
+            </div>
+            <!-- 产品16 -->
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="holders">
+                <div class="product-card" data-name="Bamboo 3-Tier Bathroom Storage Rack">
+                    <div class="product-thumb">
+                        <img src="images/Bathroom-Supplies-18.jpg" alt="Bamboo 3-Tier Bathroom Storage Rack" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Bamboo 3-Tier Bathroom Storage Rack</div>
+                    <div class="price-block">$6.80/pc</div>
+                </div>
+            </div>
+            <!-- ========== LAUNDRY ========== -->
+            <!-- 产品17 -->
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="laundry">
                 <div class="product-card" data-name="Foldable Laundry Basket 40L">
                     <div class="product-thumb">
@@ -754,7 +1119,78 @@
                     <div class="price-block">$2.60/pc</div>
                 </div>
             </div>
-            <!-- 产品5 -->
+            <!-- 产品18 -->
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="laundry">
+                <div class="product-card" data-name="Collapsible Laundry Hamper with Lid 60L">
+                    <div class="product-thumb">
+                        <img src="images/Bathroom-Supplies-19.jpg" alt="Collapsible Laundry Hamper with Lid 60L" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Collapsible Laundry Hamper with Lid 60L</div>
+                    <div class="price-block">$3.90/pc</div>
+                </div>
+            </div>
+            <!-- 产品19 -->
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="laundry">
+                <div class="product-card" data-name="Hanging Laundry Bag with Straps">
+                    <div class="product-thumb">
+                        <img src="images/Bathroom-Supplies-20.jpg" alt="Hanging Laundry Bag with Straps" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Hanging Laundry Bag with Straps</div>
+                    <div class="price-block">$1.05/pc</div>
+                </div>
+            </div>
+            <!-- 产品20 -->
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="laundry">
+                <div class="product-card" data-name="3-Section Laundry Sorter Cart">
+                    <div class="product-thumb">
+                        <img src="images/Bathroom-Supplies-21.jpg" alt="3-Section Laundry Sorter Cart" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">3-Section Laundry Sorter Cart</div>
+                    <div class="price-block">$7.20/pc</div>
+                </div>
+            </div>
+            <!-- 产品21 -->
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="laundry">
+                <div class="product-card" data-name="Wall-Mount Foldable Laundry Basket">
+                    <div class="product-thumb">
+                        <img src="images/Bathroom-Supplies-22.jpg" alt="Wall-Mount Foldable Laundry Basket" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Wall-Mount Foldable Laundry Basket</div>
+                    <div class="price-block">$2.95/pc</div>
+                </div>
+            </div>
+            <!-- 产品22 -->
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="laundry">
+                <div class="product-card" data-name="Mesh Laundry Wash Bag Set 6 pcs">
+                    <div class="product-thumb">
+                        <img src="images/Bathroom-Supplies-23.jpg" alt="Mesh Laundry Wash Bag Set 6 pcs" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Mesh Laundry Wash Bag Set 6 pcs</div>
+                    <div class="price-block">$0.65/set</div>
+                </div>
+            </div>
+            <!-- 产品23 -->
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="laundry">
+                <div class="product-card" data-name="Slim Rolling Laundry Hamper">
+                    <div class="product-thumb">
+                        <img src="images/Bathroom-Supplies-24.jpg" alt="Slim Rolling Laundry Hamper" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Slim Rolling Laundry Hamper</div>
+                    <div class="price-block">$4.60/pc</div>
+                </div>
+            </div>
+            <!-- 产品24 -->
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="laundry">
+                <div class="product-card" data-name="Bamboo Laundry Hamper with Liner">
+                    <div class="product-thumb">
+                        <img src="images/Bathroom-Supplies-25.jpg" alt="Bamboo Laundry Hamper with Liner" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Bamboo Laundry Hamper with Liner</div>
+                    <div class="price-block">$8.40/pc</div>
+                </div>
+            </div>
+            <!-- ========== MATS ========== -->
+            <!-- 产品25 -->
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="mats">
                 <div class="product-card" data-name="Quick-Dry Bath Mat 40x60 cm">
                     <div class="product-thumb">
@@ -764,14 +1200,74 @@
                     <div class="price-block">$2.20/pc</div>
                 </div>
             </div>
-            <!-- 产品6 -->
-            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="bath">
-                <div class="product-card" data-name="Suction Cup Shower Caddy">
+            <!-- 产品26 -->
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="mats">
+                <div class="product-card" data-name="Diatomite Stone Bath Mat 60x39 cm">
                     <div class="product-thumb">
-                        <img src="images/Bathroom-Supplies-6.jpg" alt="Suction Cup Shower Caddy" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                        <img src="images/Bathroom-Supplies-26.jpg" alt="Diatomite Stone Bath Mat 60x39 cm" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
-                    <div class="product-name">Suction Cup Shower Caddy</div>
-                    <div class="price-block">$3.35/pc</div>
+                    <div class="product-name">Diatomite Stone Bath Mat 60x39 cm</div>
+                    <div class="price-block">$5.80/pc</div>
+                </div>
+            </div>
+            <!-- 产品27 -->
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="mats">
+                <div class="product-card" data-name="Non-Slip Shower Mat with Suction Cups">
+                    <div class="product-thumb">
+                        <img src="images/Bathroom-Supplies-27.jpg" alt="Non-Slip Shower Mat with Suction Cups" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Non-Slip Shower Mat with Suction Cups</div>
+                    <div class="price-block">$1.90/pc</div>
+                </div>
+            </div>
+            <!-- 产品28 -->
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="mats">
+                <div class="product-card" data-name="Memory Foam Bath Mat 50x80 cm">
+                    <div class="product-thumb">
+                        <img src="images/Bathroom-Supplies-28.jpg" alt="Memory Foam Bath Mat 50x80 cm" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Memory Foam Bath Mat 50x80 cm</div>
+                    <div class="price-block">$3.40/pc</div>
+                </div>
+            </div>
+            <!-- 产品29 -->
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="mats">
+                <div class="product-card" data-name="Chenille Soft Bath Rug Set 2 pcs">
+                    <div class="product-thumb">
+                        <img src="images/Bathroom-Supplies-29.jpg" alt="Chenille Soft Bath Rug Set 2 pcs" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Chenille Soft Bath Rug Set 2 pcs</div>
+                    <div class="price-block">$4.10/set</div>
+                </div>
+            </div>
+            <!-- 产品30 -->
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="mats">
+                <div class="product-card" data-name="Toilet Contour Mat with Lid Cover">
+                    <div class="product-thumb">
+                        <img src="images/Bathroom-Supplies-30.jpg" alt="Toilet Contour Mat with Lid Cover" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Toilet Contour Mat with Lid Cover</div>
+                    <div class="price-block">$2.70/set</div>
+                </div>
+            </div>
+            <!-- 产品31 -->
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="mats">
+                <div class="product-card" data-name="PVC Loofah Shower Floor Mat">
+                    <div class="product-thumb">
+                        <img src="images/Bathroom-Supplies-31.jpg" alt="PVC Loofah Shower Floor Mat" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">PVC Loofah Shower Floor Mat</div>
+                    <div class="price-block">$2.05/pc</div>
+                </div>
+            </div>
+            <!-- 产品32 -->
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="mats">
+                <div class="product-card" data-name="Absorbent Floor Mat with Anti-Slip Backing">
+                    <div class="product-thumb">
+                        <img src="images/Bathroom-Supplies-32.jpg" alt="Absorbent Floor Mat with Anti-Slip Backing" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Absorbent Floor Mat with Anti-Slip Backing</div>
+                    <div class="price-block">$3.15/pc</div>
                 </div>
             </div>
             <p class="products-empty" id="productsEmpty">No products in this style yet - please contact us for the full catalogue.</p>
@@ -786,23 +1282,23 @@
         <div class="container">
             <p class="thumb-title">YOU MAY LIKE</p>
             <div class="thumb-grid">
-                <div class="thumb-item">
-                    <img src="images/Bathroom-Supplies-1.jpg" alt="Bamboo Toothbrush Holder" loading="lazy">
-                </div>
-                <div class="thumb-item">
+                <div class="thumb-item" data-name="Waterproof Shower Curtain 180x180 cm" data-cat="bath" role="button" tabindex="0" aria-label="View details: Waterproof Shower Curtain">
                     <img src="images/Bathroom-Supplies-2.jpg" alt="Waterproof Shower Curtain 180x180 cm" loading="lazy">
                 </div>
-                <div class="thumb-item">
-                    <img src="images/Bathroom-Supplies-3.jpg" alt="Wall-Mount Soap Dish" loading="lazy">
+                <div class="thumb-item" data-name="Suction Cup Shower Caddy" data-cat="bath" role="button" tabindex="0" aria-label="View details: Suction Cup Shower Caddy">
+                    <img src="images/Bathroom-Supplies-6.jpg" alt="Suction Cup Shower Caddy" loading="lazy">
                 </div>
-                <div class="thumb-item">
+                <div class="thumb-item" data-name="Bamboo Toothbrush Holder" data-cat="holders" role="button" tabindex="0" aria-label="View details: Bamboo Toothbrush Holder">
+                    <img src="images/Bathroom-Supplies-1.jpg" alt="Bamboo Toothbrush Holder" loading="lazy">
+                </div>
+                <div class="thumb-item" data-name="Bamboo 3-Tier Bathroom Storage Rack" data-cat="holders" role="button" tabindex="0" aria-label="View details: Bamboo 3-Tier Bathroom Storage Rack">
+                    <img src="images/Bathroom-Supplies-18.jpg" alt="Bamboo 3-Tier Bathroom Storage Rack" loading="lazy">
+                </div>
+                <div class="thumb-item" data-name="Foldable Laundry Basket 40L" data-cat="laundry" role="button" tabindex="0" aria-label="View details: Foldable Laundry Basket 40L">
                     <img src="images/Bathroom-Supplies-4.jpg" alt="Foldable Laundry Basket 40L" loading="lazy">
                 </div>
-                <div class="thumb-item">
+                <div class="thumb-item" data-name="Quick-Dry Bath Mat 40x60 cm" data-cat="mats" role="button" tabindex="0" aria-label="View details: Quick-Dry Bath Mat 40x60 cm">
                     <img src="images/Bathroom-Supplies-5.jpg" alt="Quick-Dry Bath Mat 40x60 cm" loading="lazy">
-                </div>
-                <div class="thumb-item">
-                    <img src="images/Bathroom-Supplies-6.jpg" alt="Suction Cup Shower Caddy" loading="lazy">
                 </div>
             </div>
         </div>
@@ -810,6 +1306,43 @@
     <a href="https://wa.me/8615267217280?text=Hello,I%20want%20to%20inquire%20bathroom%20supplies%20wholesale%20price%20and%20MOQ" target="_blank" class="whatsapp-float">
         <i class="bi bi-whatsapp"></i>
     </a>
+    <!-- ================= 产品详情弹窗（左图 + 副图，右侧参数） ================= -->
+    <div class="modal fade" id="productDetailModal" tabindex="-1" aria-labelledby="detailName" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered detail-dialog">
+            <div class="modal-content detail-modal">
+                <button type="button" class="detail-close" data-bs-dismiss="modal" aria-label="Close">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+                <div class="row g-4">
+                    <!-- 左侧：主图 + 副图缩略 -->
+                    <div class="col-12 col-md-5 detail-img-col">
+                        <div class="detail-main-img">
+                            <img id="detailMainImg" src="" alt="">
+                        </div>
+                        <div class="detail-thumbs" id="detailThumbs"></div>
+                    </div>
+                    <!-- 右侧：分类 / 品名 / 价格 / 参数 / 按钮 -->
+                    <div class="col-12 col-md-7 detail-info-col">
+                        <div class="detail-info">
+                            <span class="detail-cat" id="detailCat"></span>
+                            <h4 class="detail-name" id="detailName"></h4>
+                            <div class="detail-price" id="detailPrice"></div>
+                            <p class="detail-desc" id="detailDesc"></p>
+                            <table class="detail-spec">
+                                <tbody id="detailSpecBody"></tbody>
+                            </table>
+                            <div class="detail-actions">
+                                <button type="button" class="btn-inquire" id="detailInquireBtn">Inquire Now</button>
+                                <a class="btn-whatsapp" id="detailWaBtn" target="_blank" rel="noopener noreferrer">
+                                    <i class="bi bi-whatsapp"></i> WhatsApp
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
     <!-- ================= 询价弹窗 ================= -->
     <div class="modal fade" id="inquireModal" tabindex="-1" aria-labelledby="modalTitle" aria-hidden="true">
         <div class="modal-dialog modal-lg modal-dialog-centered">
@@ -940,10 +1473,229 @@ Flexible-MOQ OEM/ODM customization and worldwide shipping available.</p>
             prodNameText.textContent = name;
             inquireModal.show();
         }
-        // 点击产品卡片弹出询价框（图片上不加任何文字，靠整卡点击触发）
+        // ========== 产品详情弹窗：主图 + 副图 + 参数 ==========
+        const detailModal = new bootstrap.Modal(document.getElementById('productDetailModal'));
+        const detailMainImg = document.getElementById('detailMainImg');
+        const detailThumbs = document.getElementById('detailThumbs');
+        const detailCat = document.getElementById('detailCat');
+        const detailName = document.getElementById('detailName');
+        const detailPrice = document.getElementById('detailPrice');
+        const detailDesc = document.getElementById('detailDesc');
+        const detailSpecBody = document.getElementById('detailSpecBody');
+        const detailWaBtn = document.getElementById('detailWaBtn');
+        const detailInquireBtn = document.getElementById('detailInquireBtn');
+
+        // 分类胶囊文字（与顶部筛选按钮对应）
+        const DETAIL_CAT_LABEL = {
+            bath: 'SHOWER & BATH',
+            holders: 'HOLDERS & HOOKS',
+            laundry: 'LAUNDRY',
+            mats: 'MATS'
+        };
+
+        // 各分类默认参数：拿到工厂实际参数后，直接改这里即可
+        const DETAIL_SPECS = {
+            bath: [
+                ['Material', 'Waterproof PEVA / polyester'],
+                ['Size', 'Customizable (refer to sample photo)'],
+                ['Color', 'Assorted / customizable'],
+                ['MOQ', '500 pcs'],
+                ['Packaging', 'Customizable'],
+                ['Weight', 'Customizable'],
+                ['Custom Logo', 'OEM / ODM accepted'],
+                ['Lead Time', '25–35 days']
+            ],
+            holders: [
+                ['Material', 'PP / bamboo / stainless steel'],
+                ['Size', 'Customizable (refer to sample photo)'],
+                ['Color', 'Assorted / customizable'],
+                ['MOQ', '1000 pcs'],
+                ['Packaging', 'Customizable'],
+                ['Weight', 'Customizable'],
+                ['Custom Logo', 'OEM / ODM accepted'],
+                ['Lead Time', '25–35 days']
+            ],
+            laundry: [
+                ['Material', 'PP frame + polyester fabric'],
+                ['Size', 'Customizable (refer to sample photo)'],
+                ['Color', 'Assorted / customizable'],
+                ['MOQ', '500 pcs'],
+                ['Packaging', 'Customizable'],
+                ['Weight', 'Customizable'],
+                ['Custom Logo', 'OEM / ODM accepted'],
+                ['Lead Time', '30–45 days']
+            ],
+            mats: [
+                ['Material', 'Microfiber / diatomite / PVC'],
+                ['Size', 'Customizable (refer to sample photo)'],
+                ['Color', 'Assorted / customizable'],
+                ['MOQ', '1000 pcs'],
+                ['Packaging', 'Customizable'],
+                ['Weight', 'Customizable'],
+                ['Custom Logo', 'OEM / ODM accepted'],
+                ['Lead Time', '25–35 days']
+            ]
+        };
+
+        const DETAIL_DESC = {
+            bath: 'Water-resistant bathroom essential for daily use, easy to clean and suitable for homes, hotels and apartment projects.',
+            holders: 'Space-saving holder that keeps bathroom accessories tidy, quick to install with screws or adhesive backing.',
+            laundry: 'Practical laundry storage that folds away when not in use, breathable fabric keeps clothes dry and fresh.',
+            mats: 'Soft absorbent mat that dries fast and stays in place, comfortable underfoot for daily bathroom use.'
+        };
+
+        // 单个产品参数覆盖：key 为产品名，值为 [label, value] 数组；留空则用分类默认值
+        const DETAIL_SPEC_OVERRIDE = {
+            // 'Waterproof Shower Curtain 180x180 cm': [
+            //     ['Material', 'PEVA'],
+            //     ['Size', '180 x 180 cm'],
+            //     ['MOQ', '500 pcs']
+            // ]
+        };
+
+        // 副图命名：主图 Bathroom-Supplies-2.jpg → Bathroom-Supplies-2-2.jpg / -3.jpg / -4.jpg
+        // 上传几张就显示几张，缺失的副图自动跳过，不会出现破图或重复缩略图。
+        const EXTRA_THUMB_SLOTS = [2, 3, 4];
+
+        function detailGallerySources(mainSrc) {
+            const extras = EXTRA_THUMB_SLOTS.map(n => mainSrc.replace(/(\.(jpg|jpeg|png|webp))$/i, `-${n}$1`));
+            return [mainSrc, ...extras];
+        }
+
+        function probeImage(src) {
+            return new Promise(resolve => {
+                const im = new Image();
+                im.onload = () => resolve(true);
+                im.onerror = () => resolve(false);
+                im.src = src;
+            });
+        }
+
+        function setActiveThumb(idx) {
+            detailThumbs.querySelectorAll('.detail-thumb').forEach((el, i) => {
+                el.classList.toggle('active', i === idx);
+            });
+        }
+
+        function addThumb(src, name, idx) {
+            const t = document.createElement('div');
+            t.className = 'detail-thumb' + (idx === 0 ? ' active' : '');
+            const im = new Image();
+            im.src = src;
+            im.alt = name;
+            t.appendChild(im);
+            t.addEventListener('click', () => {
+                detailMainImg.src = src;
+                setActiveThumb(Array.prototype.indexOf.call(detailThumbs.children, t));
+            });
+            detailThumbs.appendChild(t);
+        }
+
+        async function buildDetailGallery(mainSrc, name) {
+            detailThumbs.innerHTML = '';
+            if (!mainSrc) return;
+            const all = detailGallerySources(mainSrc);
+            const results = await Promise.all(all.map(probeImage));
+            // 弹窗可能已切到别的产品，避免串图
+            if (detailMainImg.dataset.name !== name) return;
+            // 只放能加载出来的图（主图或副图没上传就自动跳过，不会出现破图）
+            all.forEach((src, i) => {
+                if (results[i]) addThumb(src, name, detailThumbs.children.length);
+            });
+        }
+
+        // 统一入口：产品卡片和底部圆形小图都走这里
+        function renderDetail(data) {
+            const cat = (data.cat || 'bath').toLowerCase();
+            const name = data.name || '';
+            const price = data.price || '';
+            const mainSrc = data.mainSrc || '';
+            const specs = DETAIL_SPEC_OVERRIDE[name] || DETAIL_SPECS[cat] || DETAIL_SPECS.bath;
+
+            detailCat.textContent = DETAIL_CAT_LABEL[cat] || DETAIL_CAT_LABEL.bath;
+            detailName.textContent = name;
+            detailPrice.textContent = price;
+            detailDesc.textContent = DETAIL_DESC[cat] || DETAIL_DESC.bath;
+
+            detailSpecBody.innerHTML = '';
+            specs.forEach(([label, value]) => {
+                const tr = document.createElement('tr');
+                const tdL = document.createElement('td');
+                tdL.className = 'spec-label';
+                tdL.textContent = label;
+                const tdV = document.createElement('td');
+                tdV.className = 'spec-value';
+                tdV.textContent = value;
+                tr.appendChild(tdL);
+                tr.appendChild(tdV);
+                detailSpecBody.appendChild(tr);
+            });
+
+            detailMainImg.dataset.name = name;
+            const mainBox = detailMainImg.parentNode;
+            mainBox.classList.toggle('img-missing', !mainSrc);
+            detailMainImg.onload = () => mainBox.classList.remove('img-missing');
+            detailMainImg.onerror = () => mainBox.classList.add('img-missing');
+            detailMainImg.src = mainSrc;
+            detailMainImg.alt = name;
+            buildDetailGallery(mainSrc, name);
+
+            detailWaBtn.href = 'https://wa.me/8615267217280?text=' +
+                encodeURIComponent(`Hello, I want to inquire about "${name}" - wholesale price and MOQ.`);
+
+            detailInquireBtn.onclick = () => {
+                detailModal.hide();
+                openInquire(name);
+            };
+
+            detailModal.show();
+        }
+
+        // 从产品卡片取数据（价格、分类、图片都以卡片为准）
+        function openDetail(card) {
+            const wrap = card.closest('.product-card-wrap');
+            const priceEl = card.querySelector('.price-block');
+            const imgEl = card.querySelector('img');
+            renderDetail({
+                cat: wrap && wrap.dataset.cat ? wrap.dataset.cat : 'bath',
+                name: card.dataset.name,
+                price: priceEl ? priceEl.textContent.trim() : '',
+                mainSrc: imgEl ? imgEl.src : ''
+            });
+        }
+
+        // 底部 6 张圆形小图：点击也打开对应产品的详情
+        document.querySelectorAll('.thumb-item').forEach(item => {
+            const open = () => {
+                const name = item.dataset.name;
+                if (!name) return;
+                const card = Array.from(document.querySelectorAll('.product-card'))
+                    .find(c => c.dataset.name === name);
+                if (card) {
+                    openDetail(card);
+                    return;
+                }
+                const img = item.querySelector('img');
+                renderDetail({
+                    cat: item.dataset.cat || 'bath',
+                    name: name,
+                    price: item.dataset.price || '',
+                    mainSrc: img ? img.src : ''
+                });
+            };
+            item.addEventListener('click', open);
+            item.addEventListener('keydown', e => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    open();
+                }
+            });
+        });
+
+        // 点击产品卡片弹出产品详情（图片 + 副图 + 参数），详情里再发起询价
         document.querySelectorAll('.product-card').forEach(card => {
             card.addEventListener('click', () => {
-                openInquire(card.dataset.name);
+                openDetail(card);
             });
         });
         // 底部 TAK 按钮
