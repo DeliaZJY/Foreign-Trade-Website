@@ -618,6 +618,39 @@
             }
             .cat-name { font-size: 14px; }
         }
+            /* ============ 该分类下全部产品 ============ */
+        .all-section {
+            max-width: 980px;
+            margin: 0 auto 60px;
+            padding: 0 16px;
+        }
+        .all-sub {
+            text-align: center;
+            font-size: 12px;
+            letter-spacing: .6px;
+            color: #8a8579;
+            margin: -6px 0 26px;
+        }
+        #dgGrid .product-card,
+        #dgGrid .product-card:hover {
+            display: block;
+            color: inherit;
+            text-decoration: none;
+        }
+        .product-cat {
+            font-size: 10.5px;
+            letter-spacing: 1px;
+            color: #a8a294;
+            text-transform: uppercase;
+            margin-top: 3px;
+        }
+        .all-empty {
+            text-align: center;
+            font-size: 13px;
+            color: #8a8579;
+            padding: 40px 0;
+        }
+        #dgPager { margin-top: 6px; }
     </style></head>
 <body>
 <div class="top-notice">
@@ -630,7 +663,7 @@
             <div class="nav-menu d-none d-md-block">
                 <a href="/new.html">NEW</a>
                 <div class="dropdown d-inline-block">
-                    <a href="/daily groceries.html" class="dropdown-toggle active">DAILY GROCERIES</a>
+                    <a href="dailygroceries.html" class="dropdown-toggle active">DAILY GROCERIES</a>
                     <ul class="dropdown-menu dropdown-menu-start">
                         <li><a class="dropdown-item" href="homestorage.html">HOME STORAGE</a></li>
                         <li><a class="dropdown-item" href="homecleaning.html">HOME CLEANING</a></li>
@@ -678,7 +711,7 @@
         <!-- 移动端下拉菜单 -->
         <div class="container mobile-nav">
             <a href="/new.html">NEW</a>
-            <a href="/daily groceries.html">DAILY GROCERIES</a>
+            <a href="dailygroceries.html">DAILY GROCERIES</a>
             <a href="homestorage.html">HOME STORAGE</a>
             <a href="/kitchenware.html">KITCHENWARE</a>
             <a href="/gifts.html">GIFTS</a>
@@ -731,47 +764,980 @@
                 </div>
         </div>
     </section>
-    <!-- ================= 热销产品 ================= -->
-    <section class="best-section">
-        <p class="best-title">BEST SELLING PRODUCTS</p>
-        <div class="row g-4">
-            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="all">
-                <div class="product-card" data-name="Foldable Linen Storage Box with Lid">
+    <!-- ================= 该分类下的全部产品（自动汇总三个子分类页） ================= -->
+    <section class="all-section">
+        <p class="best-title">ALL PRODUCTS IN DAILY GROCERIES</p>
+        <p class="all-sub">96 items in total &middot; flexible MOQ &middot; OEM / ODM accepted &middot; click a product to open its category page</p>
+        <div class="filter-bar">
+            <button class="filter-btn active" data-filter="all">ALL</button>
+            <button class="filter-btn" data-filter="storage">HOME STORAGE</button>
+            <button class="filter-btn" data-filter="cleaning">HOME CLEANING</button>
+            <button class="filter-btn" data-filter="bathroom">BATHROOM SUPPLIES</button>
+        </div>
+        <div class="row g-4" id="dgGrid">
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="storage">
+                <a class="product-card" href="homestorage.html" data-name="Colorful Storage Box with Clip Lid" title="Colorful Storage Box with Clip Lid - HOME STORAGE">
                     <div class="product-thumb">
-                        <img src="images/Home-Storage-1.jpg" alt="Foldable Linen Storage Box with Lid" loading="lazy">
+                        <img src="images/Home-Storage-1.jpg" alt="Colorful Storage Box with Clip Lid" loading="lazy">
                     </div>
-                    <div class="product-name">Foldable Linen Storage Box with Lid</div>
-                    <div class="price-block">$2.15/pc</div>
-                </div>
+                    <div class="product-name">Colorful Storage Box with Clip Lid</div>
+                    <div class="price-block">$0.6/pc</div>
+                    <div class="product-cat">HOME STORAGE</div>
+                </a>
             </div>
-            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="all">
-                <div class="product-card" data-name="Spin Mop with Bucket Set">
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="storage">
+                <a class="product-card" href="homestorage.html" data-name="Multi-Functional Travel Organizer Set" title="Multi-Functional Travel Organizer Set - HOME STORAGE">
                     <div class="product-thumb">
-                        <img src="images/Home-Cleaning-1.jpg" alt="Spin Mop with Bucket Set" loading="lazy">
+                        <img src="images/Home-Storage-2.jpg" alt="Multi-Functional Travel Organizer Set" loading="lazy">
                     </div>
-                    <div class="product-name">Spin Mop with Bucket Set</div>
-                    <div class="price-block">$4.60/set</div>
-                </div>
+                    <div class="product-name">Multi-Functional Travel Organizer Set</div>
+                    <div class="price-block">$1.5/set</div>
+                    <div class="product-cat">HOME STORAGE</div>
+                </a>
             </div>
-            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="all">
-                <div class="product-card" data-name="Waterproof Shower Curtain 180x180 cm">
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="storage">
+                <a class="product-card" href="homestorage.html" data-name="PET Storage Bin with Carry Grips" title="PET Storage Bin with Carry Grips - HOME STORAGE">
                     <div class="product-thumb">
-                        <img src="images/Bathroom-Supplies-2.jpg" alt="Waterproof Shower Curtain 180x180 cm" loading="lazy">
+                        <img src="images/Home-Storage-3.jpg" alt="PET Storage Bin with Carry Grips" loading="lazy">
                     </div>
-                    <div class="product-name">Waterproof Shower Curtain 180x180 cm</div>
-                    <div class="price-block">$3.80/pc</div>
-                </div>
+                    <div class="product-name">PET Storage Bin with Carry Grips</div>
+                    <div class="price-block">$0.7/pc</div>
+                    <div class="product-cat">HOME STORAGE</div>
+                </a>
             </div>
-            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="all">
-                <div class="product-card" data-name="Microfiber Cleaning Cloth 12-Pack">
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="storage">
+                <a class="product-card" href="homestorage.html" data-name="Stackable Storage Container With Lid" title="Stackable Storage Container With Lid - HOME STORAGE">
                     <div class="product-thumb">
-                        <img src="images/Home-Cleaning-2.jpg" alt="Microfiber Cleaning Cloth 12-Pack" loading="lazy">
+                        <img src="images/Home-Storage-4.jpg" alt="Stackable Storage Container With Lid" loading="lazy">
                     </div>
-                    <div class="product-name">Microfiber Cleaning Cloth 12-Pack</div>
-                    <div class="price-block">$2.35/pack</div>
-                </div>
+                    <div class="product-name">Stackable Storage Container With Lid</div>
+                    <div class="price-block">$1.5/pc</div>
+                    <div class="product-cat">HOME STORAGE</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="storage">
+                <a class="product-card" href="homestorage.html" data-name="Transparent Superposition Storage Box" title="Transparent Superposition Storage Box - HOME STORAGE">
+                    <div class="product-thumb">
+                        <img src="images/Home-Storage-5.jpg" alt="Transparent Superposition Storage Box" loading="lazy">
+                    </div>
+                    <div class="product-name">Transparent Superposition Storage Box</div>
+                    <div class="price-block">$1.5/set</div>
+                    <div class="product-cat">HOME STORAGE</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="storage">
+                <a class="product-card" href="homestorage.html" data-name="Cream-Colored Extra-Large Rectangular Neatening Storage Basket" title="Cream-Colored Extra-Large Rectangular Neatening Storage Basket - HOME STORAGE">
+                    <div class="product-thumb">
+                        <img src="images/Home-Storage-6.jpg" alt="Cream-Colored Extra-Large Rectangular Neatening Storage Basket" loading="lazy">
+                    </div>
+                    <div class="product-name">Cream-Colored Extra-Large Rectangular Neatening Storage Basket</div>
+                    <div class="price-block">$0.8/pc</div>
+                    <div class="product-cat">HOME STORAGE</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="storage">
+                <a class="product-card" href="homestorage.html" data-name="Plastic Foldable Stackable Desktop Storage Box" title="Plastic Foldable Stackable Desktop Storage Box - HOME STORAGE">
+                    <div class="product-thumb">
+                        <img src="images/Home-Storage-7.jpg" alt="Plastic Foldable Stackable Desktop Storage Box" loading="lazy">
+                    </div>
+                    <div class="product-name">Plastic Foldable Stackable Desktop Storage Box</div>
+                    <div class="price-block">$0.9/pc</div>
+                    <div class="product-cat">HOME STORAGE</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="storage">
+                <a class="product-card" href="homestorage.html" data-name="Plastic Desktop Bins and Baskets With Handles" title="Plastic Desktop Bins and Baskets With Handles - HOME STORAGE">
+                    <div class="product-thumb">
+                        <img src="images/Home-Storage-8.jpg" alt="Plastic Desktop Bins and Baskets With Handles" loading="lazy">
+                    </div>
+                    <div class="product-name">Plastic Desktop Bins and Baskets With Handles</div>
+                    <div class="price-block">$0.3/pc</div>
+                    <div class="product-cat">HOME STORAGE</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="storage">
+                <a class="product-card" href="homestorage.html" data-name="Stainless Steel Organizer Tray with Handles" title="Stainless Steel Organizer Tray with Handles - HOME STORAGE">
+                    <div class="product-thumb">
+                        <img src="images/Home-Storage-15.jpg" alt="Stainless Steel Organizer Tray with Handles" loading="lazy">
+                    </div>
+                    <div class="product-name">Stainless Steel Organizer Tray with Handles</div>
+                    <div class="price-block">$0.85/pc</div>
+                    <div class="product-cat">HOME STORAGE</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="storage">
+                <a class="product-card" href="homestorage.html" data-name="Iron Storage Basket Square Portable Versatile Modern Storage Bin" title="Iron Storage Basket Square Portable Versatile Modern Storage Bin - HOME STORAGE">
+                    <div class="product-thumb">
+                        <img src="images/Home-Storage-16.jpg" alt="Iron Storage Basket Square Portable Versatile Modern Storage Bin" loading="lazy">
+                    </div>
+                    <div class="product-name">Iron Storage Basket Square Portable Versatile Modern Storage Bin</div>
+                    <div class="price-block">$0.75/pc</div>
+                    <div class="product-cat">HOME STORAGE</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="storage">
+                <a class="product-card" href="homestorage.html" data-name="Aromatic Jewelry Tray for Earrings and Necklace Display" title="Aromatic Jewelry Tray for Earrings and Necklace Display - HOME STORAGE">
+                    <div class="product-thumb">
+                        <img src="images/Home-Storage-17.jpg" alt="Aromatic Jewelry Tray for Earrings and Necklace Display" loading="lazy">
+                    </div>
+                    <div class="product-name">Aromatic Jewelry Tray for Earrings and Necklace Display</div>
+                    <div class="price-block">$2.5/pc</div>
+                    <div class="product-cat">HOME STORAGE</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="storage">
+                <a class="product-card" href="homestorage.html" data-name="Luxury Wrought-iron Non-folding Standing Double-tier Storage Rack" title="Luxury Wrought-iron Non-folding Standing Double-tier Storage Rack - HOME STORAGE">
+                    <div class="product-thumb">
+                        <img src="images/Home-Storage-18.jpg" alt="Luxury Wrought-iron Non-folding Standing Double-tier Storage Rack" loading="lazy">
+                    </div>
+                    <div class="product-name">Luxury Wrought-iron Non-folding Standing Double-tier Storage Rack</div>
+                    <div class="price-block">$2.5/pc</div>
+                    <div class="product-cat">HOME STORAGE</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="storage">
+                <a class="product-card" href="homestorage.html" data-name="Metal Storage Basket Desktop Sundries Organizer" title="Metal Storage Basket Desktop Sundries Organizer - HOME STORAGE">
+                    <div class="product-thumb">
+                        <img src="images/Home-Storage-19.jpg" alt="Metal Storage Basket Desktop Sundries Organizer" loading="lazy">
+                    </div>
+                    <div class="product-name">Metal Storage Basket Desktop Sundries Organizer</div>
+                    <div class="price-block">$1.8/pc</div>
+                    <div class="product-cat">HOME STORAGE</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="storage">
+                <a class="product-card" href="homestorage.html" data-name="Toothbrush Stainless Steel Holder" title="Toothbrush Stainless Steel Holder - HOME STORAGE">
+                    <div class="product-thumb">
+                        <img src="images/Home-Storage-20.jpg" alt="Toothbrush Stainless Steel Holder" loading="lazy">
+                    </div>
+                    <div class="product-name">Toothbrush Stainless Steel Holder</div>
+                    <div class="price-block">$0.5/pc</div>
+                    <div class="product-cat">HOME STORAGE</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="storage">
+                <a class="product-card" href="homestorage.html" data-name="Wrought Iron Single Modern Hanging Storage Basket" title="Wrought Iron Single Modern Hanging Storage Basket - HOME STORAGE">
+                    <div class="product-thumb">
+                        <img src="images/Home-Storage-21.jpg" alt="Wrought Iron Single Modern Hanging Storage Basket" loading="lazy">
+                    </div>
+                    <div class="product-name">Wrought Iron Single Modern Hanging Storage Basket</div>
+                    <div class="price-block">$1.5/pc</div>
+                    <div class="product-cat">HOME STORAGE</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="storage">
+                <a class="product-card" href="homestorage.html" data-name="Iron Egg Basket Fruit Storage Basket Snack Nut Organizer with Solid Wood Handle" title="Iron Egg Basket Fruit Storage Basket Snack Nut Organizer with Solid Wood Handle - HOME STORAGE">
+                    <div class="product-thumb">
+                        <img src="images/Home-Storage-22.jpg" alt="Iron Egg Basket Fruit Storage Basket Snack Nut Organizer with Solid Wood Handle" loading="lazy">
+                    </div>
+                    <div class="product-name">Iron Egg Basket Fruit Storage Basket Snack Nut Organizer with Solid Wood Handle</div>
+                    <div class="price-block">$3.0/pc</div>
+                    <div class="product-cat">HOME STORAGE</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="storage">
+                <a class="product-card" href="homestorage.html" data-name="Handwoven Rattan Storage Tray Organizer Basket" title="Handwoven Rattan Storage Tray Organizer Basket - HOME STORAGE">
+                    <div class="product-thumb">
+                        <img src="images/Home-Storage-23.jpg" alt="Handwoven Rattan Storage Tray Organizer Basket" loading="lazy">
+                    </div>
+                    <div class="product-name">Handwoven Rattan Storage Tray Organizer Basket</div>
+                    <div class="price-block">$6/pc</div>
+                    <div class="product-cat">HOME STORAGE</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="storage">
+                <a class="product-card" href="homestorage.html" data-name="Woven Fabric Rattan Storage Basket" title="Woven Fabric Rattan Storage Basket - HOME STORAGE">
+                    <div class="product-thumb">
+                        <img src="images/Home-Storage-24.jpg" alt="Woven Fabric Rattan Storage Basket" loading="lazy">
+                    </div>
+                    <div class="product-name">Woven Fabric Rattan Storage Basket</div>
+                    <div class="price-block">$4/pc</div>
+                    <div class="product-cat">HOME STORAGE</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="storage">
+                <a class="product-card" href="homestorage.html" data-name="Rattan Woven Hanging Basket" title="Rattan Woven Hanging Basket - HOME STORAGE">
+                    <div class="product-thumb">
+                        <img src="images/Home-Storage-25.jpg" alt="Rattan Woven Hanging Basket" loading="lazy">
+                    </div>
+                    <div class="product-name">Rattan Woven Hanging Basket</div>
+                    <div class="price-block">$3/set</div>
+                    <div class="product-cat">HOME STORAGE</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="storage">
+                <a class="product-card" href="homestorage.html" data-name="Hand-Woven Rattan Storage Basket" title="Hand-Woven Rattan Storage Basket - HOME STORAGE">
+                    <div class="product-thumb">
+                        <img src="images/Home-Storage-26.jpg" alt="Hand-Woven Rattan Storage Basket" loading="lazy">
+                    </div>
+                    <div class="product-name">Hand-Woven Rattan Storage Basket</div>
+                    <div class="price-block">$3.5/pc</div>
+                    <div class="product-cat">HOME STORAGE</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="storage">
+                <a class="product-card" href="homestorage.html" data-name="Triangular Sanitary Pad Storage Rack" title="Triangular Sanitary Pad Storage Rack - HOME STORAGE">
+                    <div class="product-thumb">
+                        <img src="images/Home-Storage-27.jpg" alt="Triangular Sanitary Pad Storage Rack" loading="lazy">
+                    </div>
+                    <div class="product-name">Triangular Sanitary Pad Storage Rack</div>
+                    <div class="price-block">$4/pc</div>
+                    <div class="product-cat">HOME STORAGE</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="storage">
+                <a class="product-card" href="homestorage.html" data-name="Wall Shelves Floating Wood Storage Holders &amp; Racks" title="Wall Shelves Floating Wood Storage Holders &amp; Racks - HOME STORAGE">
+                    <div class="product-thumb">
+                        <img src="images/Home-Storage-28.jpg" alt="Wall Shelves Floating Wood Storage Holders &amp; Racks" loading="lazy">
+                    </div>
+                    <div class="product-name">Wall Shelves Floating Wood Storage Holders &amp; Racks</div>
+                    <div class="price-block">$7/pc</div>
+                    <div class="product-cat">HOME STORAGE</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="storage">
+                <a class="product-card" href="homestorage.html" data-name="Wooden Wall Shelf Rectangular Single Tier Detachable Display Rack" title="Wooden Wall Shelf Rectangular Single Tier Detachable Display Rack - HOME STORAGE">
+                    <div class="product-thumb">
+                        <img src="images/Home-Storage-29.jpg" alt="Wooden Wall Shelf Rectangular Single Tier Detachable Display Rack" loading="lazy">
+                    </div>
+                    <div class="product-name">Wooden Wall Shelf Rectangular Single Tier Detachable Display Rack</div>
+                    <div class="price-block">$4/pc</div>
+                    <div class="product-cat">HOME STORAGE</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="storage">
+                <a class="product-card" href="homestorage.html" data-name="Wood Hexagon Wall Mounted Floating Shelf" title="Wood Hexagon Wall Mounted Floating Shelf - HOME STORAGE">
+                    <div class="product-thumb">
+                        <img src="images/Home-Storage-30.jpg" alt="Wood Hexagon Wall Mounted Floating Shelf" loading="lazy">
+                    </div>
+                    <div class="product-name">Wood Hexagon Wall Mounted Floating Shelf</div>
+                    <div class="price-block">$7/pc</div>
+                    <div class="product-cat">HOME STORAGE</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="storage">
+                <a class="product-card" href="homestorage.html" data-name="Portable Makeup Bag" title="Portable Makeup Bag - HOME STORAGE">
+                    <div class="product-thumb">
+                        <img src="images/Home-Storage-31.jpg" alt="Portable Makeup Bag" loading="lazy">
+                    </div>
+                    <div class="product-name">Portable Makeup Bag</div>
+                    <div class="price-block">$1.5/pc</div>
+                    <div class="product-cat">HOME STORAGE</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="storage">
+                <a class="product-card" href="homestorage.html" data-name="Travel Portable Mini Plaid Makeup Pouchg" title="Travel Portable Mini Plaid Makeup Pouchg - HOME STORAGE">
+                    <div class="product-thumb">
+                        <img src="images/Home-Storage-32.jpg" alt="Travel Portable Mini Plaid Makeup Pouchg" loading="lazy">
+                    </div>
+                    <div class="product-name">Travel Portable Mini Plaid Makeup Pouchg</div>
+                    <div class="price-block">$1/pc</div>
+                    <div class="product-cat">HOME STORAGE</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="storage">
+                <a class="product-card" href="homestorage.html" data-name="Foldable Eco-Friendly Lightweight Makeup Bag" title="Foldable Eco-Friendly Lightweight Makeup Bag - HOME STORAGE">
+                    <div class="product-thumb">
+                        <img src="images/Home-Storage-33.jpg" alt="Foldable Eco-Friendly Lightweight Makeup Bag" loading="lazy">
+                    </div>
+                    <div class="product-name">Foldable Eco-Friendly Lightweight Makeup Bag</div>
+                    <div class="price-block">$1.5/pc</div>
+                    <div class="product-cat">HOME STORAGE</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="storage">
+                <a class="product-card" href="homestorage.html" data-name="Waterproof Canvas Small Storage Organizer" title="Waterproof Canvas Small Storage Organizer - HOME STORAGE">
+                    <div class="product-thumb">
+                        <img src="images/Home-Storage-34.jpg" alt="Waterproof Canvas Small Storage Organizer" loading="lazy">
+                    </div>
+                    <div class="product-name">Waterproof Canvas Small Storage Organizer</div>
+                    <div class="price-block">$0.5/pc</div>
+                    <div class="product-cat">HOME STORAGE</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="storage">
+                <a class="product-card" href="homestorage.html" data-name="Large Foldable Canvas Storage Bag" title="Large Foldable Canvas Storage Bag - HOME STORAGE">
+                    <div class="product-thumb">
+                        <img src="images/Home-Storage-35.jpg" alt="Large Foldable Canvas Storage Bag" loading="lazy">
+                    </div>
+                    <div class="product-name">Large Foldable Canvas Storage Bag</div>
+                    <div class="price-block">$2.5/pc</div>
+                    <div class="product-cat">HOME STORAGE</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="storage">
+                <a class="product-card" href="homestorage.html" data-name="Foldable Canvas Laundry Basket Storage" title="Foldable Canvas Laundry Basket Storage - HOME STORAGE">
+                    <div class="product-thumb">
+                        <img src="images/Home-Storage-36.jpg" alt="Foldable Canvas Laundry Basket Storage" loading="lazy">
+                    </div>
+                    <div class="product-name">Foldable Canvas Laundry Basket Storage</div>
+                    <div class="price-block">$2/pc</div>
+                    <div class="product-cat">HOME STORAGE</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="storage">
+                <a class="product-card" href="homestorage.html" data-name="Portable Large Clothes Organizer Storage Box With Handle" title="Portable Large Clothes Organizer Storage Box With Handle - HOME STORAGE">
+                    <div class="product-thumb">
+                        <img src="images/Home-Storage-37.jpg" alt="Portable Large Clothes Organizer Storage Box With Handle" loading="lazy">
+                    </div>
+                    <div class="product-name">Portable Large Clothes Organizer Storage Box With Handle</div>
+                    <div class="price-block">$3/pc</div>
+                    <div class="product-cat">HOME STORAGE</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="storage">
+                <a class="product-card" href="homestorage.html" data-name="Natural Cotton Canvas Shopping Bag" title="Natural Cotton Canvas Shopping Bag - HOME STORAGE">
+                    <div class="product-thumb">
+                        <img src="images/Home-Storage-38.jpg" alt="Natural Cotton Canvas Shopping Bag" loading="lazy">
+                    </div>
+                    <div class="product-name">Natural Cotton Canvas Shopping Bag</div>
+                    <div class="price-block">$0.5/pc</div>
+                    <div class="product-cat">HOME STORAGE</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cleaning">
+                <a class="product-card" href="homecleaning.html" data-name="Silicone Magic Rubber Broom Mop" title="Silicone Magic Rubber Broom Mop - HOME CLEANING">
+                    <div class="product-thumb">
+                        <img src="images/home-cleaning-1.jpg" alt="Silicone Magic Rubber Broom Mop" loading="lazy">
+                    </div>
+                    <div class="product-name">Silicone Magic Rubber Broom Mop</div>
+                    <div class="price-block">$0.60/set</div>
+                    <div class="product-cat">HOME CLEANING</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cleaning">
+                <a class="product-card" href="homecleaning.html" data-name="Long Handle Upright Standing Broom and Dustpan Set" title="Long Handle Upright Standing Broom and Dustpan Set - HOME CLEANING">
+                    <div class="product-thumb">
+                        <img src="images/home-cleaning-2.jpg" alt="Long Handle Upright Standing Broom and Dustpan Set" loading="lazy">
+                    </div>
+                    <div class="product-name">Long Handle Upright Standing Broom and Dustpan Set</div>
+                    <div class="price-block">$1.4/pack</div>
+                    <div class="product-cat">HOME CLEANING</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cleaning">
+                <a class="product-card" href="homecleaning.html" data-name="Floor Cleaning Mop with Stainless Handle" title="Floor Cleaning Mop with Stainless Handle - HOME CLEANING">
+                    <div class="product-thumb">
+                        <img src="images/home-cleaning-3.jpg" alt="Floor Cleaning Mop with Stainless Handle" loading="lazy">
+                    </div>
+                    <div class="product-name">Floor Cleaning Mop with Stainless Handle</div>
+                    <div class="price-block">$1.3/pc</div>
+                    <div class="product-cat">HOME CLEANING</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cleaning">
+                <a class="product-card" href="homecleaning.html" data-name="Multi Size Self Wringing Flat Mop Hands Free Microfiber Floor Mop" title="Multi Size Self Wringing Flat Mop Hands Free Microfiber Floor Mop - HOME CLEANING">
+                    <div class="product-thumb">
+                        <img src="images/home-cleaning-4.jpg" alt="Multi Size Self Wringing Flat Mop Hands Free Microfiber Floor Mop" loading="lazy">
+                    </div>
+                    <div class="product-name">Multi Size Self Wringing Flat Mop Hands Free Microfiber Floor Mop</div>
+                    <div class="price-block">$2.5/pc</div>
+                    <div class="product-cat">HOME CLEANING</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cleaning">
+                <a class="product-card" href="homecleaning.html" data-name="Silicone Scraper Squeegee Window Cleaner Wiper " title="Silicone Scraper Squeegee Window Cleaner Wiper  - HOME CLEANING">
+                    <div class="product-thumb">
+                        <img src="images/home-cleaning-5.jpg" alt="Silicone Scraper Squeegee Window Cleaner Wiper " loading="lazy">
+                    </div>
+                    <div class="product-name">Silicone Scraper Squeegee Window Cleaner Wiper </div>
+                    <div class="price-block">$2.8/set</div>
+                    <div class="product-cat">HOME CLEANING</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cleaning">
+                <a class="product-card" href="homecleaning.html" data-name="Mini Sponge Mop" title="Mini Sponge Mop - HOME CLEANING">
+                    <div class="product-thumb">
+                        <img src="images/home-cleaning-6.jpg" alt="Mini Sponge Mop" loading="lazy">
+                    </div>
+                    <div class="product-name">Mini Sponge Mop</div>
+                    <div class="price-block">$0.6/pc</div>
+                    <div class="product-cat">HOME CLEANING</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cleaning">
+                <a class="product-card" href="homecleaning.html" data-name="Detachable Dual Bucket Clean Dirty Water Separation Stackable Spin Mop Bucket Set" title="Detachable Dual Bucket Clean Dirty Water Separation Stackable Spin Mop Bucket Set - HOME CLEANING">
+                    <div class="product-thumb">
+                        <img src="images/home-cleaning-7.jpg" alt="Detachable Dual Bucket Clean Dirty Water Separation Stackable Spin Mop Bucket Set" loading="lazy">
+                    </div>
+                    <div class="product-name">Detachable Dual Bucket Clean Dirty Water Separation Stackable Spin Mop Bucket Set</div>
+                    <div class="price-block">$6.6/pc</div>
+                    <div class="product-cat">HOME CLEANING</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cleaning">
+                <a class="product-card" href="homecleaning.html" data-name="Mini Broom Dustpan Set Table Sweep for School" title="Mini Broom Dustpan Set Table Sweep for School - HOME CLEANING">
+                    <div class="product-thumb">
+                        <img src="images/home-cleaning-8.jpg" alt="Mini Broom Dustpan Set Table Sweep for School" loading="lazy">
+                    </div>
+                    <div class="product-name">Mini Broom Dustpan Set Table Sweep for School</div>
+                    <div class="price-block">$0.7/pc</div>
+                    <div class="product-cat">HOME CLEANING</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cleaning">
+                <a class="product-card" href="homecleaning.html" data-name="Soft Bristle Portable Toilet Brush" title="Soft Bristle Portable Toilet Brush - HOME CLEANING">
+                    <div class="product-thumb">
+                        <img src="images/home-cleaning-9.jpg" alt="Soft Bristle Portable Toilet Brush" loading="lazy">
+                    </div>
+                    <div class="product-name">Soft Bristle Portable Toilet Brush</div>
+                    <div class="price-block">$1.7/pc</div>
+                    <div class="product-cat">HOME CLEANING</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cleaning">
+                <a class="product-card" href="homecleaning.html" data-name="Double-Sided Sponge &amp; Bristle Cup Washer 5-in-1 Household Cleaning Tool" title="Double-Sided Sponge &amp; Bristle Cup Washer 5-in-1 Household Cleaning Tool - HOME CLEANING">
+                    <div class="product-thumb">
+                        <img src="images/home-cleaning-10.jpg" alt="Double-Sided Sponge &amp; Bristle Cup Washer 5-in-1 Household Cleaning Tool" loading="lazy">
+                    </div>
+                    <div class="product-name">Double-Sided Sponge &amp; Bristle Cup Washer 5-in-1 Household Cleaning Tool</div>
+                    <div class="price-block">$01.2/pc</div>
+                    <div class="product-cat">HOME CLEANING</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cleaning">
+                <a class="product-card" href="homecleaning.html" data-name="Kitchen Washing Pot Brush" title="Kitchen Washing Pot Brush - HOME CLEANING">
+                    <div class="product-thumb">
+                        <img src="images/home-cleaning-11.jpg" alt="Kitchen Washing Pot Brush" loading="lazy">
+                    </div>
+                    <div class="product-name">Kitchen Washing Pot Brush</div>
+                    <div class="price-block">$1.2/pc</div>
+                    <div class="product-cat">HOME CLEANING</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cleaning">
+                <a class="product-card" href="homecleaning.html" data-name="Long-handled Plastic Kitchen Scrubbing Brush" title="Long-handled Plastic Kitchen Scrubbing Brush - HOME CLEANING">
+                    <div class="product-thumb">
+                        <img src="images/home-cleaning-12.jpg" alt="Long-handled Plastic Kitchen Scrubbing Brush" loading="lazy">
+                    </div>
+                    <div class="product-name">Long-handled Plastic Kitchen Scrubbing Brush</div>
+                    <div class="price-block">$0.8/pc</div>
+                    <div class="product-cat">HOME CLEANING</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cleaning">
+                <a class="product-card" href="homecleaning.html" data-name="Household Multi-functional Laundry Brush Soft Bristles" title="Household Multi-functional Laundry Brush Soft Bristles - HOME CLEANING">
+                    <div class="product-thumb">
+                        <img src="images/home-cleaning-13.jpg" alt="Household Multi-functional Laundry Brush Soft Bristles" loading="lazy">
+                    </div>
+                    <div class="product-name">Household Multi-functional Laundry Brush Soft Bristles</div>
+                    <div class="price-block">$0.5/pc</div>
+                    <div class="product-cat">HOME CLEANING</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cleaning">
+                <a class="product-card" href="homecleaning.html" data-name="Multifunctional Baby Bottle Brush Set" title="Multifunctional Baby Bottle Brush Set - HOME CLEANING">
+                    <div class="product-thumb">
+                        <img src="images/home-cleaning-14.jpg" alt="Multifunctional Baby Bottle Brush Set" loading="lazy">
+                    </div>
+                    <div class="product-name">Multifunctional Baby Bottle Brush Set</div>
+                    <div class="price-block">$0.7/pc</div>
+                    <div class="product-cat">HOME CLEANING</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cleaning">
+                <a class="product-card" href="homecleaning.html" data-name="Soft Hair Liquid Laundry Cleaning Brush" title="Soft Hair Liquid Laundry Cleaning Brush - HOME CLEANING">
+                    <div class="product-thumb">
+                        <img src="images/home-cleaning-15.jpg" alt="Soft Hair Liquid Laundry Cleaning Brush" loading="lazy">
+                    </div>
+                    <div class="product-name">Soft Hair Liquid Laundry Cleaning Brush</div>
+                    <div class="price-block">$0.5/pc</div>
+                    <div class="product-cat">HOME CLEANING</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cleaning">
+                <a class="product-card" href="homecleaning.html" data-name="Magic Electric Scrubber Rechargeable Cleaning Tools" title="Magic Electric Scrubber Rechargeable Cleaning Tools - HOME CLEANING">
+                    <div class="product-thumb">
+                        <img src="images/home-cleaning-16.jpg" alt="Magic Electric Scrubber Rechargeable Cleaning Tools" loading="lazy">
+                    </div>
+                    <div class="product-name">Magic Electric Scrubber Rechargeable Cleaning Tools</div>
+                    <div class="price-block">$5/pc</div>
+                    <div class="product-cat">HOME CLEANING</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cleaning">
+                <a class="product-card" href="homecleaning.html" data-name="Cartoon French Fries Absorbent Hand Drying Towel" title="Cartoon French Fries Absorbent Hand Drying Towel - HOME CLEANING">
+                    <div class="product-thumb">
+                        <img src="images/home-cleaning-17.jpg" alt="Cartoon French Fries Absorbent Hand Drying Towel" loading="lazy">
+                    </div>
+                    <div class="product-name">Cartoon French Fries Absorbent Hand Drying Towel</div>
+                    <div class="price-block">$1.2/pc</div>
+                    <div class="product-cat">HOME CLEANING</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cleaning">
+                <a class="product-card" href="homecleaning.html" data-name="Microfiber Pile Auto Care Microfibre Detailing Microfiber Car Wash Cleaning Cloth" title="Microfiber Pile Auto Care Microfibre Detailing Microfiber Car Wash Cleaning Cloth - HOME CLEANING">
+                    <div class="product-thumb">
+                        <img src="images/home-cleaning-18.jpg" alt="Microfiber Pile Auto Care Microfibre Detailing Microfiber Car Wash Cleaning Cloth" loading="lazy">
+                    </div>
+                    <div class="product-name">Microfiber Pile Auto Care Microfibre Detailing Microfiber Car Wash Cleaning Cloth</div>
+                    <div class="price-block">$0.8/pc</div>
+                    <div class="product-cat">HOME CLEANING</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cleaning">
+                <a class="product-card" href="homecleaning.html" data-name="Quick Dry Soft Customized Microfiber Knitted Bath Towel" title="Quick Dry Soft Customized Microfiber Knitted Bath Towel - HOME CLEANING">
+                    <div class="product-thumb">
+                        <img src="images/home-cleaning-19.jpg" alt="Quick Dry Soft Customized Microfiber Knitted Bath Towel" loading="lazy">
+                    </div>
+                    <div class="product-name">Quick Dry Soft Customized Microfiber Knitted Bath Towel</div>
+                    <div class="price-block">$1.9/pc</div>
+                    <div class="product-cat">HOME CLEANING</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cleaning">
+                <a class="product-card" href="homecleaning.html" data-name="Multipurpose Highly Absorbent Thicker Microfiber Bath Towel" title="Multipurpose Highly Absorbent Thicker Microfiber Bath Towel - HOME CLEANING">
+                    <div class="product-thumb">
+                        <img src="images/home-cleaning-20.jpg" alt="Multipurpose Highly Absorbent Thicker Microfiber Bath Towel" loading="lazy">
+                    </div>
+                    <div class="product-name">Multipurpose Highly Absorbent Thicker Microfiber Bath Towel</div>
+                    <div class="price-block">$1.0/pc</div>
+                    <div class="product-cat">HOME CLEANING</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cleaning">
+                <a class="product-card" href="homecleaning.html" data-name="Premium Microfiber Sports Fitness Gym Towel" title="Premium Microfiber Sports Fitness Gym Towel - HOME CLEANING">
+                    <div class="product-thumb">
+                        <img src="images/home-cleaning-21.jpg" alt="Premium Microfiber Sports Fitness Gym Towel" loading="lazy">
+                    </div>
+                    <div class="product-name">Premium Microfiber Sports Fitness Gym Towel</div>
+                    <div class="price-block">$1.0/pc</div>
+                    <div class="product-cat">HOME CLEANING</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cleaning">
+                <a class="product-card" href="homecleaning.html" data-name="Customized Logo Cut-Edge Coral Velvet Housekeeping Cleaning Towel" title="Customized Logo Cut-Edge Coral Velvet Housekeeping Cleaning Towel - HOME CLEANING">
+                    <div class="product-thumb">
+                        <img src="images/home-cleaning-22.jpg" alt="Customized Logo Cut-Edge Coral Velvet Housekeeping Cleaning Towel" loading="lazy">
+                    </div>
+                    <div class="product-name">Customized Logo Cut-Edge Coral Velvet Housekeeping Cleaning Towel</div>
+                    <div class="price-block">$0.3/pc</div>
+                    <div class="product-cat">HOME CLEANING</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cleaning">
+                <a class="product-card" href="homecleaning.html" data-name="Car Products 30*30cm Microfiber Towel Car Drying Towels" title="Car Products 30*30cm Microfiber Towel Car Drying Towels - HOME CLEANING">
+                    <div class="product-thumb">
+                        <img src="images/home-cleaning-23.jpg" alt="Car Products 30*30cm Microfiber Towel Car Drying Towels" loading="lazy">
+                    </div>
+                    <div class="product-name">Car Products 30*30cm Microfiber Towel Car Drying Towels</div>
+                    <div class="price-block">$0.3/pc</div>
+                    <div class="product-cat">HOME CLEANING</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cleaning">
+                <a class="product-card" href="homecleaning.html" data-name="Magic Electric Scrubber Rechargeable Cleaning Tools" title="Magic Electric Scrubber Rechargeable Cleaning Tools - HOME CLEANING">
+                    <div class="product-thumb">
+                        <img src="images/home-cleaning-24.jpg" alt="Magic Electric Scrubber Rechargeable Cleaning Tools" loading="lazy">
+                    </div>
+                    <div class="product-name">Magic Electric Scrubber Rechargeable Cleaning Tools</div>
+                    <div class="price-block">$0.8/pc</div>
+                    <div class="product-cat">HOME CLEANING</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cleaning">
+                <a class="product-card" href="homecleaning.html" data-name="Flexible Fit Reusable Rubber Hand Protection Kitchen Gloves" title="Flexible Fit Reusable Rubber Hand Protection Kitchen Gloves - HOME CLEANING">
+                    <div class="product-thumb">
+                        <img src="images/home-cleaning-25.jpg" alt="Flexible Fit Reusable Rubber Hand Protection Kitchen Gloves" loading="lazy">
+                    </div>
+                    <div class="product-name">Flexible Fit Reusable Rubber Hand Protection Kitchen Gloves</div>
+                    <div class="price-block">$0.5/pc</div>
+                    <div class="product-cat">HOME CLEANING</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cleaning">
+                <a class="product-card" href="homecleaning.html" data-name="Custom Logo Food Grade Silicone Cleaning Gloves" title="Custom Logo Food Grade Silicone Cleaning Gloves - HOME CLEANING">
+                    <div class="product-thumb">
+                        <img src="images/home-cleaning-26.jpg" alt="Custom Logo Food Grade Silicone Cleaning Gloves" loading="lazy">
+                    </div>
+                    <div class="product-name">Custom Logo Food Grade Silicone Cleaning Gloves</div>
+                    <div class="price-block">$1.8/pc</div>
+                    <div class="product-cat">HOME CLEANING</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cleaning">
+                <a class="product-card" href="homecleaning.html" data-name="Large Capacity Round Garbage Bin" title="Large Capacity Round Garbage Bin - HOME CLEANING">
+                    <div class="product-thumb">
+                        <img src="images/home-cleaning-27.jpg" alt="Large Capacity Round Garbage Bin" loading="lazy">
+                    </div>
+                    <div class="product-name">Large Capacity Round Garbage Bin</div>
+                    <div class="price-block">$2.0/pc</div>
+                    <div class="product-cat">HOME CLEANING</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cleaning">
+                <a class="product-card" href="homecleaning.html" data-name="Reversible Vintage Wood-patterned Trash Can" title="Reversible Vintage Wood-patterned Trash Can - HOME CLEANING">
+                    <div class="product-thumb">
+                        <img src="images/home-cleaning-28.jpg" alt="Reversible Vintage Wood-patterned Trash Can" loading="lazy">
+                    </div>
+                    <div class="product-name">Reversible Vintage Wood-patterned Trash Can</div>
+                    <div class="price-block">$4.0/pc</div>
+                    <div class="product-cat">HOME CLEANING</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cleaning">
+                <a class="product-card" href="homecleaning.html" data-name="Mid-Century Modern Round Wheeled Trash Can" title="Mid-Century Modern Round Wheeled Trash Can - HOME CLEANING">
+                    <div class="product-thumb">
+                        <img src="images/home-cleaning-29.jpg" alt="Mid-Century Modern Round Wheeled Trash Can" loading="lazy">
+                    </div>
+                    <div class="product-name">Mid-Century Modern Round Wheeled Trash Can</div>
+                    <div class="price-block">$2.5/pc</div>
+                    <div class="product-cat">HOME CLEANING</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cleaning">
+                <a class="product-card" href="homecleaning.html" data-name="High Leg Kitchen Trash Bin with Wheels" title="High Leg Kitchen Trash Bin with Wheels - HOME CLEANING">
+                    <div class="product-thumb">
+                        <img src="images/home-cleaning-30.jpg" alt="High Leg Kitchen Trash Bin with Wheels" loading="lazy">
+                    </div>
+                    <div class="product-name">High Leg Kitchen Trash Bin with Wheels</div>
+                    <div class="price-block">$7.5/pc</div>
+                    <div class="product-cat">HOME CLEANING</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cleaning">
+                <a class="product-card" href="homecleaning.html" data-name="Bathroom Sink Drain Hair Cleaning Claw" title="Bathroom Sink Drain Hair Cleaning Claw - HOME CLEANING">
+                    <div class="product-thumb">
+                        <img src="images/home-cleaning-31.jpg" alt="Bathroom Sink Drain Hair Cleaning Claw" loading="lazy">
+                    </div>
+                    <div class="product-name">Bathroom Sink Drain Hair Cleaning Claw</div>
+                    <div class="price-block">$0.8/pc</div>
+                    <div class="product-cat">HOME CLEANING</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cleaning">
+                <a class="product-card" href="homecleaning.html" data-name="Soft Fiber Pet Tear Stain Brush" title="Soft Fiber Pet Tear Stain Brush - HOME CLEANING">
+                    <div class="product-thumb">
+                        <img src="images/home-cleaning-32.jpg" alt="Soft Fiber Pet Tear Stain Brush" loading="lazy">
+                    </div>
+                    <div class="product-name">Soft Fiber Pet Tear Stain Brush</div>
+                    <div class="price-block">$0.6/pc</div>
+                    <div class="product-cat">HOME CLEANING</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="bathroom">
+                <a class="product-card" href="bathroomsupplies.html" data-name="Soft Pet Shampoo Bath Brush" title="Soft Pet Shampoo Bath Brush - BATHROOM SUPPLIES">
+                    <div class="product-thumb">
+                        <img src="images/Bathroom-Supplies-1.jpg" alt="Soft Pet Shampoo Bath Brush" loading="lazy">
+                    </div>
+                    <div class="product-name">Soft Pet Shampoo Bath Brush</div>
+                    <div class="price-block">$0.80/pc</div>
+                    <div class="product-cat">BATHROOM SUPPLIES</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="bathroom">
+                <a class="product-card" href="bathroomsupplies.html" data-name="Back Scrubber Long Handle Shower Body Brush" title="Back Scrubber Long Handle Shower Body Brush - BATHROOM SUPPLIES">
+                    <div class="product-thumb">
+                        <img src="images/Bathroom-Supplies-2.jpg" alt="Back Scrubber Long Handle Shower Body Brush" loading="lazy">
+                    </div>
+                    <div class="product-name">Back Scrubber Long Handle Shower Body Brush</div>
+                    <div class="price-block">$3.0/pc</div>
+                    <div class="product-cat">BATHROOM SUPPLIES</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="bathroom">
+                <a class="product-card" href="bathroomsupplies.html" data-name="Long-Handled Soft Boar Bristles Scrubbing Brush" title="Long-Handled Soft Boar Bristles Scrubbing Brush - BATHROOM SUPPLIES">
+                    <div class="product-thumb">
+                        <img src="images/Bathroom-Supplies-3.jpg" alt="Long-Handled Soft Boar Bristles Scrubbing Brush" loading="lazy">
+                    </div>
+                    <div class="product-name">Long-Handled Soft Boar Bristles Scrubbing Brush</div>
+                    <div class="price-block">$6.5/pc</div>
+                    <div class="product-cat">BATHROOM SUPPLIES</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="bathroom">
+                <a class="product-card" href="bathroomsupplies.html" data-name="Body Deep Cleaning Exfoliating Gloves" title="Body Deep Cleaning Exfoliating Gloves - BATHROOM SUPPLIES">
+                    <div class="product-thumb">
+                        <img src="images/Bathroom-Supplies-4.jpg" alt="Body Deep Cleaning Exfoliating Gloves" loading="lazy">
+                    </div>
+                    <div class="product-name">Body Deep Cleaning Exfoliating Gloves</div>
+                    <div class="price-block">$0.75/pc</div>
+                    <div class="product-cat">BATHROOM SUPPLIES</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="bathroom">
+                <a class="product-card" href="bathroomsupplies.html" data-name="Foldable Washbasin Household Portable Travel Plastic Basin" title="Foldable Washbasin Household Portable Travel Plastic Basin - BATHROOM SUPPLIES">
+                    <div class="product-thumb">
+                        <img src="images/Bathroom-Supplies-5.jpg" alt="Foldable Washbasin Household Portable Travel Plastic Basin" loading="lazy">
+                    </div>
+                    <div class="product-name">Foldable Washbasin Household Portable Travel Plastic Basin</div>
+                    <div class="price-block">$1.10/pc</div>
+                    <div class="product-cat">BATHROOM SUPPLIES</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="bathroom">
+                <a class="product-card" href="bathroomsupplies.html" data-name="Lazy Person TPE Anti-Slip massage mat" title="Lazy Person TPE Anti-Slip massage mat - BATHROOM SUPPLIES">
+                    <div class="product-thumb">
+                        <img src="images/Bathroom-Supplies-6.jpg" alt="Lazy Person TPE Anti-Slip massage mat" loading="lazy">
+                    </div>
+                    <div class="product-name">Lazy Person TPE Anti-Slip massage mat</div>
+                    <div class="price-block">$0.60/pc</div>
+                    <div class="product-cat">BATHROOM SUPPLIES</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="bathroom">
+                <a class="product-card" href="bathroomsupplies.html" data-name="Cute Mesh Soap Pouch" title="Cute Mesh Soap Pouch - BATHROOM SUPPLIES">
+                    <div class="product-thumb">
+                        <img src="images/Bathroom-Supplies-7.jpg" alt="Cute Mesh Soap Pouch" loading="lazy">
+                    </div>
+                    <div class="product-name">Cute Mesh Soap Pouch</div>
+                    <div class="price-block">$0.5/pc</div>
+                    <div class="product-cat">BATHROOM SUPPLIES</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="bathroom">
+                <a class="product-card" href="bathroomsupplies.html" data-name="Soft Sole Cozy Flat slippers" title="Soft Sole Cozy Flat slippers - BATHROOM SUPPLIES">
+                    <div class="product-thumb">
+                        <img src="images/Bathroom-Supplies-8.jpg" alt="Soft Sole Cozy Flat slippers" loading="lazy">
+                    </div>
+                    <div class="product-name">Soft Sole Cozy Flat slippers</div>
+                    <div class="price-block">$2.00/pc</div>
+                    <div class="product-cat">BATHROOM SUPPLIES</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="bathroom">
+                <a class="product-card" href="bathroomsupplies.html" data-name="High-End Walnut Wood Beech J Shaped Wall Hooks" title="High-End Walnut Wood Beech J Shaped Wall Hooks - BATHROOM SUPPLIES">
+                    <div class="product-thumb">
+                        <img src="images/Bathroom-Supplies-9.jpg" alt="High-End Walnut Wood Beech J Shaped Wall Hooks" loading="lazy">
+                    </div>
+                    <div class="product-name">High-End Walnut Wood Beech J Shaped Wall Hooks</div>
+                    <div class="price-block">$0.90/pc</div>
+                    <div class="product-cat">BATHROOM SUPPLIES</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="bathroom">
+                <a class="product-card" href="bathroomsupplies.html" data-name="Suction Cup Hook with Vacuum Suction Round Shape Essential for Home Use" title="Suction Cup Hook with Vacuum Suction Round Shape Essential for Home Use - BATHROOM SUPPLIES">
+                    <div class="product-thumb">
+                        <img src="images/Bathroom-Supplies-10.jpg" alt="Suction Cup Hook with Vacuum Suction Round Shape Essential for Home Use" loading="lazy">
+                    </div>
+                    <div class="product-name">Suction Cup Hook with Vacuum Suction Round Shape Essential for Home Use</div>
+                    <div class="price-block">$0.10/pc</div>
+                    <div class="product-cat">BATHROOM SUPPLIES</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="bathroom">
+                <a class="product-card" href="bathroomsupplies.html" data-name="Drill-free colorful hooks" title="Drill-free colorful hooks - BATHROOM SUPPLIES">
+                    <div class="product-thumb">
+                        <img src="images/Bathroom-Supplies-11.jpg" alt="Drill-free colorful hooks" loading="lazy">
+                    </div>
+                    <div class="product-name">Drill-free colorful hooks</div>
+                    <div class="price-block">$0.40/set</div>
+                    <div class="product-cat">BATHROOM SUPPLIES</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="bathroom">
+                <a class="product-card" href="bathroomsupplies.html" data-name="Wood-grain Style Modern Minimalist Bathroom Home Adhesive Hooks" title="Wood-grain Style Modern Minimalist Bathroom Home Adhesive Hooks - BATHROOM SUPPLIES">
+                    <div class="product-thumb">
+                        <img src="images/Bathroom-Supplies-12.jpg" alt="Wood-grain Style Modern Minimalist Bathroom Home Adhesive Hooks" loading="lazy">
+                    </div>
+                    <div class="product-name">Wood-grain Style Modern Minimalist Bathroom Home Adhesive Hooks</div>
+                    <div class="price-block">$0.35/pc</div>
+                    <div class="product-cat">BATHROOM SUPPLIES</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="bathroom">
+                <a class="product-card" href="bathroomsupplies.html" data-name="Modern Stainless Steel Hook " title="Modern Stainless Steel Hook  - BATHROOM SUPPLIES">
+                    <div class="product-thumb">
+                        <img src="images/Bathroom-Supplies-15.jpg" alt="Modern Stainless Steel Hook " loading="lazy">
+                    </div>
+                    <div class="product-name">Modern Stainless Steel Hook </div>
+                    <div class="price-block">$0.30/pc</div>
+                    <div class="product-cat">BATHROOM SUPPLIES</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="bathroom">
+                <a class="product-card" href="bathroomsupplies.html" data-name="Metal Wall Hanging Shoe Storage Rack" title="Metal Wall Hanging Shoe Storage Rack - BATHROOM SUPPLIES">
+                    <div class="product-thumb">
+                        <img src="images/Bathroom-Supplies-14.jpg" alt="Metal Wall Hanging Shoe Storage Rack" loading="lazy">
+                    </div>
+                    <div class="product-name">Metal Wall Hanging Shoe Storage Rack</div>
+                    <div class="price-block">$0.65/pc</div>
+                    <div class="product-cat">BATHROOM SUPPLIES</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="bathroom">
+                <a class="product-card" href="bathroomsupplies.html" data-name="Modern Cream-colored Metal Wall-Mounted Self-adhesive Bathroom Slipper Rack" title="Modern Cream-colored Metal Wall-Mounted Self-adhesive Bathroom Slipper Rack - BATHROOM SUPPLIES">
+                    <div class="product-thumb">
+                        <img src="images/Bathroom-Supplies-15.jpg" alt="Modern Cream-colored Metal Wall-Mounted Self-adhesive Bathroom Slipper Rack" loading="lazy">
+                    </div>
+                    <div class="product-name">Modern Cream-colored Metal Wall-Mounted Self-adhesive Bathroom Slipper Rack</div>
+                    <div class="price-block">$1.00/pc</div>
+                    <div class="product-cat">BATHROOM SUPPLIES</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="bathroom">
+                <a class="product-card" href="bathroomsupplies.html" data-name="Double Tier Metal Bathroom Shelf &amp; Wall-Mounted Storage Rack" title="Double Tier Metal Bathroom Shelf &amp; Wall-Mounted Storage Rack - BATHROOM SUPPLIES">
+                    <div class="product-thumb">
+                        <img src="images/Bathroom-Supplies-16.jpg" alt="Double Tier Metal Bathroom Shelf &amp; Wall-Mounted Storage Rack" loading="lazy">
+                    </div>
+                    <div class="product-name">Double Tier Metal Bathroom Shelf &amp; Wall-Mounted Storage Rack</div>
+                    <div class="price-block">$6.00/pc</div>
+                    <div class="product-cat">BATHROOM SUPPLIES</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="bathroom">
+                <a class="product-card" href="bathroomsupplies.html" data-name="Foldable Laundry Basket 40L" title="Foldable Laundry Basket 40L - BATHROOM SUPPLIES">
+                    <div class="product-thumb">
+                        <img src="images/Bathroom-Supplies-25.jpg" alt="Foldable Laundry Basket 40L" loading="lazy">
+                    </div>
+                    <div class="product-name">Foldable Laundry Basket 40L</div>
+                    <div class="price-block">$2.60/pc</div>
+                    <div class="product-cat">BATHROOM SUPPLIES</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="bathroom">
+                <a class="product-card" href="bathroomsupplies.html" data-name="Collapsible Laundry Hamper with Lid 60L" title="Collapsible Laundry Hamper with Lid 60L - BATHROOM SUPPLIES">
+                    <div class="product-thumb">
+                        <img src="images/Bathroom-Supplies-26.jpg" alt="Collapsible Laundry Hamper with Lid 60L" loading="lazy">
+                    </div>
+                    <div class="product-name">Collapsible Laundry Hamper with Lid 60L</div>
+                    <div class="price-block">$3.90/pc</div>
+                    <div class="product-cat">BATHROOM SUPPLIES</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="bathroom">
+                <a class="product-card" href="bathroomsupplies.html" data-name="Hanging Laundry Bag with Straps" title="Hanging Laundry Bag with Straps - BATHROOM SUPPLIES">
+                    <div class="product-thumb">
+                        <img src="images/Bathroom-Supplies-27.jpg" alt="Hanging Laundry Bag with Straps" loading="lazy">
+                    </div>
+                    <div class="product-name">Hanging Laundry Bag with Straps</div>
+                    <div class="price-block">$1.05/pc</div>
+                    <div class="product-cat">BATHROOM SUPPLIES</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="bathroom">
+                <a class="product-card" href="bathroomsupplies.html" data-name="3-Section Laundry Sorter Cart" title="3-Section Laundry Sorter Cart - BATHROOM SUPPLIES">
+                    <div class="product-thumb">
+                        <img src="images/Bathroom-Supplies-28.jpg" alt="3-Section Laundry Sorter Cart" loading="lazy">
+                    </div>
+                    <div class="product-name">3-Section Laundry Sorter Cart</div>
+                    <div class="price-block">$7.20/pc</div>
+                    <div class="product-cat">BATHROOM SUPPLIES</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="bathroom">
+                <a class="product-card" href="bathroomsupplies.html" data-name="Wall-Mount Foldable Laundry Basket" title="Wall-Mount Foldable Laundry Basket - BATHROOM SUPPLIES">
+                    <div class="product-thumb">
+                        <img src="images/Bathroom-Supplies-29.jpg" alt="Wall-Mount Foldable Laundry Basket" loading="lazy">
+                    </div>
+                    <div class="product-name">Wall-Mount Foldable Laundry Basket</div>
+                    <div class="price-block">$2.95/pc</div>
+                    <div class="product-cat">BATHROOM SUPPLIES</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="bathroom">
+                <a class="product-card" href="bathroomsupplies.html" data-name="Mesh Laundry Wash Bag Set 6 pcs" title="Mesh Laundry Wash Bag Set 6 pcs - BATHROOM SUPPLIES">
+                    <div class="product-thumb">
+                        <img src="images/Bathroom-Supplies-30.jpg" alt="Mesh Laundry Wash Bag Set 6 pcs" loading="lazy">
+                    </div>
+                    <div class="product-name">Mesh Laundry Wash Bag Set 6 pcs</div>
+                    <div class="price-block">$0.65/set</div>
+                    <div class="product-cat">BATHROOM SUPPLIES</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="bathroom">
+                <a class="product-card" href="bathroomsupplies.html" data-name="Slim Rolling Laundry Hamper" title="Slim Rolling Laundry Hamper - BATHROOM SUPPLIES">
+                    <div class="product-thumb">
+                        <img src="images/Bathroom-Supplies-31.jpg" alt="Slim Rolling Laundry Hamper" loading="lazy">
+                    </div>
+                    <div class="product-name">Slim Rolling Laundry Hamper</div>
+                    <div class="price-block">$4.60/pc</div>
+                    <div class="product-cat">BATHROOM SUPPLIES</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="bathroom">
+                <a class="product-card" href="bathroomsupplies.html" data-name="Bamboo Laundry Hamper with Liner" title="Bamboo Laundry Hamper with Liner - BATHROOM SUPPLIES">
+                    <div class="product-thumb">
+                        <img src="images/Bathroom-Supplies-32.jpg" alt="Bamboo Laundry Hamper with Liner" loading="lazy">
+                    </div>
+                    <div class="product-name">Bamboo Laundry Hamper with Liner</div>
+                    <div class="price-block">$8.40/pc</div>
+                    <div class="product-cat">BATHROOM SUPPLIES</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="bathroom">
+                <a class="product-card" href="bathroomsupplies.html" data-name="Polyester Bathroom Flocked Rug" title="Polyester Bathroom Flocked Rug - BATHROOM SUPPLIES">
+                    <div class="product-thumb">
+                        <img src="images/Bathroom-Supplies-17.jpg" alt="Polyester Bathroom Flocked Rug" loading="lazy">
+                    </div>
+                    <div class="product-name">Polyester Bathroom Flocked Rug</div>
+                    <div class="price-block">$5.00/pc</div>
+                    <div class="product-cat">BATHROOM SUPPLIES</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="bathroom">
+                <a class="product-card" href="bathroomsupplies.html" data-name="TPE Solid Eco-Friendly Non-Slip Bath Mat" title="TPE Solid Eco-Friendly Non-Slip Bath Mat - BATHROOM SUPPLIES">
+                    <div class="product-thumb">
+                        <img src="images/Bathroom-Supplies-18.jpg" alt="TPE Solid Eco-Friendly Non-Slip Bath Mat" loading="lazy">
+                    </div>
+                    <div class="product-name">TPE Solid Eco-Friendly Non-Slip Bath Mat</div>
+                    <div class="price-block">$2.50/pc</div>
+                    <div class="product-cat">BATHROOM SUPPLIES</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="bathroom">
+                <a class="product-card" href="bathroomsupplies.html" data-name="Polyester Coral Fleece Shower Bath Mats" title="Polyester Coral Fleece Shower Bath Mats - BATHROOM SUPPLIES">
+                    <div class="product-thumb">
+                        <img src="images/Bathroom-Supplies-19.jpg" alt="Polyester Coral Fleece Shower Bath Mats" loading="lazy">
+                    </div>
+                    <div class="product-name">Polyester Coral Fleece Shower Bath Mats</div>
+                    <div class="price-block">$1.20/pc</div>
+                    <div class="product-cat">BATHROOM SUPPLIES</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="bathroom">
+                <a class="product-card" href="bathroomsupplies.html" data-name="Soft Funny Bath Rug for Bathroom" title="Soft Funny Bath Rug for Bathroom - BATHROOM SUPPLIES">
+                    <div class="product-thumb">
+                        <img src="images/Bathroom-Supplies-20.jpg" alt="Soft Funny Bath Rug for Bathroom" loading="lazy">
+                    </div>
+                    <div class="product-name">Soft Funny Bath Rug for Bathroom</div>
+                    <div class="price-block">$3.00/pc</div>
+                    <div class="product-cat">BATHROOM SUPPLIES</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="bathroom">
+                <a class="product-card" href="bathroomsupplies.html" data-name="Anti-Bacteria Machine Made Bathroom Mat for Bathroom Toilet" title="Anti-Bacteria Machine Made Bathroom Mat for Bathroom Toilet - BATHROOM SUPPLIES">
+                    <div class="product-thumb">
+                        <img src="images/Bathroom-Supplies-21.jpg" alt="Anti-Bacteria Machine Made Bathroom Mat for Bathroom Toilet" loading="lazy">
+                    </div>
+                    <div class="product-name">Anti-Bacteria Machine Made Bathroom Mat for Bathroom Toilet</div>
+                    <div class="price-block">$5.00/set</div>
+                    <div class="product-cat">BATHROOM SUPPLIES</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="bathroom">
+                <a class="product-card" href="bathroomsupplies.html" data-name="Customizable Modern Polyester Faux Linen Bath Mat" title="Customizable Modern Polyester Faux Linen Bath Mat - BATHROOM SUPPLIES">
+                    <div class="product-thumb">
+                        <img src="images/Bathroom-Supplies-22.jpg" alt="Customizable Modern Polyester Faux Linen Bath Mat" loading="lazy">
+                    </div>
+                    <div class="product-name">Customizable Modern Polyester Faux Linen Bath Mat</div>
+                    <div class="price-block">$4.00/set</div>
+                    <div class="product-cat">BATHROOM SUPPLIES</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="bathroom">
+                <a class="product-card" href="bathroomsupplies.html" data-name="Cross-border Ins Style Black White Bathroom Absorbent Polyester Floor Mat" title="Cross-border Ins Style Black White Bathroom Absorbent Polyester Floor Mat - BATHROOM SUPPLIES">
+                    <div class="product-thumb">
+                        <img src="images/Bathroom-Supplies-23.jpg" alt="Cross-border Ins Style Black White Bathroom Absorbent Polyester Floor Mat" loading="lazy">
+                    </div>
+                    <div class="product-name">Cross-border Ins Style Black White Bathroom Absorbent Polyester Floor Mat</div>
+                    <div class="price-block">$3.00/pc</div>
+                    <div class="product-cat">BATHROOM SUPPLIES</div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="bathroom">
+                <a class="product-card" href="bathroomsupplies.html" data-name="Customizable Diatom Rubber Bath Mat" title="Customizable Diatom Rubber Bath Mat - BATHROOM SUPPLIES">
+                    <div class="product-thumb">
+                        <img src="images/Bathroom-Supplies-24.jpg" alt="Customizable Diatom Rubber Bath Mat" loading="lazy">
+                    </div>
+                    <div class="product-name">Customizable Diatom Rubber Bath Mat</div>
+                    <div class="price-block">$2.5/pc</div>
+                    <div class="product-cat">BATHROOM SUPPLIES</div>
+                </a>
             </div>
         </div>
+        <div id="dgEmpty" class="all-empty" style="display:none;">No products in this category yet.</div>
+        <nav class="pager" id="dgPager" aria-label="Pagination"></nav>
     </section>
     <a href="https://wa.me/8615267217280?text=Hello,I%20want%20to%20inquire%20wholesale%20price%20and%20MOQ" target="_blank" class="whatsapp-float">
         <i class="bi bi-whatsapp"></i>
@@ -909,11 +1875,7 @@ Flexible-MOQ OEM/ODM customization and worldwide shipping available.</p>
             prodNameText.textContent = name;
             inquireModal.show();
         }
-        document.querySelectorAll('.product-card').forEach(card => {
-            card.addEventListener('click', () => {
-                openInquire(card.dataset.name);
-            });
-        });
+
         document.querySelectorAll('[data-inquire]').forEach(btn => {
             btn.addEventListener('click', () => {
                 openInquire(btn.dataset.inquire);
@@ -928,43 +1890,79 @@ Flexible-MOQ OEM/ODM customization and worldwide shipping available.</p>
                 inquireModal.hide();
             });
         }
-        // 分页：数字与左右箭头联动（只做选中高亮，真实翻页需要更多产品或后端数据）
-        const pagerBtns = Array.from(document.querySelectorAll('.pager-btn'));
-        const pagerPrev = document.getElementById('pagerPrev');
-        const pagerNext = document.getElementById('pagerNext');
-        let pagerIndex = 0;
-        function renderPager() {
-            pagerBtns.forEach((b, i) => b.classList.toggle('active', i === pagerIndex));
-        }
-        if (pagerBtns.length && pagerPrev && pagerNext) {
-            pagerBtns.forEach((btn, i) => {
+        // ================= 该分类下全部产品：筛选 + 真实分页 =================
+        (function () {
+            const PER_PAGE = 8;
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const allCards = Array.from(document.querySelectorAll('#dgGrid .product-card-wrap'));
+            const pagerEl = document.getElementById('dgPager');
+            const emptyEl = document.getElementById('dgEmpty');
+            if (!allCards.length || !pagerEl) return;
+
+            let currentFilter = 'all';
+            let currentPage = 1;
+
+            function matchedCards() {
+                return allCards.filter(card => currentFilter === 'all' || card.dataset.cat === currentFilter);
+            }
+
+            function renderPager(totalPages) {
+                pagerEl.innerHTML = '';
+                if (totalPages <= 1) { pagerEl.style.display = 'none'; return; }
+                pagerEl.style.display = '';
+
+                const prev = document.createElement('button');
+                prev.type = 'button';
+                prev.className = 'pager-arrow';
+                prev.setAttribute('aria-label', 'Previous page');
+                prev.innerHTML = '<i class="bi bi-chevron-left"></i>';
+                prev.addEventListener('click', () => { currentPage = Math.max(1, currentPage - 1); renderProducts(); });
+                pagerEl.appendChild(prev);
+
+                for (let i = 1; i <= totalPages; i++) {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'pager-btn' + (i === currentPage ? ' active' : '');
+                    btn.textContent = i;
+                    btn.addEventListener('click', () => { currentPage = i; renderProducts(); });
+                    pagerEl.appendChild(btn);
+                }
+
+                const next = document.createElement('button');
+                next.type = 'button';
+                next.className = 'pager-arrow';
+                next.setAttribute('aria-label', 'Next page');
+                next.innerHTML = '<i class="bi bi-chevron-right"></i>';
+                next.addEventListener('click', () => { currentPage = Math.min(totalPages, currentPage + 1); renderProducts(); });
+                pagerEl.appendChild(next);
+            }
+
+            function renderProducts() {
+                const matched = matchedCards();
+                const totalPages = Math.max(1, Math.ceil(matched.length / PER_PAGE));
+                if (currentPage > totalPages) currentPage = totalPages;
+                const start = (currentPage - 1) * PER_PAGE;
+
+                allCards.forEach(card => { card.style.display = 'none'; });
+                matched.slice(start, start + PER_PAGE).forEach(card => { card.style.display = ''; });
+
+                if (emptyEl) emptyEl.style.display = matched.length ? 'none' : 'block';
+                renderPager(matched.length ? totalPages : 0);
+            }
+
+            filterBtns.forEach(btn => {
                 btn.addEventListener('click', () => {
-                    pagerIndex = i;
-                    renderPager();
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    currentFilter = btn.dataset.filter;
+                    currentPage = 1;
+                    renderProducts();
                 });
             });
-            pagerPrev.addEventListener('click', () => {
-                pagerIndex = (pagerIndex - 1 + pagerBtns.length) % pagerBtns.length;
-                renderPager();
-            });
-            pagerNext.addEventListener('click', () => {
-                pagerIndex = (pagerIndex + 1) % pagerBtns.length;
-                renderPager();
-            });
-        }
-        // 分类筛选
-        const filterBtns = document.querySelectorAll('.filter-btn');
-        const filterCards = document.querySelectorAll('.product-card-wrap');
-        filterBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                filterBtns.forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-                const cat = btn.dataset.filter;
-                filterCards.forEach(card => {
-                    card.style.display = (cat === 'all' || card.dataset.cat === cat) ? '' : 'none';
-                });
-            });
-        });
+
+            renderProducts();
+        })();
     </script>
 </body>
 </html>
+
