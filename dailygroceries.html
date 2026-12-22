@@ -1,1092 +1,787 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Bathroom supplies wholesale - shower curtains, toothbrush holders, soap dishes, laundry baskets and bath mats. Flexible MOQ, OEM/ODM custom, worldwide shipping.">
-    <meta name="keywords" content="bathroom supplies wholesale, shower curtain supplier, toothbrush holder bulk, bath mat wholesale, laundry basket OEM">
-    <title>Daily Groceries - BIG LAZY Wholesale Supplier</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.min.css">
-    <style>
-        :root {
-            --cream: #f7f3eb;
-            --yellow: #fada54;
-            --softblue: #81cac3;
-            --darktext: #3a3833;
-            --lightgray: #e9e5dd;
-            --whatsapp: #25D366;
-            --footer-green: #4A5938;
-        }
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-        body {
-            background-color: var(--cream);
-            color: var(--darktext);
-            font-family: 'Times New Roman', Georgia, serif;
-            font-size: 15px;
-            line-height: 1.7;
-        }
-        a {
-            text-decoration: none;
-            color: inherit;
-        }
-        /* 顶部通知栏 */
-        .top-notice {
-            background-color: var(--yellow);
-            color: #fff;
-            text-align: center;
-            padding: 6px 0;
-            font-size: 12px;
-            letter-spacing: 0.5px;
-        }
-        /* 头部导航 */
-        .header-nav {
-            padding: 16px 0;
-            border-bottom: 1px solid rgba(90, 99, 75, 0.1);
-            background-color: var(--cream);
-        }
-        .logo-text {
-            font-weight: 600;
-            letter-spacing: 1px;
-            color: var(--yellow);
-            font-size: 20px;
-        }
-        .nav-menu {
-            display: flex;
-            align-items: center;
-            gap: 2rem;
-        }
-        /* 与首页导航一致：靠左右外边距拉开间距（首页就是这么写的） */
-        .nav-menu > a,
-        .nav-menu .dropdown-toggle {
-            margin: 0 12px;
-            font-size: 13px;
-            text-transform: uppercase;
-            letter-spacing: 0.4px;
-            transition: 0.2s;
-            text-decoration: none;
-            color: var(--darktext);
-            white-space: nowrap;
-        }
-        .nav-menu > a:hover,
-        .nav-menu .dropdown-toggle:hover {
-            color: var(--yellow);
-        }
-        /* 笔记本宽度下略微收紧，避免导航挤到图标 */
-        @media (min-width: 992px) and (max-width: 1199px) {
-            .nav-menu > a,
-            .nav-menu .dropdown-toggle {
-                margin: 0 6px;
-                font-size: 12px;
-            }
-        }
-        /* 当前所在分类高亮 */
-        .nav-menu .dropdown-toggle.active,
-        .nav-menu a.active {
-            color: var(--yellow);
-        }
-        .dropdown:hover .dropdown-menu {
-            display: block;
-            margin-top: 0;
-        }
-        .dropdown-menu {
-            background-color: #ffc0cb;
-            border: 1px solid #ffb6c1;
-            border-radius: 8px;
-            overflow: hidden;
-        }
-        .dropdown-menu .dropdown-item {
-            color: #4a1a22;
-            font-size: 13px;
-        }
-        .dropdown-menu .dropdown-item:hover {
-            background-color: #ff9fb0;
-            color: #fff;
-        }
-        .header-icons span {
-            margin-left: 16px;
-            font-size: 16px;
-            cursor: pointer;
-            transition: color 0.2s;
-        }
-        .header-icons span:hover {
-            color: var(--yellow);
-        }
-        /* ========== 移动端汉堡菜单 ========== */
-        .hamburger {
-            display: none;
-            font-size: 24px;
-            cursor: pointer;
-        }
-        .mobile-nav {
-            display: none;
-            width: 100%;
-            padding: 16px;
-            border-top: 1px solid rgba(90, 99, 75, 0.1);
-            flex-direction: column;
-            gap: 14px;
-        }
-        .mobile-nav a {
-            text-transform: uppercase;
-            font-size: 14px;
-        }
-        .mobile-nav.show {
-            display: flex;
-        }
-        /* ========== 分类页顶部 Banner：固定比例横幅 + 文字叠在图上（与 HOME STORAGE 一致） ========== */
-        /* 横幅比例与 About Us / Delivery / OEM 页统一：1872 : 683 */
-        .page-hero {
-            position: relative;
-            margin: 0;
-            padding: 0;
-            aspect-ratio: 1872 / 683;
-            min-height: 400px;
-            overflow: hidden;
-            background-color: var(--cream);
-        }
-        .page-hero-img {
-            position: absolute;
-            inset: 0;
-            display: block;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center center;
-            z-index: 0;
-        }
-        /* 图中间一层很淡的奶油色蒙版，保证文字读得清，图片本身不裁不变形 */
-        .page-hero::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            z-index: 1;
-            background: radial-gradient(ellipse 62% 72% at 50% 50%,
-                rgba(250, 247, 240, 0.90) 0%,
-                rgba(250, 247, 240, 0.62) 42%,
-                rgba(250, 247, 240, 0) 74%);
-            pointer-events: none;
-        }
-        .page-hero-inner {
-            position: absolute;
-            inset: 0;
-            z-index: 2;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 0 24px;
-        }
-        .breadcrumb-line {
-            font-size: 11px;
-            letter-spacing: 1.4px;
-            text-transform: uppercase;
-            color: #6b6459;
-            margin-bottom: 16px;
-        }
-        .breadcrumb-line a:hover {
-            color: var(--yellow);
-        }
-        .page-hero h1 {
-            font-size: 40px;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            margin: 0 0 14px;
-            color: var(--darktext);
-        }
-        .page-hero p {
-            font-size: 13px;
-            letter-spacing: 0.5px;
-            color: #6f6a60;
-            max-width: 620px;
-            margin: 0 auto;
-        }
-        /* ========== 无 banner 图版本：只有标题文字，产品紧跟其后 ========== */
-        .page-hero-plain {
-            aspect-ratio: auto;
-            min-height: 0;
-            padding: 44px 16px 8px;
-            background-color: var(--cream);
-        }
-        .page-hero-plain::before {
-            display: none;
-        }
-        .page-hero-plain .page-hero-inner {
-            position: static;
-            inset: auto;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: 0;
-        }
-        .page-hero-plain + .filter-bar {
-            padding-top: 18px;
-        }
-        /* ========== 筛选标签：无下划线，悬停 / 选中只用黄色文字 ========== */
-        .filter-bar {
-            text-align: center;
-            padding: 46px 16px 34px;
-        }
-        .filter-bar small {
-            display: block;
-            font-size: 11px;
-            letter-spacing: 1.6px;
-            color: #8a8579;
-            text-transform: uppercase;
-            margin-bottom: 18px;
-        }
-        .filter-btn {
-            background: transparent;
-            border: none;
-            border-bottom: none;
-            color: #4f4a42;
-            margin: 0 12px 10px;
-            font-size: 14px;
-            letter-spacing: 0.8px;
-            text-transform: uppercase;
-            padding: 0;
-            transition: color 0.25s;
-            cursor: pointer;
-            font-family: inherit;
-        }
-        .filter-btn:hover {
-            color: var(--yellow);
-        }
-        .filter-btn.active {
-            color: var(--yellow);
-        }
-        /* ========== 产品卡片：图片 + 品名 + 价格（图片上无任何文字） ========== */
-        .product-card {
-            text-align: center;
-            margin-bottom: 44px;
-            cursor: pointer;
-        }
-        .product-thumb {
-            background-color: #ffffff;
-            border-radius: 10px;
-            overflow: hidden;
-            padding: 14px;
-            transition: box-shadow 0.3s ease;
-        }
-        .product-card:hover .product-thumb {
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
-        }
-        .product-thumb img {
-            width: 100%;
-            aspect-ratio: 1 / 1;
-            object-fit: contain;
-            display: block;
-            transition: transform 0.4s ease;
-        }
-        .product-card:hover .product-thumb img {
-            transform: scale(1.03);
-        }
-        .product-name {
-            font-size: 15px;
-            letter-spacing: 0.2px;
-            color: var(--darktext);
-            margin: 14px 0 4px;
-            line-height: 1.5;
-        }
-        .price-block {
-            font-size: 14px;
-            letter-spacing: 0.3px;
-            color: #6f6a60;
-        }
-        /* 图片还没上传时的占位块（不会出现破图图标） */
-        .product-thumb.img-missing {
-            aspect-ratio: 1 / 1;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: linear-gradient(180deg, #fbf8f2 0%, #f3eee3 100%);
-        }
-        .product-thumb.img-missing::after {
-            content: "PHOTO COMING SOON";
-            font-size: 10px;
-            letter-spacing: 1.6px;
-            color: #b5ac9a;
-            text-align: center;
-        }
-        /* 该风格下暂无产品时的提示 */
-        .products-empty {
-            display: none;
-            flex: 0 0 100%;
-            text-align: center;
-            padding: 60px 16px;
-            font-size: 14px;
-            letter-spacing: 0.3px;
-            color: #8a8579;
-        }
-        /* ========== 产品网格容器整体收窄，图片小一点 ========== */
-        .products-section {
-            max-width: 980px;
-        }
-        /* 筛选后剩下的产品居中排列，不会都挤在左边 */
-        .products-section .row {
-            justify-content: center;
-        }
-        /* ========== 分页数字 ========== */
-        .pager {
-            max-width: 980px;
-            margin: -8px auto 46px;
-            text-align: center;
-        }
-        .pager-btn {
-            width: 34px;
-            height: 34px;
-            margin: 0 4px;
-            border: 1px solid transparent;
-            border-radius: 50%;
-            background: transparent;
-            color: #6f6a60;
-            font-family: inherit;
-            font-size: 14px;
-            line-height: 1;
-            cursor: pointer;
-            transition: 0.25s;
-        }
-        .pager-btn:hover {
-            color: var(--darktext);
-            border-color: #d8d2c6;
-        }
-        .pager-btn.active {
-            background-color: var(--yellow);
-            border-color: var(--yellow);
-            color: #ffffff;
-        }
-        .pager-arrow {
-            width: 34px;
-            height: 34px;
-            margin: 0 2px;
-            border: none;
-            border-radius: 50%;
-            background: transparent;
-            color: #6f6a60;
-            font-size: 13px;
-            line-height: 1;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: 0.25s;
-        }
-        .pager-arrow:hover {
-            color: var(--darktext);
-            background-color: #efe9dd;
-        }
-        /* ========== 6 张圆形小图 ========== */
-        .thumb-strip {
-            padding: 4px 0 10px;
-        }
-        /* 小图上方的标题 */
-        .thumb-title {
-            text-align: center;
-            font-size: 15px;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            color: var(--darktext);
-            margin: 0 0 26px;
-        }
-        /* 与上方产品区同宽，左右留白对齐 */
-        .thumb-strip .container {
-            max-width: 980px;
-        }
-        /* 六等分自适应：不管屏幕多宽，圆形始终一样大、始终是正圆 */
-        .thumb-grid {
-            display: grid;
-            grid-template-columns: repeat(6, minmax(0, 1fr));
-            gap: 1.25rem;
-        }
-        .thumb-item {
-            aspect-ratio: 1 / 1;
-            border-radius: 50%;
-            overflow: hidden;
-            background-color: #ffffff;
-            padding: 0;
-            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
-            transition: box-shadow 0.3s ease;
-            position: relative;
-            cursor: pointer;
-        }
-        .thumb-item:hover {
-            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
-        }
-        /* 悬停时圆图上浮现 VIEW DETAILS */
-        .thumb-item::after {
-            content: "VIEW DETAILS";
-            position: absolute;
-            inset: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: rgba(58, 56, 51, 0.42);
-            color: #ffffff;
-            font-size: 11px;
-            letter-spacing: 1.6px;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-        .thumb-item:hover::after,
-        .thumb-item:focus-visible::after {
-            opacity: 1;
-        }
-        .thumb-item:focus-visible {
-            outline: 2px solid var(--yellow);
-            outline-offset: 3px;
-        }
-        /* ============ 搜索弹窗（与 homestorage 一致） ============ */
-        #searchModal .modal-content {
-            background: var(--cream);
-        }
-        /* 弹窗宽度：电脑上和 homestorage 一样是一张“宽横幅”，约占屏幕 2/3 */
-        @media (min-width: 992px) {
-            #searchModal .modal-dialog {
-                max-width: clamp(800px, 66vw, 1150px);
-            }
-        }
-        #headerSearchInput {
-            padding: 12px 14px;
-            font-size: 15px;
-            font-family: inherit;
-            border: 1px solid var(--lightgray);
-        }
-        #headerSearchInput:focus {
-            border-color: var(--yellow);
-            box-shadow: none;
-        }
-        .search-hint {
-            font-size: 12px;
-            color: #8b8578;
-            margin-top: 14px;
-            letter-spacing: .3px;
-        }
-        .search-chips {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 8px;
-            margin-top: 12px;
-            font-size: 12px;
-            color: #8b8578;
-        }
-        .search-chips button {
-            border: 1px solid #ded8ca;
-            background: #fbf8f2;
-            padding: 5px 12px;
-            font-size: 12px;
-            color: #5f5a4f;
-            font-family: inherit;
-            cursor: pointer;
-            transition: .2s;
-        }
-        .search-chips button:hover {
-            border-color: var(--yellow);
-            color: #8B5A2B;
-            background: #fff;
-        }
-        #searchSuggest {
-            position: absolute;
-            top: 100%;
-            left: 0;
-            right: 0;
-            z-index: 9999;
-            display: none;
-            max-height: 320px;
-            overflow-y: auto;
-            background: #fff;
-            border: 1px solid var(--lightgray);
-            border-top: 0;
-            box-shadow: 0 10px 22px rgba(0,0,0,.08);
-            scrollbar-width: thin;
-        }
-        @media (max-width: 767.98px) {
-            #searchModal .modal-content { min-height: 0; }
-            #searchSuggest {
-                position: static;
-                max-height: 46vh;
-                box-shadow: none;
-                border-top: 1px solid var(--lightgray);
-            }
-        }
-        .suggest-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 14px;
-            padding: 11px 14px;
-            cursor: pointer;
-            border-bottom: 1px solid rgba(90,99,75,.08);
-            transition: .15s;
-        }
-        .suggest-item:last-child {
-            border-bottom: 0;
-        }
-        .suggest-item:hover,
-        .suggest-item.active {
-            background: #fffdf5;
-            padding-left: 18px;
-        }
-        .suggest-item .s-name {
-            font-size: 14px;
-            color: var(--darktext);
-            flex: 1 1 auto;
-            min-width: 0;
-            overflow-wrap: anywhere;
-        }
-        .suggest-item .s-name mark {
-            background: rgba(250,218,84,.6);
-            color: inherit;
-            padding: 0 1px;
-        }
-        .suggest-item .s-cat {
-            font-size: 11px;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            color: #a8a294;
-            white-space: nowrap;
-            flex: 0 0 auto;
-        }
-        @media (max-width: 575.98px) {
-            .suggest-item { gap: 8px; padding: 10px 12px; }
-            .suggest-item .s-cat { font-size: 10px; letter-spacing: .5px; }
-        }
-        .suggest-empty {
-            padding: 16px 14px;
-            font-size: 13px;
-            color: #8b8578;
-        }
-        .suggest-empty a {
-            color: #8B5A2B;
-            border-bottom: 1px solid rgba(139,90,43,.35);
-        }
-        /* 图片撑满整个圆、按圆裁切，四面都不留白 */
-        .thumb-item img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center;
-            display: block;
-            transition: transform 0.4s ease;
-        }
-        .thumb-item:hover img {
-            transform: scale(1.06);
-        }
-        /* ========== 产品详情弹窗：左图 + 副图缩略，右侧参数 ========== */
-        .detail-dialog {
-            max-width: 1100px;
-        }
-        .detail-modal {
-            position: relative;
-            background-color: var(--cream);
-            border: none;
-            border-radius: 10px;
-            padding: 24px 26px 28px !important;
-        }
-        .detail-close {
-            position: absolute;
-            top: 18px;
-            right: 18px;
-            z-index: 5;
-            width: 36px;
-            height: 36px;
-            border: none;
-            border-radius: 50%;
-            background: #fff;
-            color: #4f4a42;
-            font-size: 15px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
-            transition: 0.2s;
-        }
-        .detail-close:hover {
-            background: var(--yellow);
-            color: #fff;
-        }
-        .detail-main-img {
-            background: #fff;
-            border-radius: 8px;
-            overflow: hidden;
-            aspect-ratio: 1 / 1;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .detail-main-img img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-        /* 图片还没上传时，弹窗主图位置显示 PHOTO COMING SOON，不出现破图 */
-        .detail-main-img.img-missing img {
-            display: none;
-        }
-        .detail-main-img.img-missing::after {
-            content: "PHOTO COMING SOON";
-            font-size: 11px;
-            letter-spacing: 1.8px;
-            color: #b5ac9a;
-        }
-        @media (max-width: 767.98px) {
-            .detail-main-img.img-missing {
-                aspect-ratio: auto;
-                height: 210px;
-            }
-        }
-        .detail-thumbs {
-            display: flex;
-            gap: 14px;
-            margin-top: 16px;
-            flex-wrap: wrap;
-        }
-        .detail-thumb {
-            width: 66px;
-            height: 66px;
-            border-radius: 8px;
-            overflow: hidden;
-            background: #fff;
-            border: 2px solid transparent;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-        .detail-thumb.active {
-            border-color: var(--yellow);
-        }
-        .detail-thumb img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-        .detail-info {
-            padding-left: 34px;
-        }
-        @media (min-width: 768px) {
-            .detail-img-col {
-                flex: 0 0 44%;
-                max-width: 44%;
-            }
-            .detail-info-col {
-                flex: 0 0 56%;
-                max-width: 56%;
-            }
-        }
-        .detail-cat {
-            display: inline-block;
-            font-size: 12px;
-            letter-spacing: 1.4px;
-            text-transform: uppercase;
-            color: #6f6a60;
-            background: #fff;
-            border-radius: 20px;
-            padding: 7px 18px;
-            margin-bottom: 18px;
-        }
-        .detail-name {
-            font-size: 24px;
-            line-height: 1.35;
-            color: var(--darktext);
-            margin: 0 0 14px;
-        }
-        .detail-price {
-            font-size: 19px;
-            color: #6f6a60;
-            letter-spacing: 0.3px;
-            margin-bottom: 16px;
-        }
-        .detail-desc {
-            font-size: 14px;
-            color: #6f6a60;
-            margin-bottom: 22px;
-        }
-        .detail-spec {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 14px;
-            margin-bottom: 24px;
-        }
-        .detail-spec tr {
-            border-bottom: 1px solid rgba(90,99,75,0.12);
-        }
-        .detail-spec tr:last-child {
-            border-bottom: none;
-        }
-        .detail-spec td {
-            padding: 12px 0;
-            vertical-align: top;
-        }
-        .detail-spec td.spec-label {
-            width: 44%;
-            color: #7a7568;
-            letter-spacing: 0.2px;
-        }
-        .detail-spec td.spec-value {
-            color: var(--darktext);
-            padding-left: 16px;
-        }
-        .detail-actions {
-            display: flex;
-            gap: 14px;
-            align-items: stretch;
-        }
-        .btn-inquire {
-            flex: 1.15;
-            background: var(--yellow);
-            color: #fff;
-            border: none;
-            border-radius: 999px;
-            padding: 17px 24px;
-            font-size: 16px;
-            letter-spacing: 0.3px;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-        .btn-inquire:hover {
-            opacity: 0.9;
-        }
-        .btn-whatsapp {
-            flex: 1;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            background: var(--whatsapp);
-            color: #fff;
-            border-radius: 999px;
-            padding: 17px 24px;
-            font-size: 16px;
-            text-decoration: none;
-            transition: 0.2s;
-        }
-        .btn-whatsapp:hover {
-            opacity: 0.9;
-            color: #fff;
-        }
-        @media (max-width: 991px) {
-            .detail-info {
-                padding-left: 12px;
-                padding-top: 10px;
-            }
-            .detail-name { font-size: 20px; }
-        }
-        @media (max-width: 768px) {
-            .detail-modal { padding: 18px 16px 22px !important; }
-            .detail-name { font-size: 18px; }
-            .detail-thumb { width: 56px; height: 56px; }
-            .btn-inquire, .btn-whatsapp { font-size: 14px; padding: 14px 16px; }
-        }
-        /* WhatsApp悬浮按钮 */
-        .whatsapp-float {
-            position: fixed;
-            right: 25px;
-            bottom: 25px;
-            width: 55px;
-            height: 55px;
-            border-radius: 50%;
-            background-color: var(--whatsapp);
-            color: #fff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 28px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-            z-index: 999;
-            transition: 0.2s;
-        }
-        .whatsapp-float:hover {
-            transform: scale(1.1);
-        }
-        /* 询价弹窗 */
-        .modal-content {
-            background-color: var(--cream);
-            border: none;
-            border-radius: 6px;
-        }
-        .modal-header {
-            border-bottom: 1px solid rgba(90, 99, 75, 0.15);
-        }
-        .form-control, .form-select {
-            background: #fff;
-            border: 1px solid #ddd;
-        }
-        .submit-inquire {
-            background: var(--yellow);
-            color: #fff;
-            border: none;
-            padding: 10px;
-        }
-        /* ========== 绿色三栏页脚 ========== */
-        .site-footer {
-            background-color: var(--footer-green);
-            color: #ffffff;
-            font-family: 'Times New Roman', Georgia, serif;
-            font-size: 13px;
-            line-height: 1.6;
-            padding: 48px 24px 24px;
-            margin-top: 60px;
-        }
-        .footer-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 32px;
-        }
-        .footer-heading {
-            font-size: 12px;
-            letter-spacing: 0.5px;
-            margin: 0 0 12px;
-            opacity: 0.9;
-            text-transform: uppercase;
-        }
-        .footer-links {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-        }
-        .footer-links li {
-            margin: 6px 0;
-        }
-        .footer-links a {
-            color: #fff;
-            text-decoration: none;
-            opacity: 0.85;
-        }
-        .footer-links a:hover {
-            opacity: 1;
-            text-decoration: underline;
-        }
-        .follow-btn {
-            background: #f390a3;
-            color: #ffffff;
-            border: none;
-            border-radius: 24px;
-            padding: 12px 30px;
-            font-size: 16px;
-            font-weight: 500;
-            cursor: pointer;
-            white-space: nowrap;
-        }
-        .follow-btn:hover {
-            opacity: 0.9;
-        }
-        .social-icons {
-            display: flex;
-            gap: 12px;
-            opacity: 0.8;
-        }
-        .social-icons i {
-            font-size: 16px;
-        }
-        .newsletter-form {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            margin-top: 8px;
-        }
-        .newsletter-form input {
-            padding: 6px;
-            border: none;
-        }
-        .newsletter-form button {
-            width: fit-content;
-            padding: 5px 14px;
-            border: 0;
-            background: #fff;
-            color: #222;
-        }
-        .footer-copyright {
-            max-width: 1200px;
-            margin: 32px auto 0;
-            padding-top: 16px;
-            border-top: 1px solid rgba(255,255,255,0.15);
-            font-size: 11px;
-            opacity: 0.7;
-        }
-        /* ====================== 移动端适配 ====================== */
-        @media (max-width: 768px) {
-            .nav-menu {
-                display: none !important;
-            }
-            .hamburger {
-                display: block;
-            }
-            /* 手机上不再按 1872:683 压扁，改固定高度（与 HOME STORAGE 手机端一致），图片仍 cover 铺满 */
-            .page-hero {
-                padding: 0;
-                aspect-ratio: auto;
-                min-height: 0;
-                height: 340px;
-            }
-            .page-hero h1 {
-                font-size: 22px;
-                letter-spacing: 2px;
-                margin-bottom: 8px;
-            }
-            .breadcrumb-line {
-                font-size: 9px;
-                letter-spacing: 1px;
-                margin-bottom: 10px;
-            }
-            .page-hero p {
-                font-size: 11px;
-            }
-            .page-hero-plain {
-                height: auto;
-                padding: 26px 12px 4px;
-            }
-            .filter-bar {
-                padding: 34px 12px 24px;
-            }
-            .filter-btn {
-                margin: 0 8px 10px;
-                font-size: 13px;
-            }
-            /* 手机上一行放 3 个圆，大小跟着屏宽自动缩放 */
-            .thumb-grid {
-                grid-template-columns: repeat(3, minmax(0, 1fr));
-                gap: 0.9rem;
-            }
-            .footer-container {
-                grid-template-columns: 1fr;
-            }
-            .whatsapp-float {
-                width: 48px;
-                height: 48px;
-                font-size: 24px;
-                right: 16px;
-                bottom: 16px;
-            }
-            .modal-dialog {
-                margin: 16px;
-            }
-            .product-card {
-                margin-bottom: 30px;
-            }
-            .product-thumb {
-                padding: 8px;
-            }
-            .product-name {
-                font-size: 13px;
-                margin: 10px 0 3px;
-            }
-            .price-block {
-                font-size: 13px;
-            }
-        }
-        @media (max-width: 480px) {
-            .page-hero {
-                height: 300px;
-            }
-            .page-hero-plain {
-                height: auto;
-                padding: 22px 12px 4px;
-            }
-            .page-hero h1 {
-                font-size: 22px;
-            }
-            .product-name {
-                font-size: 12.5px;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Bathroom supplies wholesale - shower curtains, toothbrush holders, soap dishes, laundry baskets and bath mats. Flexible MOQ, OEM/ODM custom, worldwide shipping.">
+<meta name="keywords" content="bathroom supplies wholesale, shower curtain supplier, toothbrush holder bulk, bath mat wholesale, laundry basket OEM">
+<title>Daily Groceries - BIG LAZY Wholesale Supplier</title>
+<link rel="canonical" href="https://abiglazy.com/dailygroceries.html">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.min.css">
+<style>
+:root{
+    --cream:#f7f3eb;
+    --yellow:#fada54;
+    --softblue:#81cac3;
+    --darktext:#3a3833;
+    --lightgray:#e9e5dd;
+    --whatsapp:#25D366;
+    --footer-green:#4A5938;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+    background-color:var(--cream);
+    color:var(--darktext);
+    font-family:'Times New Roman',Georgia,serif;
+    font-size:15px;
+    line-height:1.7;
+}
+a{text-decoration:none;color:inherit}
+
+/* 顶部通知栏 */
+.top-notice{
+    background-color:var(--yellow);
+    color:#fff;
+    text-align:center;
+    padding:6px 0;
+    font-size:12px;
+    letter-spacing:.5px;
+}
+
+/* 头部导航 */
+.header-nav{
+    padding:16px 0;
+    border-bottom:1px solid rgba(90,99,75,.1);
+    background-color:var(--cream);
+}
+.logo-text{font-weight:600;letter-spacing:1px;color:var(--yellow);font-size:20px}
+.nav-menu{display:flex;align-items:center;gap:2rem}
+.nav-menu > a,
+.nav-menu .dropdown-toggle{
+    margin:0 12px;
+    font-size:13px;
+    text-transform:uppercase;
+    letter-spacing:.4px;
+    transition:.2s;
+    text-decoration:none;
+    color:var(--darktext);
+    white-space:nowrap;
+}
+.nav-menu > a:hover,
+.nav-menu .dropdown-toggle:hover{color:var(--yellow)}
+@media (min-width:992px) and (max-width:1199px){
+    .nav-menu > a,
+    .nav-menu .dropdown-toggle{margin:0 6px;font-size:12px}
+}
+.nav-menu .dropdown-toggle.active,
+.nav-menu a.active{color:var(--yellow)}
+.dropdown:hover .dropdown-menu{display:block;margin-top:0}
+.dropdown-menu{
+    background-color:#ffc0cb;
+    border:1px solid #ffb6c1;
+    border-radius:8px;
+    overflow:hidden;
+}
+.dropdown-menu .dropdown-item{color:#4a1a22;font-size:13px}
+.dropdown-menu .dropdown-item:hover{background-color:#ff9fb0;color:#fff}
+.header-icons span{
+    margin-left:16px;
+    font-size:16px;
+    cursor:pointer;
+    transition:color .2s;
+    display:inline-flex;
+    align-items:center;
+}
+.header-icons span:hover{color:var(--yellow)}
+.header-icons span small{font-size:12px;margin-left:4px}
+
+/* 移动端汉堡菜单 */
+.hamburger{display:none;font-size:24px;cursor:pointer}
+.mobile-nav{
+    display:none;
+    width:100%;
+    padding:16px;
+    border-top:1px solid rgba(90,99,75,.1);
+    flex-direction:column;
+    gap:14px;
+}
+.mobile-nav a{text-transform:uppercase;font-size:14px}
+.mobile-nav.show{display:flex}
+
+/* 分类页顶部 Banner */
+.page-hero{
+    position:relative;
+    margin:0;
+    padding:0;
+    aspect-ratio:1872 / 683;
+    min-height:400px;
+    overflow:hidden;
+    background-color:var(--cream);
+}
+.page-hero-img{
+    position:absolute;
+    inset:0;
+    display:block;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:center center;
+    z-index:0;
+}
+.page-hero::before{
+    content:'';
+    position:absolute;
+    inset:0;
+    z-index:1;
+    background:linear-gradient(180deg,
+        rgba(250,247,240,.55) 0%,
+        rgba(250,247,240,0) 20%,
+        rgba(250,247,240,0) 80%,
+        rgba(250,247,240,.55) 100%);
+    pointer-events:none;
+}
+.page-hero-inner{
+    position:absolute;
+    inset:0;
+    z-index:2;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:0 24px;
+}
+.breadcrumb-line{
+    font-size:11px;
+    letter-spacing:1.4px;
+    text-transform:uppercase;
+    color:#6b6459;
+    margin-bottom:16px;
+}
+.breadcrumb-line a:hover{color:var(--yellow)}
+.page-hero h1{
+    font-size:40px;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    margin:0 0 14px;
+    color:var(--darktext);
+}
+.page-hero p{
+    font-size:13px;
+    letter-spacing:.5px;
+    color:#6f6a60;
+    max-width:620px;
+    margin:0 auto;
+}
+
+/* 筛选标签 */
+.filter-bar{text-align:center;padding:46px 16px 34px}
+.filter-bar small{
+    display:block;
+    font-size:11px;
+    letter-spacing:1.6px;
+    color:#8a8579;
+    text-transform:uppercase;
+    margin-bottom:18px;
+}
+.filter-btn{
+    background:transparent;
+    border:none;
+    color:#4f4a42;
+    margin:0 12px 10px;
+    font-size:14px;
+    letter-spacing:.8px;
+    text-transform:uppercase;
+    padding:0;
+    transition:color .25s;
+    cursor:pointer;
+    font-family:inherit;
+}
+.filter-btn:hover{color:var(--yellow)}
+.filter-btn.active{color:var(--yellow)}
+
+/* 产品卡片 */
+.product-card{text-align:center;margin-bottom:44px;cursor:pointer}
+.product-thumb{
+    background-color:#fff;
+    border-radius:10px;
+    overflow:hidden;
+    padding:14px;
+    transition:box-shadow .3s ease;
+}
+.product-card:hover .product-thumb{box-shadow:0 8px 20px rgba(0,0,0,.08)}
+.product-thumb img{
+    width:100%;
+    aspect-ratio:1 / 1;
+    object-fit:contain;
+    display:block;
+    transition:transform .4s ease;
+}
+.product-card:hover .product-thumb img{transform:scale(1.03)}
+.product-name{
+    font-size:15px;
+    letter-spacing:.2px;
+    color:var(--darktext);
+    margin:14px 0 4px;
+    line-height:1.5;
+}
+.price-block{font-size:14px;letter-spacing:.3px;color:#6f6a60}
+.product-thumb.img-missing{
+    aspect-ratio:1 / 1;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:linear-gradient(180deg,#fbf8f2 0%,#f3eee3 100%);
+}
+.product-thumb.img-missing::after{
+    content:"PHOTO COMING SOON";
+    font-size:10px;
+    letter-spacing:1.6px;
+    color:#b5ac9a;
+    text-align:center;
+}
+/* 详情弹窗主图缺图时显示占位文案，不出现破图标 */
+.detail-main-img.img-missing{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:linear-gradient(180deg,#fbf8f2 0%,#f3eee3 100%);
+}
+.detail-main-img.img-missing::after{
+    content:"PHOTO COMING SOON";
+    font-size:11px;
+    letter-spacing:1.8px;
+    color:#b5ac9a;
+}
+.products-empty{
+    display:none;
+    flex:0 0 100%;
+    text-align:center;
+    padding:60px 16px;
+    font-size:14px;
+    letter-spacing:.3px;
+    color:#8a8579;
+}
+.products-section{max-width:980px}
+.products-section .row{justify-content:center}
+
+/* 分页 */
+.pager{max-width:980px;margin:-8px auto 46px;text-align:center}
+.pager-btn{
+    width:34px;height:34px;
+    margin:0 4px;
+    border:1px solid transparent;
+    border-radius:50%;
+    background:transparent;
+    color:#6f6a60;
+    font-family:inherit;
+    font-size:14px;
+    line-height:1;
+    cursor:pointer;
+    transition:.25s;
+}
+.pager-btn:hover{color:var(--darktext);border-color:#d8d2c6}
+.pager-btn.active{background-color:var(--yellow);border-color:var(--yellow);color:#fff}
+.pager-arrow{
+    width:34px;height:34px;
+    margin:0 2px;
+    border:none;
+    border-radius:50%;
+    background:transparent;
+    color:#6f6a60;
+    font-size:13px;
+    line-height:1;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    transition:.25s;
+}
+.pager-arrow:hover{color:var(--darktext);background-color:#efe9dd}
+
+/* YOU MAY LIKE 圆形小图 */
+.thumb-strip{padding:4px 0 10px}
+.thumb-title{
+    text-align:center;
+    font-size:15px;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    color:var(--darktext);
+    margin:0 0 26px;
+}
+.thumb-strip .container{max-width:980px}
+.thumb-grid{
+    display:grid;
+    grid-template-columns:repeat(6,minmax(0,1fr));
+    gap:1.25rem;
+}
+.thumb-item{
+    display:block;
+    aspect-ratio:1 / 1;
+    border-radius:50%;
+    overflow:hidden;
+    background-color:#fff;
+    padding:0;
+    border:0;
+    font:inherit;
+    cursor:pointer;
+    box-shadow:0 4px 14px rgba(0,0,0,.05);
+    transition:box-shadow .3s ease;
+    position:relative;
+}
+.thumb-item:hover{box-shadow:0 10px 24px rgba(0,0,0,.14)}
+/* 悬停时圆图上浮现 VIEW DETAILS */
+.thumb-item::after{
+    content:"VIEW DETAILS";
+    position:absolute;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:rgba(58,56,51,.42);
+    color:#fff;
+    font-size:11px;
+    letter-spacing:1.6px;
+    opacity:0;
+    transition:opacity .3s ease;
+    pointer-events:none;
+}
+.thumb-item:hover::after,
+.thumb-item:focus-visible::after{opacity:1}
+.thumb-item:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
+.thumb-item img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:center;
+    display:block;
+    transition:transform .4s ease;
+}
+.thumb-item:hover img{transform:scale(1.06)}
+.thumb-item.img-missing{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:linear-gradient(180deg,#fbf8f2 0%,#eee8db 100%);
+}
+.thumb-item.img-missing::after{
+    content:"COMING SOON";
+    font-size:9px;
+    letter-spacing:1.2px;
+    color:#b5ac9a;
+    text-align:center;
+}
+
+/* 产品详情弹窗 */
+.detail-modal{position:relative;border-radius:14px;overflow:hidden}
+.detail-close{
+    position:absolute;
+    top:14px;right:14px;
+    z-index:5;
+    width:32px;height:32px;
+    border:none;
+    border-radius:50%;
+    background:#fff;
+    color:var(--darktext);
+    font-size:15px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    box-shadow:0 2px 8px rgba(0,0,0,.1);
+    transition:.2s;
+}
+.detail-close:hover{background:var(--yellow);color:#fff}
+.detail-main-img{
+    background:#fff;
+    border-radius:10px;
+    overflow:hidden;
+    aspect-ratio:1 / 1;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+.detail-main-img img{width:100%;height:100%;object-fit:contain;display:block}
+.detail-thumbs{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.detail-thumb{
+    width:64px;height:64px;
+    border-radius:8px;
+    overflow:hidden;
+    background:#fff;
+    border:2px solid transparent;
+    padding:4px;
+    cursor:pointer;
+    transition:.2s;
+}
+.detail-thumb.active{border-color:var(--yellow)}
+.detail-thumb img{width:100%;height:100%;object-fit:contain;display:block}
+.detail-cat{
+    display:inline-block;
+    font-size:11px;
+    letter-spacing:1.2px;
+    text-transform:uppercase;
+    color:#8a8579;
+    background:#fff;
+    border-radius:20px;
+    padding:4px 12px;
+    margin-bottom:10px;
+}
+.detail-name{font-size:20px;line-height:1.4;color:var(--darktext);margin:0 0 8px}
+.detail-price{font-size:18px;color:#6f6a60;letter-spacing:.3px;margin-bottom:12px}
+.detail-desc{font-size:13px;color:#6f6a60;margin-bottom:16px}
+.detail-spec{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:20px}
+.detail-spec td{
+    padding:9px 10px;
+    border-bottom:1px solid rgba(90,99,75,.12);
+    vertical-align:top;
+}
+.detail-spec td.spec-label{width:38%;color:#8a8579;letter-spacing:.3px;white-space:nowrap}
+.detail-spec td.spec-value{color:var(--darktext)}
+.detail-actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn-inquire{
+    flex:1;
+    min-width:150px;
+    background:var(--yellow);
+    color:#fff;
+    border:none;
+    border-radius:24px;
+    padding:12px 22px;
+    font-size:14px;
+    letter-spacing:.5px;
+    cursor:pointer;
+    transition:.2s;
+    font-family:inherit;
+}
+.btn-inquire:hover{opacity:.9}
+.btn-whatsapp{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    background:var(--whatsapp);
+    color:#fff;
+    border-radius:24px;
+    padding:12px 22px;
+    font-size:14px;
+    text-decoration:none;
+    transition:.2s;
+}
+.btn-whatsapp:hover{opacity:.9;color:#fff}
+@media (max-width:768px){
+    .detail-modal{padding:18px!important}
+    .detail-name{font-size:17px}
+    .detail-thumb{width:54px;height:54px}
+}
+
+/* WhatsApp 悬浮按钮 */
+.whatsapp-float{
+    position:fixed;
+    right:25px;bottom:25px;
+    width:55px;height:55px;
+    border-radius:50%;
+    background-color:var(--whatsapp);
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:28px;
+    box-shadow:0 4px 12px rgba(0,0,0,.15);
+    z-index:999;
+    transition:.2s;
+}
+.whatsapp-float:hover{transform:scale(1.1)}
+
+/* 弹窗通用 */
+.modal-content{background-color:var(--cream);border:none;border-radius:6px}
+.modal-header{border-bottom:1px solid rgba(90,99,75,.15)}
+.form-control,.form-select{background:#fff;border:1px solid #ddd}
+.submit-inquire{background:var(--yellow);color:#fff;border:none;padding:10px}
+
+/* 绿色三栏页脚 */
+.site-footer{
+    background-color:var(--footer-green);
+    color:#fff;
+    font-family:'Times New Roman',Georgia,serif;
+    font-size:13px;
+    line-height:1.6;
+    padding:48px 24px 24px;
+    margin-top:60px;
+}
+.footer-container{
+    max-width:1200px;
+    margin:0 auto;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:32px;
+}
+.footer-heading{
+    font-size:12px;
+    letter-spacing:.5px;
+    margin:0 0 12px;
+    opacity:.9;
+    text-transform:uppercase;
+}
+.footer-links{list-style:none;padding:0;margin:0}
+.footer-links li{margin:6px 0}
+.footer-links a{color:#fff;text-decoration:none;opacity:.85}
+.footer-links a:hover{opacity:1;text-decoration:underline}
+.follow-btn{
+    background:#f390a3;
+    color:#fff;
+    border:none;
+    border-radius:24px;
+    padding:12px 30px;
+    font-size:16px;
+    font-weight:500;
+    cursor:pointer;
+    white-space:nowrap;
+    font-family:inherit;
+}
+.follow-btn:hover{opacity:.9}
+.social-icons{display:flex;gap:12px;opacity:.8}
+.social-icons i{font-size:16px}
+.newsletter-form{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.newsletter-form input{padding:6px;border:none;font-family:inherit}
+.newsletter-form button{width:fit-content;padding:5px 14px;border:0;background:#fff;color:#222;font-family:inherit;cursor:pointer}
+.footer-copyright{
+    max-width:1200px;
+    margin:32px auto 0;
+    padding-top:16px;
+    border-top:1px solid rgba(255,255,255,.15);
+    font-size:11px;
+    opacity:.7;
+}
+
+/* ============ 搜索弹窗（与首页一致） ============ */
+#searchModal .modal-content{background:var(--cream)}
+#headerSearchInput{
+    padding:12px 14px;
+    font-size:15px;
+    font-family:inherit;
+    border:1px solid var(--lightgray);
+}
+#headerSearchInput:focus{border-color:var(--yellow);box-shadow:none}
+.search-hint{
+    font-size:12px;
+    color:#8b8578;
+    margin-top:14px;
+    letter-spacing:.3px;
+}
+.search-chips{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:8px;
+    margin-top:12px;
+    font-size:12px;
+    color:#8b8578;
+}
+.search-chips button{
+    border:1px solid #ded8ca;
+    background:#fbf8f2;
+    padding:5px 12px;
+    font-size:12px;
+    color:#5f5a4f;
+    font-family:inherit;
+    cursor:pointer;
+    transition:.2s;
+}
+.search-chips button:hover{border-color:var(--yellow);color:#8B5A2B;background:#fff}
+#searchSuggest{
+    position:absolute;
+    top:100%;left:0;right:0;
+    z-index:9999;
+    display:none;
+    max-height:320px;
+    overflow-y:auto;
+    background:#fff;
+    border:1px solid var(--lightgray);
+    border-top:0;
+    box-shadow:0 10px 22px rgba(0,0,0,.08);
+}
+.suggest-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:14px;
+    padding:11px 14px;
+    cursor:pointer;
+    border-bottom:1px solid rgba(90,99,75,.08);
+    transition:.15s;
+}
+.suggest-item:last-child{border-bottom:0}
+.suggest-item:hover,
+.suggest-item.active{background:#fffdf5;padding-left:18px}
+.suggest-item .s-name{font-size:14px;color:var(--darktext)}
+.suggest-item .s-name mark{background:rgba(250,218,84,.6);color:inherit;padding:0 1px}
+.suggest-item .s-cat{
+    font-size:11px;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    color:#a8a294;
+    white-space:nowrap;
+}
+.suggest-empty{padding:16px 14px;font-size:13px;color:#8b8578}
+.suggest-empty a{color:#8B5A2B;border-bottom:1px solid rgba(139,90,43,.35)}
+
+/* 移动端适配 */
+@media (max-width:768px){
+    .nav-menu{display:none!important}
+    .hamburger{display:block}
+    .page-hero{
+        padding:0;
+        aspect-ratio:auto;
+        min-height:0;
+        height:340px;
+    }
+    .page-hero h1{font-size:22px;letter-spacing:2px;margin-bottom:8px}
+    .breadcrumb-line{font-size:9px;letter-spacing:1px;margin-bottom:10px}
+    .page-hero p{font-size:11px}
+    .filter-bar{padding:34px 12px 24px}
+    .filter-btn{margin:0 8px 10px;font-size:13px}
+    .thumb-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:.9rem}
+    .footer-container{grid-template-columns:1fr}
+    .whatsapp-float{width:48px;height:48px;font-size:24px;right:16px;bottom:16px}
+    .modal-dialog{margin:16px}
+    .product-card{margin-bottom:30px}
+    .product-thumb{padding:8px}
+    .product-name{font-size:13px;margin:10px 0 3px}
+    .price-block{font-size:13px}
+    .suggest-item .s-cat{display:none}
+}
+@media (max-width:480px){
+    .page-hero{height:300px}
+    .product-name{font-size:12.5px}
+}
+</style>
+<style>
+/* 无 banner 的分类页：一行大标题，产品紧跟其后 */
+.page-hero-plain{aspect-ratio:auto;min-height:0;padding:44px 16px 8px;background-color:var(--cream)}
+.page-hero-plain::before{display:none}
+.page-hero-plain .page-hero-inner{position:static;inset:auto;display:flex;flex-direction:column;align-items:center;padding:0}
+/* 圆图缺图占位 */
+.thumb-item.img-missing{display:flex;align-items:center;justify-content:center;background:var(--lightgray)}
+.thumb-item.img-missing::after{
+    content:"PHOTO COMING SOON";position:static;inset:auto;display:block;background:none;opacity:1;width:100%;
+    font-family:"Times New Roman",serif;font-size:9px;letter-spacing:.12em;color:#9a958a;text-align:center;padding:0 8px;line-height:1.6;
+}
+.detail-thumb.thumb-empty{background:#fff}
+</style>
 </head>
 <body>
-    <div class="top-notice">
-        The best way to predict the future is to invent it
+<div class="top-notice">
+    The best way to predict the future is to invent it
+</div>
+
+<header class="header-nav">
+    <div class="container d-flex justify-content-between align-items-center">
+        <a href="index.html" class="logo-text">BIG LAZY</a>
+
+        <div class="nav-menu d-none d-md-block">
+            <a href="new.html">NEW</a>
+            <div class="dropdown d-inline-block">
+                <a href="dailygroceries.html" class="dropdown-toggle active">DAILY GROCERIES</a>
+                <ul class="dropdown-menu dropdown-menu-start">
+                    <li><a class="dropdown-item" href="homestorage.html">HOME STORAGE</a></li>
+                    <li><a class="dropdown-item" href="homecleaning.html">HOME CLEANING</a></li>
+                    <li><a class="dropdown-item" href="bathroomsupplies.html">BATHROOM SUPPLIES</a></li>
+                </ul>
+            </div>
+            <div class="dropdown d-inline-block">
+                <a href="kitchenware.html" class="dropdown-toggle">KITCHENWARE</a>
+                <ul class="dropdown-menu dropdown-menu-start">
+                    <li><a class="dropdown-item" href="bakingtools.html">BAKING TOOLS</a></li>
+                    <li><a class="dropdown-item" href="kitchengadgets.html">KITCHEN GADGETS</a></li>
+                    <li><a class="dropdown-item" href="tableware.html">TABLEWARE</a></li>
+                </ul>
+            </div>
+            <div class="dropdown d-inline-block">
+                <a href="gifts.html" class="dropdown-toggle">GIFTS</a>
+                <ul class="dropdown-menu dropdown-menu-start">
+                    <li><a class="dropdown-item" href="christmas.html">CHRISTMAS</a></li>
+                    <li><a class="dropdown-item" href="halloween.html">HALLOWEEN</a></li>
+                    <li><a class="dropdown-item" href="birthday.html">BIRTHDAY</a></li>
+                </ul>
+            </div>
+            <div class="dropdown d-inline-block">
+                <a href="toys.html" class="dropdown-toggle">TOYS</a>
+                <ul class="dropdown-menu dropdown-menu-start">
+                    <li><a class="dropdown-item" href="educationtoys.html">EDUCATION TOYS</a></li>
+                    <li><a class="dropdown-item" href="plushtoys.html">PLUSH TOYS</a></li>
+                    <li><a class="dropdown-item" href="others.html">OTHERS</a></li>
+                </ul>
+            </div>
+            <a href="all products.html">ALL PRODUCTS</a>
+            <a href="about.html">ABOUT US</a>
+            <a href="contact.html">CONTACT US</a>
+        </div>
+
+        <div class="hamburger d-md-none">
+            <i class="bi bi-list"></i>
+        </div>
+
+        <div class="header-icons">
+            <span id="headerInquireBtn" role="button" tabindex="0" aria-label="Wholesale inquiry" style="cursor:pointer;"><i class="bi bi-person"></i></span>
+            <span data-bs-toggle="modal" data-bs-target="#searchModal" aria-label="Search"><i class="bi bi-search"></i></span>
+            <span><i class="bi bi-bag"></i> <small id="cartCount">0</small></span>
+        </div>
     </div>
-    <header class="header-nav">
-        <div class="container d-flex justify-content-between align-items-center">
-            <a href="/index.html" class="logo-text">BIG LAZY</a>
-            <!-- 桌面导航（与首页保持一致） -->
-            <div class="nav-menu d-none d-md-block">
-                <a href="/new.html">NEW</a>
-                <div class="dropdown d-inline-block">
-                    <a href="dailygroceries.html" class="dropdown-toggle active">DAILY GROCERIES</a>
-                    <ul class="dropdown-menu dropdown-menu-start">
-                        <li><a class="dropdown-item" href="homestorage.html">HOME STORAGE</a></li>
-                        <li><a class="dropdown-item" href="homecleaning.html">HOME CLEANING</a></li>
-                        <li><a class="dropdown-item" href="bathroomsupplies.html">BATHROOM SUPPLIES</a></li>
-                    </ul>
+
+    <div class="container mobile-nav">
+        <a href="new.html">NEW</a>
+        <a href="dailygroceries.html">DAILY GROCERIES</a>
+        <a href="homestorage.html">HOME STORAGE</a>
+        <a href="kitchenware.html">KITCHENWARE</a>
+        <a href="gifts.html">GIFTS</a>
+        <a href="toys.html">TOYS</a>
+        <a href="all products.html">ALL PRODUCTS</a>
+        <a href="about.html">ABOUT US</a>
+        <a href="contact.html">CONTACT US</a>
+    </div>
+</header>
+
+<!-- ================= 搜索弹窗 ================= -->
+<div class="modal fade" id="searchModal" tabindex="-1" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-body p-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="mb-0 fw-bold" id="searchModalLabel">Search Products</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
-                <div class="dropdown d-inline-block">
-                    <a href="/kitchenware.html" class="dropdown-toggle">KITCHENWARE</a>
-                    <ul class="dropdown-menu dropdown-menu-start">
-                        <li><a class="dropdown-item" href="bakingtools.html">BAKING TOOLS</a></li>
-                        <li><a class="dropdown-item" href="kitchengadgets.html">KITCHEN GADGETS</a></li>
-                        <li><a class="dropdown-item" href="tableware.html">TABLEWARE</a></li>
-                    </ul>
+                <div class="position-relative">
+                    <form id="searchForm" autocomplete="off">
+                        <div class="input-group">
+                            <span class="input-group-text bg-white border-end-0"><i class="bi bi-search"></i></span>
+                            <input type="search" id="headerSearchInput" class="form-control border-start-0"
+                                   placeholder="Search products, e.g. storage box, mop, bath mat...">
+                        </div>
+                    </form>
+                    <div id="searchSuggest"></div>
                 </div>
-                <div class="dropdown d-inline-block">
-                    <a href="/gifts.html" class="dropdown-toggle">Gifts</a>
-                    <ul class="dropdown-menu dropdown-menu-start">
-                        <li><a class="dropdown-item" href="christmas.html">CHRISTMAS</a></li>
-                        <li><a class="dropdown-item" href="halloween.html">HALLOWEEN</a></li>
-                        <li><a class="dropdown-item" href="birthday.html">BIRTHDAY</a></li>
-                    </ul>
-                </div>
-                <div class="dropdown d-inline-block">
-                    <a href="/toys.html" class="dropdown-toggle">TOYS</a>
-                    <ul class="dropdown-menu dropdown-menu-start">
-                        <li><a class="dropdown-item" href="educationtoys.html">EDUCATION TOYS</a></li>
-                        <li><a class="dropdown-item" href="plushtoys.html">PLUSH TOYS</a></li>
-                        <li><a class="dropdown-item" href="others.html">OTHERS</a></li>
-                    </ul>
-                </div>
-                <a href="/all products.html">ALL PRODUCTS</a>
-                <a href="/about.html">ABOUT US</a>
-                <a href="/contact.html">CONTACT US</a>
-            </div>
-            <!-- 汉堡图标 -->
-            <div class="hamburger d-md-none">
-                <i class="bi bi-list"></i>
-            </div>
-            <div class="header-icons">
-                <span id="headerInquireBtn" role="button" tabindex="0" aria-label="Wholesale inquiry" style="cursor:pointer;"><i class="bi bi-person"></i></span>
-                <span data-bs-toggle="modal" data-bs-target="#searchModal" role="button" aria-label="Search"><i class="bi bi-search"></i></span>
-                <span><i class="bi bi-bag"></i> <small>0</small></span>
+                <p class="search-hint mb-0">Type a keyword, then press Enter or click a product to view it.</p>
+                <div class="search-chips">
+                        <span>POPULAR:</span>
+                        <button type="button" data-q="storage box">Storage Box</button>
+                        <button type="button" data-q="mop">Mop</button>
+                        <button type="button" data-q="cleaning cloth">Cleaning Cloth</button>
+                        <button type="button" data-q="bath mat">Bath Mat</button>
+                        <button type="button" data-q="laundry basket">Laundry Basket</button>
+                    </div>
             </div>
         </div>
-        <!-- 移动端下拉菜单 -->
-        <div class="container mobile-nav">
-            <a href="/new.html">NEW</a>
-            <a href="dailygroceries.html">DAILY GROCERIES</a>
-            <a href="homestorage.html">HOME STORAGE</a>
-            <a href="homecleaning.html">HOME CLEANING</a>
-            <a href="bathroomsupplies.html">BATHROOM SUPPLIES</a>
-            <a href="/kitchenware.html">KITCHENWARE</a>
-            <a href="/gifts.html">GIFTS</a>
-            <a href="/toys.html">TOYS</a>
-            <a href="/all products.html">ALL PRODUCTS</a>
-            <a href="/about.html">ABOUT US</a>
-            <a href="/contact.html">CONTACT US</a>
-        </div>
-    </header>
-    <!-- ================= 分类页标题（一行文字，无 banner 图） ================= -->
-    <section class="page-hero page-hero-plain">
+    </div>
+</div>
+
+<!-- ================= 顶部 Banner ================= -->
+<section class="page-hero page-hero-plain">
         <div class="page-hero-inner">
             <h1>DAILY GROCERIES</h1>
         </div>
     </section>
-    <!-- ================= 筛选标签 ================= -->
-    <div class="filter-bar">
+
+<!-- ================= 筛选标签 ================= -->
+<div class="filter-bar">
         <small>Filter by style</small>
         <button class="filter-btn active" data-filter="all">ALL</button>
         <button class="filter-btn" data-filter="storage">HOME STORAGE</button>
         <button class="filter-btn" data-filter="cleaning">HOME CLEANING</button>
         <button class="filter-btn" data-filter="bathroom">BATHROOM SUPPLIES</button>
     </div>
-    <!-- ================= 产品列表：图片 + 品名 + 价格 ================= -->
-    <section class="container products-section pb-2">
-        <div class="row g-4">
+
+<!-- ================= 产品列表 ================= -->
+<section class="container products-section pb-2">
+    <div class="row g-4">
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="storage">
                 <div class="product-card" data-name="Colorful Storage Box with Clip Lid">
                     <div class="product-thumb">
@@ -1879,266 +1574,193 @@
                     <div class="price-block">$2.5/pc</div>
                 </div>
             </div>
-        </div>
-        <p class="products-empty" id="productsEmpty">No products in this style yet - please contact us for the full catalogue.</p>
-        </div>
-    </section>
-    <!-- ================= 分页 ================= -->
-    <nav class="pager" aria-label="Pagination">
-        <!-- 页码由脚本按当前筛选结果自动生成 -->
-    </nav>
-    <!-- ================= 6 张圆形小图 ================= -->
-    <section class="thumb-strip">
-        <div class="container">
-            <p class="thumb-title">YOU MAY LIKE</p>
-            <div class="thumb-grid">
-                <div class="thumb-item" data-name="Colorful Storage Box with Clip Lid" data-cat="storage" role="button" tabindex="0" aria-label="View details: Colorful Storage Box with Clip Lid">
-                    <img src="images/Home-Storage-1.jpg" alt="Colorful Storage Box with Clip Lid" loading="lazy" onerror="this.style.display='none'">
-                </div>
-                <div class="thumb-item" data-name="Silicone Magic Rubber Broom Mop" data-cat="cleaning" role="button" tabindex="0" aria-label="View details: Silicone Magic Rubber Broom Mop">
-                    <img src="images/home-cleaning-1.jpg" alt="Silicone Magic Rubber Broom Mop" loading="lazy" onerror="this.style.display='none'">
-                </div>
-                <div class="thumb-item" data-name="Soft Pet Shampoo Bath Brush" data-cat="bathroom" role="button" tabindex="0" aria-label="View details: Soft Pet Shampoo Bath Brush">
-                    <img src="images/Bathroom-Supplies-1.jpg" alt="Soft Pet Shampoo Bath Brush" loading="lazy" onerror="this.style.display='none'">
-                </div>
-                <div class="thumb-item" data-name="Iron Storage Basket Square Portable Versatile Modern Storage Bin" data-cat="storage" role="button" tabindex="0" aria-label="View details: Iron Storage Basket Square Portable Versatile Modern Storage Bin">
-                    <img src="images/Home-Storage-16.jpg" alt="Iron Storage Basket Square Portable Versatile Modern Storage Bin" loading="lazy" onerror="this.style.display='none'">
-                </div>
-                <div class="thumb-item" data-name="Long-handled Plastic Kitchen Scrubbing Brush" data-cat="cleaning" role="button" tabindex="0" aria-label="View details: Long-handled Plastic Kitchen Scrubbing Brush">
-                    <img src="images/home-cleaning-12.jpg" alt="Long-handled Plastic Kitchen Scrubbing Brush" loading="lazy" onerror="this.style.display='none'">
-                </div>
-                <div class="thumb-item" data-name="Collapsible Laundry Hamper with Lid 60L" data-cat="bathroom" role="button" tabindex="0" aria-label="View details: Collapsible Laundry Hamper with Lid 60L">
-                    <img src="images/Bathroom-Supplies-24.jpg" alt="Collapsible Laundry Hamper with Lid 60L" loading="lazy" onerror="this.style.display='none'">
-                </div>
-            </div>
-        </div>
-    </section>
-    <a href="https://wa.me/8615267217280?text=Hello,I%20want%20to%20inquire%20daily%20groceries%20wholesale%20price%20and%20MOQ" target="_blank" class="whatsapp-float">
-        <i class="bi bi-whatsapp"></i>
-    </a>
-    <!-- ================= 搜索弹窗 ================= -->
-    <div class="modal fade" id="searchModal" tabindex="-1" aria-labelledby="searchModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-lg modal-dialog-centered">
-            <div class="modal-content">
-                <div class="modal-body p-4">
-                    <div class="d-flex justify-content-between align-items-center mb-3">
-                        <h5 class="mb-0 fw-bold" id="searchModalLabel">Search Products</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div><p class="products-empty" id="productsEmpty">No products in this style yet - please contact us for the full catalogue.</p>
+    </div>
+</section>
+
+<!-- ================= 分页 ================= -->
+<nav class="pager" aria-label="Pagination"></nav>
+
+<!-- ================= YOU MAY LIKE ================= -->
+<section class="thumb-strip">
+    <div class="container">
+        <p class="thumb-title">YOU MAY LIKE</p>
+        <div class="thumb-grid" id="mayLikeGrid"></div>
+    </div>
+</section>
+
+<a href="https://wa.me/8615267217280?text=Hello,I%20want%20to%20inquire%20daily%20groceries%20wholesale%20price%20and%20MOQ" target="_blank" class="whatsapp-float">
+    <i class="bi bi-whatsapp"></i>
+</a>
+
+<!-- ================= 产品详情弹窗 ================= -->
+<div class="modal fade" id="productDetailModal" tabindex="-1" aria-labelledby="detailName" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content detail-modal p-4">
+            <button type="button" class="detail-close" data-bs-dismiss="modal" aria-label="Close">
+                <i class="bi bi-x-lg"></i>
+            </button>
+            <div class="row g-4 align-items-start">
+                <div class="col-md-6">
+                    <div class="detail-main-img">
+                        <img id="detailMainImg" src="" alt="">
                     </div>
-                    <div class="position-relative">
-                        <form id="searchForm" autocomplete="off">
-                            <div class="input-group">
-                                <span class="input-group-text bg-white border-end-0"><i class="bi bi-search"></i></span>
-                                <input type="search" id="headerSearchInput" class="form-control border-start-0"
-                                       placeholder="Search products, e.g. storage box, mop, bath mat...">
-                            </div>
-                        </form>
-                        <div id="searchSuggest"></div>
-                    </div>
-                    <p class="search-hint mb-0">Type a keyword, then press Enter or click a product to view it.</p>
-                    <div class="search-chips">
-                        <span>POPULAR:</span>
-                        <button type="button" data-q="storage box">Storage Box</button>
-                        <button type="button" data-q="mop">Mop</button>
-                        <button type="button" data-q="cleaning cloth">Cleaning Cloth</button>
-                        <button type="button" data-q="bath mat">Bath Mat</button>
-                        <button type="button" data-q="laundry basket">Laundry Basket</button>
+                    <div class="detail-thumbs" id="detailThumbs"></div>
+                </div>
+                <div class="col-md-6">
+                    <span class="detail-cat" id="detailCat"></span>
+                    <h4 class="detail-name" id="detailName"></h4>
+                    <div class="detail-price" id="detailPrice"></div>
+                    <p class="detail-desc" id="detailDesc"></p>
+                    <table class="detail-spec">
+                        <tbody id="detailSpecBody"></tbody>
+                    </table>
+                    <div class="detail-actions">
+                        <button type="button" class="btn-inquire" id="detailInquireBtn">Inquire Now</button>
+                        <a class="btn-whatsapp" id="detailWaBtn" target="_blank" rel="noopener noreferrer">
+                            <i class="bi bi-whatsapp"></i> WhatsApp
+                        </a>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-    <!-- ================= 产品详情弹窗（左图 + 副图，右侧参数） ================= -->
-    <div class="modal fade" id="productDetailModal" tabindex="-1" aria-labelledby="detailName" aria-hidden="true">
-        <div class="modal-dialog modal-lg modal-dialog-centered detail-dialog">
-            <div class="modal-content detail-modal">
-                <button type="button" class="detail-close" data-bs-dismiss="modal" aria-label="Close">
-                    <i class="bi bi-x-lg"></i>
-                </button>
-                <div class="row g-4">
-                    <!-- 左侧：主图 + 副图缩略 -->
-                    <div class="col-12 col-md-5 detail-img-col">
-                        <div class="detail-main-img">
-                            <img id="detailMainImg" src="" alt="">
+</div>
+
+<!-- ================= 询价弹窗 ================= -->
+<div class="modal fade" id="inquireModal" tabindex="-1" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content p-4">
+            <div class="modal-header border-0 pb-2">
+                <h5 class="modal-title fw-bold" id="modalTitle">Wholesale Price Inquiry</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="inquireForm">
+                    <input type="hidden" id="prodName">
+                    <p class="mb-3" style="font-size:13px;color:#8a8579;">
+                        Item: <span id="prodNameText" class="fw-bold" style="color:#3a3833;"></span>
+                    </p>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Company / Buyer Name *</label>
+                            <input type="text" class="form-control" required placeholder="Your business name">
                         </div>
-                        <div class="detail-thumbs" id="detailThumbs"></div>
+                        <div class="col-md-6">
+                            <label class="form-label">Business Email *</label>
+                            <input type="email" class="form-control" required placeholder="official email">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Shipping Country *</label>
+                            <select class="form-select" required>
+                                <option value="">Select Country</option>
+                                <option>United States</option>
+                                <option>United Kingdom</option>
+                                <option>Canada</option>
+                                <option>Australia</option>
+                                <option>Germany</option>
+                                <option>France</option>
+                                <option>Other Countries</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Order Quantity (pcs/sets) *</label>
+                            <input type="number" class="form-control" required min="1">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">Requirements (OEM Logo / Custom Package / Special Size)</label>
+                            <textarea class="form-control" rows="3" placeholder="Write your custom demand here"></textarea>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">Shipping Method</label>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="ship" id="sea" checked>
+                                <label class="form-check-label" for="sea">Sea Freight</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="ship" id="air">
+                                <label class="form-check-label" for="air">Air Freight</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="ship" id="express">
+                                <label class="form-check-label" for="express">Express</label>
+                            </div>
+                        </div>
+                        <div class="col-12 mt-2">
+                            <button type="submit" class="submit-inquire w-100">Submit Inquiry</button>
+                        </div>
                     </div>
-                    <!-- 右侧：分类 / 品名 / 价格 / 参数 / 按钮 -->
-                    <div class="col-12 col-md-7 detail-info-col">
-                        <div class="detail-info">
-                            <span class="detail-cat" id="detailCat"></span>
-                            <h4 class="detail-name" id="detailName"></h4>
-                            <div class="detail-price" id="detailPrice"></div>
-                            <p class="detail-desc" id="detailDesc"></p>
-                            <table class="detail-spec">
-                                <tbody id="detailSpecBody"></tbody>
-                            </table>
-                            <div class="detail-actions">
-                                <button type="button" class="btn-inquire" id="detailInquireBtn">Inquire Now</button>
-                                <a class="btn-whatsapp" id="detailWaBtn" target="_blank" rel="noopener noreferrer">
-                                    <i class="bi bi-whatsapp"></i> WhatsApp
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- ================= 询价弹窗 ================= -->
-    <div class="modal fade" id="inquireModal" tabindex="-1" aria-labelledby="modalTitle" aria-hidden="true">
-        <div class="modal-dialog modal-lg modal-dialog-centered">
-            <div class="modal-content p-4">
-                <div class="modal-header border-0 pb-2">
-                    <h5 class="modal-title fw-bold" id="modalTitle">Wholesale Price Inquiry</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <form id="inquireForm">
-                        <input type="hidden" id="prodName">
-                        <p class="mb-3" style="font-size:13px;color:#8a8579;">
-                            Item: <span id="prodNameText" class="fw-bold" style="color:#3a3833;"></span>
-                        </p>
-                        <div class="row g-3">
-                            <div class="col-md-6">
-                                <label class="form-label">Company / Buyer Name *</label>
-                                <input type="text" class="form-control" required placeholder="Your business name">
-                            </div>
-                            <div class="col-md-6">
-                                <label class="form-label">Business Email *</label>
-                                <input type="email" class="form-control" required placeholder="official email">
-                            </div>
-                            <div class="col-md-6">
-                                <label class="form-label">Shipping Country *</label>
-                                <select class="form-select" required>
-                                    <option value="">Select Country</option>
-                                    <option>United States</option>
-                                    <option>United Kingdom</option>
-                                    <option>Canada</option>
-                                    <option>Australia</option>
-                                    <option>Germany</option>
-                                    <option>France</option>
-                                    <option>Other Countries</option>
-                                </select>
-                            </div>
-                            <div class="col-md-6">
-                                <label class="form-label">Order Quantity (pcs/sets) *</label>
-                                <input type="number" class="form-control" required min="1">
-                            </div>
-                            <div class="col-12">
-                                <label class="form-label">Requirements (OEM Logo / Custom Package / Special Size)</label>
-                                <textarea class="form-control" rows="3" placeholder="Write your custom demand here"></textarea>
-                            </div>
-                            <div class="col-12">
-                                <label class="form-label">Shipping Method</label>
-                                <div class="form-check form-check-inline">
-                                    <input class="form-check-input" type="radio" name="ship" id="sea" checked>
-                                    <label class="form-check-label" for="sea">Sea Freight</label>
-                                </div>
-                                <div class="form-check form-check-inline">
-                                    <input class="form-check-input" type="radio" name="ship" id="air">
-                                    <label class="form-check-label" for="air">Air Freight</label>
-                                </div>
-                                <div class="form-check form-check-inline">
-                                    <input class="form-check-input" type="radio" name="ship" id="express">
-                                    <label class="form-check-label" for="express">Express</label>
-                                </div>
-                            </div>
-                            <div class="col-12 mt-2">
-                                <button type="submit" class="submit-inquire w-100">Submit Inquiry</button>
-                            </div>
-                        </div>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- ================= 绿色三栏页脚 ================= -->
-    <footer class="site-footer">
-        <div class="footer-container">
-            <div class="footer-col">
-                <p class="footer-heading">WARMLY WELCOME</p>
-                <p>BIG LAZY is a specialist wholesale manufacturer.
-Flexible-MOQ OEM/ODM customization and worldwide shipping available.</p>
-                <p>Free Samples &amp; Full Certifications!</p>
-                <a href="https://drive.google.com/file/d/1kyzizv8nHVFPMDYs_b8sMywC-iTVvl-8/view" target="_blank" rel="noopener noreferrer">
-                    <button class="follow-btn">OUR CATALOG</button>
-                </a>
-                <div class="social-icons">
-                    <a href="https://www.linkedin.com/in/delia-zhang-790a32342/"><i class="bi bi-linkedin"></i></a>
-                    <a href="https://www.facebook.com/people/Delia-Zhang/61571027962734/"><i class="bi bi-facebook"></i></a>
-                    <a href="https://www.tiktok.com/@delia.jy?_r=1&_t=ZT-98w7L3wmyuD"><i class="bi bi-tiktok"></i></a>
-                </div>
-            </div>
-            <div class="footer-col">
-                <ul class="footer-links">
-                    <li><a href="/delivery.html">Delivery</a></li>
-                    <li><a href="/refund.html">Return/Refund</a></li>
-                    <li><a href="/about.html">About us</a></li>
-                    <li><a href="/contact.html">Contact us</a></li>
-                    <li><a href="/FAQS.html">FAQS</a></li>
-                    <li><a href="/OEM custom.html">OEM/ODM Custom</a></li>
-                </ul>
-            </div>
-            <div class="footer-col">
-                <p class="footer-heading">NEW SLETTER</p>
-                <p>Subscribe to receive updates, access to exclusive wholesale deals, and new product releases.</p>
-                <form class="newsletter-form">
-                    <input type="email" placeholder="E-mail">
-                    <button type="submit">SUBSCRIBE</button>
                 </form>
             </div>
         </div>
-        <div class="footer-copyright">
-            <p>© 2026 - BIG LAZY | Daily Groceries &amp; Kitchenware Wholesale Factory Supplier</p>
-        </div>
-    </footer>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-    <script>
-        // 汉堡菜单切换
-        const hamburger = document.querySelector('.hamburger');
-        const mobileNav = document.querySelector('.mobile-nav');
-        hamburger.addEventListener('click', () => {
-            mobileNav.classList.toggle('show');
-        });
-        mobileNav.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', () => {
-                mobileNav.classList.remove('show');
-            });
-        });
-        // 询价弹窗
-        const inquireModal = new bootstrap.Modal(document.getElementById('inquireModal'));
-        const prodNameInput = document.getElementById('prodName');
-        const prodNameText = document.getElementById('prodNameText');
-        function openInquire(name) {
-            prodNameInput.value = name || '';
-            prodNameText.textContent = name || '';
-            // 从顶部人像图标进来时没有具体产品，隐藏 “Item:” 这一行
-            const itemRow = prodNameText.parentNode;
-            if (itemRow) itemRow.style.display = name ? '' : 'none';
-            inquireModal.show();
-        }
-        // ========== 产品详情弹窗：主图 + 副图 + 参数 ==========
-        const detailModal = new bootstrap.Modal(document.getElementById('productDetailModal'));
-        const detailMainImg = document.getElementById('detailMainImg');
-        const detailThumbs = document.getElementById('detailThumbs');
-        const detailCat = document.getElementById('detailCat');
-        const detailName = document.getElementById('detailName');
-        const detailPrice = document.getElementById('detailPrice');
-        const detailDesc = document.getElementById('detailDesc');
-        const detailSpecBody = document.getElementById('detailSpecBody');
-        const detailWaBtn = document.getElementById('detailWaBtn');
-        const detailInquireBtn = document.getElementById('detailInquireBtn');
+    </div>
+</div>
 
-        // 分类胶囊文字（与顶部筛选按钮对应）
-        const DETAIL_CAT_LABEL = {
+<!-- ================= 页脚 ================= -->
+<footer class="site-footer">
+    <div class="footer-container">
+        <div class="footer-col">
+            <p class="footer-heading">WARMLY WELCOME</p>
+            <p>BIG LAZY is a specialist wholesale manufacturer.
+Flexible-MOQ OEM/ODM customization and worldwide shipping available.</p>
+            <p>Free Samples &amp; Full Certifications!</p>
+            <a href="https://drive.google.com/file/d/1kyzizv8nHVFPMDYs_b8sMywC-iTVvl-8/view" target="_blank" rel="noopener noreferrer">
+                <button class="follow-btn">OUR CATALOG</button>
+            </a>
+            <div class="social-icons">
+                <a href="https://www.linkedin.com/in/delia-zhang-790a32342/" target="_blank" rel="noopener"><i class="bi bi-linkedin"></i></a>
+                <a href="https://www.facebook.com/people/Delia-Zhang/61571027962734/" target="_blank" rel="noopener"><i class="bi bi-facebook"></i></a>
+                <a href="https://www.tiktok.com/@delia.jy?_r=1&amp;_t=ZT-98w7L3wmyuD" target="_blank" rel="noopener"><i class="bi bi-tiktok"></i></a>
+            </div>
+        </div>
+        <div class="footer-col">
+            <ul class="footer-links">
+                <li><a href="delivery.html">Delivery</a></li>
+                <li><a href="refund.html">Return/Refund</a></li>
+                <li><a href="about.html">About us</a></li>
+                <li><a href="contact.html">Contact us</a></li>
+                <li><a href="FAQS.html">FAQS</a></li>
+                <li><a href="OEM custom.html">OEM/ODM Custom</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <p class="footer-heading">NEW SLETTER</p>
+            <p>Subscribe to receive updates, access to exclusive wholesale deals, and new product releases.</p>
+            <form class="newsletter-form">
+                <input type="email" placeholder="E-mail" required>
+                <button type="submit">SUBSCRIBE</button>
+            </form>
+        </div>
+    </div>
+    <div class="footer-copyright">
+        <p>© 2026 - BIG LAZY | Daily Groceries &amp; Kitchenware Wholesale Factory Supplier</p>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+/* ============================================================
+   YOU MAY LIKE 圆图（每个子目录页只改这一块）
+   ============================================================ */
+const MAY_LIKE = [
+    { img: 'images/Home-Storage-1.jpg', name: 'Colorful Storage Box with Clip Lid', price: '', cat: 'storage', alt: 'Colorful Storage Box with Clip Lid' },
+    { img: 'images/home-cleaning-1.jpg', name: 'Silicone Magic Rubber Broom Mop', price: '', cat: 'cleaning', alt: 'Silicone Magic Rubber Broom Mop' },
+    { img: 'images/Bathroom-Supplies-1.jpg', name: 'Soft Pet Shampoo Bath Brush', price: '', cat: 'bathroom', alt: 'Soft Pet Shampoo Bath Brush' },
+    { img: 'images/Home-Storage-16.jpg', name: 'Iron Storage Basket Square Portable Versatile Modern Storage Bin', price: '', cat: 'storage', alt: 'Iron Storage Basket Square Portable Versatile Modern Storage Bin' },
+    { img: 'images/home-cleaning-12.jpg', name: 'Long-handled Plastic Kitchen Scrubbing Brush', price: '', cat: 'cleaning', alt: 'Long-handled Plastic Kitchen Scrubbing Brush' },
+    { img: 'images/Bathroom-Supplies-24.jpg', name: 'Collapsible Laundry Hamper with Lid 60L', price: '', cat: 'bathroom', alt: 'Collapsible Laundry Hamper with Lid 60L' }
+];
+
+/* ============================================================
+   详情弹窗 / 询价弹窗
+   ============================================================ */
+const CAT_LABEL = {
             storage: 'HOME STORAGE',
             cleaning: 'HOME CLEANING',
             bathroom: 'BATHROOM SUPPLIES'
         };
 
-        // 各分类默认参数：拿到工厂实际参数后，直接改这里即可
-        const DETAIL_SPECS = {
+const CAT_SPECS = {
             storage: [
                 ['Material', 'Polyester linen / PP / metal / rattan'],
                 ['Size', 'Customizable (refer to sample photo)'],
@@ -2171,506 +1793,557 @@ Flexible-MOQ OEM/ODM customization and worldwide shipping available.</p>
             ]
         };
 
-        const DETAIL_DESC = {
+const CAT_DESC = {
             storage: 'Practical storage solution that keeps the home tidy, stackable and easy to clean, suitable for retail and hotel projects.',
             cleaning: 'Durable cleaning tool for daily household use, ergonomic handle and replaceable parts for long service life.',
             bathroom: 'Water-resistant bathroom essential for daily use, easy to clean and suitable for homes, hotels and apartment projects.'
         };
 
-        // 单个产品参数覆盖：key 为产品名，值为 [label, value] 数组；留空则用分类默认值
-        const DETAIL_SPEC_OVERRIDE = {
-            // 'Waterproof Shower Curtain 180x180 cm': [
-            //     ['Material', 'PEVA'],
-            //     ['Size', '180 x 180 cm'],
-            //     ['MOQ', '500 pcs']
-            // ]
-        };
+const SPEC_OVERRIDE = {};
 
-        // 副图命名：主图 Bathroom-Supplies-2.jpg → Bathroom-Supplies-2-2.jpg / -3.jpg / -4.jpg
-        // 上传几张就显示几张，缺失的副图自动跳过，不会出现破图或重复缩略图。
-        const EXTRA_THUMB_SLOTS = [1,2,3,4];
+function buildGallery(mainSrc){
+    const variants = [1,2,3].map(n => mainSrc.replace(/\.jpg$/i, `-${n}.jpg`));
+    return [mainSrc, ...variants];
+}
 
-        function detailGallerySources(mainSrc) {
-            const extras = EXTRA_THUMB_SLOTS.map(n => mainSrc.replace(/(\.(jpg|jpeg|png|webp))$/i, `-${n}$1`));
-            return [mainSrc, ...extras];
-        }
+const detailModalEl = document.getElementById('productDetailModal');
+const detailModal = new bootstrap.Modal(detailModalEl);
+const detailMainImg = document.getElementById('detailMainImg');
+const detailThumbs = document.getElementById('detailThumbs');
+const detailCat = document.getElementById('detailCat');
+const detailName = document.getElementById('detailName');
+const detailPrice = document.getElementById('detailPrice');
+const detailDesc = document.getElementById('detailDesc');
+const detailSpecBody = document.getElementById('detailSpecBody');
+const detailWaBtn = document.getElementById('detailWaBtn');
+const detailInquireBtn = document.getElementById('detailInquireBtn');
 
-        function probeImage(src) {
-            return new Promise(resolve => {
-                const im = new Image();
-                im.onload = () => resolve(true);
-                im.onerror = () => resolve(false);
-                im.src = src;
-            });
-        }
-
-        function setActiveThumb(idx) {
-            detailThumbs.querySelectorAll('.detail-thumb').forEach((el, i) => {
-                el.classList.toggle('active', i === idx);
-            });
-        }
-
-        function addThumb(src, name, idx) {
-            const t = document.createElement('div');
-            t.className = 'detail-thumb' + (idx === 0 ? ' active' : '');
-            const im = new Image();
-            im.src = src;
-            im.alt = name;
-            t.appendChild(im);
-            t.addEventListener('click', () => {
-                detailMainImg.src = src;
-                setActiveThumb(Array.prototype.indexOf.call(detailThumbs.children, t));
-            });
-            detailThumbs.appendChild(t);
-        }
-
-        async function buildDetailGallery(mainSrc, name) {
-            detailThumbs.innerHTML = '';
-            if (!mainSrc) return;
-            const all = detailGallerySources(mainSrc);
-            const results = await Promise.all(all.map(probeImage));
-            // 弹窗可能已切到别的产品，避免串图
-            if (detailMainImg.dataset.name !== name) return;
-            // 只放能加载出来的图（主图或副图没上传就自动跳过，不会出现破图）
-            all.forEach((src, i) => {
-                if (results[i]) addThumb(src, name, detailThumbs.children.length);
-            });
-        }
-
-        // 统一入口：产品卡片和底部圆形小图都走这里
-        function renderDetail(data) {
-            const cat = (data.cat || 'storage').toLowerCase();
-            const name = data.name || '';
-            const price = data.price || '';
-            const mainSrc = data.mainSrc || '';
-            const specs = DETAIL_SPEC_OVERRIDE[name] || DETAIL_SPECS[cat] || DETAIL_SPECS.storage;
-
-            detailCat.textContent = DETAIL_CAT_LABEL[cat] || DETAIL_CAT_LABEL.storage;
-            detailName.textContent = name;
-            detailPrice.textContent = price;
-            detailDesc.textContent = DETAIL_DESC[cat] || DETAIL_DESC.storage;
-
-            detailSpecBody.innerHTML = '';
-            specs.forEach(([label, value]) => {
-                const tr = document.createElement('tr');
-                const tdL = document.createElement('td');
-                tdL.className = 'spec-label';
-                tdL.textContent = label;
-                const tdV = document.createElement('td');
-                tdV.className = 'spec-value';
-                tdV.textContent = value;
-                tr.appendChild(tdL);
-                tr.appendChild(tdV);
-                detailSpecBody.appendChild(tr);
-            });
-
-            detailMainImg.dataset.name = name;
-            const mainBox = detailMainImg.parentNode;
-            mainBox.classList.toggle('img-missing', !mainSrc);
-            detailMainImg.onload = () => mainBox.classList.remove('img-missing');
-            detailMainImg.onerror = () => mainBox.classList.add('img-missing');
-            detailMainImg.src = mainSrc;
-            detailMainImg.alt = name;
-            buildDetailGallery(mainSrc, name);
-
-            detailWaBtn.href = 'https://wa.me/8615267217280?text=' +
-                encodeURIComponent(`Hello, I want to inquire about "${name}" - wholesale price and MOQ.`);
-
-            detailInquireBtn.onclick = () => {
-                detailModal.hide();
-                openInquire(name);
-            };
-
-            detailModal.show();
-        }
-
-        // 从产品卡片取数据（价格、分类、图片都以卡片为准）
-        function openDetail(card) {
-            const wrap = card.closest('.product-card-wrap');
-            const priceEl = card.querySelector('.price-block');
-            const imgEl = card.querySelector('img');
-            renderDetail({
-                cat: wrap && wrap.dataset.cat ? wrap.dataset.cat : 'storage',
-                name: card.dataset.name,
-                price: priceEl ? priceEl.textContent.trim() : '',
-                mainSrc: imgEl ? imgEl.src : ''
-            });
-        }
-
-        // 底部 6 张圆形小图：点击也打开对应产品的详情
-        document.querySelectorAll('.thumb-item').forEach(item => {
-            const open = () => {
-                const name = item.dataset.name;
-                if (!name) return;
-                const card = Array.from(document.querySelectorAll('.product-card'))
-                    .find(c => c.dataset.name === name);
-                if (card) {
-                    openDetail(card);
-                    return;
-                }
-                const img = item.querySelector('img');
-                renderDetail({
-                    cat: item.dataset.cat || 'storage',
-                    name: name,
-                    price: item.dataset.price || '',
-                    mainSrc: img ? img.src : ''
-                });
-            };
-            item.addEventListener('click', open);
-            item.addEventListener('keydown', e => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    open();
-                }
-            });
+function renderThumbs(gallery, activeIdx, name){
+    detailThumbs.innerHTML = '';
+    gallery.forEach((src, i) => {
+        const t = document.createElement('div');
+        t.className = 'detail-thumb' + (i === activeIdx ? ' active' : '');
+        const im = new Image();
+        im.src = src;
+        im.alt = name;
+        im.loading = 'lazy';
+        im.onerror = () => { im.remove(); t.classList.add('thumb-empty'); };
+        t.appendChild(im);
+        t.addEventListener('click', () => {
+            detailMainImg.src = src;
+            renderThumbs(gallery, i, name);
         });
+        detailThumbs.appendChild(t);
+    });
+}
 
-        // 点击产品卡片弹出产品详情（图片 + 副图 + 参数），详情里再发起询价
-        document.querySelectorAll('.product-card').forEach(card => {
-            card.addEventListener('click', () => {
-                openDetail(card);
-            });
-        });
+function showDetail(opt){
+    const cat = (opt.cat || 'storage').toLowerCase();
+    const name = opt.name || '';
+    const price = (opt.price || '').trim();
+    const mainImg = opt.img || 'images/Kitchen-Gadgets-1.jpg';
+    const gallery = opt.gallery || buildGallery(mainImg);
+    const specs = SPEC_OVERRIDE[name] || CAT_SPECS[cat] || CAT_SPECS.storage;
 
-        // ============================================================
-        // 搜索：产品索引 + 联想下拉 + 回车打开详情
-        // ============================================================
-        // 站内其他分类（本页产品会自动从页面上抓取，不用写在这里）
-        const SITE_PRODUCTS = [
-            { name: 'Foldable Linen Storage Box', cat: 'Home Storage', url: 'homestorage.html' },
-            { name: 'Seagrass Storage Basket', cat: 'Home Storage', url: 'homestorage.html' },
-            { name: 'Stackable Clear Drawer Bins', cat: 'Home Storage', url: 'homestorage.html' },
-            { name: 'Metal Kitchen Storage Rack', cat: 'Home Storage', url: 'homestorage.html' },
-            { name: 'Spin Mop Bucket Set', cat: 'Home Cleaning', url: 'homecleaning.html' },
-            { name: 'Microfiber Cleaning Cloth', cat: 'Home Cleaning', url: 'homecleaning.html' },
-            { name: 'Rubber Broom Mop', cat: 'Home Cleaning', url: 'homecleaning.html' },
-            { name: 'Wooden Cutting Board', cat: 'Kitchen Gadgets', url: 'kitchengadgets.html' },
-            { name: 'T-shaped Spatula', cat: 'Kitchen Gadgets', url: 'kitchengadgets.html' },
-            { name: 'Baking Gloves', cat: 'Baking Tools', url: 'bakingtools.html' },
-            { name: 'Silicone Baking Mat', cat: 'Baking Tools', url: 'bakingtools.html' },
-            { name: 'Ceramic Dinner Plate', cat: 'Tableware', url: 'tableware.html' },
-            { name: 'Stainless Steel Cutlery Set', cat: 'Tableware', url: 'tableware.html' },
-            { name: 'Christmas Ornament Set', cat: 'Christmas', url: 'christmas.html' },
-            { name: 'Halloween Pumpkin Decor', cat: 'Halloween', url: 'halloween.html' },
-            { name: 'Birthday Party Banner', cat: 'Birthday', url: 'birthday.html' },
-            { name: 'Wooden Puzzle Toys', cat: 'Education Toys', url: 'educationtoys.html' },
-            { name: 'Plush Stuffed Animal', cat: 'Plush Toys', url: 'plushtoys.html' },
-            { name: 'OEM / ODM Custom Service', cat: 'Service', url: 'OEM custom.html' }
-        ];
+    detailCat.textContent = CAT_LABEL[cat] || CAT_LABEL.storage;
+    detailName.textContent = name;
+    detailPrice.textContent = price;
+    detailPrice.style.display = price ? '' : 'none';
+    detailDesc.textContent = CAT_DESC[cat] || CAT_DESC.storage;
 
-        // 本页所有产品 → 自动进入索引
-        const LOCAL_PRODUCTS = [];
-        document.querySelectorAll('.product-card-wrap').forEach(wrap => {
-            const card = wrap.querySelector('.product-card');
-            if (!card) return;
-            const img = card.querySelector('img');
-            const priceEl = card.querySelector('.price-block');
-            LOCAL_PRODUCTS.push({
-                name: card.dataset.name || '',
-                cat: (wrap.dataset.cat || 'storage'),
-                url: '',
-                local: true,
-                img: img ? img.getAttribute('src') : '',
-                price: priceEl ? priceEl.textContent.trim() : ''
-            });
-        });
+    detailSpecBody.innerHTML = '';
+    specs.forEach(([label, value]) => {
+        const tr = document.createElement('tr');
+        const tdL = document.createElement('td');
+        tdL.className = 'spec-label';
+        tdL.textContent = label;
+        const tdV = document.createElement('td');
+        tdV.className = 'spec-value';
+        tdV.textContent = value;
+        tr.appendChild(tdL);
+        tr.appendChild(tdV);
+        detailSpecBody.appendChild(tr);
+    });
 
-        const SEARCH_INDEX = LOCAL_PRODUCTS.concat(SITE_PRODUCTS);
+    detailMainImg.src = gallery[0];
+    detailMainImg.alt = name;
+    // 主图缺失时显示占位文案，避免出现破图标
+    const mainWrap = detailMainImg.parentNode;
+    mainWrap.classList.remove('img-missing');
+    detailMainImg.style.display = '';
+    detailMainImg.onerror = () => {
+        detailMainImg.style.display = 'none';
+        mainWrap.classList.add('img-missing');
+    };
+    renderThumbs(gallery, 0, name);
 
-        function normalize(str) {
-            return String(str || '')
-                .toLowerCase()
-                .replace(/[^a-z0-9\u4e00-\u9fa5]+/g, ' ')
-                .replace(/\s+/g, ' ')
-                .trim();
+    detailWaBtn.href = 'https://wa.me/8615267217280?text=' +
+        encodeURIComponent(`Hello, I want to inquire about "${name}" - wholesale price and MOQ.`);
+
+    detailInquireBtn.onclick = () => {
+        detailModal.hide();
+        setTimeout(() => openInquire(name), 250);
+    };
+
+    detailModal.show();
+}
+
+function openDetail(card){
+    const wrap = card.closest('.product-card-wrap');
+    const imgEl = card.querySelector('img');
+    const priceEl = card.querySelector('.price-block');
+    showDetail({
+        cat: (wrap && wrap.dataset.cat) || 'storage',
+        name: card.dataset.name,
+        price: priceEl ? priceEl.textContent : '',
+        img: imgEl ? imgEl.getAttribute('src') : 'images/Kitchen-Gadgets-1.jpg'
+    });
+}
+
+document.querySelectorAll('.product-card').forEach(card => {
+    card.addEventListener('click', () => openDetail(card));
+});
+
+/* 询价弹窗 */
+const inquireModal = new bootstrap.Modal(document.getElementById('inquireModal'));
+const prodNameInput = document.getElementById('prodName');
+const prodNameText = document.getElementById('prodNameText');
+function openInquire(name){
+    prodNameInput.value = name || '';
+    prodNameText.textContent = name || '';
+    // 顶部人像图标进来时没有具体产品，隐藏 “Item:” 这一行
+    const itemRow = prodNameText.parentNode;
+    if (itemRow) itemRow.style.display = name ? '' : 'none';
+    inquireModal.show();
+}
+document.querySelectorAll('[data-inquire]').forEach(btn => {
+    btn.addEventListener('click', () => openInquire(btn.dataset.inquire));
+});
+// 顶部人像图标 → 打开询价弹窗（通用询价）
+const headerInquireBtn = document.getElementById('headerInquireBtn');
+if (headerInquireBtn) {
+    const openGeneralInquire = e => {
+        if (e) e.preventDefault();
+        openInquire('');
+    };
+    headerInquireBtn.addEventListener('click', openGeneralInquire);
+    headerInquireBtn.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') openGeneralInquire(e);
+    });
+}
+const inquireForm = document.getElementById('inquireForm');
+inquireForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    alert('Inquiry submitted successfully!\nOur sales team will send detailed wholesale price, shipping cost & lead time to your email within 24 hours.');
+    inquireForm.reset();
+    inquireModal.hide();
+});
+
+/* YOU MAY LIKE 渲染 */
+(function(){
+    const grid = document.getElementById('mayLikeGrid');
+    if (!grid) return;
+    MAY_LIKE.forEach(item => {
+        const cell = document.createElement('button');
+        cell.type = 'button';
+        cell.className = 'thumb-item';
+        cell.setAttribute('aria-label', 'View details of ' + (item.name || item.alt || 'product'));
+        const im = document.createElement('img');
+        im.src = item.img;
+        im.alt = item.alt || item.name || '';
+        im.loading = 'lazy';
+        im.onerror = () => { im.remove(); cell.classList.add('img-missing'); };
+        cell.appendChild(im);
+        cell.addEventListener('click', () => showDetail(item));
+        grid.appendChild(cell);
+    });
+})();
+
+/* ============================================================
+   搜索：产品索引 + 联想 + 回车
+   ============================================================ */
+/* 站内其他分类（本页产品下面会自动从页面上抓取，不用写在这里） */
+const SITE_PRODUCTS = [
+    { name: 'Wooden Cutting Board',           cat: 'Kitchen Gadgets',   url: 'kitchengadgets.html' },
+    { name: 'T-shaped Spatula',               cat: 'Kitchen Gadgets',   url: 'kitchengadgets.html' },
+    { name: 'Baking Gloves',                  cat: 'Baking Tools',      url: 'bakingtools.html' },
+    { name: 'Silicone Baking Mat',            cat: 'Baking Tools',      url: 'bakingtools.html' },
+    { name: 'Cake Mould Set',                 cat: 'Baking Tools',      url: 'bakingtools.html' },
+    { name: 'Rolling Pin',                    cat: 'Baking Tools',      url: 'bakingtools.html' },
+    { name: 'Ceramic Dinner Plate',           cat: 'Tableware',         url: 'tableware.html' },
+    { name: 'Ceramic Mug',                    cat: 'Tableware',         url: 'tableware.html' },
+    { name: 'Stainless Steel Cutlery Set',    cat: 'Tableware',         url: 'tableware.html' },
+    { name: 'Microfiber Mop',                 cat: 'Home Cleaning',     url: 'homecleaning.html' },
+    { name: 'Cleaning Cloth Set',             cat: 'Home Cleaning',     url: 'homecleaning.html' },
+    { name: 'Shower Curtain',                 cat: 'Bathroom Supplies', url: 'bathroomsupplies.html' },
+    { name: 'Soap Dish',                      cat: 'Bathroom Supplies', url: 'bathroomsupplies.html' },
+    { name: 'Christmas Ornament Set',         cat: 'Christmas',         url: 'christmas.html' },
+    { name: 'Christmas Gift Box',             cat: 'Christmas',         url: 'christmas.html' },
+    { name: 'Halloween Pumpkin Decor',        cat: 'Halloween',         url: 'halloween.html' },
+    { name: 'Birthday Party Banner',          cat: 'Birthday',          url: 'birthday.html' },
+    { name: 'Party Candle Set',               cat: 'Birthday',          url: 'birthday.html' },
+    { name: 'Wooden Puzzle Toys',             cat: 'Education Toys',    url: 'educationtoys.html' },
+    { name: 'Montessori Learning Blocks',     cat: 'Education Toys',    url: 'educationtoys.html' },
+    { name: 'Plush Stuffed Animal',           cat: 'Plush Toys',        url: 'plushtoys.html' },
+    { name: 'Promotional Gift Set',           cat: 'Gifts',             url: 'gifts.html' },
+    { name: 'OEM / ODM Custom Service',       cat: 'Service',           url: 'OEM custom.html' }
+];
+
+/* 本页所有产品 → 自动进入索引（解包 data-name / data-cat / 价格 / 图片） */
+const LOCAL_PRODUCTS = [];
+document.querySelectorAll('.product-card-wrap').forEach(wrap => {
+    const card = wrap.querySelector('.product-card');
+    if (!card) return;
+    const img = card.querySelector('img');
+    const priceEl = card.querySelector('.price-block');
+    LOCAL_PRODUCTS.push({
+        name: card.dataset.name || '',
+        cat: (wrap.dataset.cat || 'plastic'),
+        url: '',
+        local: true,
+        img: img ? img.getAttribute('src') : '',
+        price: priceEl ? priceEl.textContent.trim() : ''
+    });
+});
+
+/* MAY_LIKE 圆图里的产品也加入索引 */
+MAY_LIKE.forEach(item => {
+    LOCAL_PRODUCTS.push({
+        name: item.name,
+        cat: item.cat,
+        url: '',
+        local: true,
+        img: item.img,
+        price: item.price || ''
+    });
+});
+
+const SEARCH_INDEX = LOCAL_PRODUCTS.concat(SITE_PRODUCTS);
+
+function normalize(str){
+    return String(str || '')
+        .toLowerCase()
+        .replace(/[^a-z0-9\u4e00-\u9fa5]+/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+}
+
+function escapeHtml(str){
+    return String(str).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+}
+
+function highlight(text, query){
+    const safe = escapeHtml(text);
+    const q = (query || '').trim();
+    if (!q) return safe;
+    const re = new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'ig');
+    return safe.replace(re, '<mark>$1</mark>');
+}
+
+function catLabel(key){
+    return CAT_LABEL[(key || '').toLowerCase()] ||
+           (key || '').replace(/\b\w/g, c => c.toUpperCase());
+}
+
+function scoreItem(item, query){
+    const q = normalize(query);
+    if (!q) return 0;
+
+    const name = normalize(item.name);
+    const cat  = normalize(catLabel(item.cat));
+    const hay  = name + ' ' + cat;
+
+    if (name === q) return 100;
+    if (name.indexOf(q) === 0) return 95;
+
+    const idx = name.indexOf(q);
+    if (idx > -1) return 90 - Math.min(idx, 10);
+
+    const words = q.split(' ').filter(Boolean);
+    if (words.length > 1){
+        if (words.every(w => name.indexOf(w) > -1)) return 85;
+        if (words.every(w => hay.indexOf(w) > -1)) return 75;
+    }
+
+    if (cat.indexOf(q) > -1) return 60;
+    if (cat.split(' ').some(w => w.indexOf(q) === 0)) return 55;
+
+    const tokens = hay.split(' ');
+    if (tokens.some(t => t.indexOf(q) === 0)) return 50;
+
+    if (q.length >= 2 && q.length <= 6){
+        let i = 0;
+        for (let k = 0; k < name.length && i < q.length; k++){
+            if (name[k] === q[i]) i++;
+        }
+        if (i === q.length) return 30;
+    }
+    return 0;
+}
+
+function searchProducts(query, limit){
+    const q = (query || '').trim();
+    if (!q) return [];
+    return SEARCH_INDEX
+        .map(item => ({ item, s: scoreItem(item, q) }))
+        .filter(r => r.s > 0)
+        .sort((a, b) => b.s - a.s)
+        .slice(0, limit || 8)
+        .map(r => r.item);
+}
+
+/* 打开某条搜索结果 */
+function openSearchHit(item){
+    const sm = bootstrap.Modal.getInstance(document.getElementById('searchModal'));
+    if (sm) sm.hide();
+
+    if (item.local){
+        setTimeout(() => {
+            showDetail({ cat: item.cat, name: item.name, price: item.price, img: item.img });
+        }, 220);
+    } else if (item.url){
+        window.location.href = item.url;
+    }
+}
+
+(function(){
+    const input = document.getElementById('headerSearchInput');
+    const suggestBox = document.getElementById('searchSuggest');
+    const form = document.getElementById('searchForm');
+    const modalEl = document.getElementById('searchModal');
+    if (!input || !suggestBox || !form) return;
+
+    let activeIndex = -1;
+    let currentHits = [];
+
+    function hideSuggest(){
+        suggestBox.style.display = 'none';
+        suggestBox.innerHTML = '';
+        activeIndex = -1;
+        currentHits = [];
+    }
+
+    function renderSuggest(hits, query){
+        currentHits = hits;
+        activeIndex = -1;
+
+        if (!hits.length){
+            suggestBox.innerHTML = '<div class="suggest-empty">No match for “' + escapeHtml(query) + '”. ' +
+                'Try a shorter keyword, or <a href="contact.html">tell us what you need</a>.</div>';
+            suggestBox.style.display = 'block';
+            return;
         }
 
-        function escapeHtml(str) {
-            return String(str).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
-        }
+        suggestBox.innerHTML = hits.map((item, i) => {
+            return '<div class="suggest-item" data-index="' + i + '">' +
+                     '<span class="s-name">' + highlight(item.name, query) + '</span>' +
+                     '<span class="s-cat">' + escapeHtml(catLabel(item.cat)) + '</span>' +
+                   '</div>';
+        }).join('');
+        suggestBox.style.display = 'block';
+    }
 
-        function highlight(text, query) {
-            const safe = escapeHtml(text);
-            const q = (query || '').trim();
-            if (!q) return safe;
-            const re = new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'ig');
-            return safe.replace(re, '<mark>$1</mark>');
-        }
+    input.addEventListener('input', function(){
+        const q = this.value.trim();
+        if (!q){ hideSuggest(); return; }
+        renderSuggest(searchProducts(q, 8), q);
+    });
 
-        function catLabel(key) {
-            return DETAIL_CAT_LABEL[(key || '').toLowerCase()] ||
-                   (key || '').replace(/\b\w/g, c => c.toUpperCase());
-        }
+    suggestBox.addEventListener('mousedown', function(e){
+        const row = e.target.closest('.suggest-item');
+        if (!row) return;
+        e.preventDefault();
+        const hit = currentHits[parseInt(row.getAttribute('data-index'), 10)];
+        if (hit) openSearchHit(hit);
+    });
 
-        function scoreItem(item, query) {
-            const q = normalize(query);
-            if (!q) return 0;
+    input.addEventListener('keydown', function(e){
+        const rows = suggestBox.querySelectorAll('.suggest-item');
 
-            const name = normalize(item.name);
-            const cat = normalize(catLabel(item.cat));
-            const hay = name + ' ' + cat;
-
-            if (name === q) return 100;
-            if (name.indexOf(q) === 0) return 95;
-
-            const idx = name.indexOf(q);
-            if (idx > -1) return 90 - Math.min(idx, 10);
-
-            const words = q.split(' ').filter(Boolean);
-            if (words.length > 1) {
-                if (words.every(w => name.indexOf(w) > -1)) return 85;
-                if (words.every(w => hay.indexOf(w) > -1)) return 75;
-            }
-
-            if (cat.indexOf(q) > -1) return 60;
-            if (cat.split(' ').some(w => w.indexOf(q) === 0)) return 55;
-
-            const tokens = hay.split(' ');
-            if (tokens.some(t => t.indexOf(q) === 0)) return 50;
-
-            if (q.length >= 2 && q.length <= 6) {
-                let i = 0;
-                for (let k = 0; k < name.length && i < q.length; k++) {
-                    if (name[k] === q[i]) i++;
-                }
-                if (i === q.length) return 30;
-            }
-            return 0;
-        }
-
-        function searchProducts(query, limit) {
-            const q = (query || '').trim();
-            if (!q) return [];
-            return SEARCH_INDEX
-                .map(item => ({ item, s: scoreItem(item, q) }))
-                .filter(r => r.s > 0)
-                .sort((a, b) => b.s - a.s)
-                .slice(0, limit || 8)
-                .map(r => r.item);
-        }
-
-        // 打开某条搜索结果：本页产品 → 详情弹窗；其他分类 → 跳到对应分类页
-        function openSearchHit(item) {
-            const sm = bootstrap.Modal.getInstance(document.getElementById('searchModal'));
-            if (sm) sm.hide();
-
-            if (item.local) {
-                setTimeout(() => {
-                    renderDetail({ cat: item.cat, name: item.name, price: item.price, mainSrc: item.img });
-                }, 220);
-            } else if (item.url) {
-                window.location.href = item.url;
-            }
-        }
-
-        (function () {
-            const input = document.getElementById('headerSearchInput');
-            const suggestBox = document.getElementById('searchSuggest');
-            const form = document.getElementById('searchForm');
-            const modalEl = document.getElementById('searchModal');
-            if (!input || !suggestBox || !form) return;
-
-            let activeIndex = -1;
-            let currentHits = [];
-
-            function hideSuggest() {
-                suggestBox.style.display = 'none';
-                suggestBox.innerHTML = '';
-                activeIndex = -1;
-                currentHits = [];
-            }
-
-            function renderSuggest(hits, query) {
-                currentHits = hits;
-                activeIndex = -1;
-
-                if (!hits.length) {
-                    suggestBox.innerHTML = '<div class="suggest-empty">No match for “' + escapeHtml(query) + '”. ' +
-                        'Try a shorter keyword, or <a href="contact.html">tell us what you need</a>.</div>';
-                    suggestBox.style.display = 'block';
-                    return;
-                }
-
-                suggestBox.innerHTML = hits.map((item, i) => {
-                    return '<div class="suggest-item" data-index="' + i + '">' +
-                             '<span class="s-name">' + highlight(item.name, query) + '</span>' +
-                             '<span class="s-cat">' + escapeHtml(catLabel(item.cat)) + '</span>' +
-                           '</div>';
-                }).join('');
-                suggestBox.style.display = 'block';
-            }
-
-            input.addEventListener('input', function () {
-                const q = this.value.trim();
-                if (!q) { hideSuggest(); return; }
-                renderSuggest(searchProducts(q, 8), q);
-            });
-
-            suggestBox.addEventListener('mousedown', function (e) {
-                const row = e.target.closest('.suggest-item');
-                if (!row) return;
-                e.preventDefault();
-                const hit = currentHits[parseInt(row.getAttribute('data-index'), 10)];
-                if (hit) openSearchHit(hit);
-            });
-
-            input.addEventListener('keydown', function (e) {
-                const rows = suggestBox.querySelectorAll('.suggest-item');
-
-                if (e.key === 'ArrowDown' && rows.length) {
-                    e.preventDefault();
-                    activeIndex = (activeIndex + 1) % rows.length;
-                    rows.forEach((r, i) => r.classList.toggle('active', i === activeIndex));
-                    return;
-                }
-                if (e.key === 'ArrowUp' && rows.length) {
-                    e.preventDefault();
-                    activeIndex = (activeIndex - 1 + rows.length) % rows.length;
-                    rows.forEach((r, i) => r.classList.toggle('active', i === activeIndex));
-                    return;
-                }
-                if (e.key === 'Escape') hideSuggest();
-            });
-
-            form.addEventListener('submit', function (e) {
-                e.preventDefault();
-                const q = input.value.trim();
-                if (!q) { input.focus(); return; }
-
-                if (activeIndex > -1 && currentHits[activeIndex]) {
-                    openSearchHit(currentHits[activeIndex]);
-                    return;
-                }
-
-                const hits = searchProducts(q, 1);
-                if (hits.length) {
-                    openSearchHit(hits[0]);
-                } else {
-                    window.location.href = 'allproducts.html';
-                }
-            });
-
-            document.addEventListener('click', function (e) {
-                if (!suggestBox.contains(e.target) && e.target !== input) hideSuggest();
-            });
-
-            document.querySelectorAll('.search-chips [data-q]').forEach(btn => {
-                btn.addEventListener('click', function () {
-                    const q = btn.getAttribute('data-q');
-                    input.value = q;
-                    const hits = searchProducts(q, 1);
-                    if (hits.length) openSearchHit(hits[0]);
-                    else window.location.href = 'allproducts.html';
-                });
-            });
-
-            if (modalEl) {
-                modalEl.addEventListener('shown.bs.modal', function () {
-                    input.value = '';
-                    hideSuggest();
-                    setTimeout(() => input.focus(), 60);
-                });
-                modalEl.addEventListener('hidden.bs.modal', hideSuggest);
-            }
-        })();
-
-        // 底部 TAK 按钮
-        document.querySelectorAll('[data-inquire]').forEach(btn => {
-            btn.addEventListener('click', () => {
-                openInquire(btn.dataset.inquire);
-            });
-        });
-        // 顶部人像图标 → 打开询价弹窗（通用询价，不带具体产品）
-        const headerInquireBtn = document.getElementById('headerInquireBtn');
-        if (headerInquireBtn) {
-            headerInquireBtn.addEventListener('click', () => openInquire(''));
-            headerInquireBtn.addEventListener('keydown', e => {
-                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openInquire(''); }
-            });
-        }
-        // 表单提交
-        const inquireForm = document.getElementById('inquireForm');
-        inquireForm.addEventListener('submit', function (e) {
+        if (e.key === 'ArrowDown' && rows.length){
             e.preventDefault();
-            alert('Inquiry submitted successfully!\nOur sales team will send detailed wholesale price, shipping cost & lead time to your email within 24 hours.');
-            inquireForm.reset();
-            inquireModal.hide();
+            activeIndex = (activeIndex + 1) % rows.length;
+            rows.forEach((r, i) => r.classList.toggle('active', i === activeIndex));
+            return;
+        }
+        if (e.key === 'ArrowUp' && rows.length){
+            e.preventDefault();
+            activeIndex = (activeIndex - 1 + rows.length) % rows.length;
+            rows.forEach((r, i) => r.classList.toggle('active', i === activeIndex));
+            return;
+        }
+        if (e.key === 'Escape') hideSuggest();
+    });
+
+    form.addEventListener('submit', function(e){
+        e.preventDefault();
+        const q = input.value.trim();
+        if (!q){ input.focus(); return; }
+
+        if (activeIndex > -1 && currentHits[activeIndex]){
+            openSearchHit(currentHits[activeIndex]);
+            return;
+        }
+
+        const hits = searchProducts(q, 1);
+        if (hits.length){
+            openSearchHit(hits[0]);
+        } else {
+            window.location.href = 'all products.html';
+        }
+    });
+
+    document.addEventListener('click', function(e){
+        if (!suggestBox.contains(e.target) && e.target !== input) hideSuggest();
+    });
+
+    document.querySelectorAll('.search-chips [data-q]').forEach(btn => {
+        btn.addEventListener('click', function(){
+            const q = btn.getAttribute('data-q');
+            input.value = q;
+            const hits = searchProducts(q, 1);
+            if (hits.length) openSearchHit(hits[0]);
+            else window.location.href = 'all products.html';
         });
-        // 分类筛选 + 分页（每页 8 个，筛选后按剩余数量自动重算页数）
-        const CATEGORY_KEYWORDS = {
-            storage: ['storage', 'box', 'basket', 'bin', 'rack', 'shelf', 'drawer', 'organizer'],
-            cleaning: ['mop', 'broom', 'brush', 'cloth', 'wipe', 'sponge', 'bucket', 'clean'],
-            bathroom: ['bath', 'shower', 'hook', 'mat', 'laundry', 'soap', 'toilet', 'towel']
-        };
-        function matchCategory(wrap, cat) {
-            if (cat === 'all') return true;
-            // 卡片上写了 data-cat 就只认这个标记，避免关键词互相串类
-            const tagged = (wrap.dataset.cat || '').toLowerCase().trim();
-            if (tagged) return tagged === cat;
-            const card = wrap.querySelector('.product-card');
-            const name = ((wrap.dataset.name || (card && card.dataset.name) || '') + ' ' + (wrap.textContent || '')).toLowerCase();
-            return (CATEGORY_KEYWORDS[cat] || []).some(k => name.includes(k));
-        }
-        const PER_PAGE = 24;
-        const filterBtns = document.querySelectorAll('.filter-btn');
-        const allCards = Array.from(document.querySelectorAll('.product-card-wrap'));
-        const pagerEl = document.querySelector('.pager');
-        const emptyEl = document.getElementById('productsEmpty');
-        let currentFilter = 'all';
-        let currentPage = 1;
-        function renderPager(totalPages) {
-            pagerEl.innerHTML = '';
-            if (totalPages <= 1) {
-                pagerEl.style.display = 'none';
-                return;
-            }
-            pagerEl.style.display = '';
-            const prev = document.createElement('button');
-            prev.type = 'button';
-            prev.className = 'pager-arrow';
-            prev.setAttribute('aria-label', 'Previous page');
-            prev.innerHTML = '<i class="bi bi-chevron-left"></i>';
-            prev.addEventListener('click', () => { currentPage = Math.max(1, currentPage - 1); renderProducts(); });
-            pagerEl.appendChild(prev);
-            for (let i = 1; i <= totalPages; i++) {
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                btn.className = 'pager-btn' + (i === currentPage ? ' active' : '');
-                btn.textContent = i;
-                btn.addEventListener('click', () => { currentPage = i; renderProducts(); });
-                pagerEl.appendChild(btn);
-            }
-            const next = document.createElement('button');
-            next.type = 'button';
-            next.className = 'pager-arrow';
-            next.setAttribute('aria-label', 'Next page');
-            next.innerHTML = '<i class="bi bi-chevron-right"></i>';
-            next.addEventListener('click', () => { currentPage = Math.min(totalPages, currentPage + 1); renderProducts(); });
-            pagerEl.appendChild(next);
-        }
-        function renderProducts() {
-            const matched = allCards.filter(card => matchCategory(card, currentFilter));
-            const totalPages = Math.max(1, Math.ceil(matched.length / PER_PAGE));
-            if (currentPage > totalPages) currentPage = totalPages;
-            const start = (currentPage - 1) * PER_PAGE;
-            allCards.forEach(card => { card.style.display = 'none'; });
-            matched.slice(start, start + PER_PAGE).forEach(card => { card.style.display = ''; });
-            emptyEl.style.display = matched.length ? 'none' : 'block';
-            renderPager(matched.length ? totalPages : 0);
-        }
-        filterBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                filterBtns.forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-                currentFilter = btn.dataset.filter;
-                currentPage = 1;
-                renderProducts();
-            });
+    });
+
+    if (modalEl){
+        modalEl.addEventListener('shown.bs.modal', function(){
+            input.value = '';
+            hideSuggest();
+            setTimeout(() => input.focus(), 60);
         });
+        modalEl.addEventListener('hidden.bs.modal', hideSuggest);
+    }
+})();
+
+/* ============================================================
+   汉堡菜单
+   ============================================================ */
+(function(){
+    const hamburger = document.querySelector('.hamburger');
+    const mobileNav = document.querySelector('.mobile-nav');
+    if (!hamburger || !mobileNav) return;
+    hamburger.addEventListener('click', () => mobileNav.classList.toggle('show'));
+    mobileNav.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => mobileNav.classList.remove('show'));
+    });
+})();
+
+/* ============================================================
+   分类筛选 + 分页
+   ============================================================ */
+const MATERIAL_KEYWORDS = {
+    tools: ['cup', 'spoon', 'whisk', 'spatula', 'rolling pin', 'piping', 'tip', 'brush', 'measuring', 'thermometer'],
+    tableware: ['plate', 'bowl', 'cutlery', 'dinner', 'mug'],
+    pans: ['pan', 'mold', 'mould', 'cake', 'loaf', 'baking tray'],
+    openers: ['opener', 'can opener', 'bottle opener', 'corkscrew'],
+    choppers: ['chopper', 'slicer', 'mandoline', 'grater', 'peeler'],
+    daily: ['storage', 'box', 'basket', 'mop', 'broom', 'bath', 'shower'],
+    measuring: ['scale', 'measuring', 'thermometer', 'timer', 'weight'],
+    mats: ['mat', 'liner', 'sheet', 'parchment', 'silicone mat'],
+    gifts: ['christmas', 'halloween', 'balloon', 'ornament', 'stocking'],
+    gadgets: ['chopper', 'slicer', 'peeler', 'grater', 'opener']
+};
+
+function matchCategory(wrap, cat){
+    if (cat === 'all') return true;
+    const tagged = (wrap.dataset.cat || '').toLowerCase().trim();
+    if (tagged) return tagged === cat;
+    const card = wrap.querySelector('.product-card');
+    const name = ((wrap.dataset.name || (card && card.dataset.name) || '') + ' ' + (wrap.textContent || '')).toLowerCase();
+    return (MATERIAL_KEYWORDS[cat] || []).some(k => name.includes(k));
+}
+
+const PER_PAGE = 24;
+const filterBtns = document.querySelectorAll('.filter-btn');
+const allCards = Array.from(document.querySelectorAll('.product-card-wrap'));
+const pagerEl = document.querySelector('.pager');
+const emptyEl = document.getElementById('productsEmpty');
+let currentFilter = 'all';
+let currentPage = 1;
+
+function renderPager(totalPages){
+    pagerEl.innerHTML = '';
+    if (totalPages <= 1){
+        pagerEl.style.display = 'none';
+        return;
+    }
+    pagerEl.style.display = '';
+
+    const prev = document.createElement('button');
+    prev.type = 'button';
+    prev.className = 'pager-arrow';
+    prev.setAttribute('aria-label', 'Previous page');
+    prev.innerHTML = '<i class="bi bi-chevron-left"></i>';
+    prev.addEventListener('click', () => { currentPage = Math.max(1, currentPage - 1); renderProducts(); });
+    pagerEl.appendChild(prev);
+
+    for (let i = 1; i <= totalPages; i++){
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'pager-btn' + (i === currentPage ? ' active' : '');
+        btn.textContent = i;
+        btn.addEventListener('click', () => { currentPage = i; renderProducts(); });
+        pagerEl.appendChild(btn);
+    }
+
+    const next = document.createElement('button');
+    next.type = 'button';
+    next.className = 'pager-arrow';
+    next.setAttribute('aria-label', 'Next page');
+    next.innerHTML = '<i class="bi bi-chevron-right"></i>';
+    next.addEventListener('click', () => { currentPage = Math.min(totalPages, currentPage + 1); renderProducts(); });
+    pagerEl.appendChild(next);
+}
+
+function renderProducts(){
+    const matched = allCards.filter(card => matchCategory(card, currentFilter));
+    const totalPages = Math.max(1, Math.ceil(matched.length / PER_PAGE));
+    if (currentPage > totalPages) currentPage = totalPages;
+    const start = (currentPage - 1) * PER_PAGE;
+
+    allCards.forEach(card => { card.style.display = 'none'; });
+    matched.slice(start, start + PER_PAGE).forEach(card => { card.style.display = ''; });
+
+    emptyEl.style.display = matched.length ? 'none' : 'block';
+    renderPager(matched.length ? totalPages : 0);
+}
+
+filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.dataset.filter;
+        currentPage = 1;
         renderProducts();
-    </script>
+    });
+});
+
+renderProducts();
+
+/* 购物车数量 */
+(function(){
+    function syncCart(){
+        let n = 0;
+        try{
+            const cart = JSON.parse(localStorage.getItem('bl_cart') || '[]');
+            n = Array.isArray(cart) ? cart.length : 0;
+        }catch(e){ n = 0; }
+        document.querySelectorAll('#cartCount').forEach(el => { el.textContent = n; });
+    }
+    syncCart();
+    window.addEventListener('storage', syncCart);
+})();
+</script>
 </body>
 </html>
+
+
+
+
+
+
 
 
 
