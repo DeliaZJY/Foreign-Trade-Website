@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Kitchenware wholesale - baking tools, kitchen gadgets and tableware. Cake pans, choppers, ceramic plates, cutlery sets. Flexible MOQ, OEM/ODM custom, worldwide shipping.">
-    <meta name="keywords" content="bathroom supplies wholesale, shower curtain supplier, toothbrush holder bulk, bath mat wholesale, laundry basket OEM">
+    <meta name="description" content="Kitchenware wholesale - baking tools, kitchen gadgets and tableware. Flexible MOQ, OEM/ODM custom, worldwide shipping.">
+    <meta name="keywords" content="kitchenware wholesale, baking tools supplier, kitchen gadgets bulk, tableware factory, OEM ODM kitchenware">
     <title>Kitchenware - BIG LAZY Wholesale Supplier</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.min.css">
@@ -998,6 +998,12 @@
             }
         }
     </style>
+<style>
+/* 圆图缺图时的占位，避免出现空白圆圈 */
+.thumb-item.thumb-missing{display:flex;align-items:center;justify-content:center;background:var(--lightgray);}
+.thumb-item.thumb-missing::after{content:"PHOTO COMING SOON";position:static;inset:auto;display:block;background:none;opacity:1;font-family:"Times New Roman",serif;font-size:9px;letter-spacing:.12em;color:#9a958a;text-align:center;padding:0 8px;line-height:1.6;}
+        .thumb-item.thumb-missing:hover::after{opacity:1;}
+</style>
 </head>
 <body>
     <div class="top-notice">
@@ -1018,7 +1024,7 @@
                     </ul>
                 </div>
                 <div class="dropdown d-inline-block">
-                    <a href="kitchenware.html" class="dropdown-toggle active">KITCHENWARE</a>
+                    <a href="/kitchenware.html" class="dropdown-toggle active">KITCHENWARE</a>
                     <ul class="dropdown-menu dropdown-menu-start">
                         <li><a class="dropdown-item" href="bakingtools.html">BAKING TOOLS</a></li>
                         <li><a class="dropdown-item" href="kitchengadgets.html">KITCHEN GADGETS</a></li>
@@ -1041,7 +1047,7 @@
                         <li><a class="dropdown-item" href="others.html">OTHERS</a></li>
                     </ul>
                 </div>
-                <a href="all products.html">ALL PRODUCTS</a>
+                <a href="/all products.html">ALL PRODUCTS</a>
                 <a href="/about.html">ABOUT US</a>
                 <a href="/contact.html">CONTACT US</a>
             </div>
@@ -1065,7 +1071,7 @@
             <a href="/kitchenware.html">KITCHENWARE</a>
             <a href="/gifts.html">GIFTS</a>
             <a href="/toys.html">TOYS</a>
-            <a href="all products.html">ALL PRODUCTS</a>
+            <a href="/all products.html">ALL PRODUCTS</a>
             <a href="/about.html">ABOUT US</a>
             <a href="/contact.html">CONTACT US</a>
         </div>
@@ -1077,7 +1083,7 @@
         </div>
     </section>
     <!-- ================= 筛选标签 ================= -->
-    <div class="filter-bar">
+        <div class="filter-bar">
         <small>Filter by style</small>
         <button class="filter-btn active" data-filter="all">ALL</button>
         <button class="filter-btn" data-filter="baking">BAKING TOOLS</button>
@@ -1096,6 +1102,51 @@
                     <div class="price-block">$2.90/pc</div>
                 </div>
             </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="baking">
+                <div class="product-card" data-name="Silicone Baking Mat Set of 2">
+                    <div class="product-thumb">
+                        <img src="images/Baking-Tools-2.jpg" alt="Silicone Baking Mat Set of 2" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Silicone Baking Mat Set of 2</div>
+                    <div class="price-block">$1.75/set</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="baking">
+                <div class="product-card" data-name="Stainless Measuring Cup Set">
+                    <div class="product-thumb">
+                        <img src="images/Baking-Tools-3.jpg" alt="Stainless Measuring Cup Set" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Stainless Measuring Cup Set</div>
+                    <div class="price-block">$3.20/pc</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="baking">
+                <div class="product-card" data-name="Piping Tips Set 24 pcs">
+                    <div class="product-thumb">
+                        <img src="images/Baking-Tools-4.jpg" alt="Piping Tips Set 24 pcs" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Piping Tips Set 24 pcs</div>
+                    <div class="price-block">$2.45/pc</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="baking">
+                <div class="product-card" data-name="Wooden Rolling Pin 40 cm">
+                    <div class="product-thumb">
+                        <img src="images/Baking-Tools-5.jpg" alt="Wooden Rolling Pin 40 cm" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Wooden Rolling Pin 40 cm</div>
+                    <div class="price-block">$1.30/pc</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="baking">
+                <div class="product-card" data-name="Silicone Spatula 3-Piece Set">
+                    <div class="product-thumb">
+                        <img src="images/Baking-Tools-6.jpg" alt="Silicone Spatula 3-Piece Set" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Silicone Spatula 3-Piece Set</div>
+                    <div class="price-block">$1.10/set</div>
+                </div>
+            </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="gadgets">
                 <div class="product-card" data-name="Multi-Function Vegetable Chopper">
                     <div class="product-thumb">
@@ -1103,6 +1154,51 @@
                     </div>
                     <div class="product-name">Multi-Function Vegetable Chopper</div>
                     <div class="price-block">$4.30/pc</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="gadgets">
+                <div class="product-card" data-name="Stainless Garlic Press">
+                    <div class="product-thumb">
+                        <img src="images/Kitchen-Gadgets-2.jpg" alt="Stainless Garlic Press" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Stainless Garlic Press</div>
+                    <div class="price-block">$1.25/pc</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="gadgets">
+                <div class="product-card" data-name="Silicone Turner &amp; Spatula Set">
+                    <div class="product-thumb">
+                        <img src="images/Kitchen-Gadgets-3.jpg" alt="Silicone Turner and Spatula Set" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Silicone Turner &amp; Spatula Set</div>
+                    <div class="price-block">$2.10/set</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="gadgets">
+                <div class="product-card" data-name="Heavy Duty Manual Can Opener">
+                    <div class="product-thumb">
+                        <img src="images/Kitchen-Gadgets-4.jpg" alt="Heavy Duty Manual Can Opener" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Heavy Duty Manual Can Opener</div>
+                    <div class="price-block">$1.65/pc</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="gadgets">
+                <div class="product-card" data-name="Adjustable Mandoline Slicer">
+                    <div class="product-thumb">
+                        <img src="images/Kitchen-Gadgets-5.jpg" alt="Adjustable Mandoline Slicer" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Adjustable Mandoline Slicer</div>
+                    <div class="price-block">$3.75/pc</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="gadgets">
+                <div class="product-card" data-name="Digital Kitchen Scale 5 kg">
+                    <div class="product-thumb">
+                        <img src="images/Kitchen-Gadgets-6.jpg" alt="Digital Kitchen Scale 5 kg" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Digital Kitchen Scale 5 kg</div>
+                    <div class="price-block">$4.90/pc</div>
                 </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="tableware">
@@ -1115,6 +1211,24 @@
                 </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="tableware">
+                <div class="product-card" data-name="Bamboo Fiber Bowl 600 ml">
+                    <div class="product-thumb">
+                        <img src="images/Tableware-2.jpg" alt="Bamboo Fiber Bowl 600 ml" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Bamboo Fiber Bowl 600 ml</div>
+                    <div class="price-block">$1.35/pc</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="tableware">
+                <div class="product-card" data-name="Glass Tumbler 350 ml Set of 6">
+                    <div class="product-thumb">
+                        <img src="images/Tableware-3.jpg" alt="Glass Tumbler 350 ml Set of 6" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Glass Tumbler 350 ml Set of 6</div>
+                    <div class="price-block">$4.20/set</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="tableware">
                 <div class="product-card" data-name="Stainless Cutlery Set 16 pcs">
                     <div class="product-thumb">
                         <img src="images/Tableware-4.jpg" alt="Stainless Cutlery Set 16 pcs" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
@@ -1123,7 +1237,24 @@
                     <div class="price-block">$5.60/set</div>
                 </div>
             </div>
-        </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="tableware">
+                <div class="product-card" data-name="Acrylic Serving Tray">
+                    <div class="product-thumb">
+                        <img src="images/Tableware-5.jpg" alt="Acrylic Serving Tray" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Acrylic Serving Tray</div>
+                    <div class="price-block">$2.95/pc</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="tableware">
+                <div class="product-card" data-name="Porcelain Coffee Mug 350 ml">
+                    <div class="product-thumb">
+                        <img src="images/Tableware-6.jpg" alt="Porcelain Coffee Mug 350 ml" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Porcelain Coffee Mug 350 ml</div>
+                    <div class="price-block">$1.80/pc</div>
+                </div>
+            </div>
         <p class="products-empty" id="productsEmpty">No products in this style yet - please contact us for the full catalogue.</p>
         </div>
     </section>
@@ -1137,22 +1268,22 @@
             <p class="thumb-title">YOU MAY LIKE</p>
             <div class="thumb-grid">
                 <div class="thumb-item" data-name="Non-Stick Springform Cake Pan 8 inch" data-cat="baking" role="button" tabindex="0" aria-label="View details: Non-Stick Springform Cake Pan 8 inch">
-                    <img src="images/Baking-Tools-1.jpg" alt="Non-Stick Springform Cake Pan 8 inch" loading="lazy" onerror="this.style.display='none'">
+                    <img src="images/Baking-Tools-1.jpg" alt="Non-Stick Springform Cake Pan 8 inch" loading="lazy" onerror="this.parentNode.classList.add('thumb-missing');this.remove();">
+                </div>
+                <div class="thumb-item" data-name="Silicone Baking Mat Set of 2" data-cat="baking" role="button" tabindex="0" aria-label="View details: Silicone Baking Mat Set of 2">
+                    <img src="images/Baking-Tools-2.jpg" alt="Silicone Baking Mat Set of 2" loading="lazy" onerror="this.parentNode.classList.add('thumb-missing');this.remove();">
                 </div>
                 <div class="thumb-item" data-name="Multi-Function Vegetable Chopper" data-cat="gadgets" role="button" tabindex="0" aria-label="View details: Multi-Function Vegetable Chopper">
-                    <img src="images/Kitchen-Gadgets-1.jpg" alt="Multi-Function Vegetable Chopper" loading="lazy" onerror="this.style.display='none'">
+                    <img src="images/Kitchen-Gadgets-1.jpg" alt="Multi-Function Vegetable Chopper" loading="lazy" onerror="this.parentNode.classList.add('thumb-missing');this.remove();">
+                </div>
+                <div class="thumb-item" data-name="Adjustable Mandoline Slicer" data-cat="gadgets" role="button" tabindex="0" aria-label="View details: Adjustable Mandoline Slicer">
+                    <img src="images/Kitchen-Gadgets-5.jpg" alt="Adjustable Mandoline Slicer" loading="lazy" onerror="this.parentNode.classList.add('thumb-missing');this.remove();">
                 </div>
                 <div class="thumb-item" data-name="Ceramic Dinner Plate Set of 4" data-cat="tableware" role="button" tabindex="0" aria-label="View details: Ceramic Dinner Plate Set of 4">
-                    <img src="images/Tableware-1.jpg" alt="Ceramic Dinner Plate Set of 4" loading="lazy" onerror="this.style.display='none'">
+                    <img src="images/Tableware-1.jpg" alt="Ceramic Dinner Plate Set of 4" loading="lazy" onerror="this.parentNode.classList.add('thumb-missing');this.remove();">
                 </div>
                 <div class="thumb-item" data-name="Stainless Cutlery Set 16 pcs" data-cat="tableware" role="button" tabindex="0" aria-label="View details: Stainless Cutlery Set 16 pcs">
-                    <img src="images/Tableware-4.jpg" alt="Stainless Cutlery Set 16 pcs" loading="lazy" onerror="this.style.display='none'">
-                </div>
-                <div class="thumb-item" data-name="Colorful Storage Box with Clip Lid" data-cat="daily" role="button" tabindex="0" aria-label="View details: Colorful Storage Box with Clip Lid">
-                    <img src="images/Home-Storage-1.jpg" alt="Colorful Storage Box with Clip Lid" loading="lazy" onerror="this.style.display='none'">
-                </div>
-                <div class="thumb-item" data-name="Silicone Magic Rubber Broom Mop" data-cat="daily" role="button" tabindex="0" aria-label="View details: Silicone Magic Rubber Broom Mop">
-                    <img src="images/home-cleaning-1.jpg" alt="Silicone Magic Rubber Broom Mop" loading="lazy" onerror="this.style.display='none'">
+                    <img src="images/Tableware-4.jpg" alt="Stainless Cutlery Set 16 pcs" loading="lazy" onerror="this.parentNode.classList.add('thumb-missing');this.remove();">
                 </div>
             </div>
         </div>
@@ -1174,19 +1305,19 @@
                             <div class="input-group">
                                 <span class="input-group-text bg-white border-end-0"><i class="bi bi-search"></i></span>
                                 <input type="search" id="headerSearchInput" class="form-control border-start-0"
-                                       placeholder="Search products, e.g. storage box, mop, bath mat...">
+                                       placeholder="Search products, e.g. cake pan, chopper, dinner plate...">
                             </div>
                         </form>
                         <div id="searchSuggest"></div>
                     </div>
                     <p class="search-hint mb-0">Type a keyword, then press Enter or click a product to view it.</p>
-                    <div class="search-chips">
+                                        <div class="search-chips">
                         <span>POPULAR:</span>
-                        <button type="button" data-q="storage box">Storage Box</button>
-                        <button type="button" data-q="mop">Mop</button>
-                        <button type="button" data-q="cleaning cloth">Cleaning Cloth</button>
-                        <button type="button" data-q="bath mat">Bath Mat</button>
-                        <button type="button" data-q="laundry basket">Laundry Basket</button>
+                        <button type="button" data-q="cake pan">Cake Pan</button>
+                        <button type="button" data-q="baking mat">Baking Mat</button>
+                        <button type="button" data-q="chopper">Chopper</button>
+                        <button type="button" data-q="cutlery">Cutlery</button>
+                        <button type="button" data-q="mug">Mug</button>
                     </div>
                 </div>
             </div>
@@ -1378,14 +1509,13 @@ Flexible-MOQ OEM/ODM customization and worldwide shipping available.</p>
                 const DETAIL_CAT_LABEL = {
             baking: 'BAKING TOOLS',
             gadgets: 'KITCHEN GADGETS',
-            tableware: 'TABLEWARE',
-            daily: 'DAILY GROCERIES'
+            tableware: 'TABLEWARE'
         };
 
         // 各分类默认参数：拿到工厂实际参数后，直接改这里即可
                 const DETAIL_SPECS = {
             baking: [
-                ['Material', 'Carbon steel / non-stick coating / PP'],
+                ['Material', 'Carbon steel / food-grade silicone / stainless steel 304'],
                 ['Size', 'Customizable (refer to sample photo)'],
                 ['Color', 'Assorted / customizable'],
                 ['MOQ', '500 pcs'],
@@ -1405,17 +1535,7 @@ Flexible-MOQ OEM/ODM customization and worldwide shipping available.</p>
                 ['Lead Time', '25-35 days']
             ],
             tableware: [
-                ['Material', 'Ceramic / porcelain / stainless steel 304'],
-                ['Size', 'Customizable (refer to sample photo)'],
-                ['Color', 'Assorted / customizable'],
-                ['MOQ', '500 pcs'],
-                ['Packaging', 'Customizable'],
-                ['Weight', 'Customizable'],
-                ['Custom Logo', 'OEM / ODM accepted'],
-                ['Lead Time', '25-35 days']
-            ],
-            daily: [
-                ['Material', 'PP / PET / polyester / microfiber'],
+                ['Material', 'Ceramic / porcelain / glass / stainless steel 304'],
                 ['Size', 'Customizable (refer to sample photo)'],
                 ['Color', 'Assorted / customizable'],
                 ['MOQ', '500 pcs'],
@@ -1429,8 +1549,7 @@ Flexible-MOQ OEM/ODM customization and worldwide shipping available.</p>
                 const DETAIL_DESC = {
             baking: 'Food-grade bakeware with even heat conduction and easy-release coating, suitable for retail, bakery and hotel supply.',
             gadgets: 'Time-saving kitchen tool with comfortable grip and easy-clean surface, suitable for retail and supermarket programs.',
-            tableware: 'Food-safe tableware with smooth glaze and chip-resistant body, ideal for retail, restaurant and hotel projects.',
-            daily: 'Everyday household essential for storage, cleaning and bathroom use, stackable and easy to clean, suitable for retail and hotel projects.'
+            tableware: 'Food-safe tableware with smooth glaze and chip-resistant body, ideal for retail, restaurant and hotel projects.'
         };
 
         // 单个产品参数覆盖：key 为产品名，值为 [label, value] 数组；留空则用分类默认值
@@ -1623,7 +1742,7 @@ Flexible-MOQ OEM/ODM customization and worldwide shipping available.</p>
             const priceEl = card.querySelector('.price-block');
             LOCAL_PRODUCTS.push({
                 name: card.dataset.name || '',
-                cat: (wrap.dataset.cat || 'baking'),
+                cat: (wrap.dataset.cat || 'storage'),
                 url: '',
                 local: true,
                 img: img ? img.getAttribute('src') : '',
@@ -1802,7 +1921,7 @@ Flexible-MOQ OEM/ODM customization and worldwide shipping available.</p>
                 if (hits.length) {
                     openSearchHit(hits[0]);
                 } else {
-                    window.location.href = 'all products.html';
+                    window.location.href = 'allproducts.html';
                 }
             });
 
@@ -1816,7 +1935,7 @@ Flexible-MOQ OEM/ODM customization and worldwide shipping available.</p>
                     input.value = q;
                     const hits = searchProducts(q, 1);
                     if (hits.length) openSearchHit(hits[0]);
-                    else window.location.href = 'all products.html';
+                    else window.location.href = 'allproducts.html';
                 });
             });
 
@@ -1854,10 +1973,9 @@ Flexible-MOQ OEM/ODM customization and worldwide shipping available.</p>
         });
         // 分类筛选 + 分页（每页 8 个，筛选后按剩余数量自动重算页数）
                 const CATEGORY_KEYWORDS = {
-            baking: ['cake', 'pan', 'baking', 'mold', 'tray', 'oven'],
-            gadgets: ['chopper', 'gadget', 'slicer', 'peeler', 'grater', 'opener', 'kitchen'],
-            tableware: ['plate', 'bowl', 'cutlery', 'dinner', 'cup', 'mug', 'tableware'],
-            daily: ['storage', 'box', 'basket', 'mop', 'broom', 'bath', 'shower']
+            baking: ['pan', 'mold', 'cake', 'baking', 'mat', 'whisk', 'rolling pin', 'piping', 'spatula', 'measuring'],
+            gadgets: ['chopper', 'slicer', 'opener', 'scale', 'press', 'peeler', 'grater', 'gadget'],
+            tableware: ['plate', 'bowl', 'cup', 'mug', 'cutlery', 'tray', 'tumbler', 'dinnerware', 'tableware']
         };
         function matchCategory(wrap, cat) {
             if (cat === 'all') return true;
