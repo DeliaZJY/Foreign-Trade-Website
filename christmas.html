@@ -119,17 +119,7 @@ a{text-decoration:none;color:inherit}
     object-position:center center;
     z-index:0;
 }
-.page-hero::before{
-    content:'';
-    position:absolute;
-    inset:0;
-    z-index:1;
-    background:radial-gradient(ellipse 62% 72% at 50% 50%,
-        rgba(250,247,240,.90) 0%,
-        rgba(250,247,240,.62) 42%,
-        rgba(250,247,240,0) 74%);
-    pointer-events:none;
-}
+.page-hero::before{content:'';position:absolute;inset:0;z-index:1;background:none;pointer-events:none;}
 .page-hero-inner{
     position:absolute;
     inset:0;
@@ -1138,6 +1128,7 @@ Flexible-MOQ OEM/ODM customization and worldwide shipping available.</p>
         </div>
         <div class="footer-col">
             <ul class="footer-links">
+                <li><a href="index.html">Home</a></li>
                 <li><a href="delivery.html">Delivery</a></li>
                 <li><a href="refund.html">Return/Refund</a></li>
                 <li><a href="about.html">About us</a></li>
@@ -1858,9 +1849,3 @@ renderProducts();
 </script>
 </body>
 </html>
-
-
-
-
-
-
