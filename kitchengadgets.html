@@ -700,7 +700,7 @@ a{text-decoration:none;color:inherit}
         <div class="header-icons">
             <span id="headerInquireBtn" role="button" tabindex="0" aria-label="Wholesale inquiry" style="cursor:pointer;"><i class="bi bi-person"></i></span>
             <span data-bs-toggle="modal" data-bs-target="#searchModal" aria-label="Search"><i class="bi bi-search"></i></span>
-            <span role="button" tabindex="0" aria-label="All products" style="cursor:pointer;" onclick="window.location.href='all products.html'" onkeydown="if(event.key==='Enter'||event.key===' '){window.location.href='all products.html'}"><i class="bi bi-bag"></i> <small id="cartCount">0</small></span>
+            <span><i class="bi bi-bag"></i> <small id="cartCount">0</small></span>
         </div>
     </div>
 
@@ -774,67 +774,228 @@ a{text-decoration:none;color:inherit}
 <div class="filter-bar">
     <small>Filter by style</small>
     <button class="filter-btn active" data-filter="all">ALL</button>
-    <button class="filter-btn" data-filter="choppers">CHOPPERS &amp; SLICERS</button>
-    <button class="filter-btn" data-filter="openers">OPENERS</button>
-    <button class="filter-btn" data-filter="measuring">MEASURING</button>
-    <button class="filter-btn" data-filter="tools">SMALL TOOLS</button>
+    <button class="filter-btn" data-filter="cookware">COOKWARE</button>
+    <button class="filter-btn" data-filter="kitchen">KITCHEN ESSENTIALS</button>
+    <button class="filter-btn" data-filter="tools">OTHER TOOLS</button>
 </div>
 
 <!-- ================= 产品列表 ================= -->
 <section class="container products-section pb-2">
     <div class="row g-4">
-            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="choppers">
-                <div class="product-card" data-name="Multi-Function Vegetable Chopper">
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cookware">
+                <div class="product-card" data-name="Marble Non-stick Cookware of Oil Splashing">
                     <div class="product-thumb">
-                        <img src="images/Kitchen-Gadgets-1.jpg" alt="Multi-Function Vegetable Chopper" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                        <img src="images/Kitchen-Gadgets-1.jpg" alt="Marble Non-stick Cookware of Oil Splashing" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
-                    <div class="product-name">Multi-Function Vegetable Chopper</div>
-                    <div class="price-block">$4.30/pc</div>
+                    <div class="product-name">Marble Non-stick Cookware of Oil Splashing</div>
+                    <div class="price-block">$5.00/pc</div>
                 </div>
             </div>
-            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="tools">
-                <div class="product-card" data-name="Stainless Garlic Press">
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cookware">
+                <div class="product-card" data-name="Metal Enamel Coated Cast Iron Soup Pot">
                     <div class="product-thumb">
-                        <img src="images/Kitchen-Gadgets-2.jpg" alt="Stainless Garlic Press" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                        <img src="images/Kitchen-Gadgets-2.jpg" alt="Metal Enamel Coated Cast Iron Soup Pot" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
-                    <div class="product-name">Stainless Garlic Press</div>
-                    <div class="price-block">$1.25/pc</div>
+                    <div class="product-name">Metal Enamel Coated Cast Iron Soup Pot</div>
+                    <div class="price-block">$20.00/pc</div>
                 </div>
             </div>
-            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="tools">
-                <div class="product-card" data-name="Silicone Turner &amp; Spatula Set">
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cookware">
+                <div class="product-card" data-name="Portable Double-Ear Barbecue Iron Plate">
                     <div class="product-thumb">
-                        <img src="images/Kitchen-Gadgets-3.jpg" alt="Silicone Turner and Spatula Set" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                        <img src="images/Kitchen-Gadgets-3.jpg" alt="Portable Double-Ear Barbecue Iron Plate" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
-                    <div class="product-name">Silicone Turner &amp; Spatula Set</div>
-                    <div class="price-block">$2.10/set</div>
+                    <div class="product-name">Portable Double-Ear Barbecue Iron Plate</div>
+                    <div class="price-block">$5.0/set</div>
                 </div>
             </div>
-            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="openers">
-                <div class="product-card" data-name="Heavy Duty Manual Can Opener">
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cookware">
+                <div class="product-card" data-name="Health Aluminum Non-stick Fry Pan with Bakelite Handle">
                     <div class="product-thumb">
-                        <img src="images/Kitchen-Gadgets-4.jpg" alt="Heavy Duty Manual Can Opener" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                        <img src="images/Kitchen-Gadgets-4.jpg" alt="Health Aluminum Non-stick Fry Pan with Bakelite Handle" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
-                    <div class="product-name">Heavy Duty Manual Can Opener</div>
-                    <div class="price-block">$1.65/pc</div>
+                    <div class="product-name">Health Aluminum Non-stick Fry Pan with Bakelite Handle</div>
+                    <div class="price-block">$3.00/pc</div>
                 </div>
             </div>
-            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="choppers">
-                <div class="product-card" data-name="Adjustable Mandoline Slicer">
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cookware">
+                <div class="product-card" data-name="Titanium Texture Thickened Three Layer Steel Noodle Soup Pot">
                     <div class="product-thumb">
-                        <img src="images/Kitchen-Gadgets-5.jpg" alt="Adjustable Mandoline Slicer" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                        <img src="images/Kitchen-Gadgets-5.jpg" alt="Titanium Texture Thickened Three Layer Steel Noodle Soup Pot" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
-                    <div class="product-name">Adjustable Mandoline Slicer</div>
-                    <div class="price-block">$3.75/pc</div>
+                    <div class="product-name">Titanium Texture Thickened Three Layer Steel Noodle Soup Pot</div>
+                    <div class="price-block">$10.00/pc</div>
                 </div>
             </div>
-            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="measuring">
-                <div class="product-card" data-name="Digital Kitchen Scale 5 kg">
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cookware">
+                <div class="product-card" data-name="Multifunctional Non Stick Flat Pan">
                     <div class="product-thumb">
-                        <img src="images/Kitchen-Gadgets-6.jpg" alt="Digital Kitchen Scale 5 kg" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                        <img src="images/Kitchen-Gadgets-6.jpg" alt="Multifunctional Non Stick Flat Pan" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
-                    <div class="product-name">Digital Kitchen Scale 5 kg</div>
-                    <div class="price-block">$4.90/pc</div>
+                    <div class="product-name">Multifunctional Non Stick Flat Pan</div>
+                    <div class="price-block">$6.00/pc</div>
+                </div>
+            </div>
+        <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cookware">
+                <div class="product-card" data-name="Titanium Ceramic Coated 3-in-1 Non-Stick Breakfast Steak Pan">
+                    <div class="product-thumb">
+                        <img src="images/Kitchen-Gadgets-7.jpg" alt="Titanium Ceramic Coated 3-in-1 Non-Stick Breakfast Steak Pan" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Titanium Ceramic Coated 3-in-1 Non-Stick Breakfast Steak Pan</div>
+                    <div class="price-block">$6.00/pc</div>
+                </div>
+            </div>
+        <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cookware">
+                <div class="product-card" data-name="Non-stick Refined Iron Wok Kitchen Gift Pot Pan">
+                    <div class="product-thumb">
+                        <img src="images/Kitchen-Gadgets-8.jpg" alt="Non-stick Refined Iron Wok Kitchen Gift Pot Pan" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Non-stick Refined Iron Wok Kitchen Gift Pot Pan</div>
+                    <div class="price-block">$3.00/pc</div>
+                </div>
+            </div>
+        <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="kitchen">
+                <div class="product-card" data-name="Stainless Steel Mixing Bowls Colander Strainer">
+                    <div class="product-thumb">
+                        <img src="images/Kitchen-Gadgets-9.jpg" alt="Stainless Steel Mixing Bowls Colander Strainer" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Stainless Steel Mixing Bowls Colander Strainer</div>
+                    <div class="price-block">$4.00/pc</div>
+                </div>
+            </div>
+        <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="kitchen">
+                <div class="product-card" data-name="Two-In-One Cute Fruit-Shaped Draining Basket">
+                    <div class="product-thumb">
+                        <img src="images/Kitchen-Gadgets-10.jpg" alt="Two-In-One Cute Fruit-Shaped Draining Basket" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Two-In-One Cute Fruit-Shaped Draining Basket</div>
+                    <div class="price-block">$1.50/pc</div>
+                </div>
+            </div>
+        <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="kitchen">
+                <div class="product-card" data-name="2 in 1 Double Layer Cleaning Kitchen Colander">
+                    <div class="product-thumb">
+                        <img src="images/Kitchen-Gadgets-11.jpg" alt="2 in 1 Double Layer Cleaning Kitchen Colander" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">2 in 1 Double Layer Cleaning Kitchen Colander</div>
+                    <div class="price-block">$2.50/pc</div>
+                </div>
+            </div>
+        <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="kitchen">
+                <div class="product-card" data-name="Wood Cooking Spoon Spatula">
+                    <div class="product-thumb">
+                        <img src="images/Kitchen-Gadgets-12.jpg" alt="Wood Cooking Spoon Spatula" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Wood Cooking Spoon Spatula</div>
+                    <div class="price-block">$6.00/set</div>
+                </div>
+            </div>
+        <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="kitchen">
+                <div class="product-card" data-name="Silicone Kitchen Utensils Nonstick Spatula Spoon">
+                    <div class="product-thumb">
+                        <img src="images/Kitchen-Gadgets-13.jpg" alt="Silicone Kitchen Utensils Nonstick Spatula Spoon" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Silicone Kitchen Utensils Nonstick Spatula Spoon</div>
+                    <div class="price-block">$0.80/pc</div>
+                </div>
+            </div>
+        <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="kitchen">
+                <div class="product-card" data-name="304 Stainless Steel Reusable Mushroom-Shaped Long-Handled Cooking Spatula">
+                    <div class="product-thumb">
+                        <img src="images/Kitchen-Gadgets-14.jpg" alt="304 Stainless Steel Reusable Mushroom-Shaped Long-Handled Cooking Spatula" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">304 Stainless Steel Reusable Mushroom-Shaped Long-Handled Cooking Spatula</div>
+                    <div class="price-block">$2.50/pc</div>
+                </div>
+            </div>
+        <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="kitchen">
+                <div class="product-card" data-name="Customize Size Various Shapes Solid Wood Cutting Board">
+                    <div class="product-thumb">
+                        <img src="images/Kitchen-Gadgets-15.jpg" alt="Customize Size Various Shapes Solid Wood Cutting Board" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Customize Size Various Shapes Solid Wood Cutting Board</div>
+                    <div class="price-block">$4.00/pc</div>
+                </div>
+            </div>
+        <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="kitchen">
+                <div class="product-card" data-name="Kitcheer High Quality Pure Titanium Cutting Board">
+                    <div class="product-thumb">
+                        <img src="images/Kitchen-Gadgets-16.jpg" alt="Kitcheer High Quality Pure Titanium Cutting Board" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Kitcheer High Quality Pure Titanium Cutting Board</div>
+                    <div class="price-block">$6.50/pc</div>
+                </div>
+            </div>
+        <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="tools">
+                <div class="product-card" data-name="Muti-functional Refrigerator Magnets Kitchen Scissors">
+                    <div class="product-thumb">
+                        <img src="images/Kitchen-Gadgets-17.jpg" alt="Muti-functional Refrigerator Magnets Kitchen Scissors" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Muti-functional Refrigerator Magnets Kitchen Scissors</div>
+                    <div class="price-block">$1.30/pc</div>
+                </div>
+            </div>
+        <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="tools">
+                <div class="product-card" data-name="Multi-Function Kitchen Gadget Set Stainless Steel Scissors">
+                    <div class="product-thumb">
+                        <img src="images/Kitchen-Gadgets-18.jpg" alt="Multi-Function Kitchen Gadget Set Stainless Steel Scissors" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Multi-Function Kitchen Gadget Set Stainless Steel Scissors</div>
+                    <div class="price-block">$1.50/pc</div>
+                </div>
+            </div>
+        <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="tools">
+                <div class="product-card" data-name="Stainless Steel Small Serving Clip">
+                    <div class="product-thumb">
+                        <img src="images/Kitchen-Gadgets-19.jpg" alt="Stainless Steel Small Serving Clip" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Stainless Steel Small Serving Clip</div>
+                    <div class="price-block">$0.40/pc</div>
+                </div>
+            </div>
+        <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="tools">
+                <div class="product-card" data-name="Kitchen Anti Scald Plate Bowl Dish Pot Holder">
+                    <div class="product-thumb">
+                        <img src="images/Kitchen-Gadgets-20.jpg" alt="Kitchen Anti Scald Plate Bowl Dish Pot Holder" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Kitchen Anti Scald Plate Bowl Dish Pot Holder</div>
+                    <div class="price-block">$0.30/pc</div>
+                </div>
+            </div>
+        <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="tools">
+                <div class="product-card" data-name="Manual Stainless Steel Crushing Rod">
+                    <div class="product-thumb">
+                        <img src="images/Kitchen-Gadgets-21.jpg" alt="Manual Stainless Steel Crushing Rod" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Manual Stainless Steel Crushing Rod</div>
+                    <div class="price-block">$0.40/pc</div>
+                </div>
+            </div>
+        <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="tools">
+                <div class="product-card" data-name="Mini Garlic Crusher">
+                    <div class="product-thumb">
+                        <img src="images/Kitchen-Gadgets-22.jpg" alt="Mini Garlic Crusher" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Mini Garlic Crusher</div>
+                    <div class="price-block">$0.60/pc</div>
+                </div>
+            </div>
+        <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="tools">
+                <div class="product-card" data-name="Multi Functional 3 in 1 Stainless Steel Ginger Garlic Grater">
+                    <div class="product-thumb">
+                        <img src="images/Kitchen-Gadgets-23.jpg" alt="Multi Functional 3 in 1 Stainless Steel Ginger Garlic Grater" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Multi Functional 3 in 1 Stainless Steel Ginger Garlic Grater</div>
+                    <div class="price-block">$0.80/pc</div>
+                </div>
+            </div>
+        <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="tools">
+                <div class="product-card" data-name="Stainless Steel Paring Knife">
+                    <div class="product-thumb">
+                        <img src="images/Kitchen-Gadgets-24.jpg" alt="Stainless Steel Paring Knife" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Stainless Steel Paring Knife</div>
+                    <div class="price-block">$0.40/pc</div>
                 </div>
             </div>
         <p class="products-empty" id="productsEmpty">No products in this style yet - please contact us for the full catalogue.</p>
@@ -978,7 +1139,6 @@ Flexible-MOQ OEM/ODM customization and worldwide shipping available.</p>
         </div>
         <div class="footer-col">
             <ul class="footer-links">
-                <li><a href="index.html">Home</a></li>
                 <li><a href="delivery.html">Delivery</a></li>
                 <li><a href="refund.html">Return/Refund</a></li>
                 <li><a href="about.html">About us</a></li>
@@ -1007,12 +1167,12 @@ Flexible-MOQ OEM/ODM customization and worldwide shipping available.</p>
    YOU MAY LIKE 圆图（每个子目录页只改这一块）
    ============================================================ */
 const MAY_LIKE = [
-    { img: 'images/Kitchen-Gadgets-1.jpg', name: 'Multi-Function Vegetable Chopper', price: '$4.30/pc', cat: 'choppers', alt: 'Multi-Function Vegetable Chopper' },
-    { img: 'images/Baking-Tools-2.jpg', name: 'Silicone Baking Mat Set of 2', price: '$1.75/set', cat: 'mats', alt: 'Silicone Baking Mat Set of 2' },
-    { img: 'images/Tableware-4.jpg', name: 'Stainless Cutlery Set 16 pcs', price: '$5.60/set', cat: 'cutlery', alt: 'Stainless Cutlery Set 16 pcs' },
-    { img: 'images/Home-Storage-1.jpg', name: 'Colorful Storage Box with Clip Lid', price: '$0.6/pc', cat: 'daily', alt: 'Colorful Storage Box with Clip Lid' },
-    { img: 'images/home-cleaning-1.jpg', name: 'Silicone Magic Rubber Broom Mop', price: '$0.60/set', cat: 'daily', alt: 'Silicone Magic Rubber Broom Mop' },
-    { img: 'images/Bathroom-Supplies-1.jpg', name: 'Soft Pet Shampoo Bath Brush', price: '$0.80/pc', cat: 'daily', alt: 'Soft Pet Shampoo Bath Brush' }
+    { img: 'images/Kitchen-Gadgets-1.jpg', name: 'Marble Non-stick Cookware of Oil Splashing', price: '$5.00/pc', cat: 'cookware', alt: 'Marble Non-stick Cookware of Oil Splashing' },
+    { img: 'images/Kitchen-Gadgets-4.jpg', name: 'Health Aluminum Non-stick Fry Pan with Bakelite Handle', price: '$3.0/pc', cat: 'cookware', alt: 'Health Aluminum Non-stick Fry Pan with Bakelite Handle' },
+    { img: 'images/Kitchen-Gadgets-8.jpg', name: 'Non-stick Refined Iron Wok Kitchen Gift Pot Pan', price: '$3.00/set', cat: 'cookware', alt: 'Non-stick Refined Iron Wok Kitchen Gift Pot Pan' },
+    { img: 'images/Kitchen-Gadgets-12.jpg', name: 'Wood Cooking Spoon Spatula', price: '$6.00/set', cat: 'kitchen', alt: 'Wood Cooking Spoon Spatula' },
+    { img: 'images/Kitchen-Gadgets-16.jpg', name: 'Kitcheer High Quality Pure Titanium Cutting Board', price: '$6.50/pcs', cat: 'kitchen', alt: 'Kitcheer High Quality Pure Titanium Cutting Board' },
+    { img: 'images/Kitchen-Gadgets-23.jpg', name: 'Multi Functional 3 in 1 Stainless Steel Ginger Garlic Grater', price: '$0.80/pc', cat: 'tools', alt: 'Multi Functional 3 in 1 Stainless Steel Ginger Garlic Grater' }
 ];
 
 /* ============================================================
@@ -1686,10 +1846,3 @@ renderProducts();
 </script>
 </body>
 </html>
-
-
-
-
-
-
-
