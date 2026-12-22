@@ -700,7 +700,7 @@ a{text-decoration:none;color:inherit}
         <div class="header-icons">
             <span id="headerInquireBtn" role="button" tabindex="0" aria-label="Wholesale inquiry" style="cursor:pointer;"><i class="bi bi-person"></i></span>
             <span data-bs-toggle="modal" data-bs-target="#searchModal" aria-label="Search"><i class="bi bi-search"></i></span>
-            <span role="button" tabindex="0" aria-label="All products" style="cursor:pointer;" onclick="window.location.href='all products.html'" onkeydown="if(event.key==='Enter'||event.key===' '){window.location.href='all products.html'}"><i class="bi bi-bag"></i> <small id="cartCount">0</small></span>
+            <span><i class="bi bi-bag"></i> <small id="cartCount">0</small></span>
         </div>
     </div>
 
@@ -774,66 +774,222 @@ a{text-decoration:none;color:inherit}
 <div class="filter-bar">
     <small>Filter by style</small>
     <button class="filter-btn active" data-filter="all">ALL</button>
-    <button class="filter-btn" data-filter="pans">BAKING PANS &amp; MOLDS</button>
-    <button class="filter-btn" data-filter="mats">BAKING MATS &amp; LINERS</button>
-    <button class="filter-btn" data-filter="tools">MEASURING &amp; DECORATING TOOLS</button>
+    <button class="filter-btn" data-filter="molds">BAKING MOLDS</button>
+    <button class="filter-btn" data-filter="tools">USUAL BAKING TOOLS</button>
+    <button class="filter-btn" data-filter="other">OTHER BAKING ACCESSORIES</button>
 </div>
 
 <!-- ================= 产品列表 ================= -->
 <section class="container products-section pb-2">
     <div class="row g-4">
-            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="pans">
-                <div class="product-card" data-name="Non-Stick Springform Cake Pan 8 inch">
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="molds">
+                <div class="product-card" data-name="Aluminum Alloy Metal Round Cake Baking Mold">
                     <div class="product-thumb">
-                        <img src="images/Baking-Tools-1.jpg" alt="Non-Stick Springform Cake Pan 8 inch" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                        <img src="images/Baking-Tools-1.jpg" alt="Aluminum Alloy Metal Round Cake Baking Mold" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
-                    <div class="product-name">Non-Stick Springform Cake Pan 8 inch</div>
-                    <div class="price-block">$2.90/pc</div>
+                    <div class="product-name">Aluminum Alloy Metal Round Cake Baking Mold</div>
+                    <div class="price-block">$3.5/pc</div>
                 </div>
             </div>
-            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="mats">
-                <div class="product-card" data-name="Silicone Baking Mat Set of 2">
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="molds">
+                <div class="product-card" data-name="12-cup Cupcake Baking Tray Non- Stick Muffin Cup Baking Pan">
                     <div class="product-thumb">
-                        <img src="images/Baking-Tools-2.jpg" alt="Silicone Baking Mat Set of 2" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                        <img src="images/Baking-Tools-2.jpg" alt="12-cup Cupcake Baking Tray Non- Stick Muffin Cup Baking Pan" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
-                    <div class="product-name">Silicone Baking Mat Set of 2</div>
-                    <div class="price-block">$1.75/set</div>
+                    <div class="product-name">12-cup Cupcake Baking Tray Non- Stick Muffin Cup Baking Pan</div>
+                    <div class="price-block">$1.50/set</div>
                 </div>
             </div>
-            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="tools">
-                <div class="product-card" data-name="Stainless Measuring Cup Set">
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="molds">
+                <div class="product-card" data-name="Non-stick Coating Gold Carbon Steel Bread Baking Mold">
                     <div class="product-thumb">
-                        <img src="images/Baking-Tools-3.jpg" alt="Stainless Measuring Cup Set" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                        <img src="images/Baking-Tools-3.jpg" alt="Non-stick Coating Gold Carbon Steel Bread Baking Mold" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
-                    <div class="product-name">Stainless Measuring Cup Set</div>
-                    <div class="price-block">$3.20/pc</div>
+                    <div class="product-name">Non-stick Coating Gold Carbon Steel Bread Baking Mold</div>
+                    <div class="price-block">$2.50/pc</div>
                 </div>
             </div>
-            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="tools">
-                <div class="product-card" data-name="Piping Tips Set 24 pcs">
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="molds">
+                <div class="product-card" data-name="Premium Carbon Steel Baking Pan">
                     <div class="product-thumb">
-                        <img src="images/Baking-Tools-4.jpg" alt="Piping Tips Set 24 pcs" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                        <img src="images/Baking-Tools-4.jpg" alt="Premium Carbon Steel Baking Pan" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
-                    <div class="product-name">Piping Tips Set 24 pcs</div>
-                    <div class="price-block">$2.45/pc</div>
+                    <div class="product-name">Premium Carbon Steel Baking Pan</div>
+                    <div class="price-block">$1.80/pc</div>
                 </div>
             </div>
-            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="tools">
-                <div class="product-card" data-name="Wooden Rolling Pin 40 cm">
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="molds">
+                <div class="product-card" data-name="Carbon Steel Cake Baking Mold 6/9/12-Cavity Non Stick Gold Bakery Donuts Baking Mould">
                     <div class="product-thumb">
-                        <img src="images/Baking-Tools-5.jpg" alt="Wooden Rolling Pin 40 cm" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                        <img src="images/Baking-Tools-5.jpg" alt="Carbon Steel Cake Baking Mold 6/9/12-Cavity Non Stick Gold Bakery Donuts Baking Mould" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
-                    <div class="product-name">Wooden Rolling Pin 40 cm</div>
+                    <div class="product-name">Carbon Steel Cake Baking Mold 6/9/12-Cavity Non Stick Gold Bakery Donuts Baking Mould</div>
+                    <div class="price-block">$1.80/pc</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="molds">
+                <div class="product-card" data-name="Silicone Cake Mould Perfect Tool for Baking">
+                    <div class="product-thumb">
+                        <img src="images/Baking-Tools-6.jpg" alt="Silicone Cake Mould Perfect Tool for Baking" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Silicone Cake Mould Perfect Tool for Baking</div>
                     <div class="price-block">$1.30/pc</div>
                 </div>
             </div>
-            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="tools">
-                <div class="product-card" data-name="Silicone Spatula 3-Piece Set">
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="molds">
+                <div class="product-card" data-name="Heart Shaped Cake Pan">
                     <div class="product-thumb">
-                        <img src="images/Baking-Tools-6.jpg" alt="Silicone Spatula 3-Piece Set" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                        <img src="images/Baking-Tools-7.jpg" alt="Heart Shaped Cake Pan" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
-                    <div class="product-name">Silicone Spatula 3-Piece Set</div>
-                    <div class="price-block">$1.10/set</div>
+                    <div class="product-name">Heart Shaped Cake Pan</div>
+                    <div class="price-block">$2.00/pc</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="molds">
+                <div class="product-card" data-name="Nonstick Heat Resistance 12-Cup Carbon Steel Madeleine Cake Pan">
+                    <div class="product-thumb">
+                        <img src="images/Baking-Tools-8.jpg" alt="Nonstick Heat Resistance 12-Cup Carbon Steel Madeleine Cake Pan" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Nonstick Heat Resistance 12-Cup Carbon Steel Madeleine Cake Pan</div>
+                    <div class="price-block">$1.90/pc</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="tools">
+                <div class="product-card" data-name="Food Safe BPA Free Silicone Spatula">
+                    <div class="product-thumb">
+                        <img src="images/Baking-Tools-9.jpg" alt="Food Safe BPA Free Silicone Spatula" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Food Safe BPA Free Silicone Spatula</div>
+                    <div class="price-block">$0.3/pc</div>
+                </div>
+            </div>
+    <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="tools">
+                <div class="product-card" data-name="Food Grade Silicone Basting Brush">
+                    <div class="product-thumb">
+                        <img src="images/Baking-Tools-10.jpg" alt="Food Grade Silicone Basting Brush" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Food Grade Silicone Basting Brush</div>
+                    <div class="price-block">$0.30/pc</div>
+                </div>
+            </div>
+    <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="tools">
+                <div class="product-card" data-name="Nonstick Silicone Spatula ">
+                    <div class="product-thumb">
+                        <img src="images/Baking-Tools-11.jpg" alt="Nonstick Silicone Spatula " loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Nonstick Silicone Spatula </div>
+                    <div class="price-block">$0.3/pc</div>
+                </div>
+            </div>
+    <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="tools">
+                <div class="product-card" data-name="Metal Manual Stainless Steel Egg Blender Mixer">
+                    <div class="product-thumb">
+                        <img src="images/Baking-Tools-12.jpg" alt="Metal Manual Stainless Steel Egg Blender Mixer" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Metal Manual Stainless Steel Egg Blender Mixer</div>
+                    <div class="price-block">$0.80/pc</div>
+                </div>
+            </div>
+    <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="tools">
+                <div class="product-card" data-name="Stainless Steel Cake Icing Spatula">
+                    <div class="product-thumb">
+                        <img src="images/Baking-Tools-13.jpg" alt="Stainless Steel Cake Icing Spatula" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Stainless Steel Cake Icing Spatula</div>
+                    <div class="price-block">$0.80/pc</div>
+                </div>
+            </div>
+    <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="tools">
+                <div class="product-card" data-name="8/10/12/14 Inch Eco-Friendly Non-Stick Stainless Steel Bread Knife">
+                    <div class="product-thumb">
+                        <img src="images/Baking-Tools-14.jpg" alt="8/10/12/14 Inch Eco-Friendly Non-Stick Stainless Steel Bread Knife" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">8/10/12/14 Inch Eco-Friendly Non-Stick Stainless Steel Bread Knife</div>
+                    <div class="price-block">$0.80/pc</div>
+                </div>
+            </div>
+    <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="tools">
+                <div class="product-card" data-name="Colorful Plastic PP Measuring Spoons">
+                    <div class="product-thumb">
+                        <img src="images/Baking-Tools-15.jpg" alt="Colorful Plastic PP Measuring Spoons" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Colorful Plastic PP Measuring Spoons</div>
+                    <div class="price-block">$0.80/pc</div>
+                </div>
+            </div>
+    <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="tools">
+                <div class="product-card" data-name="Food Grade PP Plastic Polished Manual Egg Beater">
+                    <div class="product-thumb">
+                        <img src="images/Baking-Tools-16.jpg" alt="Food Grade PP Plastic Polished Manual Egg Beater" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Food Grade PP Plastic Polished Manual Egg Beater</div>
+                    <div class="price-block">$0.80/pc</div>
+                </div>
+            </div>
+    <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="other">
+                <div class="product-card" data-name="PP Plastic Rolling Pin">
+                    <div class="product-thumb">
+                        <img src="images/Baking-Tools-17.jpg" alt="PP Plastic Rolling Pin" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">PP Plastic Rolling Pin</div>
+                    <div class="price-block">$0.75/pc</div>
+                </div>
+            </div>
+    <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="other">
+                <div class="product-card" data-name="Bakeware Dough Cutter">
+                    <div class="product-thumb">
+                        <img src="images/Baking-Tools-18.jpg" alt="Bakeware Dough Cutter" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Bakeware Dough Cutter</div>
+                    <div class="price-block">$0.20/pc</div>
+                </div>
+            </div><div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="other">
+                <div class="product-card" data-name="Liquid Measuring Cups">
+                    <div class="product-thumb">
+                        <img src="images/Baking-Tools-19.jpg" alt="Liquid Measuring Cups" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Liquid Measuring Cups</div>
+                    <div class="price-block">$1.20/pc</div>
+                </div>
+            </div><div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="other">
+                <div class="product-card" data-name="Digital Kitchen Scale">
+                    <div class="product-thumb">
+                        <img src="images/Baking-Tools-20.jpg" alt="Digital Kitchen Scale" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Digital Kitchen Scale</div>
+                    <div class="price-block">$3.50/pc</div>
+                </div>
+            </div><div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="other">
+                <div class="product-card" data-name="Foldable Baking Cooling Rack">
+                    <div class="product-thumb">
+                        <img src="images/Baking-Tools-21.jpg" alt="Foldable Baking Cooling Rack" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Foldable Baking Cooling Rack</div>
+                    <div class="price-block">$1.30/pc</div>
+                </div>
+            </div><div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="other">
+                <div class="product-card" data-name="Kitchen Baking Silicone Heat Insulation Clip">
+                    <div class="product-thumb">
+                        <img src="images/Baking-Tools-22.jpg" alt="Kitchen Baking Silicone Heat Insulation Clip" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Kitchen Baking Silicone Heat Insulation Clip</div>
+                    <div class="price-block">$0.25/pc</div>
+                </div>
+            </div><div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="other">
+                <div class="product-card" data-name="Customizable Cotton Oven Microwave Gloves">
+                    <div class="product-thumb">
+                        <img src="images/Baking-Tools-23.jpg" alt="Customizable Cotton Oven Microwave Gloves" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Customizable Cotton Oven Microwave Gloves</div>
+                    <div class="price-block">$1.00/pc</div>
+                </div>
+            </div><div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="other">
+                <div class="product-card" data-name="Multi-Size Large Capacity Kitchen Salad Bowl">
+                    <div class="product-thumb">
+                        <img src="images/Baking-Tools-24.jpg" alt="Multi-Size Large Capacity Kitchen Salad Bowl" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Multi-Size Large Capacity Kitchen Salad Bowl</div>
+                    <div class="price-block">$1.00/pc</div>
                 </div>
             </div>
         </div>
@@ -978,7 +1134,6 @@ Flexible-MOQ OEM/ODM customization and worldwide shipping available.</p>
         </div>
         <div class="footer-col">
             <ul class="footer-links">
-                <li><a href="index.html">Home</a></li>
                 <li><a href="delivery.html">Delivery</a></li>
                 <li><a href="refund.html">Return/Refund</a></li>
                 <li><a href="about.html">About us</a></li>
@@ -1007,12 +1162,12 @@ Flexible-MOQ OEM/ODM customization and worldwide shipping available.</p>
    YOU MAY LIKE 圆图（每个子目录页只改这一块）
    ============================================================ */
 const MAY_LIKE = [
-    { img: 'images/Kitchen-Gadgets-1.jpg',    name: 'Multi-Function Vegetable Chopper', price: '$4.30/pc', cat: 'gadgets',   alt: 'Multi-Function Vegetable Chopper' },
-    { img: 'images/Tableware-1.jpg',          name: 'Ceramic Dinner Plate Set of 4',    price: '$6.80/set', cat: 'tableware', alt: 'Ceramic Dinner Plate Set of 4' },
-    { img: 'images/Home-Storage-1.jpg',       name: 'Colorful Storage Box with Clip Lid', price: '$0.6/pc', cat: 'daily',   alt: 'Colorful Storage Box with Clip Lid' },
-    { img: 'images/home-cleaning-1.jpg',      name: 'Silicone Magic Rubber Broom Mop',  price: '$0.60/set', cat: 'daily',   alt: 'Silicone Magic Rubber Broom Mop' },
-    { img: 'images/Bathroom-Supplies-1.jpg',  name: 'Soft Pet Shampoo Bath Brush',      price: '$0.80/pc', cat: 'daily',   alt: 'Soft Pet Shampoo Bath Brush' },
-    { img: 'images/Christmas-1.jpg',          name: 'Christmas Tree Ornament Set 12 pcs', price: '$3.40/set', cat: 'gifts',  alt: 'Christmas Tree Ornament Set 12 pcs' }
+    { img: 'images/Baking-Tools-3.jpg',    name: 'Non-stick Coating Gold Carbon Steel Bread Baking Mold', price: '$2.50/pc', cat: 'molds',   alt: 'Non-stick Coating Gold Carbon Steel Bread Baking Mold' },
+    { img: 'images/Baking-Tools-6.jpg',          name: 'Silicone Cake Mould Perfect Tool for Baking',    price: '$1.30/pc', cat: 'molds', alt: 'Silicone Cake Mould Perfect Tool for Baking' },
+    { img: 'images/Baking-Tools-14.jpg',       name: '8/10/12/14 Inch Eco-Friendly Non-Stick Stainless Steel Bread Knife', price: '$0.8/pc', cat: 'tools',   alt: 'Colorful Storage Box with Clip Lid' },
+    { img: 'images/Baking-Tools-18.jpg',      name: 'Bakeware Dough Cutter',  price: '$0.20/pc', cat: 'other',   alt: 'Bakeware Dough Cutter' },
+    { img: 'images/Baking-Tools-20.jpg',  name: 'Digital Kitchen Scale',      price: '$3.50/pc', cat: 'other',   alt: 'Digital Kitchen Scale' },
+    { img: 'images/Baking-Tools-24.jpg',          name: 'Multi-Size Large Capacity Kitchen Salad Bowl', price: '$1.00/pc', cat: 'other',  alt: 'Multi-Size Large Capacity Kitchen Salad Bowl' }
 ];
 
 /* ============================================================
@@ -1647,9 +1802,3 @@ renderProducts();
 </script>
 </body>
 </html>
-
-
-
-
-
-
