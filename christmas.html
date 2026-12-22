@@ -1766,7 +1766,7 @@ function matchCategory(wrap, cat){
     return (MATERIAL_KEYWORDS[cat] || []).some(k => name.includes(k));
 }
 
-const PER_PAGE = 8;
+const PER_PAGE = 24;
 const filterBtns = document.querySelectorAll('.filter-btn');
 const allCards = Array.from(document.querySelectorAll('.product-card-wrap'));
 const pagerEl = document.querySelector('.pager');
