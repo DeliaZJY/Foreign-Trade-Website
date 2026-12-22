@@ -649,6 +649,8 @@ a{text-decoration:none;color:inherit}
 .page-hero-plain{aspect-ratio:auto;min-height:0;padding:44px 16px 8px;background-color:var(--cream)}
 .page-hero-plain::before{display:none}
 .page-hero-plain .page-hero-inner{position:static;inset:auto;display:flex;flex-direction:column;align-items:center;padding:0}
+/* 大标题与下面筛选区的距离（与 kitchenware 一致） */
+.page-hero-plain + .filter-bar{padding-top:18px}
 /* 圆图缺图占位 */
 .thumb-item.img-missing{display:flex;align-items:center;justify-content:center;background:var(--lightgray)}
 .thumb-item.img-missing::after{
@@ -2338,12 +2340,3 @@ renderProducts();
 </script>
 </body>
 </html>
-
-
-
-
-
-
-
-
-
