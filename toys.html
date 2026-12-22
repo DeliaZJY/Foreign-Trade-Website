@@ -109,7 +109,10 @@ a{text-decoration:none;color:inherit}
     overflow:hidden;
     background-color:var(--cream);
 }
-        .page-hero-plain{aspect-ratio:auto;min-height:0;padding:44px 16px 8px}
+        .page-hero-plain{aspect-ratio:auto;min-height:0;padding:40px 16px 6px}
+.page-hero-plain .page-hero-inner{position:static;inset:auto;padding:0;justify-content:flex-start}
+.page-hero-plain h1{margin:0}
+.page-hero-plain + .filter-bar{padding-top:22px}
 .page-hero-img{
     position:absolute;
     inset:0;
@@ -614,7 +617,10 @@ a{text-decoration:none;color:inherit}
         min-height:0;
         height:340px;
     }
-        .page-hero-plain{aspect-ratio:auto;min-height:0;padding:44px 16px 8px}
+        .page-hero-plain{aspect-ratio:auto;min-height:0;padding:40px 16px 6px}
+.page-hero-plain .page-hero-inner{position:static;inset:auto;padding:0;justify-content:flex-start}
+.page-hero-plain h1{margin:0}
+.page-hero-plain + .filter-bar{padding-top:22px}
     .page-hero h1{font-size:22px;letter-spacing:2px;margin-bottom:8px}
     .breadcrumb-line{font-size:9px;letter-spacing:1px;margin-bottom:10px}
     .page-hero p{font-size:11px}
@@ -632,7 +638,10 @@ a{text-decoration:none;color:inherit}
 }
 @media (max-width:480px){
     .page-hero{height:300px}
-        .page-hero-plain{aspect-ratio:auto;min-height:0;padding:44px 16px 8px}
+        .page-hero-plain{aspect-ratio:auto;min-height:0;padding:40px 16px 6px}
+.page-hero-plain .page-hero-inner{position:static;inset:auto;padding:0;justify-content:flex-start}
+.page-hero-plain h1{margin:0}
+.page-hero-plain + .filter-bar{padding-top:22px}
     .product-name{font-size:12.5px}
 }
 </style>
@@ -745,13 +754,7 @@ a{text-decoration:none;color:inherit}
 <!-- ================= 顶部 Banner ================= -->
 <section class="page-hero page-hero-plain">
         <div class="page-hero-inner">
-            <div class="breadcrumb-line">
-                <a href="index.html">Home</a> &nbsp;/&nbsp;
-                <span>TOYS</span>
-            </div>
             <h1>TOYS</h1>
-            <p>Play value that sells</p>
-            <p>Educational, plush and novelty toys</p>
         </div>
     </section>
 
