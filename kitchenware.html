@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Home cleaning wholesale supplier - spin mops, brooms, brushes, cleaning cloths and spray mops. Flexible MOQ, OEM/ODM custom, worldwide shipping.">
-<meta name="keywords" content="home cleaning wholesale, mop supplier, cleaning brush bulk, microfiber cloth wholesale, spray mop OEM">
-<title>Home Cleaning - BIG LAZY Wholesale Supplier</title>
+<meta name="description" content="Kitchenware wholesale - baking tools, kitchen gadgets and tableware. Flexible MOQ, OEM/ODM custom, worldwide shipping.">
+<meta name="keywords" content="kitchenware wholesale, baking tools supplier, kitchen gadgets bulk, tableware factory, OEM ODM kitchenware">
+<title>Kitchenware - BIG LAZY Wholesale Supplier</title>
 <link rel="canonical" href="https://abiglazy.com/kitchengadgets.html">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.min.css">
@@ -254,7 +254,7 @@ a{text-decoration:none;color:inherit}
     color:#8a8579;
 }
 .products-section{max-width:980px}
-.products-section .row{justify-content:center}
+.products-section .row{justify-content:flex-start}
 
 /* 分页 */
 .pager{max-width:980px;margin:-8px auto 46px;text-align:center}
@@ -649,6 +649,8 @@ a{text-decoration:none;color:inherit}
 .page-hero-plain{aspect-ratio:auto;min-height:0;padding:44px 16px 8px;background-color:var(--cream)}
 .page-hero-plain::before{display:none}
 .page-hero-plain .page-hero-inner{position:static;inset:auto;display:flex;flex-direction:column;align-items:center;padding:0}
+/* 大标题与下面筛选区的距离（与其它页一致） */
+.page-hero-plain + .filter-bar{padding-top:18px}
 /* banner 图缺失时自动收紧顶部 */
 .page-hero.hero-plain{aspect-ratio:auto;min-height:0;padding:44px 16px 8px}
 .page-hero.hero-plain::before{display:none}
@@ -674,7 +676,7 @@ a{text-decoration:none;color:inherit}
         <div class="nav-menu d-none d-md-block">
             <a href="new.html">NEW</a>
             <div class="dropdown d-inline-block">
-                <a href="dailygroceries.html" class="dropdown-toggle active">DAILY GROCERIES</a>
+                <a href="dailygroceries.html" class="dropdown-toggle">DAILY GROCERIES</a>
                 <ul class="dropdown-menu dropdown-menu-start">
                     <li><a class="dropdown-item" href="homestorage.html">HOME STORAGE</a></li>
                     <li><a class="dropdown-item" href="homecleaning.html">HOME CLEANING</a></li>
@@ -682,7 +684,7 @@ a{text-decoration:none;color:inherit}
                 </ul>
             </div>
             <div class="dropdown d-inline-block">
-                <a href="kitchenware.html" class="dropdown-toggle">KITCHENWARE</a>
+                <a href="kitchenware.html" class="dropdown-toggle active">KITCHENWARE</a>
                 <ul class="dropdown-menu dropdown-menu-start">
                     <li><a class="dropdown-item" href="bakingtools.html">BAKING TOOLS</a></li>
                     <li><a class="dropdown-item" href="kitchengadgets.html">KITCHEN GADGETS</a></li>
@@ -723,9 +725,9 @@ a{text-decoration:none;color:inherit}
 
     <div class="container mobile-nav">
         <a href="new.html">NEW</a>
-        <a href="dailygroceries.html" class="dropdown-toggle active">DAILY GROCERIES</a>
+        <a href="dailygroceries.html">DAILY GROCERIES</a>
         <a href="homestorage.html">HOME STORAGE</a>
-        <a href="kitchenware.html">KITCHENWARE</a>
+        <a href="kitchenware.html" class="dropdown-toggle active">KITCHENWARE</a>
         <a href="gifts.html">GIFTS</a>
         <a href="toys.html">TOYS</a>
         <a href="all products.html">ALL PRODUCTS</a>
@@ -748,7 +750,7 @@ a{text-decoration:none;color:inherit}
                         <div class="input-group">
                             <span class="input-group-text bg-white border-end-0"><i class="bi bi-search"></i></span>
                             <input type="search" id="headerSearchInput" class="form-control border-start-0"
-                                   placeholder="Search products...">
+                                   placeholder="Search products, e.g. cake pan, chopper, dinner plate...">
                         </div>
                     </form>
                     <div id="searchSuggest"></div>
@@ -756,10 +758,11 @@ a{text-decoration:none;color:inherit}
                 <p class="search-hint mb-0">Type a keyword, then press Enter or click a product to view it.</p>
                 <div class="search-chips">
                         <span>POPULAR:</span>
-                        <button type="button" data-q="mop">Mop</button>
-                        <button type="button" data-q="brushes">Brushes</button>
-                        <button type="button" data-q="cloth">Cloth</button>
-                        <button type="button" data-q="other">Other</button>
+                        <button type="button" data-q="cake pan">Cake Pan</button>
+                        <button type="button" data-q="baking mat">Baking Mat</button>
+                        <button type="button" data-q="chopper">Chopper</button>
+                        <button type="button" data-q="cutlery">Cutlery</button>
+                        <button type="button" data-q="mug">Mug</button>
                     </div>
             </div>
         </div>
@@ -767,21 +770,9 @@ a{text-decoration:none;color:inherit}
 </div>
 
 <!-- ================= 顶部 Banner ================= -->
-<section class="page-hero">
-        <img class="page-hero-img"
-             src="images/home-cleaning-banner.jpg"
-             alt="Home cleaning wholesale supplier - spin mop, broom set, scrub brush and microfiber cloths"
-             width="2400" height="1000"
-             fetchpriority="high"
-             onerror="this.style.display='none';this.parentNode.classList.add('hero-plain');">
+<section class="page-hero page-hero-plain">
         <div class="page-hero-inner">
-            <div class="breadcrumb-line">
-                <a href="/index.html">Home</a> &nbsp;/&nbsp;
-                <a href="/dailygroceries.html">Daily Groceries</a> &nbsp;/&nbsp;
-                <span>HOME CLEANING</span>
-            </div>
-            <h1>HOME CLEANING</h1>
-            <p>A cleaner home, less effort</p>
+            <h1>KITCHENWARE</h1>
         </div>
     </section>
 
@@ -789,335 +780,663 @@ a{text-decoration:none;color:inherit}
 <div class="filter-bar">
         <small>Filter by style</small>
         <button class="filter-btn active" data-filter="all">ALL</button>
-        <button class="filter-btn" data-filter="mops">MOP &amp; BROOM</button>
-        <button class="filter-btn" data-filter="brushes">BRUSHES</button>
-        <button class="filter-btn" data-filter="cloths">CLOTH &amp; WIPES</button>
-        <button class="filter-btn" data-filter="cleaning">OTHER CLEANING TOOLS</button>
+        <button class="filter-btn" data-filter="baking">BAKING TOOLS</button>
+        <button class="filter-btn" data-filter="gadgets">KITCHEN GADGETS</button>
+        <button class="filter-btn" data-filter="tableware">TABLEWARE</button>
     </div>
 
 <!-- ================= 产品列表 ================= -->
 <section class="container products-section pb-2">
     <div class="row g-4">
-            <!-- 产品1 -->
-            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="mops">
-                <div class="product-card" data-name="Silicone Magic Rubber Broom Mop">
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="baking">
+                <div class="product-card" data-name="Aluminum Alloy Metal Round Cake Baking Mold">
                     <div class="product-thumb">
-                        <img src="images/home-cleaning-1.jpg" alt="Silicone Magic Rubber Broom Mop" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                        <img src="images/Baking-Tools-1.jpg" alt="Aluminum Alloy Metal Round Cake Baking Mold" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
-                    <div class="product-name">Silicone Magic Rubber Broom Mop</div>
-                    <div class="price-block">$0.60/set</div>
+                    <div class="product-name">Aluminum Alloy Metal Round Cake Baking Mold</div>
+                    <div class="price-block">$3.5/pc</div>
                 </div>
             </div>
-            <!-- 产品2 -->
-            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="mops">
-                <div class="product-card" data-name="Long Handle Upright Standing Broom and Dustpan Set">
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="baking">
+                <div class="product-card" data-name="12-cup Cupcake Baking Tray Non- Stick Muffin Cup Baking Pan">
                     <div class="product-thumb">
-                        <img src="images/home-cleaning-2.jpg" alt="Long Handle Upright Standing Broom and Dustpan Set" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                        <img src="images/Baking-Tools-2.jpg" alt="12-cup Cupcake Baking Tray Non- Stick Muffin Cup Baking Pan" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
-                    <div class="product-name">Long Handle Upright Standing Broom and Dustpan Set</div>
-                    <div class="price-block">$1.4/pack</div>
+                    <div class="product-name">12-cup Cupcake Baking Tray Non- Stick Muffin Cup Baking Pan</div>
+                    <div class="price-block">$1.50/set</div>
                 </div>
             </div>
-            <!-- 产品3 -->
-            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="mops">
-                <div class="product-card" data-name="Floor Cleaning Mop with Stainless Handle">
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="baking">
+                <div class="product-card" data-name="Non-stick Coating Gold Carbon Steel Bread Baking Mold">
                     <div class="product-thumb">
-                        <img src="images/home-cleaning-3.jpg" alt="Floor Cleaning Mop with Stainless Handle" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                        <img src="images/Baking-Tools-3.jpg" alt="Non-stick Coating Gold Carbon Steel Bread Baking Mold" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
-                    <div class="product-name">Floor Cleaning Mop with Stainless Handle</div>
-                    <div class="price-block">$1.3/pc</div>
+                    <div class="product-name">Non-stick Coating Gold Carbon Steel Bread Baking Mold</div>
+                    <div class="price-block">$2.50/pc</div>
                 </div>
             </div>
-            <!-- 产品4 -->
-            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="mops">
-                <div class="product-card" data-name="Multi Size Self Wringing Flat Mop Hands Free Microfiber Floor Mop">
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="baking">
+                <div class="product-card" data-name="Premium Carbon Steel Baking Pan">
                     <div class="product-thumb">
-                        <img src="images/home-cleaning-4.jpg" alt="Multi Size Self Wringing Flat Mop Hands Free Microfiber Floor Mop" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                        <img src="images/Baking-Tools-4.jpg" alt="Premium Carbon Steel Baking Pan" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
-                    <div class="product-name">Multi Size Self Wringing Flat Mop Hands Free Microfiber Floor Mop</div>
-                    <div class="price-block">$2.5/pc</div>
+                    <div class="product-name">Premium Carbon Steel Baking Pan</div>
+                    <div class="price-block">$1.80/pc</div>
                 </div>
             </div>
-            <!-- 产品5 -->
-            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="mops">
-                <div class="product-card" data-name="Silicone Scraper Squeegee Window Cleaner Wiper ">
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="baking">
+                <div class="product-card" data-name="Carbon Steel Cake Baking Mold 6/9/12-Cavity Non Stick Gold Bakery Donuts Baking Mould">
                     <div class="product-thumb">
-                        <img src="images/home-cleaning-5.jpg" alt="Silicone Scraper Squeegee Window Cleaner Wiper " loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                        <img src="images/Baking-Tools-5.jpg" alt="Carbon Steel Cake Baking Mold 6/9/12-Cavity Non Stick Gold Bakery Donuts Baking Mould" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
-                    <div class="product-name">Silicone Scraper Squeegee Window Cleaner Wiper </div>
-                    <div class="price-block">$2.8/set</div>
+                    <div class="product-name">Carbon Steel Cake Baking Mold 6/9/12-Cavity Non Stick Gold Bakery Donuts Baking Mould</div>
+                    <div class="price-block">$1.80/pc</div>
                 </div>
             </div>
-            <!-- 产品6 -->
-            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="mops">
-                <div class="product-card" data-name="Mini Sponge Mop">
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="baking">
+                <div class="product-card" data-name="Silicone Cake Mould Perfect Tool for Baking">
                     <div class="product-thumb">
-                        <img src="images/home-cleaning-6.jpg" alt="Mini Sponge Mop" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                        <img src="images/Baking-Tools-6.jpg" alt="Silicone Cake Mould Perfect Tool for Baking" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
-                    <div class="product-name">Mini Sponge Mop</div>
-                    <div class="price-block">$0.6/pc</div>
+                    <div class="product-name">Silicone Cake Mould Perfect Tool for Baking</div>
+                    <div class="price-block">$1.30/pc</div>
                 </div>
             </div>
-            <!-- 产品7 -->
-            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="mops">
-                <div class="product-card" data-name="Detachable Dual Bucket Clean Dirty Water Separation Stackable Spin Mop Bucket Set">
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="baking">
+                <div class="product-card" data-name="Heart Shaped Cake Pan">
                     <div class="product-thumb">
-                        <img src="images/home-cleaning-7.jpg" alt="Detachable Dual Bucket Clean Dirty Water Separation Stackable Spin Mop Bucket Set" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                        <img src="images/Baking-Tools-7.jpg" alt="Heart Shaped Cake Pan" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
-                    <div class="product-name">Detachable Dual Bucket Clean Dirty Water Separation Stackable Spin Mop Bucket Set</div>
-                    <div class="price-block">$6.6/pc</div>
+                    <div class="product-name">Heart Shaped Cake Pan</div>
+                    <div class="price-block">$2.00/pc</div>
                 </div>
             </div>
-            <!-- 产品8 -->
-            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="mops">
-                <div class="product-card" data-name="Mini Broom Dustpan Set Table Sweep for School">
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="baking">
+                <div class="product-card" data-name="Nonstick Heat Resistance 12-Cup Carbon Steel Madeleine Cake Pan">
                     <div class="product-thumb">
-                        <img src="images/home-cleaning-8.jpg" alt="Mini Broom Dustpan Set Table Sweep for School" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                        <img src="images/Baking-Tools-8.jpg" alt="Nonstick Heat Resistance 12-Cup Carbon Steel Madeleine Cake Pan" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
-                    <div class="product-name">Mini Broom Dustpan Set Table Sweep for School</div>
-                    <div class="price-block">$0.7/pc</div>
+                    <div class="product-name">Nonstick Heat Resistance 12-Cup Carbon Steel Madeleine Cake Pan</div>
+                    <div class="price-block">$1.90/pc</div>
                 </div>
             </div>
-            <!-- 产品9 -->
-            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="brushes">
-                <div class="product-card" data-name="Soft Bristle Portable Toilet Brush">
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="baking">
+                <div class="product-card" data-name="Food Safe BPA Free Silicone Spatula">
                     <div class="product-thumb">
-                        <img src="images/home-cleaning-9.jpg" alt="Soft Bristle Portable Toilet Brush" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                        <img src="images/Baking-Tools-9.jpg" alt="Food Safe BPA Free Silicone Spatula" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
-                    <div class="product-name">Soft Bristle Portable Toilet Brush</div>
-                    <div class="price-block">$1.7/pc</div>
-                </div>
-            </div>
-            <!-- 产品10 -->
-            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="brushes">
-                <div class="product-card" data-name="Double-Sided Sponge & Bristle Cup Washer 5-in-1 Household Cleaning Tool">
-                    <div class="product-thumb">
-                        <img src="images/home-cleaning-10.jpg" alt="Double-Sided Sponge & Bristle Cup Washer 5-in-1 Household Cleaning Tool" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
-                    </div>
-                    <div class="product-name">Double-Sided Sponge & Bristle Cup Washer 5-in-1 Household Cleaning Tool</div>
-                    <div class="price-block">$01.2/pc</div>
-                </div>
-            </div>
-            <!-- 产品11 -->
-            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="brushes">
-                <div class="product-card" data-name="Kitchen Washing Pot Brush">
-                    <div class="product-thumb">
-                        <img src="images/home-cleaning-11.jpg" alt="Kitchen Washing Pot Brush" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
-                    </div>
-                    <div class="product-name">Kitchen Washing Pot Brush</div>
-                    <div class="price-block">$1.2/pc</div>
-                </div>
-            </div>
-            <!-- 产品12 -->
-            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="brushes">
-                <div class="product-card" data-name="Long-handled Plastic Kitchen Scrubbing Brush">
-                    <div class="product-thumb">
-                        <img src="images/home-cleaning-12.jpg" alt="Long-handled Plastic Kitchen Scrubbing Brush" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
-                    </div>
-                    <div class="product-name">Long-handled Plastic Kitchen Scrubbing Brush</div>
-                    <div class="price-block">$0.8/pc</div>
-                </div>
-            </div>
-            <!-- 产品13 -->
-            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="brushes">
-                <div class="product-card" data-name="Household Multi-functional Laundry Brush Soft Bristles">
-                    <div class="product-thumb">
-                        <img src="images/home-cleaning-13.jpg" alt="Household Multi-functional Laundry Brush Soft Bristles" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
-                    </div>
-                    <div class="product-name">Household Multi-functional Laundry Brush Soft Bristles</div>
-                    <div class="price-block">$0.5/pc</div>
-                </div>
-            </div>
-            <!-- 产品14 -->
-            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="brushes">
-                <div class="product-card" data-name="Multifunctional Baby Bottle Brush Set">
-                    <div class="product-thumb">
-                        <img src="images/home-cleaning-14.jpg" alt="Multifunctional Baby Bottle Brush Set" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
-                    </div>
-                    <div class="product-name">Multifunctional Baby Bottle Brush Set</div>
-                    <div class="price-block">$0.7/pc</div>
-                </div>
-            </div>
-            <!-- 产品15 -->
-            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="brushes">
-                <div class="product-card" data-name="Soft Hair Liquid Laundry Cleaning Brush">
-                    <div class="product-thumb">
-                        <img src="images/home-cleaning-15.jpg" alt="Soft Hair Liquid Laundry Cleaning Brush" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
-                    </div>
-                    <div class="product-name">Soft Hair Liquid Laundry Cleaning Brush</div>
-                    <div class="price-block">$0.5/pc</div>
-                </div>
-            </div>
-            <!-- 产品16 -->
-            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="brushes">
-                <div class="product-card" data-name="Magic Electric Scrubber Rechargeable Cleaning Tools">
-                    <div class="product-thumb">
-                        <img src="images/home-cleaning-16.jpg" alt="Magic Electric Scrubber Rechargeable Cleaning Tools" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
-                    </div>
-                    <div class="product-name">Magic Electric Scrubber Rechargeable Cleaning Tools</div>
-                    <div class="price-block">$5/pc</div>
-                </div>
-            </div>
-            <!-- 产品17 -->
-            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cloths">
-                <div class="product-card" data-name="Cartoon French Fries Absorbent Hand Drying Towel">
-                    <div class="product-thumb">
-                        <img src="images/home-cleaning-17.jpg" alt="Cartoon French Fries Absorbent Hand Drying Towel" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
-                    </div>
-                    <div class="product-name">Cartoon French Fries Absorbent Hand Drying Towel</div>
-                    <div class="price-block">$1.2/pc</div>
-                </div>
-            </div>
-            <!-- 产品18 -->
-            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cloths">
-                <div class="product-card" data-name="Microfiber Pile Auto Care Microfibre Detailing Microfiber Car Wash Cleaning Cloth">
-                    <div class="product-thumb">
-                        <img src="images/home-cleaning-18.jpg" alt="Microfiber Pile Auto Care Microfibre Detailing Microfiber Car Wash Cleaning Cloth" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
-                    </div>
-                    <div class="product-name">Microfiber Pile Auto Care Microfibre Detailing Microfiber Car Wash Cleaning Cloth</div>
-                    <div class="price-block">$0.8/pc</div>
-                </div>
-            </div>
-            <!-- 产品19 -->
-            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cloths">
-                <div class="product-card" data-name="Quick Dry Soft Customized Microfiber Knitted Bath Towel">
-                    <div class="product-thumb">
-                        <img src="images/home-cleaning-19.jpg" alt="Quick Dry Soft Customized Microfiber Knitted Bath Towel" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
-                    </div>
-                    <div class="product-name">Quick Dry Soft Customized Microfiber Knitted Bath Towel</div>
-                    <div class="price-block">$1.9/pc</div>
-                </div>
-            </div>
-            <!-- 产品20 -->
-            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cloths">
-                <div class="product-card" data-name="Multipurpose Highly Absorbent Thicker Microfiber Bath Towel">
-                    <div class="product-thumb">
-                        <img src="images/home-cleaning-20.jpg" alt="Multipurpose Highly Absorbent Thicker Microfiber Bath Towel" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
-                    </div>
-                    <div class="product-name">Multipurpose Highly Absorbent Thicker Microfiber Bath Towel</div>
-                    <div class="price-block">$1.0/pc</div>
-                </div>
-            </div>
-            <!-- 产品21 -->
-            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cloths">
-                <div class="product-card" data-name="Premium Microfiber Sports Fitness Gym Towel">
-                    <div class="product-thumb">
-                        <img src="images/home-cleaning-21.jpg" alt="Premium Microfiber Sports Fitness Gym Towel" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
-                    </div>
-                    <div class="product-name">Premium Microfiber Sports Fitness Gym Towel</div>
-                    <div class="price-block">$1.0/pc</div>
-                </div>
-            </div>
-            <!-- 产品22 -->
-            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cloths">
-                <div class="product-card" data-name="Customized Logo Cut-Edge Coral Velvet Housekeeping Cleaning Towel">
-                    <div class="product-thumb">
-                        <img src="images/home-cleaning-22.jpg" alt="Customized Logo Cut-Edge Coral Velvet Housekeeping Cleaning Towel" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
-                    </div>
-                    <div class="product-name">Customized Logo Cut-Edge Coral Velvet Housekeeping Cleaning Towel</div>
+                    <div class="product-name">Food Safe BPA Free Silicone Spatula</div>
                     <div class="price-block">$0.3/pc</div>
                 </div>
             </div>
-            <!-- 产品23 -->
-            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cloths">
-                <div class="product-card" data-name="Car Products 30*30cm Microfiber Towel Car Drying Towels">
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="baking">
+                <div class="product-card" data-name="Food Grade Silicone Basting Brush">
                     <div class="product-thumb">
-                        <img src="images/home-cleaning-23.jpg" alt="Car Products 30*30cm Microfiber Towel Car Drying Towels" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                        <img src="images/Baking-Tools-10.jpg" alt="Food Grade Silicone Basting Brush" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
-                    <div class="product-name">Car Products 30*30cm Microfiber Towel Car Drying Towels</div>
+                    <div class="product-name">Food Grade Silicone Basting Brush</div>
+                    <div class="price-block">$0.30/pc</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="baking">
+                <div class="product-card" data-name="Nonstick Silicone Spatula ">
+                    <div class="product-thumb">
+                        <img src="images/Baking-Tools-11.jpg" alt="Nonstick Silicone Spatula " loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Nonstick Silicone Spatula </div>
                     <div class="price-block">$0.3/pc</div>
                 </div>
             </div>
-            <!-- 产品24 -->
-            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cloths">
-                <div class="product-card" data-name="Magic Electric Scrubber Rechargeable Cleaning Tools">
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="baking">
+                <div class="product-card" data-name="Metal Manual Stainless Steel Egg Blender Mixer">
                     <div class="product-thumb">
-                        <img src="images/home-cleaning-24.jpg" alt="Magic Electric Scrubber Rechargeable Cleaning Tools" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                        <img src="images/Baking-Tools-12.jpg" alt="Metal Manual Stainless Steel Egg Blender Mixer" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
-                    <div class="product-name">Magic Electric Scrubber Rechargeable Cleaning Tools</div>
-                    <div class="price-block">$0.8/pc</div>
+                    <div class="product-name">Metal Manual Stainless Steel Egg Blender Mixer</div>
+                    <div class="price-block">$0.80/pc</div>
                 </div>
             </div>
-            <!-- 产品25 -->
-            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cleaning">
-                <div class="product-card" data-name="Flexible Fit Reusable Rubber Hand Protection Kitchen Gloves">
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="baking">
+                <div class="product-card" data-name="Stainless Steel Cake Icing Spatula">
                     <div class="product-thumb">
-                        <img src="images/home-cleaning-25.jpg" alt="Flexible Fit Reusable Rubber Hand Protection Kitchen Gloves" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                        <img src="images/Baking-Tools-13.jpg" alt="Stainless Steel Cake Icing Spatula" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
-                    <div class="product-name">Flexible Fit Reusable Rubber Hand Protection Kitchen Gloves</div>
-                    <div class="price-block">$0.5/pc</div>
+                    <div class="product-name">Stainless Steel Cake Icing Spatula</div>
+                    <div class="price-block">$0.80/pc</div>
                 </div>
             </div>
-            <!-- 产品26 -->
-            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cleaning">
-                <div class="product-card" data-name="Custom Logo Food Grade Silicone Cleaning Gloves">
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="baking">
+                <div class="product-card" data-name="8/10/12/14 Inch Eco-Friendly Non-Stick Stainless Steel Bread Knife">
                     <div class="product-thumb">
-                        <img src="images/home-cleaning-26.jpg" alt="Custom Logo Food Grade Silicone Cleaning Gloves" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                        <img src="images/Baking-Tools-14.jpg" alt="8/10/12/14 Inch Eco-Friendly Non-Stick Stainless Steel Bread Knife" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
-                    <div class="product-name">Custom Logo Food Grade Silicone Cleaning Gloves</div>
-                    <div class="price-block">$1.8/pc</div>
+                    <div class="product-name">8/10/12/14 Inch Eco-Friendly Non-Stick Stainless Steel Bread Knife</div>
+                    <div class="price-block">$0.80/pc</div>
                 </div>
             </div>
-            <!-- 产品27 -->
-            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cleaning">
-                <div class="product-card" data-name="Large Capacity Round Garbage Bin">
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="baking">
+                <div class="product-card" data-name="Colorful Plastic PP Measuring Spoons">
                     <div class="product-thumb">
-                        <img src="images/home-cleaning-27.jpg" alt="Large Capacity Round Garbage Bin" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                        <img src="images/Baking-Tools-15.jpg" alt="Colorful Plastic PP Measuring Spoons" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
-                    <div class="product-name">Large Capacity Round Garbage Bin</div>
-                    <div class="price-block">$2.0/pc</div>
+                    <div class="product-name">Colorful Plastic PP Measuring Spoons</div>
+                    <div class="price-block">$0.80/pc</div>
                 </div>
             </div>
-            <!-- 产品28 -->
-            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cleaning">
-                <div class="product-card" data-name="Reversible Vintage Wood-patterned Trash Can">
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="baking">
+                <div class="product-card" data-name="Food Grade PP Plastic Polished Manual Egg Beater">
                     <div class="product-thumb">
-                        <img src="images/home-cleaning-28.jpg" alt="Reversible Vintage Wood-patterned Trash Can" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                        <img src="images/Baking-Tools-16.jpg" alt="Food Grade PP Plastic Polished Manual Egg Beater" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
-                    <div class="product-name">Reversible Vintage Wood-patterned Trash Can</div>
-                    <div class="price-block">$4.0/pc</div>
+                    <div class="product-name">Food Grade PP Plastic Polished Manual Egg Beater</div>
+                    <div class="price-block">$0.80/pc</div>
                 </div>
             </div>
-            <!-- 产品29 -->
-            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cleaning">
-                <div class="product-card" data-name="Mid-Century Modern Round Wheeled Trash Can">
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="baking">
+                <div class="product-card" data-name="PP Plastic Rolling Pin">
                     <div class="product-thumb">
-                        <img src="images/home-cleaning-29.jpg" alt="Mid-Century Modern Round Wheeled Trash Can" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                        <img src="images/Baking-Tools-17.jpg" alt="PP Plastic Rolling Pin" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
-                    <div class="product-name">Mid-Century Modern Round Wheeled Trash Can</div>
-                    <div class="price-block">$2.5/pc</div>
+                    <div class="product-name">PP Plastic Rolling Pin</div>
+                    <div class="price-block">$0.75/pc</div>
                 </div>
             </div>
-            <!-- 产品30 -->
-            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cleaning">
-                <div class="product-card" data-name="High Leg Kitchen Trash Bin with Wheels">
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="baking">
+                <div class="product-card" data-name="Bakeware Dough Cutter">
                     <div class="product-thumb">
-                        <img src="images/home-cleaning-30.jpg" alt="High Leg Kitchen Trash Bin with Wheels" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                        <img src="images/Baking-Tools-18.jpg" alt="Bakeware Dough Cutter" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
-                    <div class="product-name">High Leg Kitchen Trash Bin with Wheels</div>
-                    <div class="price-block">$7.5/pc</div>
+                    <div class="product-name">Bakeware Dough Cutter</div>
+                    <div class="price-block">$0.20/pc</div>
                 </div>
             </div>
-            <!-- 产品31 -->
-            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cleaning">
-                <div class="product-card" data-name="Bathroom Sink Drain Hair Cleaning Claw">
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="baking">
+                <div class="product-card" data-name="Liquid Measuring Cups">
                     <div class="product-thumb">
-                        <img src="images/home-cleaning-31.jpg" alt="Bathroom Sink Drain Hair Cleaning Claw" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                        <img src="images/Baking-Tools-19.jpg" alt="Liquid Measuring Cups" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
-                    <div class="product-name">Bathroom Sink Drain Hair Cleaning Claw</div>
-                    <div class="price-block">$0.8/pc</div>
+                    <div class="product-name">Liquid Measuring Cups</div>
+                    <div class="price-block">$1.20/pc</div>
                 </div>
             </div>
-            <!-- 产品32 -->
-            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cleaning">
-                <div class="product-card" data-name="Soft Fiber Pet Tear Stain Brush">
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="baking">
+                <div class="product-card" data-name="Digital Kitchen Scale">
                     <div class="product-thumb">
-                        <img src="images/home-cleaning-32.jpg" alt="Soft Fiber Pet Tear Stain Brush" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                        <img src="images/Baking-Tools-20.jpg" alt="Digital Kitchen Scale" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
-                    <div class="product-name">Soft Fiber Pet Tear Stain Brush</div>
-                    <div class="price-block">$0.6/pc</div>
+                    <div class="product-name">Digital Kitchen Scale</div>
+                    <div class="price-block">$3.50/pc</div>
                 </div>
-            </div><p class="products-empty" id="productsEmpty">No products in this style yet - please contact us for the full catalogue.</p>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="baking">
+                <div class="product-card" data-name="Foldable Baking Cooling Rack">
+                    <div class="product-thumb">
+                        <img src="images/Baking-Tools-21.jpg" alt="Foldable Baking Cooling Rack" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Foldable Baking Cooling Rack</div>
+                    <div class="price-block">$1.30/pc</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="baking">
+                <div class="product-card" data-name="Kitchen Baking Silicone Heat Insulation Clip">
+                    <div class="product-thumb">
+                        <img src="images/Baking-Tools-22.jpg" alt="Kitchen Baking Silicone Heat Insulation Clip" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Kitchen Baking Silicone Heat Insulation Clip</div>
+                    <div class="price-block">$0.25/pc</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="baking">
+                <div class="product-card" data-name="Customizable Cotton Oven Microwave Gloves">
+                    <div class="product-thumb">
+                        <img src="images/Baking-Tools-23.jpg" alt="Customizable Cotton Oven Microwave Gloves" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Customizable Cotton Oven Microwave Gloves</div>
+                    <div class="price-block">$1.00/pc</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="baking">
+                <div class="product-card" data-name="Multi-Size Large Capacity Kitchen Salad Bowl">
+                    <div class="product-thumb">
+                        <img src="images/Baking-Tools-24.jpg" alt="Multi-Size Large Capacity Kitchen Salad Bowl" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Multi-Size Large Capacity Kitchen Salad Bowl</div>
+                    <div class="price-block">$1.00/pc</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="gadgets">
+                <div class="product-card" data-name="Marble Non-stick Cookware of Oil Splashing">
+                    <div class="product-thumb">
+                        <img src="images/Kitchen-Gadgets-1.jpg" alt="Marble Non-stick Cookware of Oil Splashing" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Marble Non-stick Cookware of Oil Splashing</div>
+                    <div class="price-block">$5.00/pc</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="gadgets">
+                <div class="product-card" data-name="Metal Enamel Coated Cast Iron Soup Pot">
+                    <div class="product-thumb">
+                        <img src="images/Kitchen-Gadgets-2.jpg" alt="Metal Enamel Coated Cast Iron Soup Pot" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Metal Enamel Coated Cast Iron Soup Pot</div>
+                    <div class="price-block">$20.00/pc</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="gadgets">
+                <div class="product-card" data-name="Portable Double-Ear Barbecue Iron Plate">
+                    <div class="product-thumb">
+                        <img src="images/Kitchen-Gadgets-3.jpg" alt="Portable Double-Ear Barbecue Iron Plate" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Portable Double-Ear Barbecue Iron Plate</div>
+                    <div class="price-block">$5.0/set</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="gadgets">
+                <div class="product-card" data-name="Health Aluminum Non-stick Fry Pan with Bakelite Handle">
+                    <div class="product-thumb">
+                        <img src="images/Kitchen-Gadgets-4.jpg" alt="Health Aluminum Non-stick Fry Pan with Bakelite Handle" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Health Aluminum Non-stick Fry Pan with Bakelite Handle</div>
+                    <div class="price-block">$3.00/pc</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="gadgets">
+                <div class="product-card" data-name="Titanium Texture Thickened Three Layer Steel Noodle Soup Pot">
+                    <div class="product-thumb">
+                        <img src="images/Kitchen-Gadgets-5.jpg" alt="Titanium Texture Thickened Three Layer Steel Noodle Soup Pot" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Titanium Texture Thickened Three Layer Steel Noodle Soup Pot</div>
+                    <div class="price-block">$10.00/pc</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="gadgets">
+                <div class="product-card" data-name="Multifunctional Non Stick Flat Pan">
+                    <div class="product-thumb">
+                        <img src="images/Kitchen-Gadgets-6.jpg" alt="Multifunctional Non Stick Flat Pan" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Multifunctional Non Stick Flat Pan</div>
+                    <div class="price-block">$6.00/pc</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="gadgets">
+                <div class="product-card" data-name="Titanium Ceramic Coated 3-in-1 Non-Stick Breakfast Steak Pan">
+                    <div class="product-thumb">
+                        <img src="images/Kitchen-Gadgets-7.jpg" alt="Titanium Ceramic Coated 3-in-1 Non-Stick Breakfast Steak Pan" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Titanium Ceramic Coated 3-in-1 Non-Stick Breakfast Steak Pan</div>
+                    <div class="price-block">$6.00/pc</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="gadgets">
+                <div class="product-card" data-name="Non-stick Refined Iron Wok Kitchen Gift Pot Pan">
+                    <div class="product-thumb">
+                        <img src="images/Kitchen-Gadgets-8.jpg" alt="Non-stick Refined Iron Wok Kitchen Gift Pot Pan" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Non-stick Refined Iron Wok Kitchen Gift Pot Pan</div>
+                    <div class="price-block">$3.00/pc</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="gadgets">
+                <div class="product-card" data-name="Stainless Steel Mixing Bowls Colander Strainer">
+                    <div class="product-thumb">
+                        <img src="images/Kitchen-Gadgets-9.jpg" alt="Stainless Steel Mixing Bowls Colander Strainer" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Stainless Steel Mixing Bowls Colander Strainer</div>
+                    <div class="price-block">$4.00/pc</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="gadgets">
+                <div class="product-card" data-name="Two-In-One Cute Fruit-Shaped Draining Basket">
+                    <div class="product-thumb">
+                        <img src="images/Kitchen-Gadgets-10.jpg" alt="Two-In-One Cute Fruit-Shaped Draining Basket" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Two-In-One Cute Fruit-Shaped Draining Basket</div>
+                    <div class="price-block">$1.50/pc</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="gadgets">
+                <div class="product-card" data-name="2 in 1 Double Layer Cleaning Kitchen Colander">
+                    <div class="product-thumb">
+                        <img src="images/Kitchen-Gadgets-11.jpg" alt="2 in 1 Double Layer Cleaning Kitchen Colander" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">2 in 1 Double Layer Cleaning Kitchen Colander</div>
+                    <div class="price-block">$2.50/pc</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="gadgets">
+                <div class="product-card" data-name="Wood Cooking Spoon Spatula">
+                    <div class="product-thumb">
+                        <img src="images/Kitchen-Gadgets-12.jpg" alt="Wood Cooking Spoon Spatula" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Wood Cooking Spoon Spatula</div>
+                    <div class="price-block">$6.00/set</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="gadgets">
+                <div class="product-card" data-name="Silicone Kitchen Utensils Nonstick Spatula Spoon">
+                    <div class="product-thumb">
+                        <img src="images/Kitchen-Gadgets-13.jpg" alt="Silicone Kitchen Utensils Nonstick Spatula Spoon" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Silicone Kitchen Utensils Nonstick Spatula Spoon</div>
+                    <div class="price-block">$0.80/pc</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="gadgets">
+                <div class="product-card" data-name="304 Stainless Steel Reusable Mushroom-Shaped Long-Handled Cooking Spatula">
+                    <div class="product-thumb">
+                        <img src="images/Kitchen-Gadgets-14.jpg" alt="304 Stainless Steel Reusable Mushroom-Shaped Long-Handled Cooking Spatula" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">304 Stainless Steel Reusable Mushroom-Shaped Long-Handled Cooking Spatula</div>
+                    <div class="price-block">$2.50/pc</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="gadgets">
+                <div class="product-card" data-name="Customize Size Various Shapes Solid Wood Cutting Board">
+                    <div class="product-thumb">
+                        <img src="images/Kitchen-Gadgets-15.jpg" alt="Customize Size Various Shapes Solid Wood Cutting Board" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Customize Size Various Shapes Solid Wood Cutting Board</div>
+                    <div class="price-block">$4.00/pc</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="gadgets">
+                <div class="product-card" data-name="Kitcheer High Quality Pure Titanium Cutting Board">
+                    <div class="product-thumb">
+                        <img src="images/Kitchen-Gadgets-16.jpg" alt="Kitcheer High Quality Pure Titanium Cutting Board" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Kitcheer High Quality Pure Titanium Cutting Board</div>
+                    <div class="price-block">$6.50/pc</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="gadgets">
+                <div class="product-card" data-name="Muti-functional Refrigerator Magnets Kitchen Scissors">
+                    <div class="product-thumb">
+                        <img src="images/Kitchen-Gadgets-17.jpg" alt="Muti-functional Refrigerator Magnets Kitchen Scissors" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Muti-functional Refrigerator Magnets Kitchen Scissors</div>
+                    <div class="price-block">$1.30/pc</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="gadgets">
+                <div class="product-card" data-name="Multi-Function Kitchen Gadget Set Stainless Steel Scissors">
+                    <div class="product-thumb">
+                        <img src="images/Kitchen-Gadgets-18.jpg" alt="Multi-Function Kitchen Gadget Set Stainless Steel Scissors" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Multi-Function Kitchen Gadget Set Stainless Steel Scissors</div>
+                    <div class="price-block">$1.50/pc</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="gadgets">
+                <div class="product-card" data-name="Stainless Steel Small Serving Clip">
+                    <div class="product-thumb">
+                        <img src="images/Kitchen-Gadgets-19.jpg" alt="Stainless Steel Small Serving Clip" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Stainless Steel Small Serving Clip</div>
+                    <div class="price-block">$0.40/pc</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="gadgets">
+                <div class="product-card" data-name="Kitchen Anti Scald Plate Bowl Dish Pot Holder">
+                    <div class="product-thumb">
+                        <img src="images/Kitchen-Gadgets-20.jpg" alt="Kitchen Anti Scald Plate Bowl Dish Pot Holder" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Kitchen Anti Scald Plate Bowl Dish Pot Holder</div>
+                    <div class="price-block">$0.30/pc</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="gadgets">
+                <div class="product-card" data-name="Manual Stainless Steel Crushing Rod">
+                    <div class="product-thumb">
+                        <img src="images/Kitchen-Gadgets-21.jpg" alt="Manual Stainless Steel Crushing Rod" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Manual Stainless Steel Crushing Rod</div>
+                    <div class="price-block">$0.40/pc</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="gadgets">
+                <div class="product-card" data-name="Mini Garlic Crusher">
+                    <div class="product-thumb">
+                        <img src="images/Kitchen-Gadgets-22.jpg" alt="Mini Garlic Crusher" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Mini Garlic Crusher</div>
+                    <div class="price-block">$0.60/pc</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="gadgets">
+                <div class="product-card" data-name="Multi Functional 3 in 1 Stainless Steel Ginger Garlic Grater">
+                    <div class="product-thumb">
+                        <img src="images/Kitchen-Gadgets-23.jpg" alt="Multi Functional 3 in 1 Stainless Steel Ginger Garlic Grater" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Multi Functional 3 in 1 Stainless Steel Ginger Garlic Grater</div>
+                    <div class="price-block">$0.80/pc</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="gadgets">
+                <div class="product-card" data-name="Stainless Steel Paring Knife">
+                    <div class="product-thumb">
+                        <img src="images/Kitchen-Gadgets-24.jpg" alt="Stainless Steel Paring Knife" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Stainless Steel Paring Knife</div>
+                    <div class="price-block">$0.40/pc</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="tableware">
+                <div class="product-card" data-name="Custom Food Grade Silicone Baby High Back Bowl Spoon Set">
+                    <div class="product-thumb">
+                        <img src="images/Tableware-1.jpg" alt="Custom Food Grade Silicone Baby High Back Bowl Spoon Set" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Custom Food Grade Silicone Baby High Back Bowl Spoon Set</div>
+                    <div class="price-block">$1.20/set</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="tableware">
+                <div class="product-card" data-name="Stainless Steel 304 Soup Sauce Bowl">
+                    <div class="product-thumb">
+                        <img src="images/Tableware-2.jpg" alt="Stainless Steel 304 Soup Sauce Bowl" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Stainless Steel 304 Soup Sauce Bowl</div>
+                    <div class="price-block">$1.50/pc</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="tableware">
+                <div class="product-card" data-name="Double-eared Bowl with Irregular and Niche">
+                    <div class="product-thumb">
+                        <img src="images/Tableware-3.jpg" alt="Double-eared Bowl with Irregular and Niche" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Double-eared Bowl with Irregular and Niche</div>
+                    <div class="price-block">$2.50/set</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="tableware">
+                <div class="product-card" data-name="Baby Food Box Set Containers">
+                    <div class="product-thumb">
+                        <img src="images/Tableware-4.jpg" alt="Baby Food Box Set Containers" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Baby Food Box Set Containers</div>
+                    <div class="price-block">$5.00/set</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="tableware">
+                <div class="product-card" data-name="Storage Box Glass Bowl With Lid for Babies">
+                    <div class="product-thumb">
+                        <img src="images/Tableware-5.jpg" alt="Storage Box Glass Bowl With Lid for Babies" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Storage Box Glass Bowl With Lid for Babies</div>
+                    <div class="price-block">$1.20/pc</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="tableware">
+                <div class="product-card" data-name="Food Grade Silicone Baby Food Plates">
+                    <div class="product-thumb">
+                        <img src="images/Tableware-6.jpg" alt="Food Grade Silicone Baby Food Plates" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Food Grade Silicone Baby Food Plates</div>
+                    <div class="price-block">$2.50/pc</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="tableware">
+                <div class="product-card" data-name="Handmade Acacia Wooden Salad Bowl">
+                    <div class="product-thumb">
+                        <img src="images/Tableware-7.jpg" alt="Handmade Acacia Wooden Salad Bowl" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Handmade Acacia Wooden Salad Bowl</div>
+                    <div class="price-block">$2.50+/pc</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="tableware">
+                <div class="product-card" data-name="Pear Pattern Ceramic Bowl">
+                    <div class="product-thumb">
+                        <img src="images/Tableware-8.jpg" alt="Pear Pattern Ceramic Bowl" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Pear Pattern Ceramic Bowl</div>
+                    <div class="price-block">$2.00/pc</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="tableware">
+                <div class="product-card" data-name="Stainless Steel Sports Coffee Cups with Vacuum Insulation">
+                    <div class="product-thumb">
+                        <img src="images/Tableware-9.jpg" alt="Stainless Steel Sports Coffee Cups with Vacuum Insulation" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Stainless Steel Sports Coffee Cups with Vacuum Insulation</div>
+                    <div class="price-block">$2.50/pc</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="tableware">
+                <div class="product-card" data-name="Portable Folding Water Coffee Cup">
+                    <div class="product-thumb">
+                        <img src="images/Tableware-10.jpg" alt="Portable Folding Water Coffee Cup" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Portable Folding Water Coffee Cup</div>
+                    <div class="price-block">$2.50/pc</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="tableware">
+                <div class="product-card" data-name="Custom Creative Ceramic Waist Diner Cup">
+                    <div class="product-thumb">
+                        <img src="images/Tableware-11.jpg" alt="Custom Creative Ceramic Waist Diner Cup" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Custom Creative Ceramic Waist Diner Cup</div>
+                    <div class="price-block">$2.80/pc</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="tableware">
+                <div class="product-card" data-name="Fat Ceramic Coffee Cup with Smooth Handle">
+                    <div class="product-thumb">
+                        <img src="images/Tableware-12.jpg" alt="Fat Ceramic Coffee Cup with Smooth Handle" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Fat Ceramic Coffee Cup with Smooth Handle</div>
+                    <div class="price-block">$2.00/pc</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="tableware">
+                <div class="product-card" data-name="Custom logo Insulated Coffee Mug 30 oz">
+                    <div class="product-thumb">
+                        <img src="images/Tableware-13.jpg" alt="Custom logo Insulated Coffee Mug 30 oz" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Custom logo Insulated Coffee Mug 30 oz</div>
+                    <div class="price-block">$3.50/pc</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="tableware">
+                <div class="product-card" data-name="Double Walled Stainless Steel Insulated Coffee Mug Cup with Handle">
+                    <div class="product-thumb">
+                        <img src="images/Tableware-14.jpg" alt="Double Walled Stainless Steel Insulated Coffee Mug Cup with Handle" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Double Walled Stainless Steel Insulated Coffee Mug Cup with Handle</div>
+                    <div class="price-block">$2.50/pc</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="tableware">
+                <div class="product-card" data-name="Vacuum Insulated Stainless Steel Travel Coffee Mug with logo Handle Straps">
+                    <div class="product-thumb">
+                        <img src="images/Tableware-15.jpg" alt="Vacuum Insulated Stainless Steel Travel Coffee Mug with logo Handle Straps" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Vacuum Insulated Stainless Steel Travel Coffee Mug with logo Handle Straps</div>
+                    <div class="price-block">$2.80/pc</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="tableware">
+                <div class="product-card" data-name="Insulated Water Bottle 304 Stainless Steel Insulated Water Bottle Leakproof Vacuum">
+                    <div class="product-thumb">
+                        <img src="images/Tableware-16.jpg" alt="Insulated Water Bottle 304 Stainless Steel Insulated Water Bottle Leakproof Vacuum" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Insulated Water Bottle 304 Stainless Steel Insulated Water Bottle Leakproof Vacuum</div>
+                    <div class="price-block">$2.50/pc</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="tableware">
+                <div class="product-card" data-name="Polished Rectangular Bamboo Contemporary Serving Tray">
+                    <div class="product-thumb">
+                        <img src="images/Tableware-17.jpg" alt="Polished Rectangular Bamboo Contemporary Serving Tray" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Polished Rectangular Bamboo Contemporary Serving Tray</div>
+                    <div class="price-block">$3.50/pc</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="tableware">
+                <div class="product-card" data-name="Irregular Oval Solid Wood Storage Tray">
+                    <div class="product-thumb">
+                        <img src="images/Tableware-18.jpg" alt="Irregular Oval Solid Wood Storage Tray" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Irregular Oval Solid Wood Storage Tray</div>
+                    <div class="price-block">$3.00/pc</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="tableware">
+                <div class="product-card" data-name="Acrylic Coffee Table Tray">
+                    <div class="product-thumb">
+                        <img src="images/Tableware-19.jpg" alt="Acrylic Coffee Table Tray" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Acrylic Coffee Table Tray</div>
+                    <div class="price-block">$4.50/pc</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="tableware">
+                <div class="product-card" data-name="Rectangular Food Grade Plastic Tray">
+                    <div class="product-thumb">
+                        <img src="images/Tableware-20.jpg" alt="Rectangular Food Grade Plastic Tray" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Rectangular Food Grade Plastic Tray</div>
+                    <div class="price-block">$1.20/pc</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="tableware">
+                <div class="product-card" data-name="Silver Irregular Wavy Edge Metal Serving Tray">
+                    <div class="product-thumb">
+                        <img src="images/Tableware-21.jpg" alt="Silver Irregular Wavy Edge Metal Serving Tray" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Silver Irregular Wavy Edge Metal Serving Tray</div>
+                    <div class="price-block">$1.20/pc</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="tableware">
+                <div class="product-card" data-name="Vintage Rectangular Wooden Single Tier tray">
+                    <div class="product-thumb">
+                        <img src="images/Tableware-22.jpg" alt="Vintage Rectangular Wooden Single Tier tray" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Vintage Rectangular Wooden Single Tier tray</div>
+                    <div class="price-block">$5.00/pc</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="tableware">
+                <div class="product-card" data-name="Rectangular Black Walnut Wooden Tray for Dessert">
+                    <div class="product-thumb">
+                        <img src="images/Tableware-23.jpg" alt="Rectangular Black Walnut Wooden Tray for Dessert" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Rectangular Black Walnut Wooden Tray for Dessert</div>
+                    <div class="price-block">$3.50/pc</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="tableware">
+                <div class="product-card" data-name="Walnut-Colored Bamboo Cloud-Shaped Tea Tray">
+                    <div class="product-thumb">
+                        <img src="images/Tableware-24.jpg" alt="Walnut-Colored Bamboo Cloud-Shaped Tea Tray" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Walnut-Colored Bamboo Cloud-Shaped Tea Tray</div>
+                    <div class="price-block">$5.00/pc</div>
+                </div>
+            </div>
+            <p class="products-empty" id="productsEmpty">No products in this style yet - please contact us for the full catalogue.</p>
     </div>
 </section>
 
@@ -1132,7 +1451,7 @@ a{text-decoration:none;color:inherit}
     </div>
 </section>
 
-<a href="https://wa.me/8615267217280?text=Hello,I%20want%20to%20inquire%20home%20cleaning%20wholesale%20price%20and%20MOQ" target="_blank" class="whatsapp-float">
+<a href="https://wa.me/8615267217280?text=Hello,I%20want%20to%20inquire%20kitchenware%20wholesale%20price%20and%20MOQ" target="_blank" class="whatsapp-float">
     <i class="bi bi-whatsapp"></i>
 </a>
 
@@ -1287,72 +1606,60 @@ Flexible-MOQ OEM/ODM customization and worldwide shipping available.</p>
    YOU MAY LIKE 圆图（每个子目录页只改这一块）
    ============================================================ */
 const MAY_LIKE = [
-    { img: 'images/home-cleaning-3.jpg', name: 'Floor Cleaning Mop with Stainless Handle', price: '', cat: 'mops', alt: 'Floor Cleaning Mop with Stainless Handle' },
-    { img: 'images/home-cleaning-7.jpg', name: 'Detachable Dual Bucket Clean Dirty Water Separation Stackable Spin Mop Bucket Set', price: '', cat: 'mops', alt: 'Detachable Dual Bucket Clean Dirty Water Separation Stackable Spin Mop Bucket Set' },
-    { img: 'images/home-cleaning-12.jpg', name: 'Long-handled Plastic Kitchen Scrubbing Brush', price: '', cat: 'brushes', alt: 'Long-handled Plastic Kitchen Scrubbing Brush' },
-    { img: 'images/home-cleaning-18.jpg', name: 'Microfiber Pile Auto Care Microfibre Detailing Microfiber Car Wash Cleaning Cloth', price: '', cat: 'cloths', alt: 'Microfiber Pile Auto Care Microfibre Detailing Microfiber Car Wash Cleaning Cloth' },
-    { img: 'images/home-cleaning-22.jpg', name: 'Customized Logo Cut-Edge Coral Velvet Housekeeping Cleaning Towel', price: '', cat: 'cloths', alt: 'Customized Logo Cut-Edge Coral Velvet Housekeeping Cleaning Towel' },
-    { img: 'images/home-cleaning-28.jpg', name: 'Reversible Vintage Wood-patterned Trash Can', price: '', cat: 'cleaning', alt: 'Reversible Vintage Wood-patterned Trash Can' }
+    { img: 'images/Baking-Tools-1.jpg', name: 'Aluminum Alloy Metal Round Cake Baking Mold', price: '$3.5/pc', cat: 'baking', alt: 'Aluminum Alloy Metal Round Cake Baking Mold' },
+    { img: 'images/Baking-Tools-2.jpg', name: '12-cup Cupcake Baking Tray Non- Stick Muffin Cup Baking Pan', price: '$1.50/set', cat: 'baking', alt: '12-cup Cupcake Baking Tray Non- Stick Muffin Cup Baking Pan' },
+    { img: 'images/Kitchen-Gadgets-1.jpg', name: 'Marble Non-stick Cookware of Oil Splashing', price: '$5.00/pc', cat: 'gadgets', alt: 'Marble Non-stick Cookware of Oil Splashing' },
+    { img: 'images/Kitchen-Gadgets-2.jpg', name: 'Metal Enamel Coated Cast Iron Soup Pot', price: '$20.00/pc', cat: 'gadgets', alt: 'Metal Enamel Coated Cast Iron Soup Pot' },
+    { img: 'images/Tableware-1.jpg', name: 'Custom Food Grade Silicone Baby High Back Bowl Spoon Set', price: '$1.20/set', cat: 'tableware', alt: 'Custom Food Grade Silicone Baby High Back Bowl Spoon Set' },
+    { img: 'images/Tableware-2.jpg', name: 'Stainless Steel 304 Soup Sauce Bowl', price: '$1.50/pc', cat: 'tableware', alt: 'Stainless Steel 304 Soup Sauce Bowl' }
 ];
 
 /* ============================================================
    详情弹窗 / 询价弹窗
    ============================================================ */
 const CAT_LABEL = {
-            mops: 'MOP & BROOM',
-            brushes: 'BRUSHES',
-            cloths: 'CLOTH & WIPES',
-            cleaning: 'OTHER CLEANING TOOLS'
+            baking: 'BAKING TOOLS',
+            gadgets: 'KITCHEN GADGETS',
+            tableware: 'TABLEWARE'
         };
 
 const CAT_SPECS = {
-            mops: [
-                ['Material', 'PP + stainless steel handle'],
+            baking: [
+                ['Material', 'Carbon steel / food-grade silicone / stainless steel 304'],
                 ['Size', 'Customizable (refer to sample photo)'],
                 ['Color', 'Assorted / customizable'],
                 ['MOQ', '500 pcs'],
                 ['Packaging', 'Customizable'],
                 ['Weight', 'Customizable'],
                 ['Custom Logo', 'OEM / ODM accepted'],
-                ['Lead Time', '30–45 days']
+                ['Lead Time', '25-35 days']
             ],
-            brushes: [
-                ['Material', 'PP + PET bristles'],
+            gadgets: [
+                ['Material', 'ABS / PP / stainless steel 304'],
                 ['Size', 'Customizable (refer to sample photo)'],
                 ['Color', 'Assorted / customizable'],
                 ['MOQ', '500 pcs'],
                 ['Packaging', 'Customizable'],
                 ['Weight', 'Customizable'],
                 ['Custom Logo', 'OEM / ODM accepted'],
-                ['Lead Time', '30–45 days']
+                ['Lead Time', '25-35 days']
             ],
-            cloths: [
-                ['Material', 'Microfiber / cotton'],
-                ['Size', 'Customizable (refer to sample photo)'],
-                ['Color', 'Assorted / customizable'],
-                ['MOQ', '1000 pcs'],
-                ['Packaging', 'Customizable'],
-                ['Weight', 'Customizable'],
-                ['Custom Logo', 'OEM / ODM accepted'],
-                ['Lead Time', '25–35 days']
-            ],
-            cleaning: [
-                ['Material', 'PP / silicone / stainless steel'],
+            tableware: [
+                ['Material', 'Ceramic / porcelain / glass / stainless steel 304'],
                 ['Size', 'Customizable (refer to sample photo)'],
                 ['Color', 'Assorted / customizable'],
                 ['MOQ', '500 pcs'],
                 ['Packaging', 'Customizable'],
                 ['Weight', 'Customizable'],
                 ['Custom Logo', 'OEM / ODM accepted'],
-                ['Lead Time', '30–45 days']
+                ['Lead Time', '25-35 days']
             ]
         };
 
 const CAT_DESC = {
-            mops: 'Practical floor cleaning tool with an ergonomic handle, built for daily household and commercial use.',
-            brushes: 'Durable cleaning brush with dense bristles, works on floors, dishes, sinks and tile surfaces.',
-            cloths: 'Soft absorbent cloth for wiping, dusting and polishing, machine washable and reusable.',
-            cleaning: 'Handy cleaning accessory that reaches corners and tight spaces, saving time and effort.'
+            baking: 'Food-grade bakeware with even heat conduction and easy-release coating, suitable for retail, bakery and hotel supply.',
+            gadgets: 'Time-saving kitchen tool with comfortable grip and easy-clean surface, suitable for retail and supermarket programs.',
+            tableware: 'Food-safe tableware with smooth glaze and chip-resistant body, ideal for retail, restaurant and hotel projects.'
         };
 
 const SPEC_OVERRIDE = {};
@@ -1394,18 +1701,18 @@ function renderThumbs(gallery, activeIdx, name){
 }
 
 function showDetail(opt){
-    const cat = (opt.cat || 'mops').toLowerCase();
+    const cat = (opt.cat || 'tools').toLowerCase();
     const name = opt.name || '';
     const price = (opt.price || '').trim();
     const mainImg = opt.img || 'images/Kitchen-Gadgets-1.jpg';
     const gallery = opt.gallery || buildGallery(mainImg);
-    const specs = SPEC_OVERRIDE[name] || CAT_SPECS[cat] || CAT_SPECS.mops;
+    const specs = SPEC_OVERRIDE[name] || CAT_SPECS[cat] || CAT_SPECS.tools;
 
-    detailCat.textContent = CAT_LABEL[cat] || CAT_LABEL.mops;
+    detailCat.textContent = CAT_LABEL[cat] || CAT_LABEL.tools;
     detailName.textContent = name;
     detailPrice.textContent = price;
     detailPrice.style.display = price ? '' : 'none';
-    detailDesc.textContent = CAT_DESC[cat] || CAT_DESC.mops;
+    detailDesc.textContent = CAT_DESC[cat] || CAT_DESC.tools;
 
     detailSpecBody.innerHTML = '';
     specs.forEach(([label, value]) => {
@@ -1449,7 +1756,7 @@ function openDetail(card){
     const imgEl = card.querySelector('img');
     const priceEl = card.querySelector('.price-block');
     showDetail({
-        cat: (wrap && wrap.dataset.cat) || 'mops',
+        cat: (wrap && wrap.dataset.cat) || 'tools',
         name: card.dataset.name,
         price: priceEl ? priceEl.textContent : '',
         img: imgEl ? imgEl.getAttribute('src') : 'images/Kitchen-Gadgets-1.jpg'
@@ -1894,12 +2201,3 @@ renderProducts();
 </script>
 </body>
 </html>
-
-
-
-
-
-
-
-
-
