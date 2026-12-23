@@ -777,15 +777,119 @@
                     background-color: #ff9fb0;
                     color: #fff;
                 }
-            </style>
+            
+/* ===== 弹窗样式（与首页一致） ===== */
+/* 弹窗通用 */
+.modal-content{background-color:var(--cream);border:none;border-radius:6px}
+.modal-header{border-bottom:1px solid rgba(90,99,75,.15)}
+.form-control,.form-select{background:#fff;border:1px solid #ddd}
+.submit-inquire{background:var(--yellow);color:#fff;border:none;padding:10px}
+
+/* ===== 搜索弹窗 ===== */
+#searchModal .modal-content{background:var(--cream)}
+#headerSearchInput{
+    padding:12px 14px;
+    font-size:15px;
+    font-family:inherit;
+    border:1px solid var(--lightgray);
+}
+#headerSearchInput:focus{
+    border-color:var(--yellow);
+    box-shadow:none;
+}
+.search-hint{
+    font-size:12px;
+    color:#8b8578;
+    margin-top:14px;
+    letter-spacing:.3px;
+}
+.search-chips{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:8px;
+    margin-top:12px;
+    font-size:12px;
+    color:#8b8578;
+}
+.search-chips button{
+    border:1px solid #ded8ca;
+    background:#fbf8f2;
+    padding:5px 12px;
+    font-size:12px;
+    color:#5f5a4f;
+    font-family:inherit;
+    cursor:pointer;
+    transition:.2s;
+}
+.search-chips button:hover{
+    border-color:var(--yellow);
+    color:#8B5A2B;
+    background:#fff;
+}
+
+/* 自动补全下拉 */
+#searchSuggest{
+    position:absolute;
+    top:100%;
+    left:0;
+    right:0;
+    z-index:9999;
+    display:none;
+    max-height:320px;
+    overflow-y:auto;
+    background:#fff;
+    border:1px solid var(--lightgray);
+    border-top:0;
+    box-shadow:0 10px 22px rgba(0,0,0,.08);
+}
+.suggest-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:14px;
+    padding:11px 14px;
+    cursor:pointer;
+    border-bottom:1px solid rgba(90,99,75,.08);
+    transition:.15s;
+}
+.suggest-item:last-child{border-bottom:0}
+.suggest-item:hover,
+.suggest-item.active{
+    background:#fffdf5;
+    padding-left:18px;
+}
+.suggest-item .s-name{
+    font-size:14px;
+    color:var(--darktext);
+}
+.suggest-item .s-name mark{
+    background:rgba(250,218,84,.6);
+    color:inherit;
+    padding:0 1px;
+}
+.suggest-item .s-cat{
+    font-size:11px;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    color:#a8a294;
+    white-space:nowrap;
+}
+.suggest-empty{
+    padding:16px 14px;
+    font-size:13px;
+    color:#8b8578;
+}
+.suggest-empty a{color:#8B5A2B;border-bottom:1px solid rgba(139,90,43,.35)}
+</style>
 
             <!-- 汉堡图标 -->
             <div class="hamburger d-md-none">
                 <i class="bi bi-list"></i>
             </div>
             <div class="header-icons">
-                <span role="button" tabindex="0" aria-label="My account" style="cursor:pointer;" onclick="window.location.href='account.html'" onkeydown="if(event.key==='Enter'||event.key===' '){window.location.href='account.html'}"><i class="bi bi-person"></i></span>
-                <span role="button" tabindex="0" aria-label="Search" style="cursor:pointer;" onclick="window.location.href='search.html'" onkeydown="if(event.key==='Enter'||event.key===' '){window.location.href='search.html'}"><i class="bi bi-search"></i></span>
+                <span id="headerInquireBtn" role="button" tabindex="0" aria-label="Wholesale inquiry" style="cursor:pointer;"><i class="bi bi-person"></i></span>
+                <span data-bs-toggle="modal" data-bs-target="#searchModal" aria-label="Search"><i class="bi bi-search"></i></span>
                 <span role="button" tabindex="0" aria-label="All products" style="cursor:pointer;" onclick="window.location.href='/all products.html'" onkeydown="if(event.key==='Enter'||event.key===' '){window.location.href='/all products.html'}"><i class="bi bi-bag"></i> <small>0</small></span>
             </div>
         </div>
@@ -1059,5 +1163,397 @@ Flexible-MOQ OEM/ODM customization and worldwide shipping available.</p>
             });
         }
     </script>
+
+<!-- ===== 询价 / 搜索弹窗（与首页一致） ===== -->
+<div class="modal fade" id="inquireModal" tabindex="-1" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content p-4">
+            <div class="modal-header border-0 pb-2">
+                <h5 class="modal-title fw-bold" id="modalTitle">Wholesale Price Inquiry</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="inquireForm">
+                    <input type="hidden" id="prodName">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Company / Buyer Name *</label>
+                            <input type="text" class="form-control" required placeholder="Your business name">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Business Email *</label>
+                            <input type="email" class="form-control" required placeholder="official email">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Shipping Country *</label>
+                            <select class="form-select" required>
+                                <option value="">Select Country</option>
+                                <option>United States</option>
+                                <option>United Kingdom</option>
+                                <option>Canada</option>
+                                <option>Australia</option>
+                                <option>Germany</option>
+                                <option>France</option>
+                                <option>Other Countries</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Order Quantity (pcs/sets) *</label>
+                            <input type="number" class="form-control" required min="1">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">Requirements (OEM Logo / Custom Package / Special Size)</label>
+                            <textarea class="form-control" rows="3" placeholder="Write your custom demand here"></textarea>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">Shipping Method</label>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="ship" id="sea" checked>
+                                <label class="form-check-label" for="sea">Sea Freight</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="ship" id="air">
+                                <label class="form-check-label" for="air">Air Freight</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="ship" id="express">
+                                <label class="form-check-label" for="express">Express</label>
+                            </div>
+                        </div>
+                        <div class="col-12 mt-2">
+                            <button type="submit" class="submit-inquire w-100">Submit Inquiry</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="searchModal" tabindex="-1" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-body p-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="mb-0 fw-bold" id="searchModalLabel">Search Products</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <div class="position-relative">
+                    <form id="searchForm" autocomplete="off">
+                        <div class="input-group">
+                            <span class="input-group-text bg-white border-end-0"><i class="bi bi-search"></i></span>
+                            <input type="search" id="headerSearchInput" class="form-control border-start-0"
+                                   placeholder="Search products, e.g. cutting board, storage basket...">
+                        </div>
+                    </form>
+                    <div id="searchSuggest"></div>
+                </div>
+
+                <p class="search-hint mb-0">Type a keyword, then press Enter or click a product to open its page.</p>
+
+                <div class="search-chips">
+                    <span>POPULAR:</span>
+                    <button type="button" data-q="cutting board">Cutting Board</button>
+                    <button type="button" data-q="storage basket">Storage Basket</button>
+                    <button type="button" data-q="baking">Baking Tools</button>
+                    <button type="button" data-q="tableware">Tableware</button>
+                    <button type="button" data-q="plush">Plush Toys</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+/* ================= 1. 产品索引（新增产品只在 productList 里加一条） ================= */
+/* name: 产品名  url: 点击后跳转的页面  cat: 分类（下拉右侧灰字） */
+const productList = [
+    { name: "Wooden Cutting Board",              cat: "Kitchen Gadgets", url: "kitchengadgets.html" },
+    { name: "T-shaped Spatula",                  cat: "Kitchen Gadgets", url: "kitchengadgets.html" },
+    { name: "Storage Basket",                    cat: "Home Storage",    url: "homestorage.html" },
+    { name: "Colorful Storage Box with Clip Lid",cat: "Home Storage",    url: "homestorage.html" },
+    { name: "Foldable Fabric Storage Box",       cat: "Home Storage",    url: "homestorage.html" },
+    { name: "Kitchen Storage Rack",              cat: "Home Storage",    url: "homestorage.html" },
+    { name: "Baking Gloves",                     cat: "Baking Tools",    url: "bakingtools.html" },
+    { name: "Silicone Baking Mat",               cat: "Baking Tools",    url: "bakingtools.html" },
+    { name: "Cake Mould Set",                    cat: "Baking Tools",    url: "bakingtools.html" },
+    { name: "Rolling Pin",                       cat: "Baking Tools",    url: "bakingtools.html" },
+    { name: "Ceramic Dinner Plate",              cat: "Tableware",       url: "tableware.html" },
+    { name: "Ceramic Mug",                       cat: "Tableware",       url: "tableware.html" },
+    { name: "Stainless Steel Cutlery Set",       cat: "Tableware",       url: "tableware.html" },
+    { name: "Cleaning Cloth Set",                cat: "Home Cleaning",   url: "homecleaning.html" },
+    { name: "Microfiber Mop",                    cat: "Home Cleaning",   url: "homecleaning.html" },
+    { name: "Shower Curtain",                    cat: "Bathroom Supplies", url: "bathroomsupplies.html" },
+    { name: "Soap Dish",                         cat: "Bathroom Supplies", url: "bathroomsupplies.html" },
+    { name: "Christmas Ornament Set",            cat: "Christmas",       url: "christmas.html" },
+    { name: "Christmas Gift Box",                cat: "Christmas",       url: "christmas.html" },
+    { name: "Halloween Pumpkin Decor",           cat: "Halloween",       url: "halloween.html" },
+    { name: "Birthday Party Banner",             cat: "Birthday",        url: "birthday.html" },
+    { name: "Party Candle Set",                  cat: "Birthday",        url: "birthday.html" },
+    { name: "Wooden Puzzle Toys",                cat: "Education Toys",  url: "educationtoys.html" },
+    { name: "Montessori Learning Blocks",        cat: "Education Toys",  url: "educationtoys.html" },
+    { name: "Movable Puppet Model",              cat: "Plush Toys",      url: "plushtoys.html" },
+    { name: "Plush Stuffed Animal",              cat: "Plush Toys",      url: "plushtoys.html" },
+    { name: "Promotional Gift Set",               cat: "Gifts",           url: "gifts.html" },
+    { name: "OEM / ODM Custom Service",          cat: "Service",         url: "OEM custom.html" }
+];
+
+/* ================= 2. 工具函数 ================= */
+function normalize(str){
+    return String(str || "")
+        .toLowerCase()
+        .replace(/[^a-z0-9\u4e00-\u9fa5]+/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+}
+
+function escapeHtml(str){
+    return String(str).replace(/[&<>"']/g, function(c){
+        return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c];
+    });
+}
+
+function highlight(text, query){
+    const safe = escapeHtml(text);
+    const q = (query || "").trim();
+    if (!q) return safe;
+    const re = new RegExp("(" + q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "ig");
+    return safe.replace(re, "<mark>$1</mark>");
+}
+
+/* 打分：分数越高越匹配，0 表示不匹配 */
+function scoreItem(item, query){
+    const q = normalize(query);
+    if (!q) return 0;
+
+    const name  = normalize(item.name);
+    const cat   = normalize(item.cat || "");
+    const hay   = name + " " + cat;
+
+    /* 完整相等 */
+    if (name === q) return 100;
+    /* 名称以关键词开头 */
+    if (name.indexOf(q) === 0) return 95;
+    /* 名称包含关键词 */
+    const idx = name.indexOf(q);
+    if (idx > -1) return 90 - Math.min(idx, 10);
+
+    /* 多词：每个词都要命中，允许分散在名称/分类里 */
+    const words = q.split(" ").filter(Boolean);
+    if (words.length > 1){
+        const allInName = words.every(function(w){ return name.indexOf(w) > -1; });
+        if (allInName) return 85;
+        const allInHay = words.every(function(w){ return hay.indexOf(w) > -1; });
+        if (allInHay) return 75;
+    }
+
+    /* 分类名命中 */
+    if (cat.indexOf(q) > -1) return 60;
+    if (cat.split(" ").some(function(w){ return w.indexOf(q) === 0; })) return 55;
+
+    /* 单词前缀模糊：如 "cut" -> cutting board */
+    const tokens = hay.split(" ");
+    if (tokens.some(function(t){ return t.indexOf(q) === 0; })) return 50;
+
+    /* 缩写模糊：如 "tb" -> tableware（连续字母按顺序出现） */
+    if (q.length >= 2 && q.length <= 6){
+        let i = 0;
+        for (let k = 0; k < name.length && i < q.length; k++){
+            if (name[k] === q[i]) i++;
+        }
+        if (i === q.length) return 30;
+    }
+    return 0;
+}
+
+function searchProducts(query, limit){
+    const q = (query || "").trim();
+    if (!q) return [];
+    return productList
+        .map(function(item){ return { item: item, s: scoreItem(item, q) }; })
+        .filter(function(r){ return r.s > 0; })
+        .sort(function(a, b){ return b.s - a.s; })
+        .slice(0, limit || 8)
+        .map(function(r){ return r.item; });
+}
+
+/* ================= 3. 搜索弹窗交互 ================= */
+(function(){
+    const input      = document.getElementById("headerSearchInput");
+    const suggestBox = document.getElementById("searchSuggest");
+    const form       = document.getElementById("searchForm");
+    const modalEl    = document.getElementById("searchModal");
+    if (!input || !suggestBox || !form) return;
+
+    let activeIndex = -1;
+    let currentHits = [];
+
+    function hideSuggest(){
+        suggestBox.style.display = "none";
+        suggestBox.innerHTML = "";
+        activeIndex = -1;
+        currentHits = [];
+    }
+
+    function renderSuggest(hits, query){
+        currentHits = hits;
+        activeIndex = -1;
+
+        if (!hits.length){
+            suggestBox.innerHTML =
+                '<div class="suggest-empty">No match for “' + escapeHtml(query) + '”. ' +
+                'Try a shorter keyword, or <a href="all products.html">browse all products</a>.</div>';
+            suggestBox.style.display = "block";
+            return;
+        }
+
+        suggestBox.innerHTML = hits.map(function(item, i){
+            return '<div class="suggest-item" data-index="' + i + '" data-url="' + escapeHtml(item.url) + '">' +
+                     '<span class="s-name">' + highlight(item.name, query) + '</span>' +
+                     '<span class="s-cat">' + escapeHtml(item.cat || "") + '</span>' +
+                   '</div>';
+        }).join("");
+        suggestBox.style.display = "block";
+    }
+
+    /* 输入即联想 */
+    input.addEventListener("input", function(){
+        const q = this.value.trim();
+        if (!q){
+            hideSuggest();
+            return;
+        }
+        renderSuggest(searchProducts(q, 8), q);
+    });
+
+    /* 点击下拉项 → 直接跳产品页 */
+    suggestBox.addEventListener("mousedown", function(e){
+        const row = e.target.closest(".suggest-item");
+        if (!row) return;
+        e.preventDefault();
+        const url = row.getAttribute("data-url");
+        if (url) window.location.href = url;
+    });
+
+    /* 键盘上下选择 + 回车 */
+    input.addEventListener("keydown", function(e){
+        const rows = suggestBox.querySelectorAll(".suggest-item");
+
+        if (e.key === "ArrowDown" && rows.length){
+            e.preventDefault();
+            activeIndex = (activeIndex + 1) % rows.length;
+            rows.forEach(function(r, i){ r.classList.toggle("active", i === activeIndex); });
+            return;
+        }
+        if (e.key === "ArrowUp" && rows.length){
+            e.preventDefault();
+            activeIndex = (activeIndex - 1 + rows.length) % rows.length;
+            rows.forEach(function(r, i){ r.classList.toggle("active", i === activeIndex); });
+            return;
+        }
+        if (e.key === "Escape"){
+            hideSuggest();
+        }
+        /* 回车由 submit 处理 */
+    });
+
+    /* 提交：命中就跳产品页，否则去全部产品页 */
+    form.addEventListener("submit", function(e){
+        e.preventDefault();
+        const q = input.value.trim();
+
+        if (!q){
+            input.focus();
+            return;
+        }
+
+        /* 有高亮项，优先跳高亮那条 */
+        if (activeIndex > -1 && currentHits[activeIndex]){
+            window.location.href = currentHits[activeIndex].url;
+            return;
+        }
+
+        const hits = searchProducts(q, 1);
+        if (hits.length){
+            window.location.href = hits[0].url;
+        } else {
+            window.location.href = "all products.html";
+        }
+    });
+
+    /* 点击输入框以外区域收起下拉 */
+    document.addEventListener("click", function(e){
+        if (!suggestBox.contains(e.target) && e.target !== input){
+            hideSuggest();
+        }
+    });
+
+    /* 热门词：填词并直接跳结果 */
+    document.querySelectorAll(".search-chips [data-q]").forEach(function(btn){
+        btn.addEventListener("click", function(){
+            const q = btn.getAttribute("data-q");
+            input.value = q;
+            const hits = searchProducts(q, 1);
+            if (hits.length){
+                window.location.href = hits[0].url;
+            } else {
+                window.location.href = "all products.html";
+            }
+        });
+    });
+
+    /* 弹窗打开时聚焦输入框；关闭时清空 */
+    if (modalEl){
+        modalEl.addEventListener("shown.bs.modal", function(){
+            input.value = "";
+            hideSuggest();
+            setTimeout(function(){ input.focus(); }, 60);
+        });
+        modalEl.addEventListener("hidden.bs.modal", function(){
+            hideSuggest();
+        });
+    }
+})();
+
+
+/* ================= 5. 询价弹窗 ================= */
+(function(){
+    const modalEl = document.getElementById("inquireModal");
+    const formEl  = document.getElementById("inquireForm");
+    if (!modalEl || !formEl) return;
+
+    const inquireModal = new bootstrap.Modal(modalEl);
+
+    document.querySelectorAll("[data-inquire]").forEach(function(el){
+        el.addEventListener("click", function(){
+            const prodNameInput = document.getElementById("prodName");
+            if (prodNameInput) prodNameInput.value = el.getAttribute("data-inquire");
+            inquireModal.show();
+        });
+    });
+
+    /* 顶部人像图标 → 打开询价弹窗（通用询价，不带具体产品） */
+    const headerInquireBtn = document.getElementById("headerInquireBtn");
+    if (headerInquireBtn) {
+        const openGeneralInquire = function(e){
+            if (e) e.preventDefault();
+            const prodNameInput = document.getElementById("prodName");
+            if (prodNameInput) prodNameInput.value = "";
+            inquireModal.show();
+        };
+        headerInquireBtn.addEventListener("click", openGeneralInquire);
+        headerInquireBtn.addEventListener("keydown", function(e){
+            if (e.key === "Enter" || e.key === " ") openGeneralInquire(e);
+        });
+    }
+
+    formEl.addEventListener("submit", function(e){
+        e.preventDefault();
+        alert("Inquiry submitted successfully!\nOur sales team will send detailed wholesale price, shipping cost & lead time to your email within 24 hours.");
+        formEl.reset();
+        inquireModal.hide();
+    });
+})();
+</script>
 </body>
 </html>
