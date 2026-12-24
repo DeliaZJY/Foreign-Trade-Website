@@ -119,18 +119,7 @@ a{text-decoration:none;color:inherit}
     object-position:center center;
     z-index:0;
 }
-.page-hero::before{
-    content:'';
-    position:absolute;
-    inset:0;
-    z-index:1;
-    background:linear-gradient(180deg,
-        rgba(250,247,240,.55) 0%,
-        rgba(250,247,240,0) 20%,
-        rgba(250,247,240,0) 80%,
-        rgba(250,247,240,.55) 100%);
-    pointer-events:none;
-}
+.page-hero::before{content:'';position:absolute;inset:0;z-index:1;background:none;pointer-events:none;}
 .page-hero-inner{
     position:absolute;
     inset:0;
@@ -1100,7 +1089,7 @@ const MAY_LIKE = [
     { img: 'images/Education-Toys-3.jpg', name: 'Rainbow Music Tree Wooden Educational Toy', price: '$7.00/set', cat: 'wooden', alt: 'Rainbow Music Tree Wooden Educational Toy' },
     { img: 'images/Education-Toys-6.jpg', name: 'Premium Building Blocks Educational Toys for Kids', price: '$0.70/pc', cat: 'wooden', alt: 'Premium Building Blocks Educational Toys for Kids' },
     { img: 'images/Education-Toys-8.jpg', name: 'Wooden Shape Sorter Stacking Blocks', price: '$0.70/set', cat: 'wooden', alt: 'Wooden Shape Sorter Stacking Blocks' },
-    { img: 'images/Education-Toys-12.jpg', name: 'Children's Cute Cartoon Animal Small 3D Paper Puzzle Toy', price: '$0.30/pc', cat: 'puzzles', alt: 'Children's Cute Cartoon Animal Small 3D Paper Puzzle Toy' },
+    { img: 'images/Education-Toys-12.jpg', name: 'Children\'s Cute Cartoon Animal Small 3D Paper Puzzle Toy', price: '$0.30/pc', cat: 'puzzles', alt: 'Children\'s Cute Cartoon Animal Small 3D Paper Puzzle Toy' },
     { img: 'images/Education-Toys-15.jpg', name: '3D Mushroom Nail Puzzle Toy', price: '$3.75/pc', cat: 'puzzles', alt: '3D Mushroom Nail Puzzle Toy' }
 ];
 
@@ -1705,7 +1694,7 @@ function matchCategory(wrap, cat){
     return (MATERIAL_KEYWORDS[cat] || []).some(k => name.includes(k));
 }
 
-const PER_PAGE = 8;
+const PER_PAGE = 24;
 const filterBtns = document.querySelectorAll('.filter-btn');
 const allCards = Array.from(document.querySelectorAll('.product-card-wrap'));
 const pagerEl = document.querySelector('.pager');
@@ -1788,10 +1777,3 @@ renderProducts();
 </script>
 </body>
 </html>
-
-
-
-
-
-
-
