@@ -402,6 +402,200 @@ a{text-decoration:none;color:inherit}
     .shopnow-btn{padding:7px 20px;font-size:12px}
     .product-img{max-width:100%}
 }
+
+/* 产品卡片 */
+.product-card{text-align:center;margin-bottom:44px;cursor:pointer}
+.product-thumb{
+    background-color:#fff;
+    border-radius:10px;
+    overflow:hidden;
+    padding:14px;
+    transition:box-shadow .3s ease;
+}
+.product-card:hover .product-thumb{box-shadow:0 8px 20px rgba(0,0,0,.08)}
+.product-thumb img{
+    width:100%;
+    aspect-ratio:1 / 1;
+    object-fit:contain;
+    display:block;
+    transition:transform .4s ease;
+}
+.product-card:hover .product-thumb img{transform:scale(1.03)}
+.product-name{
+    font-size:15px;
+    letter-spacing:.2px;
+    color:var(--darktext);
+    margin:14px 0 4px;
+    line-height:1.5;
+}
+.price-block{font-size:14px;letter-spacing:.3px;color:#6f6a60}
+.product-thumb.img-missing{
+    aspect-ratio:1 / 1;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:linear-gradient(180deg,#fbf8f2 0%,#f3eee3 100%);
+}
+.product-thumb.img-missing::after{
+    content:"PHOTO COMING SOON";
+    font-size:10px;
+    letter-spacing:1.6px;
+    color:#b5ac9a;
+    text-align:center;
+}
+/* 详情弹窗主图缺图时显示占位文案，不出现破图标 */
+.detail-main-img.img-missing{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:linear-gradient(180deg,#fbf8f2 0%,#f3eee3 100%);
+}
+.detail-main-img.img-missing::after{
+    content:"PHOTO COMING SOON";
+    font-size:11px;
+    letter-spacing:1.8px;
+    color:#b5ac9a;
+}
+.products-empty{
+    display:none;
+    flex:0 0 100%;
+    text-align:center;
+    padding:60px 16px;
+    font-size:14px;
+    letter-spacing:.3px;
+    color:#8a8579;
+}
+.products-section{max-width:980px}
+.products-section .row{justify-content:center}
+
+/* 产品详情弹窗 */
+.detail-modal{position:relative;border-radius:14px;overflow:hidden}
+.detail-close{
+    position:absolute;
+    top:14px;right:14px;
+    z-index:5;
+    width:32px;height:32px;
+    border:none;
+    border-radius:50%;
+    background:#fff;
+    color:var(--darktext);
+    font-size:15px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    box-shadow:0 2px 8px rgba(0,0,0,.1);
+    transition:.2s;
+}
+.detail-close:hover{background:var(--yellow);color:#fff}
+.detail-main-img{
+    background:#fff;
+    border-radius:10px;
+    overflow:hidden;
+    aspect-ratio:1 / 1;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+.detail-main-img img{width:100%;height:100%;object-fit:contain;display:block}
+.detail-thumbs{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.detail-thumb{
+    width:64px;height:64px;
+    border-radius:8px;
+    overflow:hidden;
+    background:#fff;
+    border:2px solid transparent;
+    padding:4px;
+    cursor:pointer;
+    transition:.2s;
+}
+.detail-thumb.active{border-color:var(--yellow)}
+.detail-thumb img{width:100%;height:100%;object-fit:contain;display:block}
+.detail-thumb.thumb-empty{display:none}
+.detail-cat{
+    display:inline-block;
+    font-size:11px;
+    letter-spacing:1.2px;
+    text-transform:uppercase;
+    color:#8a8579;
+    background:#fff;
+    border-radius:20px;
+    padding:4px 12px;
+    margin-bottom:10px;
+}
+.detail-name{font-size:20px;line-height:1.4;color:var(--darktext);margin:0 0 8px}
+.detail-price{font-size:18px;color:#6f6a60;letter-spacing:.3px;margin-bottom:12px}
+.detail-desc{font-size:13px;color:#6f6a60;margin-bottom:16px}
+.detail-spec{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:20px}
+.detail-spec td{
+    padding:9px 10px;
+    border-bottom:1px solid rgba(90,99,75,.12);
+    vertical-align:top;
+}
+.detail-spec td.spec-label{width:38%;color:#8a8579;letter-spacing:.3px;white-space:nowrap}
+.detail-spec td.spec-value{color:var(--darktext)}
+.detail-actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn-inquire{
+    flex:1;
+    min-width:150px;
+    background:var(--yellow);
+    color:#fff;
+    border:none;
+    border-radius:24px;
+    padding:12px 22px;
+    font-size:14px;
+    letter-spacing:.5px;
+    cursor:pointer;
+    transition:.2s;
+    font-family:inherit;
+}
+.btn-inquire:hover{opacity:.9}
+.btn-whatsapp{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    background:var(--whatsapp);
+    color:#fff;
+    border-radius:24px;
+    padding:12px 22px;
+    font-size:14px;
+    text-decoration:none;
+    transition:.2s;
+}
+.btn-whatsapp:hover{opacity:.9;color:#fff}
+@media (max-width:768px){
+    .detail-modal{padding:18px!important}
+    .detail-name{font-size:17px}
+    .detail-thumb{width:54px;height:54px}
+}
+
+
+/* ===== 首页畅销产品 & 详情弹窗：移动端适配 ===== */
+@media (max-width: 768px){
+    .product-card{margin-bottom:26px}
+    .product-thumb{padding:8px}
+    .product-name{font-size:13px;margin:10px 0 3px}
+    .price-block{font-size:13px}
+    .detail-modal{padding:16px!important;border-radius:12px}
+    .detail-close{top:10px;right:10px;width:28px;height:28px;font-size:13px}
+    .detail-main-img{aspect-ratio:1 / 1}
+    .detail-thumbs{gap:8px;margin-top:10px}
+    .detail-thumb{width:52px;height:52px;padding:3px}
+    .detail-cat{font-size:10px;padding:3px 10px;margin-bottom:8px}
+    .detail-name{font-size:16px;line-height:1.35;margin-bottom:6px}
+    .detail-price{font-size:15px;margin-bottom:10px}
+    .detail-desc{font-size:12.5px;margin-bottom:12px}
+    .detail-spec{font-size:12px;margin-bottom:14px}
+    .detail-spec td{padding:7px 6px}
+    .detail-spec td.spec-label{width:40%;white-space:normal}
+    .detail-actions{flex-direction:column;gap:10px}
+    .btn-inquire,.btn-whatsapp{width:100%;justify-content:center;text-align:center;padding:11px 16px;font-size:13.5px}
+}
+@media (max-width: 480px){
+    .product-name{font-size:12.5px}
+    .detail-name{font-size:15px}
+    .detail-thumb{width:46px;height:46px}
+}
 </style>
 </head>
 <body>
@@ -584,41 +778,113 @@ a{text-decoration:none;color:inherit}
 
     <div class="container">
         <div class="row g-4">
-            <div class="col-md-4 col-sm-6">
-                <a href="homestorage.html"><img src="images/Home-Storage-4.jpg" alt="Stackable Storage Container With Lid" class="product-img"></a>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="homestorage" data-sub="series:homestorage">
+                <div class="product-card bestsell-card" data-name="Stackable Storage Container With Lid" role="button" tabindex="0">
+                    <div class="product-thumb">
+                        <img src="images/Home-Storage-4.jpg" alt="Stackable Storage Container With Lid" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Stackable Storage Container With Lid</div>
+                    <div class="price-block">$1.5/pc</div>
+                </div>
             </div>
-            <div class="col-md-4 col-sm-6">
-                <a href="homecleaning.html"><img src="images/home-cleaning-23.jpg" alt="Car Products 30*30cm Microfiber Towel Car Drying Towels" class="product-img"></a>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="homecleaning" data-sub="series:homecleaning">
+                <div class="product-card bestsell-card" data-name="Car Products 30*30cm Microfiber Towel Car Drying Towels" role="button" tabindex="0">
+                    <div class="product-thumb">
+                        <img src="images/home-cleaning-23.jpg" alt="Car Products 30*30cm Microfiber Towel Car Drying Towels" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Car Products 30*30cm Microfiber Towel Car Drying Towels</div>
+                    <div class="price-block">$0.3/pc</div>
+                </div>
             </div>
-            <div class="col-md-4 col-sm-6">
-                <a href="bathroomsupplies.html"><img src="images/Bathroom-Supplies-2.jpg" alt="Back Scrubber Long Handle Shower Body Brush" class="product-img"></a>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="bathroomsupplies" data-sub="series:bathroomsupplies">
+                <div class="product-card bestsell-card" data-name="Back Scrubber Long Handle Shower Body Brush" role="button" tabindex="0">
+                    <div class="product-thumb">
+                        <img src="images/Bathroom-Supplies-2.jpg" alt="Back Scrubber Long Handle Shower Body Brush" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Back Scrubber Long Handle Shower Body Brush</div>
+                    <div class="price-block">$3.0/pc</div>
+                </div>
             </div>
-            <div class="col-md-4 col-sm-6">
-                <a href="bakingtools.html"><img src="images/Baking-Tools-11.jpg" alt="Nonstick Silicone Spatula" class="product-img"></a>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="bakingtools" data-sub="series:bakingtools">
+                <div class="product-card bestsell-card" data-name="Nonstick Silicone Spatula" role="button" tabindex="0">
+                    <div class="product-thumb">
+                        <img src="images/Baking-Tools-11.jpg" alt="Nonstick Silicone Spatula" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Nonstick Silicone Spatula</div>
+                    <div class="price-block">$0.3/pc</div>
+                </div>
             </div>
-            <div class="col-md-4 col-sm-6">
-                <a href="kitchengadgets.html"><img src="images/Kitchen-Gadgets-15.jpg" alt="Customize Size Various Shapes Solid Wood Cutting Board" class="product-img"></a>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="kitchengadgets" data-sub="series:kitchengadgets">
+                <div class="product-card bestsell-card" data-name="Customize Size Various Shapes Solid Wood Cutting Board" role="button" tabindex="0">
+                    <div class="product-thumb">
+                        <img src="images/Kitchen-Gadgets-15.jpg" alt="Customize Size Various Shapes Solid Wood Cutting Board" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Customize Size Various Shapes Solid Wood Cutting Board</div>
+                    <div class="price-block">$4.00/pc</div>
+                </div>
             </div>
-            <div class="col-md-4 col-sm-6">
-                <a href="tableware.html"><img src="images/Tableware-10.jpg" alt="Portable Folding Water Coffee Cup" class="product-img"></a>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="tableware" data-sub="series:tableware">
+                <div class="product-card bestsell-card" data-name="Portable Folding Water Coffee Cup" role="button" tabindex="0">
+                    <div class="product-thumb">
+                        <img src="images/Tableware-10.jpg" alt="Portable Folding Water Coffee Cup" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Portable Folding Water Coffee Cup</div>
+                    <div class="price-block">$2.50/pc</div>
+                </div>
             </div>
-            <div class="col-md-4 col-sm-6">
-                <a href="christmas.html"><img src="images/Christmas-16.jpg" alt="Santa Claus Plush Toys Q-pop Christmas Pillows" class="product-img"></a>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="christmas" data-sub="series:christmas">
+                <div class="product-card bestsell-card" data-name="Santa Claus Plush Toys Q-pop Christmas Pillows" role="button" tabindex="0">
+                    <div class="product-thumb">
+                        <img src="images/Christmas-16.jpg" alt="Santa Claus Plush Toys Q-pop Christmas Pillows" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Santa Claus Plush Toys Q-pop Christmas Pillows</div>
+                    <div class="price-block">$3.50/pc</div>
+                </div>
             </div>
-            <div class="col-md-4 col-sm-6">
-                <a href="halloween.html"><img src="images/Halloween-2.jpg" alt="Dracula Led Pumpkin Lantern Halloween Decoration" class="product-img"></a>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="halloween" data-sub="series:halloween">
+                <div class="product-card bestsell-card" data-name="Dracula Led Pumpkin Lantern Halloween Decoration" role="button" tabindex="0">
+                    <div class="product-thumb">
+                        <img src="images/Halloween-2.jpg" alt="Dracula Led Pumpkin Lantern Halloween Decoration" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Dracula Led Pumpkin Lantern Halloween Decoration</div>
+                    <div class="price-block">$0.80/pc</div>
+                </div>
             </div>
-            <div class="col-md-4 col-sm-6">
-                <a href="educationtoys.html"><img src="images/Education-Toys-6.jpg" alt="Premium Building Blocks Educational Toys for Kids" class="product-img"></a>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="educationtoys" data-sub="series:educationtoys">
+                <div class="product-card bestsell-card" data-name="Premium Building Blocks Educational Toys for Kids" role="button" tabindex="0">
+                    <div class="product-thumb">
+                        <img src="images/Education-Toys-6.jpg" alt="Premium Building Blocks Educational Toys for Kids" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Premium Building Blocks Educational Toys for Kids</div>
+                    <div class="price-block">$0.70/pc</div>
+                </div>
             </div>
-            <div class="col-md-4 col-sm-6">
-                <a href="plushtoys.html"><img src="images/Plush-Toys-6.jpg" alt="Cute French Fries Dog" class="product-img"></a>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="plushtoys" data-sub="series:plushtoys">
+                <div class="product-card bestsell-card" data-name="Cute French Fries Dog" role="button" tabindex="0">
+                    <div class="product-thumb">
+                        <img src="images/Plush-Toys-6.jpg" alt="Cute French Fries Dog" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Cute French Fries Dog</div>
+                    <div class="price-block">$4.50/pc</div>
+                </div>
             </div>
-            <div class="col-md-4 col-sm-6">
-                <a href="others.html"><img src="images/Others-12.jpg" alt="Soft and Squishy Steamed Bun Stress Relief Toy" class="product-img"></a>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="others" data-sub="series:others">
+                <div class="product-card bestsell-card" data-name="Keycap Mechanical Switch Stress Relief Toy" role="button" tabindex="0">
+                    <div class="product-thumb">
+                        <img src="images/Others-12.jpg" alt="Keycap Mechanical Switch Stress Relief Toy" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Keycap Mechanical Switch Stress Relief Toy</div>
+                    <div class="price-block">$1.50/pc</div>
+                </div>
             </div>
-            <div class="col-md-4 col-sm-6">
-                <a href="bakingtools.html"><img src="images/Baking-Tools-6.jpg" alt="Silicone Cake Mould Perfect Tool for Baking" class="product-img"></a>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="bakingtools" data-sub="series:bakingtools">
+                <div class="product-card bestsell-card" data-name="Silicone Cake Mould Perfect Tool for Baking" role="button" tabindex="0">
+                    <div class="product-thumb">
+                        <img src="images/Baking-Tools-6.jpg" alt="Silicone Cake Mould Perfect Tool for Baking" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Silicone Cake Mould Perfect Tool for Baking</div>
+                    <div class="price-block">$1.30/pc</div>
+                </div>
             </div>
         </div>
     </div>
@@ -773,6 +1039,40 @@ Flexible-MOQ OEM/ODM customization and worldwide shipping available.</p>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<!-- ================= 产品详情弹窗 ================= -->
+<div class="modal fade" id="productDetailModal" tabindex="-1" aria-labelledby="detailName" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content detail-modal p-4">
+            <button type="button" class="detail-close" data-bs-dismiss="modal" aria-label="Close">
+                <i class="bi bi-x-lg"></i>
+            </button>
+            <div class="row g-4 align-items-start">
+                <div class="col-md-6">
+                    <div class="detail-main-img">
+                        <img id="detailMainImg" src="" alt="">
+                    </div>
+                    <div class="detail-thumbs" id="detailThumbs"></div>
+                </div>
+                <div class="col-md-6">
+                    <span class="detail-cat" id="detailCat"></span>
+                    <h4 class="detail-name" id="detailName"></h4>
+                    <div class="detail-price" id="detailPrice"></div>
+                    <p class="detail-desc" id="detailDesc"></p>
+                    <table class="detail-spec">
+                        <tbody id="detailSpecBody"></tbody>
+                    </table>
+                    <div class="detail-actions">
+                        <button type="button" class="btn-inquire" id="detailInquireBtn">Inquire Now</button>
+                        <a class="btn-whatsapp" id="detailWaBtn" target="_blank" rel="noopener noreferrer">
+                            <i class="bi bi-whatsapp"></i> WhatsApp
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
 <script>
 /* ================= 1. 产品索引（新增产品只在 productList 里加一条） ================= */
 /* name: 产品名  url: 点击后跳转的页面  cat: 分类（下拉右侧灰字） */
@@ -1107,6 +1407,1328 @@ document.querySelectorAll('a[href^="#"]').forEach(function(anchor){
         }
     });
 });
+
+/* ===== 首页「BEST SELLING PRODUCTS」产品详情弹窗（数据取自各类目页） ===== */
+const CAT_LABEL = {}, CAT_DESC = {}, CAT_SPECS = {}, SPEC_OVERRIDE = {};
+(function mergeSeriesCopy(){
+    const seriesSources = [
+        { p: 'homestorage', title: "HOME STORAGE", key: 'plastic', label: {
+    plastic: 'Plastic & Acrylic',
+    metal: 'Metals',
+    rattan: 'Bamboo / Wood / Rattan',
+    fabric: 'Fabric / Cotton-Linen'
+}, desc: {
+    plastic: 'Lightweight, stackable plastic organizer, ideal for drawers, desktops and closet shelves.',
+    metal: 'Sturdy metal storage piece with a smooth finish, suitable for kitchen, bathroom and desktop use.',
+    rattan: 'Handwoven natural storage basket, bringing a warm, breathable texture to your space.',
+    fabric: 'Foldable fabric organizer that saves space and keeps clothes, cosmetics and sundries tidy.'
+}, specs: {
+    plastic: [
+        ['Material', 'plastic'],
+        ['Size', 'Customizable (refer to sample photo)'],
+        ['Color', 'Assorted / customizable'],
+        ['MOQ', '500 pcs'],
+        ['Packaging', 'Customizable'],
+        ['Weight', 'Customizable'],
+        ['Custom Logo', 'OEM / ODM accepted'],
+        ['Lead Time', '30–45 days']
+    ],
+    metal: [
+        ['Material', 'Iron / stainless steel'],
+        ['Size', 'Customizable (refer to sample photo)'],
+        ['Color', 'Assorted / customizable'],
+        ['MOQ', '500 pcs'],
+        ['Packaging', 'Customizable'],
+        ['Weight', 'Customizable'],
+        ['Custom Logo', 'OEM / ODM accepted'],
+        ['Lead Time', '25–35 days']
+    ],
+    rattan: [
+        ['Material', 'Rattan / bamboo / wood'],
+        ['Size', 'Customizable (refer to sample photo)'],
+        ['Color', 'Natural / customizable'],
+        ['MOQ', '300 pcs'],
+        ['Packaging', 'Customizable'],
+        ['Weight', 'Customizable'],
+        ['Custom Logo', 'OEM / ODM accepted'],
+        ['Lead Time', '30–40 days']
+    ],
+    fabric: [
+        ['Material', 'Canvas / cotton-linen'],
+        ['Size', 'Customizable (refer to sample photo)'],
+        ['Color', 'Assorted / customizable'],
+        ['MOQ', '500 pcs'],
+        ['Packaging', 'Customizable'],
+        ['Weight', 'Customizable'],
+        ['Custom Logo', 'OEM / ODM accepted'],
+        ['Lead Time', '25–35 days']
+    ]
+} },
+        { p: 'homecleaning', title: "HOME CLEANING", key: 'mops', label: {
+            mops: 'MOP & BROOM',
+            brushes: 'BRUSHES',
+            cloths: 'CLOTH & WIPES',
+            cleaning: 'OTHER CLEANING TOOLS'
+        }, desc: {
+            mops: 'Practical floor cleaning tool with an ergonomic handle, built for daily household and commercial use.',
+            brushes: 'Durable cleaning brush with dense bristles, works on floors, dishes, sinks and tile surfaces.',
+            cloths: 'Soft absorbent cloth for wiping, dusting and polishing, machine washable and reusable.',
+            cleaning: 'Handy cleaning accessory that reaches corners and tight spaces, saving time and effort.'
+        }, specs: {
+            mops: [
+                ['Material', 'PP + stainless steel handle'],
+                ['Size', 'Customizable (refer to sample photo)'],
+                ['Color', 'Assorted / customizable'],
+                ['MOQ', '500 pcs'],
+                ['Packaging', 'Customizable'],
+                ['Weight', 'Customizable'],
+                ['Custom Logo', 'OEM / ODM accepted'],
+                ['Lead Time', '30–45 days']
+            ],
+            brushes: [
+                ['Material', 'PP + PET bristles'],
+                ['Size', 'Customizable (refer to sample photo)'],
+                ['Color', 'Assorted / customizable'],
+                ['MOQ', '500 pcs'],
+                ['Packaging', 'Customizable'],
+                ['Weight', 'Customizable'],
+                ['Custom Logo', 'OEM / ODM accepted'],
+                ['Lead Time', '30–45 days']
+            ],
+            cloths: [
+                ['Material', 'Microfiber / cotton'],
+                ['Size', 'Customizable (refer to sample photo)'],
+                ['Color', 'Assorted / customizable'],
+                ['MOQ', '1000 pcs'],
+                ['Packaging', 'Customizable'],
+                ['Weight', 'Customizable'],
+                ['Custom Logo', 'OEM / ODM accepted'],
+                ['Lead Time', '25–35 days']
+            ],
+            cleaning: [
+                ['Material', 'PP / silicone / stainless steel'],
+                ['Size', 'Customizable (refer to sample photo)'],
+                ['Color', 'Assorted / customizable'],
+                ['MOQ', '500 pcs'],
+                ['Packaging', 'Customizable'],
+                ['Weight', 'Customizable'],
+                ['Custom Logo', 'OEM / ODM accepted'],
+                ['Lead Time', '30–45 days']
+            ]
+        } },
+        { p: 'bathroomsupplies', title: "BATHROOM SUPPLIES", key: 'bath', label: {
+            bath: 'SHOWER & BATH',
+            holders: 'HOLDERS & HOOKS',
+            laundry: 'LAUNDRY',
+            mats: 'MATS'
+        }, desc: {
+            bath: 'Water-resistant bathroom essential for daily use, easy to clean and suitable for homes, hotels and apartment projects.',
+            holders: 'Space-saving holder that keeps bathroom accessories tidy, quick to install with screws or adhesive backing.',
+            laundry: 'Practical laundry storage that folds away when not in use, breathable fabric keeps clothes dry and fresh.',
+            mats: 'Soft absorbent mat that dries fast and stays in place, comfortable underfoot for daily bathroom use.'
+        }, specs: {
+            bath: [
+                ['Material', 'Waterproof PEVA / polyester'],
+                ['Size', 'Customizable (refer to sample photo)'],
+                ['Color', 'Assorted / customizable'],
+                ['MOQ', '500 pcs'],
+                ['Packaging', 'Customizable'],
+                ['Weight', 'Customizable'],
+                ['Custom Logo', 'OEM / ODM accepted'],
+                ['Lead Time', '25–35 days']
+            ],
+            holders: [
+                ['Material', 'PP / bamboo / stainless steel'],
+                ['Size', 'Customizable (refer to sample photo)'],
+                ['Color', 'Assorted / customizable'],
+                ['MOQ', '1000 pcs'],
+                ['Packaging', 'Customizable'],
+                ['Weight', 'Customizable'],
+                ['Custom Logo', 'OEM / ODM accepted'],
+                ['Lead Time', '25–35 days']
+            ],
+            laundry: [
+                ['Material', 'PP frame + polyester fabric'],
+                ['Size', 'Customizable (refer to sample photo)'],
+                ['Color', 'Assorted / customizable'],
+                ['MOQ', '500 pcs'],
+                ['Packaging', 'Customizable'],
+                ['Weight', 'Customizable'],
+                ['Custom Logo', 'OEM / ODM accepted'],
+                ['Lead Time', '30–45 days']
+            ],
+            mats: [
+                ['Material', 'Microfiber / diatomite / PVC'],
+                ['Size', 'Customizable (refer to sample photo)'],
+                ['Color', 'Assorted / customizable'],
+                ['MOQ', '1000 pcs'],
+                ['Packaging', 'Customizable'],
+                ['Weight', 'Customizable'],
+                ['Custom Logo', 'OEM / ODM accepted'],
+                ['Lead Time', '25–35 days']
+            ]
+        } },
+        { p: 'bakingtools', title: "BAKING TOOLS", key: 'pans', label: {
+    pans: 'Baking Pans & Molds',
+    mats: 'Baking Mats & Liners',
+    tools: 'Measuring & Decorating Tools',
+    gadgets: 'Kitchen Gadgets',
+    tableware: 'Tableware',
+    daily: 'Daily Groceries',
+    gifts: 'Gifts'
+}, desc: {
+    pans: 'Food-grade bakeware with even heat conduction and easy-release coating, suitable for retail, bakery and hotel supply.',
+    mats: 'Reusable non-stick baking mat that replaces parchment paper, easy to clean and safe for oven use.',
+    tools: 'Time-saving baking accessory with comfortable grip and easy-clean surface, suitable for retail and supermarket programs.',
+    gadgets: 'Time-saving kitchen tool with comfortable grip and easy-clean surface, suitable for retail and supermarket programs.',
+    tableware: 'Food-safe tableware with smooth glaze and chip-resistant body, ideal for retail, restaurant and hotel projects.',
+    daily: 'Everyday household essential for storage, cleaning and bathroom use, stackable and easy to clean.',
+    gifts: 'Festive seasonal item with bright colors and safe materials, ideal for retail and holiday promotion programs.'
+}, specs: {
+    pans: [
+        ['Material', 'Carbon steel / non-stick coating'],
+        ['Size', 'Customizable (refer to sample photo)'],
+        ['Color', 'Assorted / customizable'],
+        ['MOQ', '500 pcs'],
+        ['Packaging', 'Customizable'],
+        ['Weight', 'Customizable'],
+        ['Custom Logo', 'OEM / ODM accepted'],
+        ['Lead Time', '25-35 days']
+    ],
+    mats: [
+        ['Material', 'Food-grade silicone / fiberglass mesh'],
+        ['Size', 'Customizable (refer to sample photo)'],
+        ['Color', 'Assorted / customizable'],
+        ['MOQ', '1000 pcs'],
+        ['Packaging', 'Customizable'],
+        ['Weight', 'Customizable'],
+        ['Custom Logo', 'OEM / ODM accepted'],
+        ['Lead Time', '20-30 days']
+    ],
+    tools: [
+        ['Material', 'Stainless steel 304 / PP / silicone / wood'],
+        ['Size', 'Customizable (refer to sample photo)'],
+        ['Color', 'Assorted / customizable'],
+        ['MOQ', '500 pcs'],
+        ['Packaging', 'Customizable'],
+        ['Weight', 'Customizable'],
+        ['Custom Logo', 'OEM / ODM accepted'],
+        ['Lead Time', '25-35 days']
+    ],
+    gadgets: [
+        ['Material', 'ABS / PP / stainless steel 304'],
+        ['Size', 'Customizable (refer to sample photo)'],
+        ['Color', 'Assorted / customizable'],
+        ['MOQ', '500 pcs'],
+        ['Packaging', 'Customizable'],
+        ['Weight', 'Customizable'],
+        ['Custom Logo', 'OEM / ODM accepted'],
+        ['Lead Time', '25-35 days']
+    ],
+    tableware: [
+        ['Material', 'Ceramic / porcelain / stainless steel 304'],
+        ['Size', 'Customizable (refer to sample photo)'],
+        ['Color', 'Assorted / customizable'],
+        ['MOQ', '500 pcs'],
+        ['Packaging', 'Customizable'],
+        ['Weight', 'Customizable'],
+        ['Custom Logo', 'OEM / ODM accepted'],
+        ['Lead Time', '25-35 days']
+    ],
+    daily: [
+        ['Material', 'PP / PET / polyester / microfiber'],
+        ['Size', 'Customizable (refer to sample photo)'],
+        ['Color', 'Assorted / customizable'],
+        ['MOQ', '500 pcs'],
+        ['Packaging', 'Customizable'],
+        ['Weight', 'Customizable'],
+        ['Custom Logo', 'OEM / ODM accepted'],
+        ['Lead Time', '25-35 days']
+    ],
+    gifts: [
+        ['Material', 'PVC / polyester / paper / latex'],
+        ['Size', 'Customizable (refer to sample photo)'],
+        ['Color', 'Assorted / customizable'],
+        ['MOQ', '500 pcs'],
+        ['Packaging', 'Customizable'],
+        ['Weight', 'Customizable'],
+        ['Custom Logo', 'OEM / ODM accepted'],
+        ['Lead Time', '20-30 days']
+    ]
+} },
+        { p: 'kitchengadgets', title: "KITCHEN GADGETS", key: 'measuring', label: {
+    pans: 'Baking Pans & Molds',
+    mats: 'Baking Mats & Liners',
+    tools: 'Measuring & Decorating Tools',
+    gadgets: 'Kitchen Gadgets',
+    tableware: 'Tableware',
+    daily: 'Daily Groceries',
+    gifts: 'Gifts',
+    measuring: 'Measuring',
+    choppers: 'Choppers & Slicers',
+    openers: 'Openers'
+}, desc: {
+    tools: 'Time-saving baking accessory with comfortable grip and easy-clean surface, suitable for retail and supermarket programs.',
+    tableware: 'Food-safe tableware with smooth glaze and chip-resistant body, ideal for retail, restaurant and hotel projects.',
+    pans: 'Food-grade bakeware with even heat conduction and easy-release coating, suitable for retail, bakery and hotel supply.',
+    openers: 'Durable manual opener with comfortable grip and smooth cutting wheel, suitable for retail, restaurant and hotel supply.',
+    choppers: 'Sharp stainless blades with non-slip base for fast chopping and slicing, ideal for retail and supermarket programs.',
+    daily: 'Everyday household essential for storage, cleaning and bathroom use, stackable and easy to clean.',
+    measuring: 'Accurate kitchen measuring tool with clear markings and easy-clean surface, suitable for retail and e-commerce programs.',
+    mats: 'Reusable non-stick baking mat that replaces parchment paper, easy to clean and safe for oven use.',
+    gifts: 'Festive seasonal item with bright colors and safe materials, ideal for retail and holiday promotion programs.',
+    gadgets: 'Time-saving kitchen tool with comfortable grip and easy-clean surface, suitable for retail and supermarket programs.'
+}, specs: {
+    tools: [
+        ['Material', 'Stainless steel 304 / PP / silicone / wood'],
+        ['Size', 'Customizable (refer to sample photo)'],
+        ['Color', 'Assorted / customizable'],
+        ['MOQ', '500 pcs'],
+        ['Packaging', 'Customizable'],
+        ['Weight', 'Customizable'],
+        ['Custom Logo', 'OEM / ODM accepted'],
+        ['Lead Time', '25-35 days'],
+    ],
+    tableware: [
+        ['Material', 'Ceramic / porcelain / stainless steel 304'],
+        ['Size', 'Customizable (refer to sample photo)'],
+        ['Color', 'Assorted / customizable'],
+        ['MOQ', '500 pcs'],
+        ['Packaging', 'Customizable'],
+        ['Weight', 'Customizable'],
+        ['Custom Logo', 'OEM / ODM accepted'],
+        ['Lead Time', '25-35 days'],
+    ],
+    pans: [
+        ['Material', 'Carbon steel / non-stick coating'],
+        ['Size', 'Customizable (refer to sample photo)'],
+        ['Color', 'Assorted / customizable'],
+        ['MOQ', '500 pcs'],
+        ['Packaging', 'Customizable'],
+        ['Weight', 'Customizable'],
+        ['Custom Logo', 'OEM / ODM accepted'],
+        ['Lead Time', '25-35 days'],
+    ],
+    openers: [
+        ['Material', 'Stainless steel 304 / ABS'],
+        ['Size', 'Customizable (refer to sample photo)'],
+        ['Color', 'Assorted / customizable'],
+        ['MOQ', '1000 pcs'],
+        ['Packaging', 'Customizable'],
+        ['Weight', 'Customizable'],
+        ['Custom Logo', 'OEM / ODM accepted'],
+        ['Lead Time', '20-30 days'],
+    ],
+    choppers: [
+        ['Material', 'ABS / PP / stainless steel 304'],
+        ['Size', 'Customizable (refer to sample photo)'],
+        ['Color', 'Assorted / customizable'],
+        ['MOQ', '500 pcs'],
+        ['Packaging', 'Customizable'],
+        ['Weight', 'Customizable'],
+        ['Custom Logo', 'OEM / ODM accepted'],
+        ['Lead Time', '25-35 days'],
+    ],
+    daily: [
+        ['Material', 'PP / PET / polyester / microfiber'],
+        ['Size', 'Customizable (refer to sample photo)'],
+        ['Color', 'Assorted / customizable'],
+        ['MOQ', '500 pcs'],
+        ['Packaging', 'Customizable'],
+        ['Weight', 'Customizable'],
+        ['Custom Logo', 'OEM / ODM accepted'],
+        ['Lead Time', '25-35 days'],
+    ],
+    measuring: [
+        ['Material', 'ABS / tempered glass / stainless steel 304'],
+        ['Size', 'Customizable (refer to sample photo)'],
+        ['Color', 'Assorted / customizable'],
+        ['MOQ', '500 pcs'],
+        ['Packaging', 'Customizable'],
+        ['Weight', 'Customizable'],
+        ['Custom Logo', 'OEM / ODM accepted'],
+        ['Lead Time', '25-35 days'],
+    ],
+    mats: [
+        ['Material', 'Food-grade silicone / fiberglass mesh'],
+        ['Size', 'Customizable (refer to sample photo)'],
+        ['Color', 'Assorted / customizable'],
+        ['MOQ', '1000 pcs'],
+        ['Packaging', 'Customizable'],
+        ['Weight', 'Customizable'],
+        ['Custom Logo', 'OEM / ODM accepted'],
+        ['Lead Time', '20-30 days'],
+    ],
+    gifts: [
+        ['Material', 'PVC / polyester / paper / latex'],
+        ['Size', 'Customizable (refer to sample photo)'],
+        ['Color', 'Assorted / customizable'],
+        ['MOQ', '500 pcs'],
+        ['Packaging', 'Customizable'],
+        ['Weight', 'Customizable'],
+        ['Custom Logo', 'OEM / ODM accepted'],
+        ['Lead Time', '20-30 days'],
+    ],
+    gadgets: [
+        ['Material', 'ABS / PP / stainless steel 304'],
+        ['Size', 'Customizable (refer to sample photo)'],
+        ['Color', 'Assorted / customizable'],
+        ['MOQ', '500 pcs'],
+        ['Packaging', 'Customizable'],
+        ['Weight', 'Customizable'],
+        ['Custom Logo', 'OEM / ODM accepted'],
+        ['Lead Time', '25-35 days'],
+    ]
+} },
+        { p: 'tableware', title: "TABLEWARE", key: 'cutlery', label: {
+    pans: 'Baking Pans & Molds',
+    mats: 'Baking Mats & Liners',
+    tools: 'Measuring & Decorating Tools',
+    gadgets: 'Kitchen Gadgets',
+    tableware: 'Tableware',
+    daily: 'Daily Groceries',
+    gifts: 'Gifts',
+    cutlery: 'Cutlery',
+    plates: 'Plates & Bowls',
+    serving: 'Serving',
+    cups: 'Cups & Mugs'
+}, desc: {
+    tools: 'Time-saving baking accessory with comfortable grip and easy-clean surface, suitable for retail and supermarket programs.',
+    tableware: 'Food-safe tableware with smooth glaze and chip-resistant body, ideal for retail, restaurant and hotel projects.',
+    pans: 'Food-grade bakeware with even heat conduction and easy-release coating, suitable for retail, bakery and hotel supply.',
+    cups: 'Clear glass or glazed porcelain drinkware with comfortable rim and stable base, suitable for retail, cafe and hotel supply.',
+    plates: 'Food-safe dinnerware with smooth glaze and chip-resistant body, dishwasher and microwave friendly, ideal for retail and hotel projects.',
+    daily: 'Everyday household essential for storage, cleaning and bathroom use, stackable and easy to clean.',
+    serving: 'Lightweight serving tray with raised edge and easy-clean surface, suitable for home, restaurant and buffet use.',
+    mats: 'Reusable non-stick baking mat that replaces parchment paper, easy to clean and safe for oven use.',
+    gifts: 'Festive seasonal item with bright colors and safe materials, ideal for retail and holiday promotion programs.',
+    gadgets: 'Time-saving kitchen tool with comfortable grip and easy-clean surface, suitable for retail and supermarket programs.',
+    cutlery: 'Mirror-polished flatware with balanced weight and smooth edges, packed in gift box or bulk, ideal for retail and restaurant programs.'
+}, specs: {
+    tools: [
+        ['Material', 'Stainless steel 304 / PP / silicone / wood'],
+        ['Size', 'Customizable (refer to sample photo)'],
+        ['Color', 'Assorted / customizable'],
+        ['MOQ', '500 pcs'],
+        ['Packaging', 'Customizable'],
+        ['Weight', 'Customizable'],
+        ['Custom Logo', 'OEM / ODM accepted'],
+        ['Lead Time', '25-35 days'],
+    ],
+    tableware: [
+        ['Material', 'Ceramic / porcelain / stainless steel 304'],
+        ['Size', 'Customizable (refer to sample photo)'],
+        ['Color', 'Assorted / customizable'],
+        ['MOQ', '500 pcs'],
+        ['Packaging', 'Customizable'],
+        ['Weight', 'Customizable'],
+        ['Custom Logo', 'OEM / ODM accepted'],
+        ['Lead Time', '25-35 days'],
+    ],
+    pans: [
+        ['Material', 'Carbon steel / non-stick coating'],
+        ['Size', 'Customizable (refer to sample photo)'],
+        ['Color', 'Assorted / customizable'],
+        ['MOQ', '500 pcs'],
+        ['Packaging', 'Customizable'],
+        ['Weight', 'Customizable'],
+        ['Custom Logo', 'OEM / ODM accepted'],
+        ['Lead Time', '25-35 days'],
+    ],
+    cups: [
+        ['Material', 'Glass / porcelain / ceramic'],
+        ['Size', 'Customizable (refer to sample photo)'],
+        ['Color', 'Assorted / customizable'],
+        ['MOQ', '1000 pcs'],
+        ['Packaging', 'Customizable'],
+        ['Weight', 'Customizable'],
+        ['Custom Logo', 'OEM / ODM accepted'],
+        ['Lead Time', '20-30 days'],
+    ],
+    plates: [
+        ['Material', 'Ceramic / bamboo fiber / porcelain'],
+        ['Size', 'Customizable (refer to sample photo)'],
+        ['Color', 'Assorted / customizable'],
+        ['MOQ', '500 pcs'],
+        ['Packaging', 'Customizable'],
+        ['Weight', 'Customizable'],
+        ['Custom Logo', 'OEM / ODM accepted'],
+        ['Lead Time', '25-35 days'],
+    ],
+    daily: [
+        ['Material', 'PP / PET / polyester / microfiber'],
+        ['Size', 'Customizable (refer to sample photo)'],
+        ['Color', 'Assorted / customizable'],
+        ['MOQ', '500 pcs'],
+        ['Packaging', 'Customizable'],
+        ['Weight', 'Customizable'],
+        ['Custom Logo', 'OEM / ODM accepted'],
+        ['Lead Time', '25-35 days'],
+    ],
+    serving: [
+        ['Material', 'Acrylic / bamboo / stainless steel 304'],
+        ['Size', 'Customizable (refer to sample photo)'],
+        ['Color', 'Assorted / customizable'],
+        ['MOQ', '500 pcs'],
+        ['Packaging', 'Customizable'],
+        ['Weight', 'Customizable'],
+        ['Custom Logo', 'OEM / ODM accepted'],
+        ['Lead Time', '20-30 days'],
+    ],
+    mats: [
+        ['Material', 'Food-grade silicone / fiberglass mesh'],
+        ['Size', 'Customizable (refer to sample photo)'],
+        ['Color', 'Assorted / customizable'],
+        ['MOQ', '1000 pcs'],
+        ['Packaging', 'Customizable'],
+        ['Weight', 'Customizable'],
+        ['Custom Logo', 'OEM / ODM accepted'],
+        ['Lead Time', '20-30 days'],
+    ],
+    gifts: [
+        ['Material', 'PVC / polyester / paper / latex'],
+        ['Size', 'Customizable (refer to sample photo)'],
+        ['Color', 'Assorted / customizable'],
+        ['MOQ', '500 pcs'],
+        ['Packaging', 'Customizable'],
+        ['Weight', 'Customizable'],
+        ['Custom Logo', 'OEM / ODM accepted'],
+        ['Lead Time', '20-30 days'],
+    ],
+    gadgets: [
+        ['Material', 'ABS / PP / stainless steel 304'],
+        ['Size', 'Customizable (refer to sample photo)'],
+        ['Color', 'Assorted / customizable'],
+        ['MOQ', '500 pcs'],
+        ['Packaging', 'Customizable'],
+        ['Weight', 'Customizable'],
+        ['Custom Logo', 'OEM / ODM accepted'],
+        ['Lead Time', '25-35 days'],
+    ],
+    cutlery: [
+        ['Material', 'Stainless steel 304 / 18-10'],
+        ['Size', 'Customizable (refer to sample photo)'],
+        ['Color', 'Assorted / customizable'],
+        ['MOQ', '500 sets'],
+        ['Packaging', 'Customizable'],
+        ['Weight', 'Customizable'],
+        ['Custom Logo', 'OEM / ODM accepted'],
+        ['Lead Time', '25-35 days'],
+    ]
+} },
+        { p: 'christmas', title: "CHRISTMAS", key: 'stockings', label: {
+    pans: 'Baking Pans & Molds',
+    mats: 'Baking Mats & Liners',
+    tools: 'Measuring & Decorating Tools',
+    gadgets: 'Kitchen Gadgets',
+    tableware: 'Tableware',
+    daily: 'Daily Groceries',
+    gifts: 'Gifts',
+    stockings: 'Christmas Stockings',
+    decor: 'Christmas Decorations',
+    lights: 'Christmas Lights',
+    wrap: 'Gifts & Wrap'
+}, desc: {
+    gifts: 'Festive seasonal item with bright colors and safe materials, ideal for retail and holiday promotion programs.',
+    gadgets: 'Time-saving kitchen tool with comfortable grip and easy-clean surface, suitable for retail and supermarket programs.',
+    decor: 'Festive Christmas decoration with bright colors and safe materials, ideal for retail and holiday promotion programs.',
+    daily: 'Everyday household essential for storage, cleaning and bathroom use, stackable and easy to clean.',
+    stockings: 'Soft felt Christmas stocking with hanging loop and embroidered detail, suitable for retail and gift programs.',
+    tools: 'Time-saving baking accessory with comfortable grip and easy-clean surface, suitable for retail and supermarket programs.',
+    pans: 'Food-grade bakeware with even heat conduction and easy-release coating, suitable for retail, bakery and hotel supply.',
+    wrap: 'Printed gift wrap set with matching ribbon and tags, easy to pack and customize, ideal for retail and e-commerce.',
+    tableware: 'Food-safe tableware with smooth glaze and chip-resistant body, ideal for retail, restaurant and hotel projects.',
+    lights: 'Low-voltage LED string lights with steady glow and waterproof wire, suitable for retail and supermarket programs.',
+    mats: 'Reusable non-stick baking mat that replaces parchment paper, easy to clean and safe for oven use.'
+}, specs: {
+    gifts: [
+        ['Material', 'PVC / polyester / paper / latex'],
+        ['Size', 'Customizable (refer to sample photo)'],
+        ['Color', 'Assorted / customizable'],
+        ['MOQ', '500 pcs'],
+        ['Packaging', 'Customizable'],
+        ['Weight', 'Customizable'],
+        ['Custom Logo', 'OEM / ODM accepted'],
+        ['Lead Time', '20-30 days'],
+    ],
+    gadgets: [
+        ['Material', 'ABS / PP / stainless steel 304'],
+        ['Size', 'Customizable (refer to sample photo)'],
+        ['Color', 'Assorted / customizable'],
+        ['MOQ', '500 pcs'],
+        ['Packaging', 'Customizable'],
+        ['Weight', 'Customizable'],
+        ['Custom Logo', 'OEM / ODM accepted'],
+        ['Lead Time', '25-35 days'],
+    ],
+    decor: [
+        ['Material', 'Plastic / resin / fabric'],
+        ['Size', 'Customizable (refer to sample photo)'],
+        ['Color', 'Assorted / customizable'],
+        ['MOQ', '500 pcs'],
+        ['Packaging', 'Customizable'],
+        ['Weight', 'Customizable'],
+        ['Custom Logo', 'OEM / ODM accepted'],
+        ['Lead Time', '25-35 days'],
+    ],
+    daily: [
+        ['Material', 'PP / PET / polyester / microfiber'],
+        ['Size', 'Customizable (refer to sample photo)'],
+        ['Color', 'Assorted / customizable'],
+        ['MOQ', '500 pcs'],
+        ['Packaging', 'Customizable'],
+        ['Weight', 'Customizable'],
+        ['Custom Logo', 'OEM / ODM accepted'],
+        ['Lead Time', '25-35 days'],
+    ],
+    stockings: [
+        ['Material', 'Non-woven fabric / polyester felt'],
+        ['Size', 'Customizable (refer to sample photo)'],
+        ['Color', 'Assorted / customizable'],
+        ['MOQ', '500 pcs'],
+        ['Packaging', 'Customizable'],
+        ['Weight', 'Customizable'],
+        ['Custom Logo', 'OEM / ODM accepted'],
+        ['Lead Time', '25-35 days'],
+    ],
+    tools: [
+        ['Material', 'Stainless steel 304 / PP / silicone / wood'],
+        ['Size', 'Customizable (refer to sample photo)'],
+        ['Color', 'Assorted / customizable'],
+        ['MOQ', '500 pcs'],
+        ['Packaging', 'Customizable'],
+        ['Weight', 'Customizable'],
+        ['Custom Logo', 'OEM / ODM accepted'],
+        ['Lead Time', '25-35 days'],
+    ],
+    pans: [
+        ['Material', 'Carbon steel / non-stick coating'],
+        ['Size', 'Customizable (refer to sample photo)'],
+        ['Color', 'Assorted / customizable'],
+        ['MOQ', '500 pcs'],
+        ['Packaging', 'Customizable'],
+        ['Weight', 'Customizable'],
+        ['Custom Logo', 'OEM / ODM accepted'],
+        ['Lead Time', '25-35 days'],
+    ],
+    wrap: [
+        ['Material', 'Paper / PET film / ribbon'],
+        ['Size', 'Customizable (refer to sample photo)'],
+        ['Color', 'Assorted / customizable'],
+        ['MOQ', '1000 pcs'],
+        ['Packaging', 'Customizable'],
+        ['Weight', 'Customizable'],
+        ['Custom Logo', 'OEM / ODM accepted'],
+        ['Lead Time', '20-30 days'],
+    ],
+    tableware: [
+        ['Material', 'Ceramic / porcelain / stainless steel 304'],
+        ['Size', 'Customizable (refer to sample photo)'],
+        ['Color', 'Assorted / customizable'],
+        ['MOQ', '500 pcs'],
+        ['Packaging', 'Customizable'],
+        ['Weight', 'Customizable'],
+        ['Custom Logo', 'OEM / ODM accepted'],
+        ['Lead Time', '25-35 days'],
+    ],
+    lights: [
+        ['Material', 'PVC wire / LED beads'],
+        ['Size', 'Customizable (refer to sample photo)'],
+        ['Color', 'Warm white / colorful'],
+        ['MOQ', '500 pcs'],
+        ['Packaging', 'Customizable'],
+        ['Weight', 'Customizable'],
+        ['Custom Logo', 'OEM / ODM accepted'],
+        ['Lead Time', '20-30 days'],
+    ],
+    mats: [
+        ['Material', 'Food-grade silicone / fiberglass mesh'],
+        ['Size', 'Customizable (refer to sample photo)'],
+        ['Color', 'Assorted / customizable'],
+        ['MOQ', '1000 pcs'],
+        ['Packaging', 'Customizable'],
+        ['Weight', 'Customizable'],
+        ['Custom Logo', 'OEM / ODM accepted'],
+        ['Lead Time', '20-30 days'],
+    ]
+} },
+        { p: 'halloween', title: "HALLOWEEN", key: 'lights', label: {
+    pans: 'Baking Pans & Molds',
+    mats: 'Baking Mats & Liners',
+    tools: 'Measuring & Decorating Tools',
+    gadgets: 'Kitchen Gadgets',
+    tableware: 'Tableware',
+    daily: 'Daily Groceries',
+    gifts: 'Gifts',
+    lights: 'Halloween Lights',
+    decor: 'Halloween Decorations',
+    costumes: 'Costume Accessories',
+    table: 'Halloween Tableware'
+}, desc: {
+    gifts: 'Festive seasonal item with bright colors and safe materials, ideal for retail and holiday promotion programs.',
+    costumes: 'Lightweight costume accessory with comfortable fit and bright print, suitable for retail, party and event supply.',
+    gadgets: 'Time-saving kitchen tool with comfortable grip and easy-clean surface, suitable for retail and supermarket programs.',
+    daily: 'Everyday household essential for storage, cleaning and bathroom use, stackable and easy to clean.',
+    decor: 'Halloween decoration with vivid colors and durable material, easy to hang or stand, ideal for retail and party programs.',
+    tools: 'Time-saving baking accessory with comfortable grip and easy-clean surface, suitable for retail and supermarket programs.',
+    table: 'Halloween themed tableware and bucket with food-safe material, ideal for party, retail and catering programs.',
+    pans: 'Food-grade bakeware with even heat conduction and easy-release coating, suitable for retail, bakery and hotel supply.',
+    tableware: 'Food-safe tableware with smooth glaze and chip-resistant body, ideal for retail, restaurant and hotel projects.',
+    lights: 'Battery or plug-in LED fairy lights with orange glow and flexible wire, suitable for retail and event decoration.',
+    mats: 'Reusable non-stick baking mat that replaces parchment paper, easy to clean and safe for oven use.'
+}, specs: {
+    gifts: [
+        ['Material', 'PVC / polyester / paper / latex'],
+        ['Size', 'Customizable (refer to sample photo)'],
+        ['Color', 'Assorted / customizable'],
+        ['MOQ', '500 pcs'],
+        ['Packaging', 'Customizable'],
+        ['Weight', 'Customizable'],
+        ['Custom Logo', 'OEM / ODM accepted'],
+        ['Lead Time', '20-30 days'],
+    ],
+    costumes: [
+        ['Material', 'Polyester felt / plastic'],
+        ['Size', 'Customizable (refer to sample photo)'],
+        ['Color', 'Assorted / customizable'],
+        ['MOQ', '1000 pcs'],
+        ['Packaging', 'Customizable'],
+        ['Weight', 'Customizable'],
+        ['Custom Logo', 'OEM / ODM accepted'],
+        ['Lead Time', '20-30 days'],
+    ],
+    gadgets: [
+        ['Material', 'ABS / PP / stainless steel 304'],
+        ['Size', 'Customizable (refer to sample photo)'],
+        ['Color', 'Assorted / customizable'],
+        ['MOQ', '500 pcs'],
+        ['Packaging', 'Customizable'],
+        ['Weight', 'Customizable'],
+        ['Custom Logo', 'OEM / ODM accepted'],
+        ['Lead Time', '25-35 days'],
+    ],
+    daily: [
+        ['Material', 'PP / PET / polyester / microfiber'],
+        ['Size', 'Customizable (refer to sample photo)'],
+        ['Color', 'Assorted / customizable'],
+        ['MOQ', '500 pcs'],
+        ['Packaging', 'Customizable'],
+        ['Weight', 'Customizable'],
+        ['Custom Logo', 'OEM / ODM accepted'],
+        ['Lead Time', '25-35 days'],
+    ],
+    decor: [
+        ['Material', 'Plastic / resin / polyester'],
+        ['Size', 'Customizable (refer to sample photo)'],
+        ['Color', 'Assorted / customizable'],
+        ['MOQ', '500 pcs'],
+        ['Packaging', 'Customizable'],
+        ['Weight', 'Customizable'],
+        ['Custom Logo', 'OEM / ODM accepted'],
+        ['Lead Time', '25-35 days'],
+    ],
+    tools: [
+        ['Material', 'Stainless steel 304 / PP / silicone / wood'],
+        ['Size', 'Customizable (refer to sample photo)'],
+        ['Color', 'Assorted / customizable'],
+        ['MOQ', '500 pcs'],
+        ['Packaging', 'Customizable'],
+        ['Weight', 'Customizable'],
+        ['Custom Logo', 'OEM / ODM accepted'],
+        ['Lead Time', '25-35 days'],
+    ],
+    table: [
+        ['Material', 'PP / paper / PET'],
+        ['Size', 'Customizable (refer to sample photo)'],
+        ['Color', 'Assorted / customizable'],
+        ['MOQ', '1000 pcs'],
+        ['Packaging', 'Customizable'],
+        ['Weight', 'Customizable'],
+        ['Custom Logo', 'OEM / ODM accepted'],
+        ['Lead Time', '20-30 days'],
+    ],
+    pans: [
+        ['Material', 'Carbon steel / non-stick coating'],
+        ['Size', 'Customizable (refer to sample photo)'],
+        ['Color', 'Assorted / customizable'],
+        ['MOQ', '500 pcs'],
+        ['Packaging', 'Customizable'],
+        ['Weight', 'Customizable'],
+        ['Custom Logo', 'OEM / ODM accepted'],
+        ['Lead Time', '25-35 days'],
+    ],
+    tableware: [
+        ['Material', 'Ceramic / porcelain / stainless steel 304'],
+        ['Size', 'Customizable (refer to sample photo)'],
+        ['Color', 'Assorted / customizable'],
+        ['MOQ', '500 pcs'],
+        ['Packaging', 'Customizable'],
+        ['Weight', 'Customizable'],
+        ['Custom Logo', 'OEM / ODM accepted'],
+        ['Lead Time', '25-35 days'],
+    ],
+    lights: [
+        ['Material', 'PVC wire / LED beads'],
+        ['Size', 'Customizable (refer to sample photo)'],
+        ['Color', 'Orange / warm white'],
+        ['MOQ', '500 pcs'],
+        ['Packaging', 'Customizable'],
+        ['Weight', 'Customizable'],
+        ['Custom Logo', 'OEM / ODM accepted'],
+        ['Lead Time', '20-30 days'],
+    ],
+    mats: [
+        ['Material', 'Food-grade silicone / fiberglass mesh'],
+        ['Size', 'Customizable (refer to sample photo)'],
+        ['Color', 'Assorted / customizable'],
+        ['MOQ', '1000 pcs'],
+        ['Packaging', 'Customizable'],
+        ['Weight', 'Customizable'],
+        ['Custom Logo', 'OEM / ODM accepted'],
+        ['Lead Time', '20-30 days'],
+    ]
+} },
+        { p: 'educationtoys', title: "EDUCATION TOYS", key: 'wooden', label: {
+    pans: 'Baking Pans & Molds',
+    mats: 'Baking Mats & Liners',
+    tools: 'Measuring & Decorating Tools',
+    gadgets: 'Kitchen Gadgets',
+    tableware: 'Tableware',
+    daily: 'Daily Groceries',
+    gifts: 'Gifts',
+    wooden: 'Wooden Toys',
+    puzzles: 'Puzzles',
+    stem: 'STEM Toys',
+    craft: 'Craft Kits'
+}, desc: {
+    puzzles: 'Thick wooden puzzle with smooth edges and bright print, supports early learning, ideal for retail and education programs.',
+    craft: 'DIY craft kit with all parts included, easy to follow and safe for kids, suitable for retail and party programs.',
+    stem: 'STEM building toy that develops logic and motor skills, made of safe material, ideal for retail and e-commerce.',
+    mats: 'Reusable non-stick baking mat that replaces parchment paper, easy to clean and safe for oven use.',
+    wooden: 'Natural wood toy with non-toxic paint and rounded edges, suitable for preschool, retail and gift programs.',
+    gadgets: 'Time-saving kitchen tool with comfortable grip and easy-clean surface, suitable for retail and supermarket programs.',
+    tableware: 'Food-safe tableware with smooth glaze and chip-resistant body, ideal for retail, restaurant and hotel projects.',
+    gifts: 'Festive seasonal item with bright colors and safe materials, ideal for retail and holiday promotion programs.',
+    pans: 'Food-grade bakeware with even heat conduction and easy-release coating, suitable for retail, bakery and hotel supply.',
+    tools: 'Time-saving baking accessory with comfortable grip and easy-clean surface, suitable for retail and supermarket programs.',
+    daily: 'Everyday household essential for storage, cleaning and bathroom use, stackable and easy to clean.'
+}, specs: {
+    puzzles: [
+        ['Material', 'Wood / MDF / paper board'],
+        ['Size', 'Customizable (refer to sample photo)'],
+        ['Color', 'Assorted / customizable'],
+        ['MOQ', '500 pcs'],
+        ['Packaging', 'Customizable'],
+        ['Weight', 'Customizable'],
+        ['Custom Logo', 'OEM / ODM accepted'],
+        ['Lead Time', '25-35 days'],
+    ],
+    craft: [
+        ['Material', 'Paper / acrylic beads / PP'],
+        ['Size', 'Customizable (refer to sample photo)'],
+        ['Color', 'Assorted / customizable'],
+        ['MOQ', '1000 sets'],
+        ['Packaging', 'Customizable'],
+        ['Weight', 'Customizable'],
+        ['Custom Logo', 'OEM / ODM accepted'],
+        ['Lead Time', '20-30 days'],
+    ],
+    stem: [
+        ['Material', 'ABS / magnets / solid wood'],
+        ['Size', 'Customizable (refer to sample photo)'],
+        ['Color', 'Assorted / customizable'],
+        ['MOQ', '500 sets'],
+        ['Packaging', 'Customizable'],
+        ['Weight', 'Customizable'],
+        ['Custom Logo', 'OEM / ODM accepted'],
+        ['Lead Time', '25-35 days'],
+    ],
+    mats: [
+        ['Material', 'Food-grade silicone / fiberglass mesh'],
+        ['Size', 'Customizable (refer to sample photo)'],
+        ['Color', 'Assorted / customizable'],
+        ['MOQ', '1000 pcs'],
+        ['Packaging', 'Customizable'],
+        ['Weight', 'Customizable'],
+        ['Custom Logo', 'OEM / ODM accepted'],
+        ['Lead Time', '20-30 days'],
+    ],
+    wooden: [
+        ['Material', 'Beech wood / pine / non-toxic water paint'],
+        ['Size', 'Customizable (refer to sample photo)'],
+        ['Color', 'Assorted / customizable'],
+        ['MOQ', '500 pcs'],
+        ['Packaging', 'Customizable'],
+        ['Weight', 'Customizable'],
+        ['Custom Logo', 'OEM / ODM accepted'],
+        ['Lead Time', '25-35 days'],
+    ],
+    gadgets: [
+        ['Material', 'ABS / PP / stainless steel 304'],
+        ['Size', 'Customizable (refer to sample photo)'],
+        ['Color', 'Assorted / customizable'],
+        ['MOQ', '500 pcs'],
+        ['Packaging', 'Customizable'],
+        ['Weight', 'Customizable'],
+        ['Custom Logo', 'OEM / ODM accepted'],
+        ['Lead Time', '25-35 days'],
+    ],
+    tableware: [
+        ['Material', 'Ceramic / porcelain / stainless steel 304'],
+        ['Size', 'Customizable (refer to sample photo)'],
+        ['Color', 'Assorted / customizable'],
+        ['MOQ', '500 pcs'],
+        ['Packaging', 'Customizable'],
+        ['Weight', 'Customizable'],
+        ['Custom Logo', 'OEM / ODM accepted'],
+        ['Lead Time', '25-35 days'],
+    ],
+    gifts: [
+        ['Material', 'PVC / polyester / paper / latex'],
+        ['Size', 'Customizable (refer to sample photo)'],
+        ['Color', 'Assorted / customizable'],
+        ['MOQ', '500 pcs'],
+        ['Packaging', 'Customizable'],
+        ['Weight', 'Customizable'],
+        ['Custom Logo', 'OEM / ODM accepted'],
+        ['Lead Time', '20-30 days'],
+    ],
+    pans: [
+        ['Material', 'Carbon steel / non-stick coating'],
+        ['Size', 'Customizable (refer to sample photo)'],
+        ['Color', 'Assorted / customizable'],
+        ['MOQ', '500 pcs'],
+        ['Packaging', 'Customizable'],
+        ['Weight', 'Customizable'],
+        ['Custom Logo', 'OEM / ODM accepted'],
+        ['Lead Time', '25-35 days'],
+    ],
+    tools: [
+        ['Material', 'Stainless steel 304 / PP / silicone / wood'],
+        ['Size', 'Customizable (refer to sample photo)'],
+        ['Color', 'Assorted / customizable'],
+        ['MOQ', '500 pcs'],
+        ['Packaging', 'Customizable'],
+        ['Weight', 'Customizable'],
+        ['Custom Logo', 'OEM / ODM accepted'],
+        ['Lead Time', '25-35 days'],
+    ],
+    daily: [
+        ['Material', 'PP / PET / polyester / microfiber'],
+        ['Size', 'Customizable (refer to sample photo)'],
+        ['Color', 'Assorted / customizable'],
+        ['MOQ', '500 pcs'],
+        ['Packaging', 'Customizable'],
+        ['Weight', 'Customizable'],
+        ['Custom Logo', 'OEM / ODM accepted'],
+        ['Lead Time', '25-35 days'],
+    ]
+} },
+        { p: 'plushtoys', title: "PLUSH TOYS", key: 'cushions', label: {
+    pans: 'Baking Pans & Molds',
+    mats: 'Baking Mats & Liners',
+    tools: 'Measuring & Decorating Tools',
+    gadgets: 'Kitchen Gadgets',
+    tableware: 'Tableware',
+    daily: 'Daily Groceries',
+    gifts: 'Gifts',
+    cushions: 'Plush Cushions',
+    keychains: 'Keychains',
+    large: 'Large Plush',
+    animals: 'Plush Animals'
+}, desc: {
+    cushions: 'Soft plush cushion with printed design and washable surface, suitable for home, retail and gift supply.',
+    animals: 'Soft plush animal with dense PP cotton filling and embroidered eyes, safe for kids, ideal for retail and gift programs.',
+    keychains: 'Mini plush keychain with metal ring, lightweight and collectible, ideal for promotion and retail programs.',
+    mats: 'Reusable non-stick baking mat that replaces parchment paper, easy to clean and safe for oven use.',
+    gadgets: 'Time-saving kitchen tool with comfortable grip and easy-clean surface, suitable for retail and supermarket programs.',
+    tableware: 'Food-safe tableware with smooth glaze and chip-resistant body, ideal for retail, restaurant and hotel projects.',
+    gifts: 'Festive seasonal item with bright colors and safe materials, ideal for retail and holiday promotion programs.',
+    pans: 'Food-grade bakeware with even heat conduction and easy-release coating, suitable for retail, bakery and hotel supply.',
+    tools: 'Time-saving baking accessory with comfortable grip and easy-clean surface, suitable for retail and supermarket programs.',
+    large: 'Large plush toy with dense filling and durable stitching, suitable for retail and carnival prize programs.',
+    daily: 'Everyday household essential for storage, cleaning and bathroom use, stackable and easy to clean.'
+}, specs: {
+    cushions: [
+        ['Material', 'Crystal super soft fabric / PP cotton'],
+        ['Size', 'Customizable (refer to sample photo)'],
+        ['Color', 'Assorted / customizable'],
+        ['MOQ', '500 pcs'],
+        ['Packaging', 'Customizable'],
+        ['Weight', 'Customizable'],
+        ['Custom Logo', 'OEM / ODM accepted'],
+        ['Lead Time', '25-35 days'],
+    ],
+    animals: [
+        ['Material', 'Plush fabric / PP cotton filling'],
+        ['Size', 'Customizable (refer to sample photo)'],
+        ['Color', 'Assorted / customizable'],
+        ['MOQ', '500 pcs'],
+        ['Packaging', 'Customizable'],
+        ['Weight', 'Customizable'],
+        ['Custom Logo', 'OEM / ODM accepted'],
+        ['Lead Time', '25-35 days'],
+    ],
+    keychains: [
+        ['Material', 'Plush / alloy key ring'],
+        ['Size', 'Customizable (refer to sample photo)'],
+        ['Color', 'Assorted / customizable'],
+        ['MOQ', '1000 pcs'],
+        ['Packaging', 'Customizable'],
+        ['Weight', 'Customizable'],
+        ['Custom Logo', 'OEM / ODM accepted'],
+        ['Lead Time', '20-30 days'],
+    ],
+    mats: [
+        ['Material', 'Food-grade silicone / fiberglass mesh'],
+        ['Size', 'Customizable (refer to sample photo)'],
+        ['Color', 'Assorted / customizable'],
+        ['MOQ', '1000 pcs'],
+        ['Packaging', 'Customizable'],
+        ['Weight', 'Customizable'],
+        ['Custom Logo', 'OEM / ODM accepted'],
+        ['Lead Time', '20-30 days'],
+    ],
+    gadgets: [
+        ['Material', 'ABS / PP / stainless steel 304'],
+        ['Size', 'Customizable (refer to sample photo)'],
+        ['Color', 'Assorted / customizable'],
+        ['MOQ', '500 pcs'],
+        ['Packaging', 'Customizable'],
+        ['Weight', 'Customizable'],
+        ['Custom Logo', 'OEM / ODM accepted'],
+        ['Lead Time', '25-35 days'],
+    ],
+    tableware: [
+        ['Material', 'Ceramic / porcelain / stainless steel 304'],
+        ['Size', 'Customizable (refer to sample photo)'],
+        ['Color', 'Assorted / customizable'],
+        ['MOQ', '500 pcs'],
+        ['Packaging', 'Customizable'],
+        ['Weight', 'Customizable'],
+        ['Custom Logo', 'OEM / ODM accepted'],
+        ['Lead Time', '25-35 days'],
+    ],
+    gifts: [
+        ['Material', 'PVC / polyester / paper / latex'],
+        ['Size', 'Customizable (refer to sample photo)'],
+        ['Color', 'Assorted / customizable'],
+        ['MOQ', '500 pcs'],
+        ['Packaging', 'Customizable'],
+        ['Weight', 'Customizable'],
+        ['Custom Logo', 'OEM / ODM accepted'],
+        ['Lead Time', '20-30 days'],
+    ],
+    pans: [
+        ['Material', 'Carbon steel / non-stick coating'],
+        ['Size', 'Customizable (refer to sample photo)'],
+        ['Color', 'Assorted / customizable'],
+        ['MOQ', '500 pcs'],
+        ['Packaging', 'Customizable'],
+        ['Weight', 'Customizable'],
+        ['Custom Logo', 'OEM / ODM accepted'],
+        ['Lead Time', '25-35 days'],
+    ],
+    tools: [
+        ['Material', 'Stainless steel 304 / PP / silicone / wood'],
+        ['Size', 'Customizable (refer to sample photo)'],
+        ['Color', 'Assorted / customizable'],
+        ['MOQ', '500 pcs'],
+        ['Packaging', 'Customizable'],
+        ['Weight', 'Customizable'],
+        ['Custom Logo', 'OEM / ODM accepted'],
+        ['Lead Time', '25-35 days'],
+    ],
+    large: [
+        ['Material', 'Plush fabric / PP cotton filling'],
+        ['Size', 'Customizable (refer to sample photo)'],
+        ['Color', 'Assorted / customizable'],
+        ['MOQ', '300 pcs'],
+        ['Packaging', 'Customizable'],
+        ['Weight', 'Customizable'],
+        ['Custom Logo', 'OEM / ODM accepted'],
+        ['Lead Time', '25-35 days'],
+    ],
+    daily: [
+        ['Material', 'PP / PET / polyester / microfiber'],
+        ['Size', 'Customizable (refer to sample photo)'],
+        ['Color', 'Assorted / customizable'],
+        ['MOQ', '500 pcs'],
+        ['Packaging', 'Customizable'],
+        ['Weight', 'Customizable'],
+        ['Custom Logo', 'OEM / ODM accepted'],
+        ['Lead Time', '25-35 days'],
+    ]
+} },
+        { p: 'others', title: "OTHERS", key: 'novelty', label: {
+    pans: 'Baking Pans & Molds',
+    mats: 'Baking Mats & Liners',
+    tools: 'Measuring & Decorating Tools',
+    gadgets: 'Kitchen Gadgets',
+    tableware: 'Tableware',
+    daily: 'Daily Groceries',
+    gifts: 'Gifts',
+    novelty: 'Novelty',
+    outdoor: 'Outdoor',
+    baby: 'Baby',
+    craft: 'Craft'
+}, desc: {
+    craft: 'Creative craft toy that improves hands-on ability, made of safe material, ideal for retail and education programs.',
+    baby: 'Baby-safe toy with smooth surface and no small parts, suitable for retail and maternal programs.',
+    novelty: 'Fun novelty toy with safe material and battery or manual operation, ideal for retail and party programs.',
+    mats: 'Reusable non-stick baking mat that replaces parchment paper, easy to clean and safe for oven use.',
+    outdoor: 'Outdoor play toy with durable fabric and easy setup, suitable for retail, garden and holiday programs.',
+    gadgets: 'Time-saving kitchen tool with comfortable grip and easy-clean surface, suitable for retail and supermarket programs.',
+    tableware: 'Food-safe tableware with smooth glaze and chip-resistant body, ideal for retail, restaurant and hotel projects.',
+    gifts: 'Festive seasonal item with bright colors and safe materials, ideal for retail and holiday promotion programs.',
+    pans: 'Food-grade bakeware with even heat conduction and easy-release coating, suitable for retail, bakery and hotel supply.',
+    tools: 'Time-saving baking accessory with comfortable grip and easy-clean surface, suitable for retail and supermarket programs.',
+    daily: 'Everyday household essential for storage, cleaning and bathroom use, stackable and easy to clean.'
+}, specs: {
+    craft: [
+        ['Material', 'Solid wood / paper / non-toxic paint'],
+        ['Size', 'Customizable (refer to sample photo)'],
+        ['Color', 'Assorted / customizable'],
+        ['MOQ', '500 sets'],
+        ['Packaging', 'Customizable'],
+        ['Weight', 'Customizable'],
+        ['Custom Logo', 'OEM / ODM accepted'],
+        ['Lead Time', '25-35 days'],
+    ],
+    baby: [
+        ['Material', 'ABS / silicone / PP'],
+        ['Size', 'Customizable (refer to sample photo)'],
+        ['Color', 'Assorted / customizable'],
+        ['MOQ', '1000 pcs'],
+        ['Packaging', 'Customizable'],
+        ['Weight', 'Customizable'],
+        ['Custom Logo', 'OEM / ODM accepted'],
+        ['Lead Time', '20-30 days'],
+    ],
+    novelty: [
+        ['Material', 'ABS / PP / electronic parts'],
+        ['Size', 'Customizable (refer to sample photo)'],
+        ['Color', 'Assorted / customizable'],
+        ['MOQ', '500 pcs'],
+        ['Packaging', 'Customizable'],
+        ['Weight', 'Customizable'],
+        ['Custom Logo', 'OEM / ODM accepted'],
+        ['Lead Time', '25-35 days'],
+    ],
+    mats: [
+        ['Material', 'Food-grade silicone / fiberglass mesh'],
+        ['Size', 'Customizable (refer to sample photo)'],
+        ['Color', 'Assorted / customizable'],
+        ['MOQ', '1000 pcs'],
+        ['Packaging', 'Customizable'],
+        ['Weight', 'Customizable'],
+        ['Custom Logo', 'OEM / ODM accepted'],
+        ['Lead Time', '20-30 days'],
+    ],
+    outdoor: [
+        ['Material', 'Oxford fabric / PP / PE'],
+        ['Size', 'Customizable (refer to sample photo)'],
+        ['Color', 'Assorted / customizable'],
+        ['MOQ', '500 pcs'],
+        ['Packaging', 'Customizable'],
+        ['Weight', 'Customizable'],
+        ['Custom Logo', 'OEM / ODM accepted'],
+        ['Lead Time', '25-35 days'],
+    ],
+    gadgets: [
+        ['Material', 'ABS / PP / stainless steel 304'],
+        ['Size', 'Customizable (refer to sample photo)'],
+        ['Color', 'Assorted / customizable'],
+        ['MOQ', '500 pcs'],
+        ['Packaging', 'Customizable'],
+        ['Weight', 'Customizable'],
+        ['Custom Logo', 'OEM / ODM accepted'],
+        ['Lead Time', '25-35 days'],
+    ],
+    tableware: [
+        ['Material', 'Ceramic / porcelain / stainless steel 304'],
+        ['Size', 'Customizable (refer to sample photo)'],
+        ['Color', 'Assorted / customizable'],
+        ['MOQ', '500 pcs'],
+        ['Packaging', 'Customizable'],
+        ['Weight', 'Customizable'],
+        ['Custom Logo', 'OEM / ODM accepted'],
+        ['Lead Time', '25-35 days'],
+    ],
+    gifts: [
+        ['Material', 'PVC / polyester / paper / latex'],
+        ['Size', 'Customizable (refer to sample photo)'],
+        ['Color', 'Assorted / customizable'],
+        ['MOQ', '500 pcs'],
+        ['Packaging', 'Customizable'],
+        ['Weight', 'Customizable'],
+        ['Custom Logo', 'OEM / ODM accepted'],
+        ['Lead Time', '20-30 days'],
+    ],
+    pans: [
+        ['Material', 'Carbon steel / non-stick coating'],
+        ['Size', 'Customizable (refer to sample photo)'],
+        ['Color', 'Assorted / customizable'],
+        ['MOQ', '500 pcs'],
+        ['Packaging', 'Customizable'],
+        ['Weight', 'Customizable'],
+        ['Custom Logo', 'OEM / ODM accepted'],
+        ['Lead Time', '25-35 days'],
+    ],
+    tools: [
+        ['Material', 'Stainless steel 304 / PP / silicone / wood'],
+        ['Size', 'Customizable (refer to sample photo)'],
+        ['Color', 'Assorted / customizable'],
+        ['MOQ', '500 pcs'],
+        ['Packaging', 'Customizable'],
+        ['Weight', 'Customizable'],
+        ['Custom Logo', 'OEM / ODM accepted'],
+        ['Lead Time', '25-35 days'],
+    ],
+    daily: [
+        ['Material', 'PP / PET / polyester / microfiber'],
+        ['Size', 'Customizable (refer to sample photo)'],
+        ['Color', 'Assorted / customizable'],
+        ['MOQ', '500 pcs'],
+        ['Packaging', 'Customizable'],
+        ['Weight', 'Customizable'],
+        ['Custom Logo', 'OEM / ODM accepted'],
+        ['Lead Time', '25-35 days'],
+    ]
+} }
+    ];
+    seriesSources.forEach(s => {
+        const base = 'series:' + s.p;
+        CAT_LABEL[base] = s.title || base;
+        if (s.desc && s.desc[s.key]) CAT_DESC[base] = s.desc[s.key];
+        if (s.specs && s.specs[s.key]) CAT_SPECS[base] = s.specs[s.key];
+        Object.keys(s.label || {}).forEach(k => { CAT_LABEL[base + ':' + k] = s.label[k]; });
+        Object.keys(s.desc || {}).forEach(k => { CAT_DESC[base + ':' + k] = s.desc[k]; });
+        Object.keys(s.specs || {}).forEach(k => { CAT_SPECS[base + ':' + k] = s.specs[k]; });
+    });
+})();
+
+function buildGallery(mainSrc){
+    const variants = [1,2,3].map(n => mainSrc.replace(/\.jpg$/i, `-${n}.jpg`));
+    return [mainSrc, ...variants];
+}
+
+const detailModalEl = document.getElementById('productDetailModal');
+const detailModal = new bootstrap.Modal(detailModalEl);
+const detailMainImg = document.getElementById('detailMainImg');
+const detailThumbs = document.getElementById('detailThumbs');
+const detailCat = document.getElementById('detailCat');
+const detailName = document.getElementById('detailName');
+const detailPrice = document.getElementById('detailPrice');
+const detailDesc = document.getElementById('detailDesc');
+const detailSpecBody = document.getElementById('detailSpecBody');
+const detailWaBtn = document.getElementById('detailWaBtn');
+const detailInquireBtn = document.getElementById('detailInquireBtn');
+
+function renderThumbs(gallery, activeIdx, name){
+    detailThumbs.innerHTML = '';
+    detailThumbs.style.display = '';
+    gallery.forEach((src, i) => {
+        const t = document.createElement('div');
+        t.className = 'detail-thumb' + (i === activeIdx ? ' active' : '');
+        const im = new Image();
+        im.src = src;
+        im.alt = name;
+        im.loading = 'lazy';
+        im.onerror = () => { im.remove(); t.classList.add('thumb-empty'); syncThumbRow(); };
+        t.appendChild(im);
+        t.addEventListener('click', () => {
+            detailMainImg.src = src;
+            renderThumbs(gallery, i, name);
+        });
+        detailThumbs.appendChild(t);
+    });
+    setTimeout(syncThumbRow, 500);
+}
+
+function syncThumbRow(){
+    const n = detailThumbs.querySelectorAll('.detail-thumb:not(.thumb-empty)').length;
+    detailThumbs.style.display = n > 1 ? '' : 'none';
+}
+
+function showDetail(opt){
+    const cat = (opt.cat || 'daily').toLowerCase();
+    const name = opt.name || '';
+    const price = (opt.price || '').trim();
+    const mainImg = opt.img || 'images/Kitchen-Gadgets-1.jpg';
+    const gallery = opt.gallery || buildGallery(mainImg);
+    const specs = SPEC_OVERRIDE[name] || CAT_SPECS[cat] || CAT_SPECS.daily;
+
+    detailCat.textContent = CAT_LABEL[cat] || CAT_LABEL.daily;
+    detailName.textContent = name;
+    detailPrice.textContent = price;
+    detailPrice.style.display = price ? '' : 'none';
+    detailDesc.textContent = CAT_DESC[cat] || CAT_DESC.daily;
+
+    detailSpecBody.innerHTML = '';
+    specs.forEach(([label, value]) => {
+        const tr = document.createElement('tr');
+        const tdL = document.createElement('td');
+        tdL.className = 'spec-label';
+        tdL.textContent = label;
+        const tdV = document.createElement('td');
+        tdV.className = 'spec-value';
+        tdV.textContent = value;
+        tr.appendChild(tdL);
+        tr.appendChild(tdV);
+        detailSpecBody.appendChild(tr);
+    });
+
+    detailMainImg.src = gallery[0];
+    detailMainImg.alt = name;
+    // 主图缺失时显示占位文案，避免出现破图标
+    const mainWrap = detailMainImg.parentNode;
+    mainWrap.classList.remove('img-missing');
+    detailMainImg.style.display = '';
+    detailMainImg.onerror = () => {
+        detailMainImg.style.display = 'none';
+        mainWrap.classList.add('img-missing');
+    };
+    renderThumbs(gallery, 0, name);
+
+    detailWaBtn.href = 'https://wa.me/8615267217280?text=' +
+        encodeURIComponent(`Hello, I want to inquire about "${name}" - wholesale price and MOQ.`);
+
+    detailInquireBtn.onclick = () => {
+        detailModal.hide();
+        setTimeout(() => openInquire(name), 250);
+    };
+
+    detailModal.show();
+}
+
+function openDetail(card){
+    const wrap = card.closest('.product-card-wrap');
+    const imgEl = card.querySelector('img');
+    const priceEl = card.querySelector('.price-block');
+    showDetail({
+        cat: (wrap && (wrap.dataset.sub || wrap.dataset.cat)) || 'daily',
+        name: card.dataset.name,
+        price: priceEl ? priceEl.textContent : '',
+        img: imgEl ? imgEl.getAttribute('src') : 'images/Kitchen-Gadgets-1.jpg'
+    });
+}
+
+/* 点击畅销产品卡片 → 打开详情弹窗 */
+document.querySelectorAll('.bestsell-card').forEach(function(card){
+    card.addEventListener('click', function(){ openDetail(card); });
+    card.addEventListener('keydown', function(ev){
+        if (ev.key === 'Enter' || ev.key === ' '){ ev.preventDefault(); openDetail(card); }
+    });
+});
+
+/* 详情弹窗里的「询价」按钮：预填产品名并打开询价弹窗 */
+function openInquire(name){
+    const input = document.getElementById('prodName');
+    if (input) input.value = name || '';
+    const m = document.getElementById('inquireModal');
+    if (m && window.bootstrap) bootstrap.Modal.getOrCreateInstance(m).show();
+}
 </script>
 </body>
 </html>
