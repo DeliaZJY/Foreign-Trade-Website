@@ -660,6 +660,34 @@ a{text-decoration:none;color:inherit}
     font-family:"Times New Roman",serif;font-size:9px;letter-spacing:.12em;color:#9a958a;text-align:center;padding:0 8px;line-height:1.6;
 }
 .detail-thumb.thumb-empty{background:#fff}
+
+
+/* ===== 手机自适应优化 v2 ===== */
+@media (max-width:768px){
+    .container{padding-left:14px;padding-right:14px}
+    .row,.row.g-4,.row.g-5{margin-left:0;margin-right:0}
+    .row.g-4{--bs-gutter-x:14px;--bs-gutter-y:14px}
+    .product-card{margin-bottom:18px}
+    .product-thumb{padding:7px;border-radius:9px}
+    .product-name{font-size:12.5px;line-height:1.4;margin:8px 2px 2px}
+    .price-block{font-size:12.5px}
+    .filter-bar{padding:26px 12px 16px}
+    .filter-btn{font-size:12.5px;margin:0 5px 9px}
+    .pager{margin:0 auto 32px;padding:0 10px}
+    .pager-btn,.pager-arrow{width:30px;height:30px;margin:0 3px;font-size:12.5px}
+    .thumb-title{font-size:13px;letter-spacing:2px;margin-bottom:18px}
+    .thumb-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+    .thumb-item::after{display:none}
+    .footer-container{grid-template-columns:1fr;gap:24px}
+    .whatsapp-float{width:46px;height:46px;font-size:22px;right:14px;bottom:14px}
+    .modal-dialog{margin:12px}
+    .modal-body{padding:16px 14px}
+}
+@media (max-width:420px){
+    .product-name{font-size:12px}
+    .pager-btn,.pager-arrow{width:28px;height:28px;margin:0 2px;font-size:12px}
+    .thumb-grid{gap:8px}
+}
 </style>
 </head>
 <body>
