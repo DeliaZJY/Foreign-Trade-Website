@@ -119,18 +119,7 @@ a{text-decoration:none;color:inherit}
     object-position:center center;
     z-index:0;
 }
-.page-hero::before{
-    content:'';
-    position:absolute;
-    inset:0;
-    z-index:1;
-    background:linear-gradient(180deg,
-        rgba(250,247,240,.55) 0%,
-        rgba(250,247,240,0) 20%,
-        rgba(250,247,240,0) 80%,
-        rgba(250,247,240,.55) 100%);
-    pointer-events:none;
-}
+.page-hero::before{content:'';position:absolute;inset:0;z-index:1;background:none;pointer-events:none;}
 .page-hero-inner{
     position:absolute;
     inset:0;
@@ -809,11 +798,11 @@ a{text-decoration:none;color:inherit}
                 </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="cars">
-                <div class="product-card" data-name="1/16 Large Size Children's Bus Toy Car">
+                <div class="product-card" data-name="1/16 Large Size Children\'s Bus Toy Car">
                     <div class="product-thumb">
-                        <img src="images/Others-4.jpg" alt="1/16 Large Size Children's Bus Toy Car" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                        <img src="images/Others-4.jpg" alt="1/16 Large Size Children\'s Bus Toy Car" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
-                    <div class="product-name">1/16 Large Size Children's Bus Toy Car</div>
+                    <div class="product-name">1/16 Large Size Children\'s Bus Toy Car</div>
                     <div class="price-block">$3.50/set</div>
                 </div>
             </div>
@@ -1096,7 +1085,7 @@ Flexible-MOQ OEM/ODM customization and worldwide shipping available.</p>
    ============================================================ */
 const MAY_LIKE = [
     { img: 'images/Others-2.jpg', name: 'Rotatable Four Wheel Drive Inertial Stunt off Road Plastic Toy Car', price: '$0.50/pc', cat: 'cars', alt: 'Rotatable Four Wheel Drive Inertial Stunt off Road Plastic Toy Car' },
-    { img: 'images/Others-4.jpg', name: '1/16 Large Size Children's Bus Toy Car', price: '$3.50/pc', cat: 'cars', alt: '1/16 Large Size Children's Bus Toy Car' },
+    { img: 'images/Others-4.jpg', name: '1/16 Large Size Children\'s Bus Toy Car', price: '$3.50/pc', cat: 'cars', alt: '1/16 Large Size Children\'s Bus Toy Car' },
     { img: 'images/Others-6.jpg', name: 'Q-style Cute Push-and-Go Toy Car', price: '$0.90/pc', cat: 'cars', alt: 'Q-style Cute Push-and-Go Toy Car' },
     { img: 'images/Others-9.jpg', name: 'Bread Squishy Stress Relief Toy', price: '$0.70/pc', cat: 'stress', alt: 'Bread Squishy Stress Relief Toy' },
     { img: 'images/Others-12.jpg', name: 'Keycap Mechanical Switch Stress Relief Toy', price: '$1.50/pc', cat: 'stress', alt: 'Keycap Mechanical Switch Stress Relief Toy' },
@@ -1704,7 +1693,7 @@ function matchCategory(wrap, cat){
     return (MATERIAL_KEYWORDS[cat] || []).some(k => name.includes(k));
 }
 
-const PER_PAGE = 8;
+const PER_PAGE = 24;
 const filterBtns = document.querySelectorAll('.filter-btn');
 const allCards = Array.from(document.querySelectorAll('.product-card-wrap'));
 const pagerEl = document.querySelector('.pager');
