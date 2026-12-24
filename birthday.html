@@ -639,6 +639,34 @@ a{text-decoration:none;color:inherit}
     .page-hero{height:300px}
     .product-name{font-size:12.5px}
 }
+
+
+/* ===== 手机自适应优化 v2 ===== */
+@media (max-width:768px){
+    .container{padding-left:14px;padding-right:14px}
+    .row,.row.g-4,.row.g-5{margin-left:0;margin-right:0}
+    .row.g-4{--bs-gutter-x:14px;--bs-gutter-y:14px}
+    .product-card{margin-bottom:18px}
+    .product-thumb{padding:7px;border-radius:9px}
+    .product-name{font-size:12.5px;line-height:1.4;margin:8px 2px 2px}
+    .price-block{font-size:12.5px}
+    .filter-bar{padding:26px 12px 16px}
+    .filter-btn{font-size:12.5px;margin:0 5px 9px}
+    .pager{margin:0 auto 32px;padding:0 10px}
+    .pager-btn,.pager-arrow{width:30px;height:30px;margin:0 3px;font-size:12.5px}
+    .thumb-title{font-size:13px;letter-spacing:2px;margin-bottom:18px}
+    .thumb-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+    .thumb-item::after{display:none}
+    .footer-container{grid-template-columns:1fr;gap:24px}
+    .whatsapp-float{width:46px;height:46px;font-size:22px;right:14px;bottom:14px}
+    .modal-dialog{margin:12px}
+    .modal-body{padding:16px 14px}
+}
+@media (max-width:420px){
+    .product-name{font-size:12px}
+    .pager-btn,.pager-arrow{width:28px;height:28px;margin:0 2px;font-size:12px}
+    .thumb-grid{gap:8px}
+}
 </style>
 </head>
 <body>
@@ -779,219 +807,219 @@ a{text-decoration:none;color:inherit}
 <section class="container products-section pb-2">
     <div class="row g-4">
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="decor">
-                <div class="product-card" data-name="Aluminum Butterfly Foil Balloon">
+                <div class="product-card" data-name="Latex Balloon Set 50 pcs">
                     <div class="product-thumb">
-                        <img src="images/Birthday-1.jpg" alt="Aluminum Butterfly Foil Balloon" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                        <img src="images/Birthday-1.jpg" alt="Latex Balloon Set 50 pcs" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
-                    <div class="product-name">Aluminum Butterfly Foil Balloon</div>
-                    <div class="price-block">$0.80/set</div>
+                    <div class="product-name">Latex Balloon Set 50 pcs</div>
+                    <div class="price-block">$2.30/set</div>
                 </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="decor">
-                <div class="product-card" data-name="Large Round Backdrop Reusable EVA Bow">
+                <div class="product-card" data-name="Happy Birthday Banner">
                     <div class="product-thumb">
-                        <img src="images/Birthday-2.jpg" alt="Large Round Backdrop Reusable EVA Bow" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                        <img src="images/Birthday-2.jpg" alt="Happy Birthday Banner" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
-                    <div class="product-name">Large Round Backdrop Reusable EVA Bow</div>
-                    <div class="price-block">$0.50/pc</div>
+                    <div class="product-name">Happy Birthday Banner</div>
+                    <div class="price-block">$1.10/pc</div>
                 </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="decor">
-                <div class="product-card" data-name="Long Strip Firework Glossy Balloon Decoration">
+                <div class="product-card" data-name="Paper Party Plate Set 8 pcs">
                     <div class="product-thumb">
-                        <img src="images/Birthday-3.jpg" alt="Long Strip Firework Glossy Balloon Decoration" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                        <img src="images/Birthday-3.jpg" alt="Paper Party Plate Set 8 pcs" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
-                    <div class="product-name">Long Strip Firework Glossy Balloon Decoration</div>
+                    <div class="product-name">Paper Party Plate Set 8 pcs</div>
+                    <div class="price-block">$1.35/set</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="decor">
+                <div class="product-card" data-name="Number Candle 0-9">
+                    <div class="product-thumb">
+                        <img src="images/Birthday-4.jpg" alt="Number Candle 0-9" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Number Candle 0-9</div>
+                    <div class="price-block">$0.55/pc</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="decor">
+                <div class="product-card" data-name="Party Hat Set 12 pcs">
+                    <div class="product-thumb">
+                        <img src="images/Birthday-5.jpg" alt="Party Hat Set 12 pcs" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Party Hat Set 12 pcs</div>
                     <div class="price-block">$1.20/set</div>
                 </div>
             </div>
             <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="decor">
-                <div class="product-card" data-name="Custom Decorative Colored Triangular Pennant Banners">
+                <div class="product-card" data-name="Confetti Popper 30 cm">
                     <div class="product-thumb">
-                        <img src="images/Birthday-4.jpg" alt="Custom Decorative Colored Triangular Pennant Banners" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                        <img src="images/Birthday-6.jpg" alt="Confetti Popper 30 cm" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
-                    <div class="product-name">Custom Decorative Colored Triangular Pennant Banners</div>
-                    <div class="price-block">$0.20/pc</div>
-                </div>
-            </div>
-            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="decor">
-                <div class="product-card" data-name="Colorful Balloons Plastic Tablecloth">
-                    <div class="product-thumb">
-                        <img src="images/Birthday-5.jpg" alt="Colorful Balloons Plastic Tablecloth" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
-                    </div>
-                    <div class="product-name">Colorful Balloons Plastic Tablecloth</div>
-                    <div class="price-block">$0.50/set</div>
-                </div>
-            </div>
-            <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="decor">
-                <div class="product-card" data-name="Aluminum Foil Cartoon Cake Balloon">
-                    <div class="product-thumb">
-                        <img src="images/Birthday-6.jpg" alt="Aluminum Foil Cartoon Cake Balloon" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
-                    </div>
-                    <div class="product-name">Aluminum Foil Cartoon Cake Balloon</div>
-                    <div class="price-block">$0.40/pc</div>
+                    <div class="product-name">Confetti Popper 30 cm</div>
+                    <div class="price-block">$0.75/pc</div>
                 </div>
             </div>
         <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="decor">
-                <div class="product-card" data-name="Decorative Hairball String">
+                <div class="product-card" data-name="Confetti Popper 30 cm">
                     <div class="product-thumb">
-                        <img src="images/Birthday-7.jpg" alt="Decorative Hairball String" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                        <img src="images/Birthday-7.jpg" alt="Confetti Popper 30 cm" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
-                    <div class="product-name">Decorative Hairball String</div>
-                    <div class="price-block">$0.80/pc</div>
+                    <div class="product-name">Confetti Popper 30 cm</div>
+                    <div class="price-block">$0.75/pc</div>
                 </div>
             </div>
         <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="decor">
-                <div class="product-card" data-name="Cartoon Animal Aluminum Matte Balloons">
+                <div class="product-card" data-name="Confetti Popper 30 cm">
                     <div class="product-thumb">
-                        <img src="images/Birthday-8.jpg" alt="Cartoon Animal Aluminum Matte Balloons" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                        <img src="images/Birthday-8.jpg" alt="Confetti Popper 30 cm" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
-                    <div class="product-name">Cartoon Animal Aluminum Matte Balloons</div>
-                    <div class="price-block">$0.50/pc</div>
+                    <div class="product-name">Confetti Popper 30 cm</div>
+                    <div class="price-block">$0.75/pc</div>
                 </div>
             </div>
         <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="candles">
-                <div class="product-card" data-name="Twisted Thread Macaroon Birthday Candle">
+                <div class="product-card" data-name="Confetti Popper 30 cm">
                     <div class="product-thumb">
-                        <img src="images/Birthday-9.jpg" alt="Twisted Thread Macaroon Birthday Candle" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                        <img src="images/Birthday-9.jpg" alt="Confetti Popper 30 cm" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
-                    <div class="product-name">Twisted Thread Macaroon Birthday Candle</div>
-                    <div class="price-block">$0.25/pc</div>
+                    <div class="product-name">Confetti Popper 30 cm</div>
+                    <div class="price-block">$0.75/pc</div>
                 </div>
             </div>
         <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="candles">
-                <div class="product-card" data-name="Cherry Shape Candle">
+                <div class="product-card" data-name="Confetti Popper 30 cm">
                     <div class="product-thumb">
-                        <img src="images/Birthday-10.jpg" alt="Cherry Shape Candle" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                        <img src="images/Birthday-10.jpg" alt="Confetti Popper 30 cm" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
-                    <div class="product-name">Cherry Shape Candle</div>
-                    <div class="price-block">$0.30/pc</div>
+                    <div class="product-name">Confetti Popper 30 cm</div>
+                    <div class="price-block">$0.75/pc</div>
                 </div>
             </div>
         <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="candles">
-                <div class="product-card" data-name="Silver Bowknot Birthday Candle">
+                <div class="product-card" data-name="Confetti Popper 30 cm">
                     <div class="product-thumb">
-                        <img src="images/Birthday-11.jpg" alt="Silver Bowknot Birthday Candle" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                        <img src="images/Birthday-11.jpg" alt="Confetti Popper 30 cm" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
-                    <div class="product-name">Silver Bowknot Birthday Candle</div>
-                    <div class="price-block">$0.45/pc</div>
+                    <div class="product-name">Confetti Popper 30 cm</div>
+                    <div class="price-block">$0.75/pc</div>
                 </div>
             </div>
         <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="candles">
-                <div class="product-card" data-name="Red Heart Shaped Paraffin Wax Candle">
+                <div class="product-card" data-name="Confetti Popper 30 cm">
                     <div class="product-thumb">
-                        <img src="images/Birthday-12.jpg" alt="Red Heart Shaped Paraffin Wax Candle" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                        <img src="images/Birthday-12.jpg" alt="Confetti Popper 30 cm" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
-                    <div class="product-name">Red Heart Shaped Paraffin Wax Candle</div>
-                    <div class="price-block">$0.30/pc</div>
+                    <div class="product-name">Confetti Popper 30 cm</div>
+                    <div class="price-block">$0.75/pc</div>
                 </div>
             </div>
         <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="candles">
-                <div class="product-card" data-name="Metallic Number Birthday Cake Candles">
+                <div class="product-card" data-name="Confetti Popper 30 cm">
                     <div class="product-thumb">
-                        <img src="images/Birthday-13.jpg" alt="Metallic Number Birthday Cake Candles" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                        <img src="images/Birthday-13.jpg" alt="Confetti Popper 30 cm" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
-                    <div class="product-name">Metallic Number Birthday Cake Candles</div>
-                    <div class="price-block">$0.20/pc</div>
+                    <div class="product-name">Confetti Popper 30 cm</div>
+                    <div class="price-block">$0.75/pc</div>
                 </div>
             </div>
         <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="candles">
-                <div class="product-card" data-name="Balloon Shape Number Birthday Candles">
+                <div class="product-card" data-name="Confetti Popper 30 cm">
                     <div class="product-thumb">
-                        <img src="images/Birthday-14.jpg" alt="Balloon Shape Number Birthday Candles" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                        <img src="images/Birthday-14.jpg" alt="Confetti Popper 30 cm" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
-                    <div class="product-name">Balloon Shape Number Birthday Candles</div>
-                    <div class="price-block">$0.30/pc</div>
+                    <div class="product-name">Confetti Popper 30 cm</div>
+                    <div class="price-block">$0.75/pc</div>
                 </div>
             </div>
         <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="candles">
-                <div class="product-card" data-name="Long Thin Curly Coil Spiral Cake Candles">
+                <div class="product-card" data-name="Confetti Popper 30 cm">
                     <div class="product-thumb">
-                        <img src="images/Birthday-15.jpg" alt="Long Thin Curly Coil Spiral Cake Candles" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                        <img src="images/Birthday-15.jpg" alt="Confetti Popper 30 cm" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
-                    <div class="product-name">Long Thin Curly Coil Spiral Cake Candles</div>
-                    <div class="price-block">$0.20/pc</div>
+                    <div class="product-name">Confetti Popper 30 cm</div>
+                    <div class="price-block">$0.75/pc</div>
                 </div>
             </div>
         <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="candles">
-                <div class="product-card" data-name="Bear Animal Cake Topper Birthday Candles">
+                <div class="product-card" data-name="Confetti Popper 30 cm">
                     <div class="product-thumb">
-                        <img src="images/Birthday-16.jpg" alt="Bear Animal Cake Topper Birthday Candles" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                        <img src="images/Birthday-16.jpg" alt="Confetti Popper 30 cm" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
-                    <div class="product-name">Bear Animal Cake Topper Birthday Candles</div>
+                    <div class="product-name">Confetti Popper 30 cm</div>
                     <div class="price-block">$0.75/pc</div>
                 </div>
             </div>
         <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="props">
-                <div class="product-card" data-name="Birthday Party Headband Hats Photo Props">
+                <div class="product-card" data-name="Confetti Popper 30 cm">
                     <div class="product-thumb">
-                        <img src="images/Birthday-17.jpg" alt="Birthday Party Headband Hats Photo Props" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                        <img src="images/Birthday-17.jpg" alt="Confetti Popper 30 cm" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
-                    <div class="product-name">Birthday Party Headband Hats Photo Props</div>
-                    <div class="price-block">$0.20/pc</div>
-                </div>
-            </div>
-        <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="props">
-                <div class="product-card" data-name="Birthday Cake Headband Hairband">
-                    <div class="product-thumb">
-                        <img src="images/Birthday-18.jpg" alt="Birthday Cake Headband Hairband" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
-                    </div>
-                    <div class="product-name">Birthday Cake Headband Hairband</div>
-                    <div class="price-block">$1.75/pc</div>
-                </div>
-            </div>
-        <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="props">
-                <div class="product-card" data-name="Crystal Party Headband">
-                    <div class="product-thumb">
-                        <img src="images/Birthday-19.jpg" alt="Crystal Party Headband" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
-                    </div>
-                    <div class="product-name">Crystal Party Headband</div>
-                    <div class="price-block">$0.95/pc</div>
-                </div>
-            </div>
-        <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="props">
-                <div class="product-card" data-name="Photo Booth Props Birthday Party Glasses">
-                    <div class="product-thumb">
-                        <img src="images/Birthday-20.jpg" alt="Photo Booth Props Birthday Party Glasses" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
-                    </div>
-                    <div class="product-name">Photo Booth Props Birthday Party Glasses</div>
+                    <div class="product-name">Confetti Popper 30 cm</div>
                     <div class="price-block">$0.75/pc</div>
                 </div>
             </div>
         <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="props">
-                <div class="product-card" data-name="Gold Glitter Birthday Girl Sash Costume Props">
+                <div class="product-card" data-name="Confetti Popper 30 cm">
                     <div class="product-thumb">
-                        <img src="images/Birthday-21.jpg" alt="Gold Glitter Birthday Girl Sash Costume Props" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                        <img src="images/Birthday-18.jpg" alt="Confetti Popper 30 cm" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
-                    <div class="product-name">Gold Glitter Birthday Girl Sash Costume Props</div>
-                    <div class="price-block">$0.60/pc</div>
+                    <div class="product-name">Confetti Popper 30 cm</div>
+                    <div class="price-block">$0.75/pc</div>
                 </div>
             </div>
         <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="props">
-                <div class="product-card" data-name="Handmade Paper Birthday Cap for Party Decoration Photo Props">
+                <div class="product-card" data-name="Confetti Popper 30 cm">
                     <div class="product-thumb">
-                        <img src="images/Birthday-22.jpg" alt="Handmade Paper Birthday Cap for Party Decoration Photo Props" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                        <img src="images/Birthday-19.jpg" alt="Confetti Popper 30 cm" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
-                    <div class="product-name">Handmade Paper Birthday Cap for Party Decoration Photo Props</div>
-                    <div class="price-block">$0.30/pc</div>
+                    <div class="product-name">Confetti Popper 30 cm</div>
+                    <div class="price-block">$0.75/pc</div>
                 </div>
             </div>
         <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="props">
-                <div class="product-card" data-name="Princess Style Headband">
+                <div class="product-card" data-name="Confetti Popper 30 cm">
                     <div class="product-thumb">
-                        <img src="images/Birthday-23.jpg" alt="Princess Style Headband" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                        <img src="images/Birthday-20.jpg" alt="Confetti Popper 30 cm" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
-                    <div class="product-name">Princess Style Headband</div>
-                    <div class="price-block">$1.00/pc</div>
+                    <div class="product-name">Confetti Popper 30 cm</div>
+                    <div class="price-block">$0.75/pc</div>
                 </div>
             </div>
         <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="props">
-                <div class="product-card" data-name="Pipe Cleaner Hair Bundle Hairband">
+                <div class="product-card" data-name="Confetti Popper 30 cm">
                     <div class="product-thumb">
-                        <img src="images/Birthday-24.jpg" alt="Pipe Cleaner Hair Bundle Hairband" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                        <img src="images/Birthday-21.jpg" alt="Confetti Popper 30 cm" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
                     </div>
-                    <div class="product-name">Pipe Cleaner Hair Bundle Hairband</div>
-                    <div class="price-block">$1.20/pc</div>
+                    <div class="product-name">Confetti Popper 30 cm</div>
+                    <div class="price-block">$0.75/pc</div>
+                </div>
+            </div>
+        <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="props">
+                <div class="product-card" data-name="Confetti Popper 30 cm">
+                    <div class="product-thumb">
+                        <img src="images/Birthday-22.jpg" alt="Confetti Popper 30 cm" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Confetti Popper 30 cm</div>
+                    <div class="price-block">$0.75/pc</div>
+                </div>
+            </div>
+        <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="props">
+                <div class="product-card" data-name="Confetti Popper 30 cm">
+                    <div class="product-thumb">
+                        <img src="images/Birthday-23.jpg" alt="Confetti Popper 30 cm" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Confetti Popper 30 cm</div>
+                    <div class="price-block">$0.75/pc</div>
+                </div>
+            </div>
+        <div class="col-6 col-md-4 col-lg-3 product-card-wrap" data-cat="props">
+                <div class="product-card" data-name="Confetti Popper 30 cm">
+                    <div class="product-thumb">
+                        <img src="images/Birthday-24.jpg" alt="Confetti Popper 30 cm" loading="lazy" onerror="this.parentNode.classList.add('img-missing');this.remove();">
+                    </div>
+                    <div class="product-name">Confetti Popper 30 cm</div>
+                    <div class="price-block">$0.75/pc</div>
                 </div>
             </div>
         <p class="products-empty" id="productsEmpty">No products in this style yet - please contact us for the full catalogue.</p>
@@ -1164,12 +1192,12 @@ Flexible-MOQ OEM/ODM customization and worldwide shipping available.</p>
    YOU MAY LIKE 圆图（每个子目录页只改这一块）
    ============================================================ */
 const MAY_LIKE = [
-    { img: 'images/Birthday-2.jpg', name: 'Large Round Backdrop Reusable EVA Bow', price: '$0.50/pc', cat: 'decor', alt: 'Large Round Backdrop Reusable EVA Bow' },
-    { img: 'images/Birthday-5.jpg', name: 'Colorful Balloons Plastic Tablecloth', price: '$0.50/pc', cat: 'decor', alt: 'Colorful Balloons Plastic Tablecloth' },
-    { img: 'images/Birthday-10.jpg', name: 'Cherry Shape Candle', price: '$0.30/pc', cat: 'candles', alt: 'Cherry Shape Candle' },
-    { img: 'images/Birthday-15.jpg', name: 'Long Thin Curly Coil Spiral Cake Candles', price: '$0.20/pc', cat: 'candles', alt: 'Long Thin Curly Coil Spiral Cake Candles' },
-    { img: 'images/Birthday-18.jpg', name: 'Birthday Cake Headband Hairband', price: '$1.75/pcs', cat: 'props', alt: 'Birthday Cake Headband Hairband' },
-    { img: 'images/Birthday-22.jpg', name: 'Handmade Paper Birthday Cap for Party Decoration Photo Props', price: '$0.30/set', cat: 'props', alt: 'Handmade Paper Birthday Cap for Party Decoration Photo Props' }
+    { img: 'images/Birthday-1.jpg', name: 'Latex Balloon Set 50 pcs', price: '$2.30/set', cat: 'balloons', alt: 'Latex Balloon Set 50 pcs' },
+    { img: 'images/Birthday-5.jpg', name: 'Party Hat Set 12 pcs', price: '$1.20/set', cat: 'favors', alt: 'Party Hat Set 12 pcs' },
+    { img: 'images/Birthday-4.jpg', name: 'Number Candle 0-9', price: '$0.55/pc', cat: 'favors', alt: 'Number Candle 0-9' },
+    { img: 'images/Christmas-1.jpg', name: 'Christmas Tree Ornament Set 12 pcs', price: '$3.40/set', cat: 'decor', alt: 'Christmas Tree Ornament Set 12 pcs' },
+    { img: 'images/Tableware-1.jpg', name: 'Ceramic Dinner Plate Set of 4', price: '$6.80/set', cat: 'tableware', alt: 'Ceramic Dinner Plate Set of 4' },
+    { img: 'images/Kitchen-Gadgets-3.jpg', name: 'Silicone Turner & Spatula Set', price: '$2.10/set', cat: 'gadgets', alt: 'Silicone Turner and Spatula Set' }
 ];
 
 /* ============================================================
