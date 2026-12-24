@@ -119,18 +119,7 @@ a{text-decoration:none;color:inherit}
     object-position:center center;
     z-index:0;
 }
-.page-hero::before{
-    content:'';
-    position:absolute;
-    inset:0;
-    z-index:1;
-    background:linear-gradient(180deg,
-        rgba(250,247,240,.55) 0%,
-        rgba(250,247,240,0) 20%,
-        rgba(250,247,240,0) 80%,
-        rgba(250,247,240,.55) 100%);
-    pointer-events:none;
-}
+.page-hero::before{content:'';position:absolute;inset:0;z-index:1;background:none;pointer-events:none;}
 .page-hero-inner{
     position:absolute;
     inset:0;
@@ -1777,7 +1766,7 @@ function matchCategory(wrap, cat){
     return (MATERIAL_KEYWORDS[cat] || []).some(k => name.includes(k));
 }
 
-const PER_PAGE = 8;
+const PER_PAGE = 24;
 const filterBtns = document.querySelectorAll('.filter-btn');
 const allCards = Array.from(document.querySelectorAll('.product-card-wrap'));
 const pagerEl = document.querySelector('.pager');
@@ -1860,10 +1849,3 @@ renderProducts();
 </script>
 </body>
 </html>
-
-
-
-
-
-
-
