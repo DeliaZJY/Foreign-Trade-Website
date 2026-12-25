@@ -313,6 +313,29 @@ font-size:16px;
     color:#3d6b66;
   }
   .form-ok.show{display:block;}
+  .form-err{
+    display:none;
+    margin-top:18px;
+    padding:14px 16px;
+    background:rgba(243,144,163,.14);
+    border-left:3px solid #f390a3;
+    font-size:13px;
+    color:#8a4a58;
+  }
+  .form-err.show{display:block;}
+  .form-slow{
+    display:none;
+    margin-top:18px;
+    padding:14px 16px;
+    background:rgba(250,218,84,.18);
+    border-left:3px solid var(--yellow);
+    font-size:13px;
+    color:#7a6a2e;
+  }
+  .form-slow.show{display:block;}
+  .form-slow a{color:#7a6a2e;text-decoration:underline;}
+  .form-err a{color:#8a4a58;text-decoration:underline;margin-left:4px;}
+  .submit-btn[disabled]{opacity:.55;cursor:not-allowed;}
 
   /* ===== 优势条（大字数字版） ===== */
   .assurance{
@@ -772,21 +795,26 @@ font-size:16px;
           <h2>Request a Wholesale Quote</h2>
           <p class="hint">Fields marked * are required. The more detail you share, the faster we can quote.</p>
 
-          <form id="inquiryForm" novalidate>
+          <form id="inquiryForm" action="https://formsubmit.co/delia@abiglazy.com" method="POST" novalidate>
+            <input type="hidden" name="_subject" value="New wholesale inquiry from BIG LAZY website">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_next" value="https://abiglazy.com/contact.html?sent=1">
+            <input type="hidden" name="_honey" value="" style="display:none">
             <div class="row g-3">
               <div class="col-md-6">
                 <label class="form-label" for="company">Company / Buyer Name *</label>
-                <input type="text" class="form-control" id="company" required placeholder="Your business name">
+                <input type="text" class="form-control" name="company" id="company" required placeholder="Your business name">
                 <div class="invalid-feedback">Please tell us your company or buyer name.</div>
               </div>
               <div class="col-md-6">
                 <label class="form-label" for="email">Business Email *</label>
-                <input type="email" class="form-control" id="email" required placeholder="you@company.com">
+                <input type="email" class="form-control" name="email" id="email" required placeholder="you@company.com">
                 <div class="invalid-feedback">Please enter a valid business email.</div>
               </div>
               <div class="col-md-6">
                 <label class="form-label" for="country">Shipping Country *</label>
-                <select class="form-select" id="country" required>
+                <select class="form-select" name="country" id="country" required>
                   <option value="">Select Country</option>
                   <option>United States</option>
                   <option>United Kingdom</option>
@@ -802,12 +830,12 @@ font-size:16px;
               </div>
               <div class="col-md-6">
                 <label class="form-label" for="qty">Order Quantity (pcs / sets) *</label>
-                <input type="number" class="form-control" id="qty" min="1" required placeholder="e.g. 500">
+                <input type="number" class="form-control" name="qty" id="qty" min="1" required placeholder="e.g. 500">
                 <div class="invalid-feedback">Please enter your estimated order quantity.</div>
               </div>
               <div class="col-12">
                 <label class="form-label" for="category">Product Category</label>
-                <select class="form-select" id="category">
+                <select class="form-select" name="category" id="category">
                   <option>Kitchenware / Bakeware</option>
                   <option>Daily Groceries</option>
                   <option>Festivals &amp; Gifts</option>
@@ -817,7 +845,7 @@ font-size:16px;
               </div>
               <div class="col-12">
                 <label class="form-label" for="msg">Requirements (OEM/ODM Logo / Custom Package / Special Size)</label>
-                <textarea class="form-control" id="msg" rows="3" placeholder="Write your custom demand here"></textarea>
+                <textarea class="form-control" name="msg" id="msg" rows="3" placeholder="Write your custom demand here"></textarea>
               </div>
               <div class="col-12">
                 <label class="form-label d-block">Shipping Method</label>
@@ -843,8 +871,19 @@ font-size:16px;
             </div>
           </form>
 
+          <div class="form-err" id="formErr">
+            <span id="formErrText">Sorry, your inquiry could not be sent right now.</span>
+            <a id="mailtoFallback" href="mailto:delia@abiglazy.com">Click here to send it by email instead</a>, or use the WhatsApp button above.
+          </div>
+
+          <div class="form-slow" id="formSlow">
+            Still sending… If nothing happens within a minute, please
+            <a id="mailtoSlow" href="mailto:delia@abiglazy.com">send the same details by email</a>
+            or use the WhatsApp button above — we reply within 24 hours.
+          </div>
+
           <div class="form-ok" id="formOk">
-            Thanks — your inquiry has been prepared. Our sales team will reply with price, MOQ and lead time within 24 hours. For a faster answer, use the WhatsApp button above.
+            Thanks — your inquiry has been sent to our sales team (delia@abiglazy.com). We will reply with price, MOQ and lead time within 24 hours. For a faster answer, use the WhatsApp button above.
           </div>
         </div>
       </div>
@@ -1048,17 +1087,109 @@ font-size:16px;
     waLink.href = 'https://wa.me/8615267217280?text=' + encodeURIComponent(buildMessage());
   });
 
+  var formSlow = document.getElementById('formSlow');
+  var formErr = document.getElementById('formErr');
+  var formErrText = document.getElementById('formErrText');
+  var mailtoFallback = document.getElementById('mailtoFallback');
+  var submitBtn = form.querySelector('.submit-btn');
+
+  // 收集要发到邮箱的内容
+  function buildPayload(){
+    var company = document.getElementById('company').value.trim();
+    var email = document.getElementById('email').value.trim();
+    var country = document.getElementById('country').value;
+    var qty = document.getElementById('qty').value;
+    var category = document.getElementById('category').value;
+    var msg = document.getElementById('msg').value.trim();
+    var ship = document.querySelector('input[name="ship"]:checked');
+    return {
+      'Company / Buyer Name': company,
+      'Business Email': email,
+      'Shipping Country': country,
+      'Order Quantity': qty + ' pcs',
+      'Product Category': category,
+      'Shipping Method': ship ? ship.value : '-',
+      'Requirements': msg || '-',
+      '_subject': 'Wholesale inquiry: ' + company + ' (' + country + ')',
+      '_template': 'table',
+      '_captcha': 'false',
+            _replyto: email,
+      _plain: 'Company: ' + company
+        + '\nEmail: ' + email
+        + '\nCountry: ' + country
+        + '\nCategory: ' + category
+        + '\nQuantity: ' + qty + ' pcs'
+        + '\nShipping: ' + (ship ? ship.value : '-')
+        + '\nRequirements: ' + (msg || '-')
+    };
+  }
+
+  function sendInquiry(payload){
+    var label = submitBtn.textContent;
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending...';
+    formErr.classList.remove('show');
+    formSlow.classList.remove('show');
+
+    var mailHref = 'mailto:delia@abiglazy.com?subject=' + encodeURIComponent(payload._subject) + '&body=' + encodeURIComponent(payload._plain);
+    mailtoFallback.href = mailHref;
+    document.getElementById('mailtoSlow').href = mailHref;
+
+    var settled = false;
+    var slowTimer = setTimeout(function(){
+      if (!settled) { formSlow.classList.add('show'); }
+    }, 15000);
+
+    var finish = function(ok){
+      settled = true;
+      clearTimeout(slowTimer);
+      formSlow.classList.remove('show');
+      submitBtn.disabled = false;
+      submitBtn.textContent = label;
+      if (ok) {
+        form.classList.remove('was-validated');
+        form.reset();
+        okBox.classList.add('show');
+        okBox.scrollIntoView({behavior:'smooth', block:'center'});
+      } else {
+        mailtoFallback.href = 'mailto:delia@abiglazy.com?subject=' + encodeURIComponent(payload._subject) + '&body=' + encodeURIComponent(payload._plain);
+        formErr.classList.add('show');
+        formErr.scrollIntoView({behavior:'smooth', block:'center'});
+      }
+    };
+
+    fetch('https://formsubmit.co/ajax/delia@abiglazy.com', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+      body: JSON.stringify(payload)
+    }).then(function(r){
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json().catch(function(){ return {}; });
+    }).then(function(){
+      finish(true);
+    }).catch(function(){
+      finish(false);
+    });
+  }
   form.addEventListener('submit', function(e){
     e.preventDefault();
+    okBox.classList.remove('show');
+    formErr.classList.remove('show');
     if (!form.checkValidity()) {
       form.classList.add('was-validated');
-      form.querySelectorAll(':invalid')[0].focus();
+      var bad = form.querySelector(':invalid');
+      if (bad) bad.focus();
       return;
     }
     waLink.href = 'https://wa.me/8615267217280?text=' + encodeURIComponent(buildMessage());
+    sendInquiry(buildPayload());
+  });
+
+  // 非 JS 提交跳回本页时显示成功提示
+  if (location.search.indexOf('sent=1') > -1) {
     okBox.classList.add('show');
     okBox.scrollIntoView({behavior:'smooth', block:'center'});
-  });
+  }
 
   // 平滑锚点
   document.querySelectorAll('a[href^="#"]').forEach(function(a){
